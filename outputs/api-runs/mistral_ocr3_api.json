@@ -1,0 +1,81 @@
+{
+  "protocol": {
+    "provider": "mistral",
+    "method": "mistral_ocr3_api",
+    "model": "mistral-ocr-2512",
+    "pages": {
+      "targeting": [
+        7,
+        11,
+        24,
+        27,
+        33,
+        67,
+        96,
+        109
+      ],
+      "midterm": [
+        8,
+        10,
+        26,
+        27,
+        36,
+        61,
+        87,
+        98
+      ],
+      "indonesia": [
+        7,
+        11,
+        20,
+        33,
+        42,
+        48,
+        56,
+        68
+      ],
+      "colombia": [
+        7,
+        13,
+        28,
+        42,
+        56,
+        72,
+        73,
+        93
+      ]
+    },
+    "input_sha256": {
+      "targeting": "b6a9ff1f0ca656b5650173f81e10865e2298ca7ee14c4c46538623196ef12463",
+      "midterm": "e36acd375d2f8cc5e7500e1ec9c19bf4088938795fd94830d33abaf7f185733e",
+      "indonesia": "0f501994181b443b86524bd069ecdabb37c7cdd57afb42481c141d7ed86ee853",
+      "colombia": "fd250c0dff68adb278dc88701991ba0c80231ad84a89871a2702cbf656727119"
+    },
+    "source_sha256": [
+      {
+        "path": "scripts/runners/run_api_benchmark.py",
+        "sha256": "4aa7bcd1621c7acc34061fd6c8c540a68a3ed4be6c9d585fdcc7eb9249749e1a"
+      },
+      {
+        "path": "scripts/runners/hosted_clients.py",
+        "sha256": "2a76c7b70cdcfe958798bce65876788905b7de9e55cf7e2097c76990b5278b03"
+      },
+      {
+        "path": "scripts/runners/run_hosted_ocr.py",
+        "sha256": "5f179cfae8bc28401cf2583b35c68de42dca7db84515e3056fd59c66b613942c"
+      },
+      {
+        "path": "scripts/runners/api_setup.py",
+        "sha256": "b7169e717f0abcff093923ef88b1bbab529f6b2f862efa43063406d74f3d7881"
+      }
+    ],
+    "input_scope": "Eight selected pages per report, concatenated in original order; 32 pages total",
+    "usd_per_page": 0.002,
+    "rate_basis": "Published standard rate, not invoice"
+  },
+  "status": "blocked",
+  "http_status": 402,
+  "completed_documents": 0,
+  "completed_pages": 0,
+  "note": "The first OCR POST returned HTTP 402. No quality score or completed-run timing is available. No automatic retry was made."
+}

@@ -4985,5 +4985,266 @@
         "url": "https://huggingface.co/docling-project/docling-layout-heron"
       }
     ]
+  },
+  "mistral_ocr3_api": {
+    "family": "Hosted document parsing API",
+    "summary": "Mistral OCR 3 is configured for the same 32 audit pages, but the first OCR request returned HTTP 402 (payment required). No predictions or quality score are available.",
+    "stages": [
+      {
+        "title": "Prepare eight pages per report",
+        "detail": "Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent."
+      },
+      {
+        "title": "Mistral OCR 3",
+        "detail": "Call mistral-ocr-2512. No custom prompt, annotations or embedded output images. Native OCR response only."
+      },
+      {
+        "title": "Return per-page Markdown",
+        "detail": "Read native Markdown # levels and zero-based page indices; map them back to original PDF pages."
+      },
+      {
+        "title": "Score native heading–level pairs",
+        "detail": "Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5."
+      }
+    ],
+    "training": [],
+    "parameters": [
+      [
+        "Model / API version",
+        "mistral-ocr-2512"
+      ],
+      [
+        "Input",
+        "Four eight-page PDFs; 32 audit pages; original order within each report"
+      ],
+      [
+        "Request settings",
+        "No custom prompt, annotations or embedded output images. Native OCR response only."
+      ],
+      [
+        "Heading decoding",
+        "Read native Markdown # levels and zero-based page indices; map them back to original PDF pages."
+      ],
+      [
+        "Timing",
+        "Sum of four sequential client-observed requests, including upload, service processing, polling and response saving; excludes PDF preparation, authentication and decoding."
+      ],
+      [
+        "Reference labels",
+        "77 frozen labels; not sent to providers"
+      ],
+      [
+        "Published rate",
+        "USD 0.002 per page; USD 1.00 per 500 pages; not a reconciled invoice"
+      ],
+      [
+        "Training / tuning",
+        "Provider pretrained service; no custom training, prompt optimization or WFP-specific repair."
+      ],
+      [
+        "Retry policy",
+        "Completed records are reused. Incomplete submissions stop for manual investigation."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "Official model / service documentation",
+        "url": "https://docs.mistral.ai/models/ocr-3-25-12"
+      },
+      {
+        "label": "Setup and reproducible test commands",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md"
+      }
+    ],
+    "terms": [
+      {
+        "name": "Mistral OCR 3",
+        "url": "https://docs.mistral.ai/models/ocr-3-25-12",
+        "description": "A hosted service that reads submitted documents and returns text with structural labels."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Input and measurement scope",
+        "paragraphs": [
+          "Only the selected pages are submitted. The service can use context across these eight pages, but cannot see intervening pages. This is a sampled-page comparison, not a complete-document hierarchy test."
+        ]
+      }
+    ],
+    "limitation": "Billing blocked the first request. No predictions or quality score are available."
+  },
+  "azure_layout_api": {
+    "family": "Hosted document parsing API",
+    "summary": "Azure Document Intelligence Layout processes the same 32 audited pages as four eight-page PDFs. We score its native headings and levels without correction.",
+    "stages": [
+      {
+        "title": "Prepare eight pages per report",
+        "detail": "Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent."
+      },
+      {
+        "title": "Azure Document Intelligence Layout",
+        "detail": "Call prebuilt-layout, API 2024-11-30. outputContentFormat=markdown; stringIndexType=unicodeCodePoint; poll every 5 seconds; no add-ons."
+      },
+      {
+        "title": "Return paragraph roles and Markdown",
+        "detail": "Select title and sectionHeading paragraphs; read their Markdown level using Unicode code-point spans. Missing levels remain unknown."
+      },
+      {
+        "title": "Score native heading–level pairs",
+        "detail": "Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5."
+      }
+    ],
+    "training": [],
+    "parameters": [
+      [
+        "Model / API version",
+        "prebuilt-layout, API 2024-11-30"
+      ],
+      [
+        "Input",
+        "Four eight-page PDFs; 32 audit pages; original order within each report"
+      ],
+      [
+        "Request settings",
+        "outputContentFormat=markdown; stringIndexType=unicodeCodePoint; poll every 5 seconds; no add-ons."
+      ],
+      [
+        "Heading decoding",
+        "Select title and sectionHeading paragraphs; read their Markdown level using Unicode code-point spans. Missing levels remain unknown."
+      ],
+      [
+        "Timing",
+        "Sum of four sequential client-observed requests, including upload, service processing, polling and response saving; excludes PDF preparation, authentication and decoding."
+      ],
+      [
+        "Reference labels",
+        "77 frozen labels; not sent to providers"
+      ],
+      [
+        "Published rate",
+        "USD 0.010 per page; USD 5.00 per 500 pages; not a reconciled invoice"
+      ],
+      [
+        "Training / tuning",
+        "Provider pretrained service; no custom training, prompt optimization or WFP-specific repair."
+      ],
+      [
+        "Retry policy",
+        "Completed records are reused. Incomplete submissions stop for manual investigation."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "Official model / service documentation",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout"
+      },
+      {
+        "label": "Setup and reproducible test commands",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md"
+      }
+    ],
+    "terms": [
+      {
+        "name": "Azure Document Intelligence Layout",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout",
+        "description": "A hosted service that reads submitted documents and returns text with structural labels."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Input and measurement scope",
+        "paragraphs": [
+          "Only the selected pages are submitted. The service can use context across these eight pages, but cannot see intervening pages. This is a sampled-page comparison, not a complete-document hierarchy test."
+        ]
+      }
+    ],
+    "limitation": "Remote service latency depends on the network and provider. Reduced document context can change hierarchy predictions. Published-rate costs are separate from account credits, taxes and invoices."
+  },
+  "google_layout_api": {
+    "family": "Hosted document parsing API",
+    "summary": "Google Gemini Layout Parser processes the same 32 audited pages as four eight-page PDFs. We score its native headings and levels without correction.",
+    "stages": [
+      {
+        "title": "Prepare eight pages per report",
+        "detail": "Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent."
+      },
+      {
+        "title": "Google Gemini Layout Parser",
+        "detail": "Call pretrained-layout-parser-v3.5-2026-07-09. Document AI v1 online process; US location; rawDocument PDF; skipHumanReview=true; no enrichment options."
+      },
+      {
+        "title": "Return the document layout tree",
+        "detail": "Walk nested text blocks; preserve each native heading-N label and its pageStart. No nesting-depth inference or level repair."
+      },
+      {
+        "title": "Score native heading–level pairs",
+        "detail": "Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5."
+      }
+    ],
+    "training": [],
+    "parameters": [
+      [
+        "Model / API version",
+        "pretrained-layout-parser-v3.5-2026-07-09"
+      ],
+      [
+        "Input",
+        "Four eight-page PDFs; 32 audit pages; original order within each report"
+      ],
+      [
+        "Request settings",
+        "Document AI v1 online process; US location; rawDocument PDF; skipHumanReview=true; no enrichment options."
+      ],
+      [
+        "Heading decoding",
+        "Walk nested text blocks; preserve each native heading-N label and its pageStart. No nesting-depth inference or level repair."
+      ],
+      [
+        "Timing",
+        "Sum of four sequential client-observed requests, including upload, service processing, polling and response saving; excludes PDF preparation, authentication and decoding."
+      ],
+      [
+        "Reference labels",
+        "77 frozen labels; not sent to providers"
+      ],
+      [
+        "Published rate",
+        "USD 0.010 per page; USD 5.00 per 500 pages; not a reconciled invoice"
+      ],
+      [
+        "Training / tuning",
+        "Provider pretrained service; no custom training, prompt optimization or WFP-specific repair."
+      ],
+      [
+        "Retry policy",
+        "Completed records are reused. Incomplete submissions stop for manual investigation."
+      ]
+    ],
+    "sources": [
+      {
+        "label": "Official model / service documentation",
+        "url": "https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk"
+      },
+      {
+        "label": "Setup and reproducible test commands",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md"
+      }
+    ],
+    "terms": [
+      {
+        "name": "Google Gemini Layout Parser",
+        "url": "https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk",
+        "description": "A hosted service that reads submitted documents and returns text with structural labels."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Input and measurement scope",
+        "paragraphs": [
+          "Only the selected pages are submitted. The service can use context across these eight pages, but cannot see intervening pages. This is a sampled-page comparison, not a complete-document hierarchy test."
+        ]
+      }
+    ],
+    "limitation": "Remote service latency depends on the network and provider. Reduced document context can change hierarchy predictions. Published-rate costs are separate from account credits, taxes and invoices."
   }
 }

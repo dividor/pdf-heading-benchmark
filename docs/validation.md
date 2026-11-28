@@ -71,3 +71,23 @@ This command rejects an unfinished job and changed PDFs. Dedicated runners can s
 ## Remaining work
 
 Continue the pending parsers sequentially when the host has enough memory. MinerU basic needs a completed retry. Qwen generation will not be repeated in this audit, following the requested limited check. Do not read the original table’s completed measurements as a claim that all 34 fresh installations have passed this validation.
+
+
+## Hosted API additions — November 28, 2026
+
+The new runner submitted the same 32 audit pages as four eight-page PDFs per provider,
+sequentially. Original page mappings and all raw responses are saved outside Git.
+
+| Configuration | Fresh run | Correct title + level | Extra headings | Joint F0.5 | Measured 32-page time |
+| --- | --- | --- | --- | --- | --- |
+| Azure Layout, API 2024-11-30 | Completed | 33/77 | 3 | 47.3% | 50.9 seconds |
+| Google Layout Parser 3.5 | Completed | 56/77 | 1 | 73.5% | 235.9 seconds |
+| Mistral OCR 3, mistral-ocr-2512 | First OCR request returned HTTP 402 | Not evaluated | Not evaluated | Not evaluated | Not evaluated |
+
+These runs add new evidence; they do not reproduce earlier full-document API runs.
+Metadata checks passed for all three providers. They do not establish that Mistral has
+sufficient credit for OCR. [Setup and test commands](api-services.md) ·
+[Compact run evidence](../outputs/api-runs/) · [Shared importer](../src/pdf_heading_benchmark/api_evidence.py).
+
+The imported scores use the same frozen 77 labels and common scorer as local methods.
+API cost is calculated from published per-page rates; invoices have not been reconciled.

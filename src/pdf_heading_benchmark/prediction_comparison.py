@@ -18,8 +18,15 @@ def comparisons(methods: list[str]) -> dict:
     pages = read_json(REPO / "configs/audit_pages.json")
     predictions = read_json(REPO / "outputs/audit_predictions.json")
     corpus = read_json(REPO / "configs/corpus.json")
+    blocked = {
+        row["method"]
+        for row in read_json(REPO / "outputs/league_table.json")
+        if row["status"].startswith("blocked")
+    }
     return {
-        method: [
+        method: []
+        if method in blocked
+        else [
             dict(
                 document=doc,
                 audit=evaluate(gold[doc["id"]], predictions[method][doc["id"]], pages[doc["id"]]),
@@ -71,6 +78,8 @@ def html_rows(audit: dict) -> str:
 
 
 def comparison_html(documents: list[dict]) -> str:
+    if not documents:
+        return '<p class="prediction-unavailable">No completed run; no predictions to compare.</p>'
     sections = []
     for item in documents:
         doc, audit = item["document"], item["audit"]
@@ -95,6 +104,8 @@ def comparison_html(documents: list[dict]) -> str:
 
 
 def comparison_markdown(documents: list[dict]) -> str:
+    if not documents:
+        return "No completed run; no predictions to compare.\n"
     lines = [
         "\n**Predicted headings versus reference (all scored pages)**\n",
         counts([d["audit"] for d in documents]) + "\n",

@@ -7,6 +7,9 @@ from pdf_heading_benchmark.io import REPO
 
 def test_generated_data_and_weights_are_ignored():
     ignored = [
+        ".env",
+        ".env.local",
+        ".env.temporary",
         "data/example.json",
         "pdf-heading-benchmark-data/prepared/report.json",
         "runs/new/document.json",
@@ -36,6 +39,7 @@ def test_generated_data_and_weights_are_ignored():
     )
     assert result.stdout.splitlines() == ignored
     evidence = [
+        ".env.example",
         "configs/gold.json",
         "outputs/structure-precision/evidence/selection.json",
         "notebooks/rebuild_heading_model.ipynb",

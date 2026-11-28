@@ -27,6 +27,7 @@ HEADERS = [
     "False headings",
     "Native prose retention",
     "Time per page",
+    "API USD / 500 pages",
 ]
 
 
@@ -90,6 +91,9 @@ def cells(row, method):
         str(row["false_headings"]) if completed else "—",
         percent(row["native_prose_retention"]),
         duration(row),
+        f"${row['usd_per_page'] * 500:.2f}<br>Published rate"
+        if "usd_per_page" in row
+        else "Local; not priced",
     ]
 
 
@@ -203,9 +207,7 @@ def build_report():
     html = (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        "<title>On-premises PDF heading benchmark: scores, timings and methods</title><style>"
-        + css
-        + "</style></head>"
+        "<title>PDF heading benchmark: local models and API services</title><style>" + css + "</style></head>"
         "<body><main>" + rendered + "</main></body></html>\n"
     )
     (output / "index.html").write_text(html)

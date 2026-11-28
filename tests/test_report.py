@@ -5,7 +5,7 @@ from html import escape
 from bs4 import BeautifulSoup
 
 from pdf_heading_benchmark.io import REPO, read_json
-from pdf_heading_benchmark.report import build_report, time_for_32_pages
+from pdf_heading_benchmark.report import HEADERS, build_report, time_for_32_pages
 
 
 def test_report_is_reproducible_and_has_all_method_links():
@@ -24,12 +24,12 @@ def test_report_is_reproducible_and_has_all_method_links():
         "Primary score: joint F0.5",
     ]
     scores = read_json(REPO / "outputs/report/results.json")
-    combined_scores = [r["joint_f05"] for r in scores]
+    combined_scores = [r["joint_f05"] for r in scores if r["status"] == "completed"]
     assert combined_scores == sorted(combined_scores, reverse=True)
     rows = results.find("tbody").find_all("tr")
     assert len(rows) == len(read_json(REPO / "configs/report-methods.json"))
     for row in rows:
-        assert len(row.find_all("td")) == 11
+        assert len(row.find_all("td")) == len(HEADERS)
         assert (
             row.find_all("td")[5]
             .find("a")["href"]
@@ -49,30 +49,11 @@ def test_32_page_times_stay_with_their_configuration_before_the_score():
     for row, record in zip(rows, records, strict=True):
         expected = BeautifulSoup(MarkdownIt().render(time_for_32_pages(record)), "html.parser")
         assert row.find_all("td")[1].get_text().strip() == expected.get_text().strip()
-        assert row.find_all("td")[2].get_text().strip() == f"{record['joint_f05']:.1%}"
+        assert row.find_all("td")[2].get_text().strip() == (
+            f"{record['joint_f05']:.1%}" if record["status"] == "completed" else "—"
+        )
     help_button = soup.select_one("table.league-table th:nth-child(2) button")
     assert "Estimated" in soup.find(id=help_button["aria-controls"]).get_text()
-
-
-def test_measured_table_remains_local_with_requested_cloud_services_queued():
-    selected = set(read_json(REPO / "configs/report-methods.json"))
-    assert len(selected) >= 21
-    for filename in ("results.json", "details.json"):
-        rows = read_json(REPO / "outputs/report" / filename)
-        assert {row["method"] for row in rows} == selected
-    soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
-    report = str(soup.select_one(".league-table"))
-    for excluded in ("Azure", "Mistral", "azure_layout", "mistral_ocr41", "API USD"):
-        assert excluded not in report
-    field = soup.select_one("#panel-field").get_text()
-    for candidate in (
-        "mistral-ocr-2512",
-        "prebuilt-layout",
-        "pretrained-layout-parser-v3.5-2026-07-09",
-        "LlamaParse",
-    ):
-        assert candidate in field
-    assert "Cloud services queued for comparison" in field
 
 
 def test_every_configuration_has_an_accessible_diagram_and_markdown_sources():
@@ -125,7 +106,7 @@ def test_every_method_exposes_its_run_settings_in_both_formats():
 def test_information_buttons_resolve_to_named_dialogs():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     table = soup.select_one("table.league-table")
-    assert len(table.select("th button.info-button")) == 11
+    assert len(table.select("th button.info-button")) == len(HEADERS)
     for row in table.select("tbody tr"):
         name_cell = row.find("td")
         assert name_cell.find("a") is None
@@ -228,12 +209,14 @@ def test_tabs_preserve_deep_links_and_keep_results_first():
 
 def test_dialogs_prioritize_specific_steps_and_keep_long_records_closed():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
+    predictions = read_json(REPO / "outputs/audit_predictions.json")
     for key in read_json(REPO / "configs/report-methods.json"):
         panel = soup.find("dialog", id="technique-" + key)
         assert panel.select_one("[data-overview]")["href"] == "#panel-methods"
         assert len(panel.select_one(".technique-description").get_text().split()) <= 50
         assert not panel.select("details[open]")
-        assert panel.select_one(".prediction-comparison").name == "details"
+        comparison = panel.select_one(".prediction-comparison, .prediction-unavailable")
+        assert comparison.name == ("details" if key in predictions else "p")
         assert panel.select_one(".technique-resources").name == "details"
         assert "Source papers describe" not in panel.get_text()
     chosen = soup.find(id="technique-structure_precision")

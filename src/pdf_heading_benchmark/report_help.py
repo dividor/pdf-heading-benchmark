@@ -5,6 +5,12 @@ from html import escape
 from pdf_heading_benchmark.io import REPO
 
 COLUMN_DESCRIPTIONS = {
+    "API USD / 500 pages": [
+        "Provider's published per-page rate multiplied by 500. "
+        "This is a normalized price, not a 500-page run.",
+        "The API experiments submit 32 pages each. These amounts are not reconciled invoices and exclude "
+        "taxes, account credits and unrelated cloud charges. Local hardware and electricity were not priced.",
+    ],
     "Configuration": [
         (
             "The exact parser, model and settings used for this measured run. Variants of the same "
@@ -48,7 +54,7 @@ COLUMN_DESCRIPTIONS = {
         ),
     ],
     "Status": [
-        "Whether the benchmark run completed. This table includes completed local configurations only.",
+        "Whether the benchmark run completed. A blocked API run has no quality score or measured timing.",
         ("Completed does not mean that the configuration is accurate or supplies every required output."),
     ],
     "Joint recall": [
@@ -111,13 +117,13 @@ COLUMN_DESCRIPTIONS = {
             "show an unavailable average and retain their total time; no denominator is invented."
         ),
         (
-            "Timings were recorded on a shared 48 GB Apple M4 Pro and are not a controlled speed "
+            "Local timings were recorded on a shared 48 GB Apple M4 Pro and are not a controlled speed "
             "benchmark. Qwen and Popo hierarchy times exclude upstream extraction. Exact inclusions "
             "and exclusions are described in each method's details."
         ),
         (
-            "These are local runs. Hardware, electricity, setup, review and licensing costs were not "
-            "measured in dollars."
+            "API rows measure client-observed cloud requests, including upload, processing and polling. "
+            "They do not measure Mac inference. Local hardware and electricity were not priced."
         ),
     ],
     "Time for 32 pages": [

@@ -11,16 +11,26 @@ def test_all_modal_comparisons_reconcile_with_the_league():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     for result in read_json(REPO / "outputs/report/results.json"):
         panel = soup.find("dialog", id="technique-" + result["method"])
-        comparison = panel.select_one(".prediction-comparison")
-        assert len(comparison.select("details.comparison-document")) == 4
-        correct = len(comparison.select("tr.comparison-correct"))
-        wrong = len(comparison.select("tr.comparison-wrong"))
-        missing = len(comparison.select("tr.comparison-missing"))
-        extra = len(comparison.select("tr.comparison-extra"))
-        assert correct == result["correct_level"]
-        assert correct + wrong == result["matched"]
-        assert correct + wrong + missing == result["gold"]
-        assert correct + wrong + extra == result["predicted"]
+        if result["status"].startswith("blocked"):
+            assert panel.select_one(".prediction-unavailable").get_text() == (
+                "No completed run; no predictions to compare."
+            )
+            assert not panel.select("tr.comparison-missing")
+        else:
+            assert_completed_comparison(panel, result)
+
+
+def assert_completed_comparison(panel, result):
+    comparison = panel.select_one(".prediction-comparison")
+    assert len(comparison.select("details.comparison-document")) == 4
+    correct = len(comparison.select("tr.comparison-correct"))
+    wrong = len(comparison.select("tr.comparison-wrong"))
+    missing = len(comparison.select("tr.comparison-missing"))
+    extra = len(comparison.select("tr.comparison-extra"))
+    assert correct == result["correct_level"]
+    assert correct + wrong == result["matched"]
+    assert correct + wrong + missing == result["gold"]
+    assert correct + wrong + extra == result["predicted"]
 
 
 def test_comparison_keeps_absent_levels_duplicates_and_unmatched_titles():

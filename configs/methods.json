@@ -630,5 +630,53 @@
     "code": "scripts/runners/run_docling_ocr.py",
     "code_url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py",
     "steps": []
+  },
+  "mistral_ocr3_api": {
+    "description": "Mistral OCR 3: four eight-page PDFs; native heading levels, mapped to original pages.",
+    "code": "scripts/runners/run_api_benchmark.py",
+    "steps": [
+      {
+        "script": "scripts/runners/run_api_benchmark.py",
+        "environment": "project",
+        "args": [
+          "mistral",
+          "--output",
+          "../pdf-heading-benchmark-data/api-trial/mistral"
+        ],
+        "per_document": false
+      }
+    ]
+  },
+  "azure_layout_api": {
+    "description": "Azure Document Intelligence Layout: four eight-page PDFs; native heading levels, mapped to original pages.",
+    "code": "scripts/runners/run_api_benchmark.py",
+    "steps": [
+      {
+        "script": "scripts/runners/run_api_benchmark.py",
+        "environment": "project",
+        "args": [
+          "azure",
+          "--output",
+          "../pdf-heading-benchmark-data/api-trial/azure"
+        ],
+        "per_document": false
+      }
+    ]
+  },
+  "google_layout_api": {
+    "description": "Google Gemini Layout Parser: four eight-page PDFs; native heading levels, mapped to original pages.",
+    "code": "scripts/runners/run_api_benchmark.py",
+    "steps": [
+      {
+        "script": "scripts/runners/run_api_benchmark.py",
+        "environment": "project",
+        "args": [
+          "google",
+          "--output",
+          "../pdf-heading-benchmark-data/api-trial/google"
+        ],
+        "per_document": false
+      }
+    ]
   }
 }

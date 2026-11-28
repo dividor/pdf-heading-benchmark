@@ -130,6 +130,49 @@ Removing visual history and shrinking the target image may lose typography clues
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_27b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit/blob/c000ac2c2057d94be3fa931000c31723aac53282/config.json)
 
 
+## google-layout-api
+
+**Google Gemini Layout Parser (API)**
+
+Google Gemini Layout Parser processes the same 32 audited pages as four eight-page PDFs. We score its native headings and levels without correction.
+
+
+**Inference:** Prepare eight pages per report → Google Gemini Layout Parser → Return the document layout tree → Score native heading–level pairs
+
+- **Prepare eight pages per report:** Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent.
+- **Google Gemini Layout Parser:** Call pretrained-layout-parser-v3.5-2026-07-09. Document AI v1 online process; US location; rawDocument PDF; skipHumanReview=true; no enrichment options.
+- **Return the document layout tree:** Walk nested text blocks; preserve each native heading-N label and its pageStart. No nesting-depth inference or level repair.
+- **Score native heading–level pairs:** Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5.
+
+
+
+**Models and terms explained**
+
+- [Google Gemini Layout Parser](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk): A hosted service that reads submitted documents and returns text with structural labels.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model / API version | pretrained-layout-parser-v3.5-2026-07-09 |
+| Input | Four eight-page PDFs; 32 audit pages; original order within each report |
+| Request settings | Document AI v1 online process; US location; rawDocument PDF; skipHumanReview=true; no enrichment options. |
+| Heading decoding | Walk nested text blocks; preserve each native heading-N label and its pageStart. No nesting-depth inference or level repair. |
+| Timing | Sum of four sequential client-observed requests, including upload, service processing, polling and response saving; excludes PDF preparation, authentication and decoding. |
+| Reference labels | 77 frozen labels; not sent to providers |
+| Published rate | USD 0.010 per page; USD 5.00 per 500 pages; not a reconciled invoice |
+| Training / tuning | Provider pretrained service; no custom training, prompt optimization or WFP-specific repair. |
+| Retry policy | Completed records are reused. Incomplete submissions stop for manual investigation. |
+
+**Input and measurement scope**
+
+Only the selected pages are submitted. The service can use context across these eight pages, but cannot see intervening pages. This is a sampled-page comparison, not a complete-document hierarchy test.
+
+Remote service latency depends on the network and provider. Reduced document context can change hierarchy predictions. Published-rate costs are separate from account credits, taxes and invoices.
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md)
+
+
 ## chandra2-mlx
 
 **Chandra OCR 2 / MLX**
@@ -865,6 +908,49 @@ The runner calls ParseProcessor.process_document without a database. The image d
 37/77 heading-level pairs are correct. There are 26 matched headings at the wrong level, 14 missing headings and 7 extra headings. This is not a complete, accurate outline.
 
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py) · [Reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/evidencelab-and-ocr.md) · [Importer and output checks](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/pipeline_evidence.py) · [Pinned EvidenceLab parser](https://github.com/dividor/evidencelab/blob/40c4ae48296d68814af8d308a4aa5388c71cdd9e/pipeline/processors/parsing/parser.py) · [Pinned heading post-processing](https://github.com/dividor/evidencelab/blob/40c4ae48296d68814af8d308a4aa5388c71cdd9e/pipeline/processors/parsing/parser_headings.py) · [Saved evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/pipeline-runs/evidencelab.json) · [Hierarchy post-processor source](https://github.com/krrome/docling-hierarchical-pdf) · [Configuration source / evidence](https://github.com/dividor/evidencelab)
+
+
+## azure-layout-api
+
+**Azure Document Intelligence Layout (API)**
+
+Azure Document Intelligence Layout processes the same 32 audited pages as four eight-page PDFs. We score its native headings and levels without correction.
+
+
+**Inference:** Prepare eight pages per report → Azure Document Intelligence Layout → Return paragraph roles and Markdown → Score native heading–level pairs
+
+- **Prepare eight pages per report:** Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent.
+- **Azure Document Intelligence Layout:** Call prebuilt-layout, API 2024-11-30. outputContentFormat=markdown; stringIndexType=unicodeCodePoint; poll every 5 seconds; no add-ons.
+- **Return paragraph roles and Markdown:** Select title and sectionHeading paragraphs; read their Markdown level using Unicode code-point spans. Missing levels remain unknown.
+- **Score native heading–level pairs:** Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5.
+
+
+
+**Models and terms explained**
+
+- [Azure Document Intelligence Layout](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout): A hosted service that reads submitted documents and returns text with structural labels.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model / API version | prebuilt-layout, API 2024-11-30 |
+| Input | Four eight-page PDFs; 32 audit pages; original order within each report |
+| Request settings | outputContentFormat=markdown; stringIndexType=unicodeCodePoint; poll every 5 seconds; no add-ons. |
+| Heading decoding | Select title and sectionHeading paragraphs; read their Markdown level using Unicode code-point spans. Missing levels remain unknown. |
+| Timing | Sum of four sequential client-observed requests, including upload, service processing, polling and response saving; excludes PDF preparation, authentication and decoding. |
+| Reference labels | 77 frozen labels; not sent to providers |
+| Published rate | USD 0.010 per page; USD 5.00 per 500 pages; not a reconciled invoice |
+| Training / tuning | Provider pretrained service; no custom training, prompt optimization or WFP-specific repair. |
+| Retry policy | Completed records are reused. Incomplete submissions stop for manual investigation. |
+
+**Input and measurement scope**
+
+Only the selected pages are submitted. The service can use context across these eight pages, but cannot see intervening pages. This is a sampled-page comparison, not a complete-document hierarchy test.
+
+Remote service latency depends on the network and provider. Reduced document context can change hierarchy predictions. Published-rate costs are separate from account credits, taxes and invoices.
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md)
 
 
 ## structure-expanded-line
@@ -1962,3 +2048,46 @@ The main table matches titles on the same physical PDF page at normalized simila
 This direct interface did not supply heading levels. Title detection alone is not a complete heading-and-level output.
 
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py) · [Model / Hugging Face](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B) · [Project / GitHub](https://github.com/opendatalab/MinerU) · [Research paper linked by model card](https://arxiv.org/abs/2604.04771) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Library pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/mlx.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+
+
+## mistral-ocr3-api
+
+**Mistral OCR 3 (API; billing blocked)**
+
+Mistral OCR 3 is configured for the same 32 audit pages, but the first OCR request returned HTTP 402 (payment required). No predictions or quality score are available.
+
+
+**Inference:** Prepare eight pages per report → Mistral OCR 3 → Return per-page Markdown → Score native heading–level pairs
+
+- **Prepare eight pages per report:** Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent.
+- **Mistral OCR 3:** Call mistral-ocr-2512. No custom prompt, annotations or embedded output images. Native OCR response only.
+- **Return per-page Markdown:** Read native Markdown # levels and zero-based page indices; map them back to original PDF pages.
+- **Score native heading–level pairs:** Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5.
+
+
+
+**Models and terms explained**
+
+- [Mistral OCR 3](https://docs.mistral.ai/models/ocr-3-25-12): A hosted service that reads submitted documents and returns text with structural labels.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model / API version | mistral-ocr-2512 |
+| Input | Four eight-page PDFs; 32 audit pages; original order within each report |
+| Request settings | No custom prompt, annotations or embedded output images. Native OCR response only. |
+| Heading decoding | Read native Markdown # levels and zero-based page indices; map them back to original PDF pages. |
+| Timing | Sum of four sequential client-observed requests, including upload, service processing, polling and response saving; excludes PDF preparation, authentication and decoding. |
+| Reference labels | 77 frozen labels; not sent to providers |
+| Published rate | USD 0.002 per page; USD 1.00 per 500 pages; not a reconciled invoice |
+| Training / tuning | Provider pretrained service; no custom training, prompt optimization or WFP-specific repair. |
+| Retry policy | Completed records are reused. Incomplete submissions stop for manual investigation. |
+
+**Input and measurement scope**
+
+Only the selected pages are submitted. The service can use context across these eight pages, but cannot see intervening pages. This is a sampled-page comparison, not a complete-document hierarchy test.
+
+Billing blocked the first request. No predictions or quality score are available.
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.mistral.ai/models/ocr-3-25-12) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md)

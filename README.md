@@ -1,8 +1,8 @@
 # PDF heading benchmark
 
-Code and evidence for a blog experiment: how well do local PDF parsers recover heading text **and its correct level**?
+Code and evidence for a blog experiment: how well do local PDF parsers and hosted APIs recover heading text **and its correct level**?
 
-The benchmark uses four public **World Food Programme (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report compares 34 local configurations. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
+The benchmark uses four public **World Food Programme (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report includes 33 local configurations, completed Azure and Google API trials, and a Mistral OCR 3 trial blocked by billing. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
 
 [Results and methods](outputs/report/league_table.md) · [Interactive HTML](outputs/report/index.html) · [Validation status](docs/validation.md) · [Source PDFs and checksums](configs/corpus.json)
 
@@ -15,7 +15,7 @@ The benchmark uses four public **World Food Programme (WFP)** evaluation reports
 | Recalculate the published scores without downloading models | Run the commands below |
 | Train and use our combined heading method | [Step-by-step guide](docs/rebuild-heading-model.md) · [Notebook](notebooks/rebuild_heading_model.ipynb) |
 | Run a parser on the benchmark or your own PDF | [Parser commands](docs/run-parsers.md) |
-| Configure paid API services and keep credentials out of Git | [API setup and commands](docs/api-services.md) |
+| Configure and test Mistral, Azure or Google without exposing keys | [API setup, access checks and capped 32-page runs](docs/api-services.md) |
 | Check which fresh runs reproduced the table | [Validation record](docs/validation.md) |
 | Inspect settings, predictions and method diagrams | Open `outputs/report/index.html` after cloning |
 
