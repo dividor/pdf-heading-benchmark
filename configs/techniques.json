@@ -4988,7 +4988,7 @@
   },
   "mistral_ocr3_api": {
     "family": "Hosted document parsing API",
-    "summary": "Mistral OCR 3 is configured for the same 32 audit pages, but the first OCR request returned HTTP 402 (payment required). No predictions or quality score are available.",
+    "summary": "Mistral OCR 3 (mistral-ocr-2512) processes the same 32 audit pages as four eight-page PDFs. Native Markdown headings scored 71.6% joint F0.5 in 32.4 seconds, without level correction.",
     "stages": [
       {
         "title": "Prepare eight pages per report",
@@ -5027,7 +5027,7 @@
       ],
       [
         "Timing",
-        "Sum of four sequential client-observed requests, including upload, service processing, polling and response saving; excludes PDF preparation, authentication and decoding."
+        "Four sequential client-observed requests; includes upload, service processing and response saving. Excludes PDF preparation, authentication, decoding and scoring."
       ],
       [
         "Reference labels",
@@ -5044,6 +5044,10 @@
       [
         "Retry policy",
         "Completed records are reused. Incomplete submissions stop for manual investigation."
+      ],
+      [
+        "Observed provider usage",
+        "Four responses naming mistral-ocr-2512; each reports eight pages processed. Total measured request time: 32.369748 seconds."
       ]
     ],
     "sources": [
@@ -5054,6 +5058,14 @@
       {
         "label": "Setup and reproducible test commands",
         "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md"
+      },
+      {
+        "label": "Saved predictions, usage and run hashes",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/mistral_ocr3_api.json"
+      },
+      {
+        "label": "API benchmark runner",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py"
       }
     ],
     "terms": [
@@ -5071,7 +5083,7 @@
         ]
       }
     ],
-    "limitation": "Billing blocked the first request. No predictions or quality score are available."
+    "limitation": "50 of 77 title–level pairs are correct. Another 17 reference titles have an incorrect level; 10 are missed and one extra heading is emitted. The service sees only the selected pages. Costs use published rates, not reconciled invoices."
   },
   "azure_layout_api": {
     "family": "Hosted document parsing API",
@@ -5141,6 +5153,14 @@
       {
         "label": "Setup and reproducible test commands",
         "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md"
+      },
+      {
+        "label": "Saved predictions, usage and run hashes",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/azure_layout_api.json"
+      },
+      {
+        "label": "API benchmark runner",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py"
       }
     ],
     "terms": [
@@ -5228,6 +5248,14 @@
       {
         "label": "Setup and reproducible test commands",
         "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md"
+      },
+      {
+        "label": "Saved predictions, usage and run hashes",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/google_layout_api.json"
+      },
+      {
+        "label": "API benchmark runner",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py"
       }
     ],
     "terms": [

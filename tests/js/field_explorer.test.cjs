@@ -30,9 +30,9 @@ function fixture() {
   const tooltip = new Element();
   tooltip.children.set('text', new Element());
   tooltip.children.set('rect', new Element());
-  const rows = [['LlamaParse', 'hosted'], ['Docling', 'study'], ['Other model', 'local']];
+  const rows = [['LlamaParse', 'hosted'], ['Docling', 'study'], ['Other model', 'local'], ['Mistral OCR', 'related']];
   const points = rows.map(([name, category], i) => {
-    const point = new Element({ name, category, index: String(i), text: '80', layout: '90' });
+    const point = new Element({ name, category, access: category === 'related' ? 'hosted' : category, index: String(i), text: '80', layout: '90' });
     const hit = new Element(); hit.setAttribute('cx', '400'); hit.setAttribute('cy', '300');
     point.children.set('.field-hit', hit);
     return point;
@@ -69,7 +69,7 @@ function fixture() {
 test('filters markers, labels and selector options together', () => {
   const f = fixture();
   assert.equal(f.select.value, '0');
-  assert.match(f.root.querySelector('#field-count').textContent, /^3 systems/);
+  assert.match(f.root.querySelector('#field-count').textContent, /^4 systems/);
   f.filter.value = 'study'; f.filter.fire('change');
   assert.equal(f.select.value, '1');
   assert.equal(f.points[0].attributes.has('hidden'), true);
@@ -151,4 +151,19 @@ test('both axis labels open and close their definitions with mouse and keyboard'
       dialog.close();
     }
   });
+});
+
+
+test('hosted filter includes related trials while related filter isolates them', () => {
+  const f = fixture();
+  f.filter.value = 'hosted'; f.filter.fire('change');
+  assert.equal(f.points[0].attributes.has('hidden'), false);
+  assert.equal(f.points[3].attributes.has('hidden'), false);
+  assert.equal(f.select.options[3].disabled, false);
+  assert.match(f.root.querySelector('#field-count').textContent, /^2 systems/);
+  f.filter.value = 'related'; f.filter.fire('change');
+  assert.equal(f.points[0].attributes.has('hidden'), true);
+  assert.equal(f.points[3].attributes.has('hidden'), false);
+  assert.equal(f.select.value, '3');
+  assert.match(f.root.querySelector('#field-count').textContent, /^1 systems/);
 });

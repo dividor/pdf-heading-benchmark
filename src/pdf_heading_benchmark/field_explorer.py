@@ -8,6 +8,23 @@ from pdf_heading_benchmark.field_charts import category, eligible_rows, plot_svg
 from pdf_heading_benchmark.io import REPO, read_json
 
 
+def study_details(detail: dict) -> tuple[str, list[tuple[str, str]]]:
+    method = detail["study_method"] or detail.get("related_study_method")
+    if not method:
+        return "This configuration has not been tested in our WFP study.", []
+    technique = read_json(REPO / "configs/techniques.json")[method]
+    if detail.get("related_study_method"):
+        study = detail["study_difference"] + " " + technique["summary"]
+    else:
+        study = "We tested this model or tool on WFP reports with different settings. " + technique["summary"]
+    links = [
+        ("Our study: " + item["label"], item["url"])
+        for item in technique["sources"]
+        if "/scripts/" in item["url"] or "/outputs/api-runs/" in item["url"]
+    ]
+    return study, links
+
+
 def model_dialog(row: dict, detail: dict, index: int, data: dict) -> str:
     source_root = f"https://github.com/datalab-to/omni_parse_bench/blob/{data['revision']}"
     links = [
@@ -20,15 +37,8 @@ def model_dialog(row: dict, detail: dict, index: int, data: dict) -> str:
     ]
     if detail["model_url"]:
         links.insert(0, ("Model on Hugging Face", detail["model_url"]))
-    study = "This configuration has not been tested in our WFP study."
-    if detail["study_method"]:
-        technique = read_json(REPO / "configs/techniques.json")[detail["study_method"]]
-        study = "We tested this model or tool on WFP reports with different settings. " + technique["summary"]
-        links.extend(
-            ("Our study: " + item["label"], item["url"])
-            for item in technique["sources"]
-            if "/scripts/" in item["url"]
-        )
+    study, study_links = study_details(detail)
+    links.extend(study_links)
     notes = []
     if row["retry"]:
         notes.append(
@@ -102,14 +112,16 @@ def explorer(data: dict) -> str:
     rows = eligible_rows(data)
     details = read_json(REPO / "configs/field-model-details.json")
     options = "".join(
-        f'<option value="{i}" data-category="{category(row, details[row["name"]])}">'
+        f'<option value="{i}" data-category="{category(row, details[row["name"]])}" '
+        f'data-access="{row["category"]}">'
         f"{escape(row['name'])}</option>"
         for i, row in sorted(enumerate(rows), key=lambda item: item[1]["name"].casefold())
     )
     counts = {
         key: sum(category(row, details[row["name"]]) == key for row in rows)
-        for key in ("study", "local", "hosted")
+        for key in ("study", "related", "local")
     }
+    counts["hosted"] = sum(row["category"] == "hosted" for row in rows)
     data_rows = "".join(
         f'<tr><td><button class="field-table-link" data-open-model="{i}">{escape(row["name"])}</button></td>'
         f"<td>{row['text']:.1f}</td><td>{row['layout']:.1f}</td></tr>"
@@ -121,19 +133,22 @@ def explorer(data: dict) -> str:
         '<div class="field-controls"><label>Show <select id="field-filter">'
         f'<option value="all">All {len(rows)} systems</option>'
         f'<option value="study">Tested in our study ({counts["study"]})</option>'
+        f'<option value="related">Related API tested ({counts["related"]})</option>'
         f'<option value="hosted">Hosted APIs &amp; services ({counts["hosted"]})</option>'
         f'<option value="local">Other open models &amp; tools ({counts["local"]})</option></select></label>'
         f'<label>Find a model <select id="field-system">{options}</select></label>'
         '<button id="field-open-model" type="button">Model details ⓘ</button></div>'
         '<div class="field-legend"><span class="field-study">● Tested in our WFP study</span>'
         '<span class="field-local">● Other open models &amp; tools</span>'
-        '<span class="field-hosted">■ Hosted APIs &amp; services</span></div>'
+        '<span class="field-related">■ Related API tested</span>'
+        '<span class="field-hosted">■ Other hosted APIs &amp; services</span></div>'
         '<p id="field-count"></p><div class="field-plot-scroll" tabindex="0" '
         'aria-label="Chart; scroll horizontally on a phone">'
         + plot_svg(data)
         + '</div><p class="field-hint">Click a model name or marker for details. '
         "On a phone, scroll the chart or use Find a model. "
-        "Colors identify models and tools; benchmark settings differ from our study.</p>"
+        "Amber marks a different version or service from the same provider: Mistral and Azure. "
+        "Google Document AI has no point in this source. Benchmark settings differ from our study.</p>"
         '<details class="field-values"><summary>View the plotted scores</summary>'
         '<div class="report-table-scroll" tabindex="0"><table><thead><tr><th>System</th>'
         "<th>Text</th><th>Layout</th></tr></thead>"

@@ -1,23 +1,28 @@
-"""API runs remain distinct from local runs and blocked requests have no score."""
+"""The three completed API trials retain their measured results and predictions."""
 
 from bs4 import BeautifulSoup
 
 from pdf_heading_benchmark.io import REPO, read_json
 
 
-def test_table_includes_measured_apis_and_labels_billing_blocked_run():
+def test_table_includes_all_three_measured_apis():
     selected = set(read_json(REPO / "configs/report-methods.json"))
     assert len(selected) >= 21
     for filename in ("results.json", "details.json"):
         rows = read_json(REPO / "outputs/report" / filename)
-        expected = selected if filename == "results.json" else selected - {"mistral_ocr3_api"}
-        assert {row["method"] for row in rows} == expected
-    assert "mistral_ocr3_api" not in read_json(REPO / "outputs/audit_predictions.json")
+        assert {row["method"] for row in rows} == selected
+    predictions = read_json(REPO / "outputs/audit_predictions.json")
+    for method in ("mistral_ocr3_api", "azure_layout_api", "google_layout_api"):
+        assert len(predictions[method]) == 4
+        row = next(r for r in read_json(REPO / "outputs/report/results.json") if r["method"] == method)
+        assert row["status"] == "completed"
+        assert row["processed_pages"] == 32
+        assert row["measured_seconds"] > 0
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     report = str(soup.select_one(".league-table"))
     for included in ("Azure", "Mistral", "google_layout_api", "API USD"):
         assert included in report
-    assert "billing blocked" in report
+    assert "billing blocked" not in report
     assert "mistral_ocr41" not in report
     field = soup.select_one("#panel-field").get_text()
     for candidate in (

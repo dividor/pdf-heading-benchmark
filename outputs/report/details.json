@@ -576,6 +576,38 @@
     "predicted": 23
   },
   {
+    "method": "mistral_ocr3_api",
+    "document": "targeting",
+    "gold": 15,
+    "matched": 13,
+    "correct_level": 9,
+    "predicted": 13
+  },
+  {
+    "method": "mistral_ocr3_api",
+    "document": "midterm",
+    "gold": 18,
+    "matched": 17,
+    "correct_level": 16,
+    "predicted": 17
+  },
+  {
+    "method": "mistral_ocr3_api",
+    "document": "indonesia",
+    "gold": 21,
+    "matched": 17,
+    "correct_level": 13,
+    "predicted": 17
+  },
+  {
+    "method": "mistral_ocr3_api",
+    "document": "colombia",
+    "gold": 23,
+    "matched": 20,
+    "correct_level": 12,
+    "predicted": 21
+  },
+  {
     "method": "structure_expanded_line",
     "document": "targeting",
     "gold": 15,

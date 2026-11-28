@@ -31,14 +31,18 @@
   function openModel(index) {
     root.querySelector('#field-model-' + index).showModal();
   }
+  function matchesFilter(item) {
+    return filter.value === 'all' || item.dataset.category === filter.value
+      || (filter.value === 'hosted' && item.dataset.access === 'hosted');
+  }
   function applyFilter() {
-    const visible = points.filter(point => filter.value === 'all' || point.dataset.category === filter.value);
+    const visible = points.filter(matchesFilter);
     points.forEach(point => { point.toggleAttribute('hidden', !visible.includes(point)); });
     root.querySelectorAll('.field-label').forEach(label => {
       label.toggleAttribute('hidden', !visible.some(point => point.dataset.index === label.dataset.for));
     });
     [...select.options].forEach(option => {
-      const shown = filter.value === 'all' || option.dataset.category === filter.value;
+      const shown = matchesFilter(option);
       option.hidden = !shown;
       option.disabled = !shown;
     });

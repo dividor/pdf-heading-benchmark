@@ -42,7 +42,9 @@ def test_field_explorer_has_one_chart_all_apis_and_accessible_selection():
     assert len(panel.select("svg.field-svg")) == 1
     assert not panel.find("img", src="ocr-field-overview.png")
     assert len(panel.select(".field-point")) == len(panel.select("#field-system option")) == 39
-    assert len(panel.select('.field-point[data-category="hosted"]')) == 12
+    assert len(panel.select('.field-point[data-category="hosted"]')) == 10
+    assert len(panel.select('.field-point[data-category="related"]')) == 2
+    assert len(panel.select('.field-point[data-access="hosted"]')) == 12
     assert len(panel.select('.field-point[data-category="study"]')) == 8
     assert panel.select_one('#field-system option[value="6"]').get_text() == "LlamaParse"
     for name in ("LlamaParse", "Azure", "Mistral OCR", "Reducto"):
@@ -114,7 +116,7 @@ def test_chart_names_open_their_own_dialog_and_hosted_markers_draw_last():
         assert label["role"] == "button"
         assert soup.find(id=label["aria-controls"])["id"] == "field-model-" + index
     markers = soup.select(".field-points .field-point")
-    assert all(marker["data-category"] == "hosted" for marker in markers[-12:])
+    assert all(marker["data-access"] == "hosted" for marker in markers[-12:])
     mistral = next(marker for marker in markers if marker["data-name"] == "Mistral OCR")
     assert mistral.find("rect") is not None
     assert mistral["data-text"] == "83.6"
@@ -144,3 +146,17 @@ def test_axis_labels_open_sourced_score_definitions():
     assert "8,499" in text.get_text() and "38%" in text.get_text()
     assert "not character-level OCR accuracy" in text.get_text()
     assert text.find("a")["href"].endswith("/docs/scoring/README.md")
+
+
+def test_related_api_points_name_the_actual_tested_version_and_link_evidence():
+    soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
+    for name, method, published, tested in [
+        ("Mistral OCR", "mistral_ocr3_api", "Mistral OCR 4.1", "Mistral OCR 3"),
+        ("Azure", "azure_layout_api", "Azure Content Understanding", "Azure Document Intelligence"),
+    ]:
+        point = soup.select_one(f'.field-point[data-name="{name}"]')
+        assert point["data-category"] == "related"
+        dialog = soup.find(id=point["aria-controls"])
+        assert published in dialog.get_text() and tested in dialog.get_text()
+        assert "has not been tested" not in dialog.get_text()
+        assert any(f"/outputs/api-runs/{method}.json" in a["href"] for a in dialog.select("a"))

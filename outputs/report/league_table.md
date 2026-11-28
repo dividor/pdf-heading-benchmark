@@ -4,13 +4,13 @@ Headings tell a search system what a passage is for: an executive summary may an
 
 ## Results at a glance
 
-**33 local configurations + 2 completed APIs · Mistral billing blocked · 4 WFP reports · 32 audited pages · 77 reference headings**
+**33 local configurations + 3 completed APIs · 4 WFP reports · 32 audited pages · 77 reference headings**
 
 - **Highest score:** Qwen3.6-27B with visual memory gets **65/77** heading-level pairs right; **54 min 2 sec** for 32 pages. It receives extra PDF text, tags and document context.
 - **Image-only alternative:** Chandra OCR 2 gets **53/77** right in **14 min 46 sec**. OvisOCR3 gets **36/77** right in **6 min 58 sec**.
 - **OUR METHOD:** small trained CPU classifiers get **34/77** right with two extra headings. Fast, but the missing headings make this configuration unsuitable when coverage matters.
 
-- **Hosted APIs:** Google Gemini Layout Parser gets **56/77** right, one extra heading and **73.5% joint F0.5** in **3 min 56 sec**. Azure gets **33/77**, three extras and **47.3%** in **51 sec**. Each submitted 32 pages; $0.32 each at published rates. Mistral OCR 3 returned HTTP 402 and has no score.
+- **Hosted APIs:** Google scores **73.5%** in **3 min 56 sec**; Mistral OCR 3 scores **71.6%** in **32.4 sec**; Azure scores **47.3%** in **50.9 sec**. Mistral gets **50/77** heading-level pairs right, with one extra heading. Published-rate charges for 32 pages: Google/Azure **$0.32** each; Mistral **$0.064**.
 
 **Score = correct title, page and level.** F0.5 favors precision; recall shows what is missing. References are assistant annotations without independent review.
 
@@ -26,6 +26,7 @@ API inputs contain eight selected pages per report, with no intervening pages. A
 | [Qwen3.6-27B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **35 min 33 sec**<br>Measured | **77.1%** | 76.9% (60/78) | 77.9% (60/77) | [Qwen3.6-27B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 1 | — | **1 min 7 sec**<br>Latest sequential run | Local; not priced |
 | [Google Gemini Layout Parser (API)](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) | **3 min 56 sec**<br>Measured | **73.5%** | 73.7% (56/76) | 72.7% (56/77) | [Google Gemini Layout Parser: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 97.4% (75/77) | 1 | 99.0% | **7.4 sec** | $5.00<br>Published rate |
 | [Chandra OCR 2 / MLX](https://huggingface.co/datalab-to/chandra-ocr-2) | **14 min 46 sec**<br>Measured | **72.6%** | 73.6% (53/72) | 68.8% (53/77) | [Chandra OCR 2 reads page images using its authors’ layout-reading prompt and image preparation.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) | completed | 90.9% (70/77) | 2 | 98.7% | **27.7 sec**<br>Latest sequential run | Local; not priced |
+| [Mistral OCR 3 (API)](https://docs.mistral.ai/models/ocr-3-25-12) | **32.4 sec**<br>Measured | **71.6%** | 73.5% (50/68) | 64.9% (50/77) | [Mistral OCR 3: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 87.0% (67/77) | 1 | 99.1% | **1 sec** | $1.00<br>Published rate |
 | <span id="our-trained-model"></span>[**OUR METHOD — confidence-filtered (F0.5-selected)**](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md) | **0.714 sec**<br>Estimated from 11.7 sec measured over 523 pages | **70.5%** | 82.9% (34/41) | 44.2% (34/77) | [Three Extra Trees classifiers trained locally for this benchmark on 20 WFP reports: join lines, assign heading levels and compare successive levels. Reuse those models with a validation-selected 0.70 confidence filter.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/optimize_precision.py) | completed | 50.6% (39/77) | 2 | — | **0.022 sec** | Local; not priced |
 | [Qwen3.6-35B-A3B 4-bit — visual memory](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **8 min 19 sec**<br>Measured | **69.0%** | 69.3% (52/75) | 67.5% (52/77) | [Qwen3.6-35B-A3B MLX 4-bit; original prompt, larger current image and up to six previous page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) | completed | 97.4% (75/77) | 0 | — | **15.6 sec**<br>Latest sequential run | Local; not priced |
 | [Qwen3.6-35B-A3B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **5 min 42 sec**<br>Measured | **68.8%** | 68.8% (53/77) | 68.8% (53/77) | [Qwen3.6-35B-A3B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 0 | — | **10.7 sec**<br>Latest sequential run | Local; not priced |
@@ -57,7 +58,6 @@ API inputs contain eight selected pages per report, with no intervening pages. A
 | [Docling — full-page RapidOCR + heading hierarchy](https://github.com/docling-project/docling) | **34.5 sec**<br>Estimated from 9 min 23 sec measured over 523 pages | **21.2%** | 21.7% (15/69) | 19.5% (15/77) | [Run full-page RapidOCR in Docling, then its default heading-hierarchy stage.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py) | completed | 87.0% (67/77) | 2 | 86.6% | **1.1 sec** | Local; not priced |
 | [Popo + Docling / experimental MLX 8-bit](https://github.com/opendatalab/MinerU-Popo) | Unavailable | **21.0%** | 21.4% (15/70) | 19.5% (15/77) | [Use MinerU-Popo to assign levels to headings first detected by Docling.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py) | completed | 88.3% (68/77) | 2 | 98.4% | Page average unavailable<br>14 min 57 sec for the hierarchy stage | Local; not priced |
 | [MinerU2.5-Pro-2605-1.2B / direct MLX interface](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B) | **9 min 30 sec**<br>Measured | **0.0%** | 0.0% (0/72) | 0.0% (0/77) | [MinerU2.5-Pro-2605-1.2B reads the layout and text of page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py) | completed | 89.6% (69/77) | 3 | 99.0% | **17.8 sec** | Local; not priced |
-| [Mistral OCR 3 (API; billing blocked)](https://docs.mistral.ai/models/ocr-3-25-12) | Unavailable | **—** | — | — | [Mistral OCR 3: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | blocked: HTTP 402 payment required | — | — | — | — | $1.00<br>Published rate |
 
 ## Published comparison
 
@@ -85,7 +85,7 @@ These requested API configurations are the next comparison group. They are not i
 
 | Service | Configuration to test | Status |
 | --- | --- | --- |
-| [Mistral OCR 3](https://docs.mistral.ai/models/ocr-3-25-12) | `mistral-ocr-2512`; native Markdown, without custom annotations | Configured and attempted: first request returned HTTP 402. No score yet. |
+| [Mistral OCR 3](https://docs.mistral.ai/models/ocr-3-25-12) | `mistral-ocr-2512`; native Markdown, without custom annotations | Completed: 71.6% joint F0.5, 50/77 correct levels, one extra heading; 32.4 sec for 32 pages. |
 | [Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout?view=doc-intel-4.0.0) | `prebuilt-layout`, API `2024-11-30`, Markdown and section hierarchy | Completed on 32 selected pages: 47.3% joint F0.5; 33/77 correct heading–level pairs. |
 | [Google Document AI Layout Parser](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) | Gemini Layout Parser `pretrained-layout-parser-v3.5-2026-07-09`, listed as stable November 18, 2026 | Completed on 32 selected pages: 73.5% joint F0.5; 56/77 correct heading–level pairs. |
 | [LlamaParse](https://www.llamaindex.ai/pricing) | Cost Effective, Agentic and Agentic Plus as separate configurations; record the resolved model version | Queued. Compare price against heading-level quality. |
@@ -187,7 +187,7 @@ A correct prediction must match **title, page and exact level**. Let **C** be co
 - **Scope:** Full-document parsers, including Docling OCR and EvidenceLab, read all 523 pages. Vision-to-text models read 32 audit pages. Qwen3.6 timing excludes candidate extraction; Qwen3.5 and Popo time only the hierarchy stage.
 - **Measured versus estimated:** a 32-page run is measured. Scaling a longer run’s average to 32 pages is estimated. Neither is a promise of individual-page latency.
 - **Prose retention:** the share of five-word sequences retained from native PDF blocks with at least 50 words. This does not measure reading order, table accuracy or meaning.
-- **API cost:** the USD/500-page column normalizes published rates. Azure and Google each processed 32 pages at a published-rate charge of $0.32; invoices have not been reconciled. Mistral was blocked by billing and has no completed-run cost.
+- **API cost:** the USD/500-page column normalizes published rates. Azure and Google each processed 32 pages at a published-rate charge of $0.32; invoices have not been reconciled. Mistral also processed 32 pages, at a published-rate charge of $0.064.
 - **Local cost:** hardware, electricity, setup and review were not priced. Local execution is not zero-cost. Model licenses are separate from the repository’s MIT license.
 - **Reproduction:** frozen labels and predictions reproduce scores without downloading models. Full raw responses remain external. [Commands and limits](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/reproducibility.md) · [Licenses](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/THIRD_PARTY_NOTICES.md).
 
@@ -321,6 +321,10 @@ GPU and swap measurements are system-wide; they include other applications and m
 | run_api_benchmark.py / google_layout_api | midterm | 18/18 | 13/18 | 0 | 100.0% |
 | run_api_benchmark.py / google_layout_api | indonesia | 21/21 | 15/21 | 0 | 100.0% |
 | run_api_benchmark.py / google_layout_api | colombia | 22/23 | 16/23 | 1 | 95.7% |
+| run_api_benchmark.py / mistral_ocr3_api | targeting | 13/15 | 9/15 | 0 | 100.0% |
+| run_api_benchmark.py / mistral_ocr3_api | midterm | 17/18 | 16/18 | 0 | 100.0% |
+| run_api_benchmark.py / mistral_ocr3_api | indonesia | 17/21 | 13/21 | 0 | 100.0% |
+| run_api_benchmark.py / mistral_ocr3_api | colombia | 20/23 | 12/23 | 1 | 95.2% |
 | train.py / structure_expanded_line | targeting | 12/15 | 7/15 | 11 | 52.2% |
 | train.py / structure_expanded_line | midterm | 18/18 | 14/18 | 0 | 100.0% |
 | train.py / structure_expanded_line | indonesia | 18/21 | 10/21 | 13 | 58.1% |
@@ -708,7 +712,7 @@ Google Gemini Layout Parser processes the same 32 audited pages as four eight-pa
 | Training / tuning | Provider pretrained service; no custom training, prompt optimization or WFP-specific repair. |
 | Retry policy | Completed records are reused. Incomplete submissions stop for manual investigation. |
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/google_layout_api.json)
 
 </details>
 
@@ -970,6 +974,154 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | Correct heading + level |
 | 72 | H4 — Productos y logros | H4 — Productos y logros | Correct heading + level |
 | 72 | — | H4 — Resumen | Extra prediction |
+| 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
+| 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
+
+
+</details>
+
+
+### Mistral OCR 3 (API)
+
+Mistral OCR 3 (mistral-ocr-2512) processes the same 32 audit pages as four eight-page PDFs. Native Markdown headings scored 71.6% joint F0.5 in 32.4 seconds, without level correction.
+
+- **Prepare eight pages per report:** Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent.
+- **Mistral OCR 3:** Call mistral-ocr-2512. No custom prompt, annotations or embedded output images. Native OCR response only.
+- **Return per-page Markdown:** Read native Markdown # levels and zero-based page indices; map them back to original PDF pages.
+- **Score native heading–level pairs:** Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5.
+
+<details><summary>Settings, training and sources</summary>
+
+| Setting | Value |
+| --- | --- |
+| Model / API version | mistral-ocr-2512 |
+| Input | Four eight-page PDFs; 32 audit pages; original order within each report |
+| Request settings | No custom prompt, annotations or embedded output images. Native OCR response only. |
+| Heading decoding | Read native Markdown # levels and zero-based page indices; map them back to original PDF pages. |
+| Timing | Four sequential client-observed requests; includes upload, service processing and response saving. Excludes PDF preparation, authentication, decoding and scoring. |
+| Reference labels | 77 frozen labels; not sent to providers |
+| Published rate | USD 0.002 per page; USD 1.00 per 500 pages; not a reconciled invoice |
+| Training / tuning | Provider pretrained service; no custom training, prompt optimization or WFP-specific repair. |
+| Retry policy | Completed records are reused. Incomplete submissions stop for manual investigation. |
+| Observed provider usage | Four responses naming mistral-ocr-2512; each reports eight pages processed. Total measured request time: 32.369748 seconds. |
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.mistral.ai/models/ocr-3-25-12) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/mistral_ocr3_api.json)
+
+</details>
+
+<details><summary>All predictions versus reference</summary>
+
+
+**Predicted headings versus reference (all scored pages)**
+
+50 correct · 17 wrong/absent level · 10 missed · 1 extra
+
+Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
+
+
+**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
+
+9 correct · 4 wrong/absent level · 2 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 11 | H4 — Appropriateness | H1 — Appropriateness | Wrong or absent level |
+| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | — | Missed heading |
+| 24 | H1 — 1 Introduction | H1 — 1 Introduction | Correct heading + level |
+| 24 | H2 — 1.1 Evaluation features | H2 — 1.1 Evaluation features | Correct heading + level |
+| 33 | H1 — 2 Evaluation findings | H1 — 2 Evaluation findings | Correct heading + level |
+| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H2 — 2.1 How relevant and appropriate are WFP&#x27;s approaches to targeting and prioritization? | Correct heading + level |
+| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | H2 — 2.1.1 WFP&#x27;s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | Wrong or absent level |
+| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | H2 — 2.1.1.1 WFP&#x27;s normative framework on targeting and prioritization has clarified key aspects of the process | Wrong or absent level |
+| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H2 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Wrong or absent level |
+| 96 | H1 — 3 Conclusions and recommendations | H1 — 3 Conclusions and recommendations | Correct heading + level |
+| 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
+| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | — | Missed heading |
+| 109 | H2 — Objectives and users of the evaluation | H2 — Objectives and users of the evaluation | Correct heading + level |
+| 109 | H2 — Evaluation questions | H2 — Evaluation questions | Correct heading + level |
+| 109 | H2 — Methodology and ethical considerations | H2 — Methodology and ethical considerations | Correct heading + level |
+
+**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
+
+16 correct · 1 wrong/absent level · 1 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 8 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 8 | H2 — INTRODUCTION | H2 — INTRODUCTION | Correct heading + level |
+| 8 | H3 — What was evaluated? | H3 — What was evaluated? | Correct heading + level |
+| 8 | H3 — Why was the evaluation conducted and in which context? | H3 — Why was the evaluation conducted and in which context? | Correct heading + level |
+| 10 | H2 — FINDINGS | H2 — FINDINGS | Correct heading + level |
+| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H2 — Relevance and strategic focus of the design of the strategic plan | Wrong or absent level |
+| 26 | H1 — 1. Introduction | H1 — 1. Introduction | Correct heading + level |
+| 26 | H2 — 1.1 EVALUATION FEATURES | H2 — 1.1 EVALUATION FEATURES | Correct heading + level |
+| 27 | H2 — 1.2 CONTEXT | H2 — 1.2 CONTEXT | Correct heading + level |
+| 27 | H3 — Global economic, climate, conflict and inequality trends | H3 — Global economic, climate, conflict and inequality trends | Correct heading + level |
+| 36 | H1 — 2. Evaluation findings | H1 — 2. Evaluation findings | Correct heading + level |
+| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Correct heading + level |
+| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Correct heading + level |
+| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | — | Missed heading |
+| 87 | H1 — 3. Conclusions and recommendations | H1 — 3. Conclusions and recommendations | Correct heading + level |
+| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 2.3 3.1 CONCLUSIONS | Correct heading + level |
+| 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
+| 98 | H2 — Overall approach | H2 — Overall approach | Correct heading + level |
+
+**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
+
+13 correct · 4 wrong/absent level · 4 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 7 | H2 — Introduction | H2 — Introduction | Correct heading + level |
+| 7 | H3 — Evaluation features | H3 — Evaluation features | Correct heading + level |
+| 7 | H3 — Context | H3 — Context | Correct heading + level |
+| 11 | H2 — Evaluation key insights and conclusions | H1 — Evaluation key insights and conclusions | Wrong or absent level |
+| 11 | H3 — Insight 1. CSP architecture | H2 — Insight 1. CSP architecture | Wrong or absent level |
+| 11 | H3 — Insight 2. Country capacity strengthening | H2 — Insight 2. Country capacity strengthening | Wrong or absent level |
+| 20 | H1 — Introduction | H1 — Introduction | Correct heading + level |
+| 20 | H2 — 1.1. Evaluation features | H2 — 1.1. Evaluation features | Correct heading + level |
+| 20 | H2 — 1.2. Context | H2 — 1.2. Context | Correct heading + level |
+| 20 | H3 — Geography, Demography, and Government | H3 — Geography, Demography, and Government | Correct heading + level |
+| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H3 — National policies and Sustainable Development Goals (SDG) | Correct heading + level |
+| 33 | H1 — Evaluation findings | H1 — Evaluation findings | Correct heading + level |
+| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | Correct heading + level |
+| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | — | Missed heading |
+| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | — | Missed heading |
+| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | — | Missed heading |
+| 48 | H5 — SO1: Evidence and Data | H2 — SO1: Evidence and Data | Wrong or absent level |
+| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | — | Missed heading |
+| 68 | H1 — Conclusions and recommendations | H1 — Conclusions and recommendations | Correct heading + level |
+| 68 | H2 — 3.1. Conclusions | H2 — 3.1. Conclusions | Correct heading + level |
+
+**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
+
+12 correct · 8 wrong/absent level · 3 missed · 1 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Resumen ejecutivo | H1 — Resumen ejecutivo | Correct heading + level |
+| 7 | H2 — Introducción | H2 — Introducción | Correct heading + level |
+| 7 | H3 — Características de la evaluación | H3 — Características de la evaluación | Correct heading + level |
+| 7 | H3 — Contexto | H3 — Contexto | Correct heading + level |
+| 13 | H2 — Hallazgos derivados de la evaluación | H1 — Hallazgos derivados de la evaluación | Wrong or absent level |
+| 13 | H4 — Pertinencia con respecto a las necesidades | H2 — Pertinencia con respecto a las necesidades | Wrong or absent level |
+| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | H2 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | Wrong or absent level |
+| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | — | Missed heading |
+| 28 | H1 — 1. Introducción | H1 — 1. Introducción | Correct heading + level |
+| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | Correct heading + level |
+| 28 | H2 — 1.2. CONTEXTO | H2 — 1.2. CONTEXTO | Correct heading + level |
+| 28 | H3 — Contexto general | H3 — Contexto general | Correct heading + level |
+| 42 | H1 — 2. Resultados de la evaluación | H1 — 2. Resultados de la evaluación | Correct heading + level |
+| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | Correct heading + level |
+| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | — | Missed heading |
+| 56 | H4 — Dimensión 2: Entorno político | H1 — Dimensión 2: Entorno político | Wrong or absent level |
+| 56 | H5 — Productos | H2 — Productos | Wrong or absent level |
+| 56 | H5 — Resultados | H2 — Resultados⁹² | Wrong or absent level |
+| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H1 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | Wrong or absent level |
+| 72 | H4 — Productos y logros | H2 — Productos y logros | Wrong or absent level |
+| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | — | Missed heading |
+| 72 | — | H2 — Resumen | Extra prediction |
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
@@ -2556,7 +2708,7 @@ Azure Document Intelligence Layout processes the same 32 audited pages as four e
 | Training / tuning | Provider pretrained service; no custom training, prompt optimization or WFP-specific repair. |
 | Retry policy | Completed records are reused. Incomplete submissions stop for manual investigation. |
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/azure_layout_api.json)
 
 </details>
 
@@ -5660,41 +5812,6 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 72 | — | Level not supplied — Resumen | Extra prediction |
 | 93 | H1 — 3. Conclusiones y recomendaciones | Level not supplied — 3. Conclusiones y recomendaciones | Wrong or absent level |
 | 93 | H2 — 3.1. CONCLUSIONES | Level not supplied — 3.1. CONCLUSIONES | Wrong or absent level |
-
-
-</details>
-
-
-### Mistral OCR 3 (API; billing blocked)
-
-Mistral OCR 3 is configured for the same 32 audit pages, but the first OCR request returned HTTP 402 (payment required). No predictions or quality score are available.
-
-- **Prepare eight pages per report:** Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent.
-- **Mistral OCR 3:** Call mistral-ocr-2512. No custom prompt, annotations or embedded output images. Native OCR response only.
-- **Return per-page Markdown:** Read native Markdown # levels and zero-based page indices; map them back to original PDF pages.
-- **Score native heading–level pairs:** Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5.
-
-<details><summary>Settings, training and sources</summary>
-
-| Setting | Value |
-| --- | --- |
-| Model / API version | mistral-ocr-2512 |
-| Input | Four eight-page PDFs; 32 audit pages; original order within each report |
-| Request settings | No custom prompt, annotations or embedded output images. Native OCR response only. |
-| Heading decoding | Read native Markdown # levels and zero-based page indices; map them back to original PDF pages. |
-| Timing | Sum of four sequential client-observed requests, including upload, service processing, polling and response saving; excludes PDF preparation, authentication and decoding. |
-| Reference labels | 77 frozen labels; not sent to providers |
-| Published rate | USD 0.002 per page; USD 1.00 per 500 pages; not a reconciled invoice |
-| Training / tuning | Provider pretrained service; no custom training, prompt optimization or WFP-specific repair. |
-| Retry policy | Completed records are reused. Incomplete submissions stop for manual investigation. |
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.mistral.ai/models/ocr-3-25-12) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md)
-
-</details>
-
-<details><summary>All predictions versus reference</summary>
-
-No completed run; no predictions to compare.
 
 
 </details>

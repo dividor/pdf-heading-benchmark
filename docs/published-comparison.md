@@ -24,7 +24,7 @@ These requested API configurations are the next comparison group. They are not i
 
 | Service | Configuration to test | Status |
 | --- | --- | --- |
-| [Mistral OCR 3](https://docs.mistral.ai/models/ocr-3-25-12) | `mistral-ocr-2512`; native Markdown, without custom annotations | Configured and attempted: first request returned HTTP 402. No score yet. |
+| [Mistral OCR 3](https://docs.mistral.ai/models/ocr-3-25-12) | `mistral-ocr-2512`; native Markdown, without custom annotations | Completed: 71.6% joint F0.5, 50/77 correct levels, one extra heading; 32.4 sec for 32 pages. |
 | [Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout?view=doc-intel-4.0.0) | `prebuilt-layout`, API `2024-11-30`, Markdown and section hierarchy | Completed on 32 selected pages: 47.3% joint F0.5; 33/77 correct heading–level pairs. |
 | [Google Document AI Layout Parser](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) | Gemini Layout Parser `pretrained-layout-parser-v3.5-2026-07-09`, listed as stable November 18, 2026 | Completed on 32 selected pages: 73.5% joint F0.5; 56/77 correct heading–level pairs. |
 | [LlamaParse](https://www.llamaindex.ai/pricing) | Cost Effective, Agentic and Agentic Plus as separate configurations; record the resolved model version | Queued. Compare price against heading-level quality. |

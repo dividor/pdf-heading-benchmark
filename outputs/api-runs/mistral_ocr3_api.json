@@ -58,7 +58,7 @@
       },
       {
         "path": "scripts/runners/hosted_clients.py",
-        "sha256": "2a76c7b70cdcfe958798bce65876788905b7de9e55cf7e2097c76990b5278b03"
+        "sha256": "dca5fcecd9b47da5d260351a2c8ad495e1fb5d28f70536f332d21c6324c7b97d"
       },
       {
         "path": "scripts/runners/run_hosted_ocr.py",
@@ -66,16 +66,783 @@
       },
       {
         "path": "scripts/runners/api_setup.py",
-        "sha256": "b7169e717f0abcff093923ef88b1bbab529f6b2f862efa43063406d74f3d7881"
+        "sha256": "1fd82c2f5f0cb743e25d32f4b4bccad50b0d4684b934297bfb7aa85128072bdd"
       }
     ],
     "input_scope": "Eight selected pages per report, concatenated in original order; 32 pages total",
     "usd_per_page": 0.002,
     "rate_basis": "Published standard rate, not invoice"
   },
-  "status": "blocked",
-  "http_status": 402,
-  "completed_documents": 0,
-  "completed_pages": 0,
-  "note": "The first OCR POST returned HTTP 402. No quality score or completed-run timing is available. No automatic retry was made."
+  "predictions": {
+    "targeting": [
+      {
+        "page": 11,
+        "level": 1,
+        "title": "Appropriateness"
+      },
+      {
+        "page": 24,
+        "level": 1,
+        "title": "1 Introduction"
+      },
+      {
+        "page": 24,
+        "level": 2,
+        "title": "1.1 Evaluation features"
+      },
+      {
+        "page": 33,
+        "level": 1,
+        "title": "2 Evaluation findings"
+      },
+      {
+        "page": 33,
+        "level": 2,
+        "title": "2.1 How relevant and appropriate are WFP's approaches to targeting and prioritization?"
+      },
+      {
+        "page": 33,
+        "level": 2,
+        "title": "2.1.1 WFP's normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation"
+      },
+      {
+        "page": 33,
+        "level": 2,
+        "title": "2.1.1.1 WFP's normative framework on targeting and prioritization has clarified key aspects of the process"
+      },
+      {
+        "page": 67,
+        "level": 2,
+        "title": "2.2.1.4 Good practices in reducing targeting errors are unevenly applied"
+      },
+      {
+        "page": 96,
+        "level": 1,
+        "title": "3 Conclusions and recommendations"
+      },
+      {
+        "page": 96,
+        "level": 2,
+        "title": "3.1 Conclusions"
+      },
+      {
+        "page": 109,
+        "level": 2,
+        "title": "Objectives and users of the evaluation"
+      },
+      {
+        "page": 109,
+        "level": 2,
+        "title": "Evaluation questions"
+      },
+      {
+        "page": 109,
+        "level": 2,
+        "title": "Methodology and ethical considerations"
+      }
+    ],
+    "midterm": [
+      {
+        "page": 8,
+        "level": 1,
+        "title": "Executive summary"
+      },
+      {
+        "page": 8,
+        "level": 2,
+        "title": "INTRODUCTION"
+      },
+      {
+        "page": 8,
+        "level": 3,
+        "title": "What was evaluated?"
+      },
+      {
+        "page": 8,
+        "level": 3,
+        "title": "Why was the evaluation conducted and in which context?"
+      },
+      {
+        "page": 10,
+        "level": 2,
+        "title": "FINDINGS"
+      },
+      {
+        "page": 10,
+        "level": 2,
+        "title": "Relevance and strategic focus of the design of the strategic plan"
+      },
+      {
+        "page": 26,
+        "level": 1,
+        "title": "1. Introduction"
+      },
+      {
+        "page": 26,
+        "level": 2,
+        "title": "1.1 EVALUATION FEATURES"
+      },
+      {
+        "page": 27,
+        "level": 2,
+        "title": "1.2 CONTEXT"
+      },
+      {
+        "page": 27,
+        "level": 3,
+        "title": "Global economic, climate, conflict and inequality trends"
+      },
+      {
+        "page": 36,
+        "level": 1,
+        "title": "2. Evaluation findings"
+      },
+      {
+        "page": 36,
+        "level": 2,
+        "title": "2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN"
+      },
+      {
+        "page": 36,
+        "level": 3,
+        "title": "2.1.1 Did the SP in its design clearly articulate its intended changes?"
+      },
+      {
+        "page": 87,
+        "level": 1,
+        "title": "3. Conclusions and recommendations"
+      },
+      {
+        "page": 87,
+        "level": 2,
+        "title": "2.3 3.1 CONCLUSIONS"
+      },
+      {
+        "page": 98,
+        "level": 1,
+        "title": "Annex III. Methodology"
+      },
+      {
+        "page": 98,
+        "level": 2,
+        "title": "Overall approach"
+      }
+    ],
+    "indonesia": [
+      {
+        "page": 7,
+        "level": 1,
+        "title": "Executive summary"
+      },
+      {
+        "page": 7,
+        "level": 2,
+        "title": "Introduction"
+      },
+      {
+        "page": 7,
+        "level": 3,
+        "title": "Evaluation features"
+      },
+      {
+        "page": 7,
+        "level": 3,
+        "title": "Context"
+      },
+      {
+        "page": 11,
+        "level": 1,
+        "title": "Evaluation key insights and conclusions"
+      },
+      {
+        "page": 11,
+        "level": 2,
+        "title": "Insight 1. CSP architecture"
+      },
+      {
+        "page": 11,
+        "level": 2,
+        "title": "Insight 2. Country capacity strengthening"
+      },
+      {
+        "page": 20,
+        "level": 1,
+        "title": "Introduction"
+      },
+      {
+        "page": 20,
+        "level": 2,
+        "title": "1.1. Evaluation features"
+      },
+      {
+        "page": 20,
+        "level": 2,
+        "title": "1.2. Context"
+      },
+      {
+        "page": 20,
+        "level": 3,
+        "title": "Geography, Demography, and Government"
+      },
+      {
+        "page": 20,
+        "level": 3,
+        "title": "National policies and Sustainable Development Goals (SDG)"
+      },
+      {
+        "page": 33,
+        "level": 1,
+        "title": "Evaluation findings"
+      },
+      {
+        "page": 33,
+        "level": 2,
+        "title": "2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?"
+      },
+      {
+        "page": 48,
+        "level": 2,
+        "title": "SO1: Evidence and Data"
+      },
+      {
+        "page": 68,
+        "level": 1,
+        "title": "Conclusions and recommendations"
+      },
+      {
+        "page": 68,
+        "level": 2,
+        "title": "3.1. Conclusions"
+      }
+    ],
+    "colombia": [
+      {
+        "page": 7,
+        "level": 1,
+        "title": "Resumen ejecutivo"
+      },
+      {
+        "page": 7,
+        "level": 2,
+        "title": "Introducción"
+      },
+      {
+        "page": 7,
+        "level": 3,
+        "title": "Características de la evaluación"
+      },
+      {
+        "page": 7,
+        "level": 3,
+        "title": "Contexto"
+      },
+      {
+        "page": 13,
+        "level": 1,
+        "title": "Hallazgos derivados de la evaluación"
+      },
+      {
+        "page": 13,
+        "level": 2,
+        "title": "Pertinencia con respecto a las necesidades"
+      },
+      {
+        "page": 13,
+        "level": 2,
+        "title": "¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?"
+      },
+      {
+        "page": 28,
+        "level": 1,
+        "title": "1. Introducción"
+      },
+      {
+        "page": 28,
+        "level": 2,
+        "title": "1.1. CARACTERÍSTICAS DE LA EVALUACIÓN"
+      },
+      {
+        "page": 28,
+        "level": 2,
+        "title": "1.2. CONTEXTO"
+      },
+      {
+        "page": 28,
+        "level": 3,
+        "title": "Contexto general"
+      },
+      {
+        "page": 42,
+        "level": 1,
+        "title": "2. Resultados de la evaluación"
+      },
+      {
+        "page": 42,
+        "level": 2,
+        "title": "2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?"
+      },
+      {
+        "page": 56,
+        "level": 1,
+        "title": "Dimensión 2: Entorno político"
+      },
+      {
+        "page": 56,
+        "level": 2,
+        "title": "Productos"
+      },
+      {
+        "page": 56,
+        "level": 2,
+        "title": "Resultados⁹²"
+      },
+      {
+        "page": 72,
+        "level": 1,
+        "title": "2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?"
+      },
+      {
+        "page": 72,
+        "level": 2,
+        "title": "Resumen"
+      },
+      {
+        "page": 72,
+        "level": 2,
+        "title": "Productos y logros"
+      },
+      {
+        "page": 93,
+        "level": 1,
+        "title": "3. Conclusiones y recomendaciones"
+      },
+      {
+        "page": 93,
+        "level": 2,
+        "title": "3.1. CONCLUSIONES"
+      }
+    ]
+  },
+  "prose": {
+    "targeting": {
+      "retained": 3008,
+      "total": 3022
+    },
+    "midterm": {
+      "retained": 557,
+      "total": 562
+    },
+    "indonesia": {
+      "retained": 2827,
+      "total": 2900
+    },
+    "colombia": {
+      "retained": 3662,
+      "total": 3662
+    }
+  },
+  "documents": [
+    {
+      "document": "targeting",
+      "pages": 8,
+      "seconds": 2.704181042034179,
+      "input_sha256": "145337545091dfc0b5ab90288a7ac98e160137007a6b7c8ce6f8019a6fbdbfe4",
+      "response_sha256": "e631595c9d1cbfe0c6ddb494e6540bc8ef4c5ddff35637345f52673e55fe3995",
+      "headings": [
+        {
+          "page": 11,
+          "level": 1,
+          "title": "Appropriateness"
+        },
+        {
+          "page": 24,
+          "level": 1,
+          "title": "1 Introduction"
+        },
+        {
+          "page": 24,
+          "level": 2,
+          "title": "1.1 Evaluation features"
+        },
+        {
+          "page": 33,
+          "level": 1,
+          "title": "2 Evaluation findings"
+        },
+        {
+          "page": 33,
+          "level": 2,
+          "title": "2.1 How relevant and appropriate are WFP's approaches to targeting and prioritization?"
+        },
+        {
+          "page": 33,
+          "level": 2,
+          "title": "2.1.1 WFP's normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation"
+        },
+        {
+          "page": 33,
+          "level": 2,
+          "title": "2.1.1.1 WFP's normative framework on targeting and prioritization has clarified key aspects of the process"
+        },
+        {
+          "page": 67,
+          "level": 2,
+          "title": "2.2.1.4 Good practices in reducing targeting errors are unevenly applied"
+        },
+        {
+          "page": 96,
+          "level": 1,
+          "title": "3 Conclusions and recommendations"
+        },
+        {
+          "page": 96,
+          "level": 2,
+          "title": "3.1 Conclusions"
+        },
+        {
+          "page": 109,
+          "level": 2,
+          "title": "Objectives and users of the evaluation"
+        },
+        {
+          "page": 109,
+          "level": 2,
+          "title": "Evaluation questions"
+        },
+        {
+          "page": 109,
+          "level": 2,
+          "title": "Methodology and ethical considerations"
+        }
+      ],
+      "usage": {
+        "pages_processed": 8,
+        "doc_size_bytes": 906525
+      },
+      "list_price_usd": 0.016
+    },
+    {
+      "document": "midterm",
+      "pages": 8,
+      "seconds": 12.519809124991298,
+      "input_sha256": "febc43b1ffebe961f6cd7d127743f684bea06eab1bffbd595e8d430267527f50",
+      "response_sha256": "797ea8bcc6dce64ed5e9a93134c322f27ed1da9321b47f1337cf153df935bb44",
+      "headings": [
+        {
+          "page": 8,
+          "level": 1,
+          "title": "Executive summary"
+        },
+        {
+          "page": 8,
+          "level": 2,
+          "title": "INTRODUCTION"
+        },
+        {
+          "page": 8,
+          "level": 3,
+          "title": "What was evaluated?"
+        },
+        {
+          "page": 8,
+          "level": 3,
+          "title": "Why was the evaluation conducted and in which context?"
+        },
+        {
+          "page": 10,
+          "level": 2,
+          "title": "FINDINGS"
+        },
+        {
+          "page": 10,
+          "level": 2,
+          "title": "Relevance and strategic focus of the design of the strategic plan"
+        },
+        {
+          "page": 26,
+          "level": 1,
+          "title": "1. Introduction"
+        },
+        {
+          "page": 26,
+          "level": 2,
+          "title": "1.1 EVALUATION FEATURES"
+        },
+        {
+          "page": 27,
+          "level": 2,
+          "title": "1.2 CONTEXT"
+        },
+        {
+          "page": 27,
+          "level": 3,
+          "title": "Global economic, climate, conflict and inequality trends"
+        },
+        {
+          "page": 36,
+          "level": 1,
+          "title": "2. Evaluation findings"
+        },
+        {
+          "page": 36,
+          "level": 2,
+          "title": "2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN"
+        },
+        {
+          "page": 36,
+          "level": 3,
+          "title": "2.1.1 Did the SP in its design clearly articulate its intended changes?"
+        },
+        {
+          "page": 87,
+          "level": 1,
+          "title": "3. Conclusions and recommendations"
+        },
+        {
+          "page": 87,
+          "level": 2,
+          "title": "2.3 3.1 CONCLUSIONS"
+        },
+        {
+          "page": 98,
+          "level": 1,
+          "title": "Annex III. Methodology"
+        },
+        {
+          "page": 98,
+          "level": 2,
+          "title": "Overall approach"
+        }
+      ],
+      "usage": {
+        "pages_processed": 8,
+        "doc_size_bytes": 717861
+      },
+      "list_price_usd": 0.016
+    },
+    {
+      "document": "indonesia",
+      "pages": 8,
+      "seconds": 2.7433490839321166,
+      "input_sha256": "3b484ba74ae2fc937fd394c4d1fa5127356732e3e96fe3d05a4b61c819336b90",
+      "response_sha256": "5d7f4dc6da9e550553ab98f5b2fcc040c0196fc19b5c30f4b332168529f136c8",
+      "headings": [
+        {
+          "page": 7,
+          "level": 1,
+          "title": "Executive summary"
+        },
+        {
+          "page": 7,
+          "level": 2,
+          "title": "Introduction"
+        },
+        {
+          "page": 7,
+          "level": 3,
+          "title": "Evaluation features"
+        },
+        {
+          "page": 7,
+          "level": 3,
+          "title": "Context"
+        },
+        {
+          "page": 11,
+          "level": 1,
+          "title": "Evaluation key insights and conclusions"
+        },
+        {
+          "page": 11,
+          "level": 2,
+          "title": "Insight 1. CSP architecture"
+        },
+        {
+          "page": 11,
+          "level": 2,
+          "title": "Insight 2. Country capacity strengthening"
+        },
+        {
+          "page": 20,
+          "level": 1,
+          "title": "Introduction"
+        },
+        {
+          "page": 20,
+          "level": 2,
+          "title": "1.1. Evaluation features"
+        },
+        {
+          "page": 20,
+          "level": 2,
+          "title": "1.2. Context"
+        },
+        {
+          "page": 20,
+          "level": 3,
+          "title": "Geography, Demography, and Government"
+        },
+        {
+          "page": 20,
+          "level": 3,
+          "title": "National policies and Sustainable Development Goals (SDG)"
+        },
+        {
+          "page": 33,
+          "level": 1,
+          "title": "Evaluation findings"
+        },
+        {
+          "page": 33,
+          "level": 2,
+          "title": "2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?"
+        },
+        {
+          "page": 48,
+          "level": 2,
+          "title": "SO1: Evidence and Data"
+        },
+        {
+          "page": 68,
+          "level": 1,
+          "title": "Conclusions and recommendations"
+        },
+        {
+          "page": 68,
+          "level": 2,
+          "title": "3.1. Conclusions"
+        }
+      ],
+      "usage": {
+        "pages_processed": 8,
+        "doc_size_bytes": 658403
+      },
+      "list_price_usd": 0.016
+    },
+    {
+      "document": "colombia",
+      "pages": 8,
+      "seconds": 14.402408792055212,
+      "input_sha256": "d2be637f746abd16f94321aa03df4e8adfec68130a26c3b0aab9dd45d97de5db",
+      "response_sha256": "bf5a0c87fdbb17bbbc97ae1d13ef44ceb39a28afc2ac70cf0c0bfbded39cedda",
+      "headings": [
+        {
+          "page": 7,
+          "level": 1,
+          "title": "Resumen ejecutivo"
+        },
+        {
+          "page": 7,
+          "level": 2,
+          "title": "Introducción"
+        },
+        {
+          "page": 7,
+          "level": 3,
+          "title": "Características de la evaluación"
+        },
+        {
+          "page": 7,
+          "level": 3,
+          "title": "Contexto"
+        },
+        {
+          "page": 13,
+          "level": 1,
+          "title": "Hallazgos derivados de la evaluación"
+        },
+        {
+          "page": 13,
+          "level": 2,
+          "title": "Pertinencia con respecto a las necesidades"
+        },
+        {
+          "page": 13,
+          "level": 2,
+          "title": "¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?"
+        },
+        {
+          "page": 28,
+          "level": 1,
+          "title": "1. Introducción"
+        },
+        {
+          "page": 28,
+          "level": 2,
+          "title": "1.1. CARACTERÍSTICAS DE LA EVALUACIÓN"
+        },
+        {
+          "page": 28,
+          "level": 2,
+          "title": "1.2. CONTEXTO"
+        },
+        {
+          "page": 28,
+          "level": 3,
+          "title": "Contexto general"
+        },
+        {
+          "page": 42,
+          "level": 1,
+          "title": "2. Resultados de la evaluación"
+        },
+        {
+          "page": 42,
+          "level": 2,
+          "title": "2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?"
+        },
+        {
+          "page": 56,
+          "level": 1,
+          "title": "Dimensión 2: Entorno político"
+        },
+        {
+          "page": 56,
+          "level": 2,
+          "title": "Productos"
+        },
+        {
+          "page": 56,
+          "level": 2,
+          "title": "Resultados⁹²"
+        },
+        {
+          "page": 72,
+          "level": 1,
+          "title": "2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?"
+        },
+        {
+          "page": 72,
+          "level": 2,
+          "title": "Resumen"
+        },
+        {
+          "page": 72,
+          "level": 2,
+          "title": "Productos y logros"
+        },
+        {
+          "page": 93,
+          "level": 1,
+          "title": "3. Conclusiones y recomendaciones"
+        },
+        {
+          "page": 93,
+          "level": 2,
+          "title": "3.1. CONCLUSIONES"
+        }
+      ],
+      "usage": {
+        "pages_processed": 8,
+        "doc_size_bytes": 524060
+      },
+      "list_price_usd": 0.016
+    }
+  ],
+  "timing": {
+    "pages": 32,
+    "seconds": 32.369748043012805,
+    "list_price_usd": 0.064,
+    "invoice_cost_usd": null
+  }
 }

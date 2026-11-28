@@ -170,7 +170,7 @@ Only the selected pages are submitted. The service can use context across these 
 
 Remote service latency depends on the network and provider. Reduced document context can change hierarchy predictions. Published-rate costs are separate from account credits, taxes and invoices.
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/google_layout_api.json)
 
 
 ## chandra2-mlx
@@ -224,6 +224,50 @@ The main table matches titles on the same physical PDF page at normalized simila
 The measured run uses MLX on the benchmark Mac. Model-card GPU benchmarks use different hardware and datasets.
 
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) · [Model / Hugging Face](https://huggingface.co/datalab-to/chandra-ocr-2) · [Project / GitHub](https://github.com/datalab-to/chandra) · [Author-code download pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+
+
+## mistral-ocr3-api
+
+**Mistral OCR 3 (API)**
+
+Mistral OCR 3 (mistral-ocr-2512) processes the same 32 audit pages as four eight-page PDFs. Native Markdown headings scored 71.6% joint F0.5 in 32.4 seconds, without level correction.
+
+
+**Inference:** Prepare eight pages per report → Mistral OCR 3 → Return per-page Markdown → Score native heading–level pairs
+
+- **Prepare eight pages per report:** Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent.
+- **Mistral OCR 3:** Call mistral-ocr-2512. No custom prompt, annotations or embedded output images. Native OCR response only.
+- **Return per-page Markdown:** Read native Markdown # levels and zero-based page indices; map them back to original PDF pages.
+- **Score native heading–level pairs:** Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5.
+
+
+
+**Models and terms explained**
+
+- [Mistral OCR 3](https://docs.mistral.ai/models/ocr-3-25-12): A hosted service that reads submitted documents and returns text with structural labels.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model / API version | mistral-ocr-2512 |
+| Input | Four eight-page PDFs; 32 audit pages; original order within each report |
+| Request settings | No custom prompt, annotations or embedded output images. Native OCR response only. |
+| Heading decoding | Read native Markdown # levels and zero-based page indices; map them back to original PDF pages. |
+| Timing | Four sequential client-observed requests; includes upload, service processing and response saving. Excludes PDF preparation, authentication, decoding and scoring. |
+| Reference labels | 77 frozen labels; not sent to providers |
+| Published rate | USD 0.002 per page; USD 1.00 per 500 pages; not a reconciled invoice |
+| Training / tuning | Provider pretrained service; no custom training, prompt optimization or WFP-specific repair. |
+| Retry policy | Completed records are reused. Incomplete submissions stop for manual investigation. |
+| Observed provider usage | Four responses naming mistral-ocr-2512; each reports eight pages processed. Total measured request time: 32.369748 seconds. |
+
+**Input and measurement scope**
+
+Only the selected pages are submitted. The service can use context across these eight pages, but cannot see intervening pages. This is a sampled-page comparison, not a complete-document hierarchy test.
+
+50 of 77 title–level pairs are correct. Another 17 reference titles have an incorrect level; 10 are missed and one extra heading is emitted. The service sees only the selected pages. Costs use published rates, not reconciled invoices.
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.mistral.ai/models/ocr-3-25-12) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/mistral_ocr3_api.json)
 
 
 ## structure-precision
@@ -950,7 +994,7 @@ Only the selected pages are submitted. The service can use context across these 
 
 Remote service latency depends on the network and provider. Reduced document context can change hierarchy predictions. Published-rate costs are separate from account credits, taxes and invoices.
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/azure_layout_api.json)
 
 
 ## structure-expanded-line
@@ -2048,46 +2092,3 @@ The main table matches titles on the same physical PDF page at normalized simila
 This direct interface did not supply heading levels. Title detection alone is not a complete heading-and-level output.
 
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py) · [Model / Hugging Face](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B) · [Project / GitHub](https://github.com/opendatalab/MinerU) · [Research paper linked by model card](https://arxiv.org/abs/2604.04771) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Library pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/mlx.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-
-
-## mistral-ocr3-api
-
-**Mistral OCR 3 (API; billing blocked)**
-
-Mistral OCR 3 is configured for the same 32 audit pages, but the first OCR request returned HTTP 402 (payment required). No predictions or quality score are available.
-
-
-**Inference:** Prepare eight pages per report → Mistral OCR 3 → Return per-page Markdown → Score native heading–level pairs
-
-- **Prepare eight pages per report:** Verify the four original PDF hashes, copy only the fixed audit pages in order, and save the original page mapping. No reference labels are sent.
-- **Mistral OCR 3:** Call mistral-ocr-2512. No custom prompt, annotations or embedded output images. Native OCR response only.
-- **Return per-page Markdown:** Read native Markdown # levels and zero-based page indices; map them back to original PDF pages.
-- **Score native heading–level pairs:** Map physical pages back to the originals; match titles on the same page and score exact levels with joint F0.5.
-
-
-
-**Models and terms explained**
-
-- [Mistral OCR 3](https://docs.mistral.ai/models/ocr-3-25-12): A hosted service that reads submitted documents and returns text with structural labels.
-
-**Parameters used in this run**
-
-| Parameter | Recorded value |
-| --- | --- |
-| Model / API version | mistral-ocr-2512 |
-| Input | Four eight-page PDFs; 32 audit pages; original order within each report |
-| Request settings | No custom prompt, annotations or embedded output images. Native OCR response only. |
-| Heading decoding | Read native Markdown # levels and zero-based page indices; map them back to original PDF pages. |
-| Timing | Sum of four sequential client-observed requests, including upload, service processing, polling and response saving; excludes PDF preparation, authentication and decoding. |
-| Reference labels | 77 frozen labels; not sent to providers |
-| Published rate | USD 0.002 per page; USD 1.00 per 500 pages; not a reconciled invoice |
-| Training / tuning | Provider pretrained service; no custom training, prompt optimization or WFP-specific repair. |
-| Retry policy | Completed records are reused. Incomplete submissions stop for manual investigation. |
-
-**Input and measurement scope**
-
-Only the selected pages are submitted. The service can use context across these eight pages, but cannot see intervening pages. This is a sampled-page comparison, not a complete-document hierarchy test.
-
-Billing blocked the first request. No predictions or quality score are available.
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.mistral.ai/models/ocr-3-25-12) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md)

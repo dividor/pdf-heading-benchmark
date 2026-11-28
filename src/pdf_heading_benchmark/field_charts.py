@@ -7,7 +7,7 @@ import pymupdf
 
 from pdf_heading_benchmark.io import REPO, read_json
 
-COLORS = {"study": "#007d79", "local": "#71839b", "hosted": "#8055b4"}
+COLORS = {"study": "#007d79", "local": "#71839b", "hosted": "#8055b4", "related": "#a55a00"}
 
 
 def eligible_rows(data: dict) -> list[dict]:
@@ -21,7 +21,11 @@ def coordinate(text: float, layout: float) -> tuple[float, float]:
 
 
 def category(row: dict, detail: dict) -> str:
-    return "study" if detail["study_method"] else row["category"]
+    if detail["study_method"]:
+        return "study"
+    if detail.get("related_study_method"):
+        return "related"
+    return row["category"]
 
 
 def svg_text(x, y, content, size=16, extra="") -> str:
@@ -104,7 +108,7 @@ def point(row: dict, detail: dict, index: int) -> str:
     label = f"{row['name']}. Text {row['text']:.1f}. Layout {row['layout']:.1f}. Open model details."
     attributes = (
         f'class="field-point" id="field-marker-{index}" data-index="{index}" '
-        f'data-category="{category(row, detail)}" '
+        f'data-category="{category(row, detail)}" data-access="{row["category"]}" '
         f'data-name="{escape(row["name"], quote=True)}" data-text="{row["text"]}" '
         f'data-layout="{row["layout"]}" tabindex="0" role="button" aria-haspopup="dialog" '
         f'aria-controls="field-model-{index}" aria-label="{escape(label, quote=True)}"'
@@ -167,11 +171,11 @@ def plot_svg(data: dict) -> str:
 
 def export_svg(data: dict) -> str:
     plot = (
-        '<g transform="translate(10 105)">' + plot_svg(data).split(">", 1)[1].removesuffix("</svg>") + "</g>"
+        '<g transform="translate(10 135)">' + plot_svg(data).split(">", 1)[1].removesuffix("</svg>") + "</g>"
     )
     return (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="960" viewBox="0 0 1020 960">'
-        '<rect width="1020" height="960" fill="white"/>'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="990" viewBox="0 0 1020 990">'
+        '<rect width="1020" height="990" fill="white"/>'
         + svg_text(45, 42, "The document parsing field", 28, 'font-weight="bold"')
         + svg_text(
             45, 73, f"{data['benchmark']} · {len(eligible_rows(data))} systems with layout above 70", 18
@@ -181,20 +185,22 @@ def export_svg(data: dict) -> str:
         + '<circle cx="314" cy="99" r="6" fill="#71839b"/>'
         + svg_text(328, 105, "Other open models & tools", 16)
         + '<rect x="610" y="93" width="12" height="12" fill="#8055b4"/>'
-        + svg_text(636, 105, "Hosted APIs & services", 16)
+        + svg_text(636, 105, "Other hosted APIs & services", 16)
+        + '<rect x="45" y="120" width="12" height="12" fill="#a55a00"/>'
+        + svg_text(65, 132, "Related API tested: different version or service (Mistral, Azure)", 16)
         + plot
         + svg_text(
-            45, 879, f"Datalab's published scores · {data['retrieved']} · Not our WFP measurements", 16
+            45, 909, f"Datalab's published scores · {data['retrieved']} · Not our WFP measurements", 16
         )
         + svg_text(
             45,
-            908,
+            938,
             "Layout measures block classification, not heading levels. † Includes failed-page retries.",
             16,
         )
         + svg_text(
             45,
-            937,
+            967,
             "Source: github.com/datalab-to/omni_parse_bench · "
             "Study colors match models/tools, not configurations",
             15,

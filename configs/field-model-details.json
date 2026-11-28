@@ -119,7 +119,9 @@
     },
     "model_url": null,
     "study_method": null,
-    "label": "Mistral OCR"
+    "label": "Mistral OCR",
+    "related_study_method": "mistral_ocr3_api",
+    "study_difference": "The published point uses Mistral OCR 4.1. We tested Mistral OCR 3 (mistral-ocr-2512)."
   },
   "Azure": {
     "provider": "azure",
@@ -131,7 +133,9 @@
     },
     "model_url": null,
     "study_method": null,
-    "label": "Azure Content Understanding"
+    "label": "Azure Content Understanding",
+    "related_study_method": "azure_layout_api",
+    "study_difference": "The published point uses Azure Content Understanding. We tested Azure Document Intelligence Layout (prebuilt-layout)."
   },
   "Extend": {
     "provider": "extend",

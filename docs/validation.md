@@ -82,12 +82,12 @@ sequentially. Original page mappings and all raw responses are saved outside Git
 | --- | --- | --- | --- | --- | --- |
 | Azure Layout, API 2024-11-30 | Completed | 33/77 | 3 | 47.3% | 50.9 seconds |
 | Google Layout Parser 3.5 | Completed | 56/77 | 1 | 73.5% | 235.9 seconds |
-| Mistral OCR 3, mistral-ocr-2512 | First OCR request returned HTTP 402 | Not evaluated | Not evaluated | Not evaluated | Not evaluated |
+| Mistral OCR 3, mistral-ocr-2512 | Completed after API billing activation | 50/77 | 1 | 71.6% | 32.4 seconds |
 
 These runs add new evidence; they do not reproduce earlier full-document API runs.
-Model-listing checks passed for all three providers. Mistral OCR returned error 2314,
-`billing_no_api_budget_configured`, on a later diagnostic attempt. No completed OCR
-response or score is available. [Setup and test commands](api-services.md) ·
+All three providers completed. Earlier Mistral attempts returned billing error 2314;
+after API pay-as-you-go activation, a new run directory preserved the successful run
+separately. All four responses confirm `mistral-ocr-2512` and eight processed pages each. [Setup and test commands](api-services.md) ·
 [Compact run evidence](../outputs/api-runs/) · [Shared importer](../src/pdf_heading_benchmark/api_evidence.py).
 
 The imported scores use the same frozen 77 labels and common scorer as local methods.

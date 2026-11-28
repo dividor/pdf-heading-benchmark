@@ -2,7 +2,7 @@
 
 Code and evidence for a blog experiment: how well do local PDF parsers and hosted APIs recover heading text **and its correct level**?
 
-The benchmark uses four public **World Food Programme (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report includes 33 local configurations, completed Azure and Google API trials, and a Mistral OCR 3 trial blocked by billing. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
+The benchmark uses four public **World Food Programme (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report includes 33 local configurations, completed Azure, Google and Mistral OCR 3 API trials. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
 
 [Results and methods](outputs/report/league_table.md) · [Interactive HTML](outputs/report/index.html) · [Validation status](docs/validation.md) · [Source PDFs and checksums](configs/corpus.json)
 
