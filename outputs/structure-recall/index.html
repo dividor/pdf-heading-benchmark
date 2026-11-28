@@ -64,8 +64,6 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
   .technique-close { display: none; }
 }
 
-tr:has(#our-calibrated-model) > td { background: #e5f5f3; border-top: 2px solid #14818b; border-bottom: 2px solid #14818b; }
-#our-calibrated-model { scroll-margin-top: 32px; }
 
 .info-button { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; margin-left: 4px; border: 1px solid #527b88; border-radius: 50%; background: white; color: #075868; font: bold 14px Georgia, serif; cursor: pointer; vertical-align: middle; flex-shrink: 0; }
 .info-button:hover { background: #075868; color: white; }
@@ -103,6 +101,15 @@ tr:has(#our-calibrated-model) > td { background: #e5f5f3; border-top: 2px solid 
 .technique-shell .technique-flow li { padding: 12px; }
 .technique-shell .technique-description { margin-bottom: 12px; }
 .technique-shell .technique-links { margin: 14px 0; }
+
+.score-example { border-top: 1px solid #cbdde4; margin-top: 20px; padding-top: 8px; }
+.score-example-documents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.score-example-documents h4 { margin: 0 0 8px; }
+.score-example pre { background: #edf4f7; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.score-example-result { background: #e5f5f3; padding: 12px; border-radius: 8px; }
+@media (max-width: 600px) {
+  .score-example-documents { grid-template-columns: 1fr; }
+}
 </style></head><body><main><h1>OUR METHOD: retraining for greater coverage</h1>
 <p><strong>Outcome: coverage improved over the confidence-filtered model, but the practical quality problem remains.</strong> On the original 77-heading benchmark, this experiment recovers 66 titles (85.7%), with 50 at the right level (64.9%) and 21 extras. The confidence-filtered model recovered 39 titles, with 34 at the right level and two extras. The older unfiltered context model already had 50 correct heading-level pairs and 23 extras. This is not a breakthrough or a production-ready result.</p>
 <p>Published run: <strong>structure-recall/run-002</strong>. It repeats the initial trial after adding explicit Python type annotations; the selected settings and heading predictions are unchanged. Run directories are kept separate.</p>

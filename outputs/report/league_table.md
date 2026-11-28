@@ -313,6 +313,14 @@ GPU and swap measurements are system-wide; they include other applications and m
 | compare.py / supervised_extra_trees | midterm | 16/18 | 13/18 | 2 | 88.9% |
 | compare.py / supervised_extra_trees | indonesia | 14/21 | 9/21 | 6 | 70.0% |
 | compare.py / supervised_extra_trees | colombia | 19/23 | 9/23 | 2 | 90.5% |
+| run_api_benchmark.py / azure_layout_api | targeting | 14/15 | 7/15 | 1 | 93.3% |
+| run_api_benchmark.py / azure_layout_api | midterm | 18/18 | 8/18 | 1 | 94.7% |
+| run_api_benchmark.py / azure_layout_api | indonesia | 17/21 | 14/21 | 1 | 94.4% |
+| run_api_benchmark.py / azure_layout_api | colombia | 16/23 | 4/23 | 0 | 100.0% |
+| run_api_benchmark.py / google_layout_api | targeting | 14/15 | 12/15 | 0 | 100.0% |
+| run_api_benchmark.py / google_layout_api | midterm | 18/18 | 13/18 | 0 | 100.0% |
+| run_api_benchmark.py / google_layout_api | indonesia | 21/21 | 15/21 | 0 | 100.0% |
+| run_api_benchmark.py / google_layout_api | colombia | 22/23 | 16/23 | 1 | 95.7% |
 | train.py / structure_expanded_line | targeting | 12/15 | 7/15 | 11 | 52.2% |
 | train.py / structure_expanded_line | midterm | 18/18 | 14/18 | 0 | 100.0% |
 | train.py / structure_expanded_line | indonesia | 18/21 | 10/21 | 13 | 58.1% |
@@ -381,14 +389,6 @@ GPU and swap measurements are system-wide; they include other applications and m
 | run_docling_ocr.py / docling_ocr | midterm | 17/18 | 1/18 | 0 | 100.0% |
 | run_docling_ocr.py / docling_ocr | indonesia | 17/21 | 4/21 | 0 | 100.0% |
 | run_docling_ocr.py / docling_ocr | colombia | 20/23 | 9/23 | 2 | 90.9% |
-| run_api_benchmark.py / azure_layout_api | targeting | 14/15 | 7/15 | 1 | 93.3% |
-| run_api_benchmark.py / azure_layout_api | midterm | 18/18 | 8/18 | 1 | 94.7% |
-| run_api_benchmark.py / azure_layout_api | indonesia | 17/21 | 14/21 | 1 | 94.4% |
-| run_api_benchmark.py / azure_layout_api | colombia | 16/23 | 4/23 | 0 | 100.0% |
-| run_api_benchmark.py / google_layout_api | targeting | 14/15 | 12/15 | 0 | 100.0% |
-| run_api_benchmark.py / google_layout_api | midterm | 18/18 | 13/18 | 0 | 100.0% |
-| run_api_benchmark.py / google_layout_api | indonesia | 21/21 | 15/21 | 0 | 100.0% |
-| run_api_benchmark.py / google_layout_api | colombia | 22/23 | 16/23 | 1 | 95.7% |
 
 ## Configuration details
 
