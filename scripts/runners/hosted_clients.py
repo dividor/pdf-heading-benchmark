@@ -69,6 +69,7 @@ def submit(provider, pdf, output, address):
         }
     response = requests.post(endpoint, headers=headers, json=payload, timeout=900, allow_redirects=False)
     if not response.ok:
+        (output / "provider-error.txt").write_text(response.text)
         raise SystemExit(f"{provider} failed: HTTP {response.status_code}. No automatic paid retry.")
     raw = response.json()
     rawpath.write_text(json.dumps(raw, ensure_ascii=False, indent=2))

@@ -145,6 +145,24 @@ do not upload a PDF and cannot establish parsing quality or sufficient Mistral c
 An OCR call returning HTTP 402 requires checking Mistral billing/credits even if model
 listing succeeded. No automatic paid retry is performed.
 
+For Mistral billing errors, inspect the subscription attached to that exact key:
+
+```bash
+uv run python scripts/runners/api_setup.py mistral-billing --env-file .env
+```
+
+This makes two read-only requests and prints no key. Error `2314`,
+`billing_no_api_budget_configured`, means the API reports no configured subscription budget.
+If the check returns `pay_as_you_go_enabled: false`, API pay-as-you-go is inactive.
+In the key's organization, open **Admin → Subscriptions** and check API pay-as-you-go.
+A positive prepaid balance alone does not prove API access is active. If the console and
+API disagree, contact Mistral support with the error code. Do not repeatedly submit PDFs.
+[Billing API](https://docs.mistral.ai/api/endpoint/beta/billing) ·
+[Billing troubleshooting](https://docs.mistral.ai/resources/error-glossary).
+
+Failed Mistral and Google requests save the provider's response in `provider-error.txt`
+inside the external run directory. Keep that diagnostic file out of Git.
+
 ## Run the 32-page paid experiment
 
 Follow the [README installation](../README.md) first. Put data outside the checkout:

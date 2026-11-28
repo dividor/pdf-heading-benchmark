@@ -43,6 +43,23 @@ def test_http_failure_hides_provider_body_and_never_retries(monkeypatch, capsys)
     assert response.text not in capsys.readouterr().out
 
 
+def test_mistral_billing_reports_actual_subscription_without_submitting(monkeypatch):
+    monkeypatch.setenv("MISTRAL_API_KEY", secrets.token_hex(16))
+    request = Mock(
+        side_effect=[
+            {"plan_name": "FREE", "payg_enabled": False},
+            {"api_budget": {"initial_budget": 0, "currency": "USD"}},
+        ]
+    )
+    monkeypatch.setattr(setup, "request_json", request)
+    result = setup.check_mistral_billing()
+    assert result["documents_submitted"] == 0
+    assert result["pay_as_you_go_enabled"] is False
+    assert result["api_budget"]["initial_budget"] == 0
+    assert [call.args[1].rsplit("/", 1)[1] for call in request.call_args_list] == ["subscription", "budget"]
+    assert all(call.args[0] == "GET" for call in request.call_args_list)
+
+
 @pytest.mark.parametrize("billing,authenticated", [(False, True), (True, False), (True, True)])
 def test_google_billing_and_adc(billing, authenticated, monkeypatch):
     monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", "example-project")

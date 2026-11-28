@@ -140,3 +140,16 @@ def test_google_rejects_different_version(monkeypatch):
     monkeypatch.setenv("GOOGLE_DOCUMENT_AI_PROCESSOR_VERSION", "different")
     with pytest.raises(ValueError, match="version differs"):
         clients.connection("google")
+
+
+def test_payment_error_saved_without_retry(tmp_path, monkeypatch):
+    pdf = tmp_path / "input.pdf"
+    pdf.write_bytes(b"example")
+    response = Mock(ok=False, status_code=402, text='{"message":"Payment required"}')
+    request = Mock(return_value=response)
+    monkeypatch.setattr(clients.requests, "post", request)
+    with pytest.raises(SystemExit, match="HTTP 402"):
+        clients.submit("mistral", pdf, tmp_path, ("https://example.com", {}))
+    assert (tmp_path / "provider-error.txt").read_text() == response.text
+    assert not (tmp_path / "response.json").exists()
+    assert request.call_count == 1

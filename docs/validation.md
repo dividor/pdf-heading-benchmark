@@ -85,8 +85,9 @@ sequentially. Original page mappings and all raw responses are saved outside Git
 | Mistral OCR 3, mistral-ocr-2512 | First OCR request returned HTTP 402 | Not evaluated | Not evaluated | Not evaluated | Not evaluated |
 
 These runs add new evidence; they do not reproduce earlier full-document API runs.
-Metadata checks passed for all three providers. They do not establish that Mistral has
-sufficient credit for OCR. [Setup and test commands](api-services.md) ·
+Model-listing checks passed for all three providers. Mistral OCR returned error 2314,
+`billing_no_api_budget_configured`, on a later diagnostic attempt. No completed OCR
+response or score is available. [Setup and test commands](api-services.md) ·
 [Compact run evidence](../outputs/api-runs/) · [Shared importer](../src/pdf_heading_benchmark/api_evidence.py).
 
 The imported scores use the same frozen 77 labels and common scorer as local methods.

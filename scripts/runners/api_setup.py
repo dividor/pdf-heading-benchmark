@@ -63,6 +63,20 @@ def check_azure():
     return {"provider": "azure", "model": data["modelId"], "documents_submitted": 0}
 
 
+def check_mistral_billing():
+    headers = {"Authorization": "Bearer " + required("MISTRAL_API_KEY")}
+    base = "https://api.mistral.ai/v1/billing/"
+    subscription = request_json("GET", base + "subscription", headers)
+    budget = request_json("GET", base + "budget", headers)
+    return {
+        "provider": "mistral",
+        "documents_submitted": 0,
+        "plan": subscription["plan_name"],
+        "pay_as_you_go_enabled": subscription["payg_enabled"],
+        "api_budget": budget["api_budget"],
+    }
+
+
 def google_connection():
     project = required("GOOGLE_CLOUD_PROJECT")
     location = required("GOOGLE_DOCUMENT_AI_LOCATION")
@@ -173,7 +187,7 @@ def create_google(path, name, version):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["mistral", "azure", "google", "google-create"])
+    parser.add_argument("action", choices=["mistral", "mistral-billing", "azure", "google", "google-create"])
     parser.add_argument("--env-file", type=Path, default=Path(".env"))
     parser.add_argument("--name", default="pdf-heading-benchmark")
     parser.add_argument("--version", default=GOOGLE_VERSION)
@@ -182,7 +196,13 @@ def main():
     if args.action == "google-create":
         result = create_google(args.env_file, args.name, args.version)
     else:
-        result = {"mistral": check_mistral, "azure": check_azure, "google": check_google}[args.action]()
+        checks = {
+            "mistral": check_mistral,
+            "mistral-billing": check_mistral_billing,
+            "azure": check_azure,
+            "google": check_google,
+        }
+        result = checks[args.action]()
     print(json.dumps(result, indent=2))
 
 
