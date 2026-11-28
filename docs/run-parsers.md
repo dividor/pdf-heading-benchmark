@@ -18,6 +18,9 @@ Backend environments are isolated from the core environment. Their manifests pin
 
 ## Your own PDF
 
+For Mistral and Azure credentials and explicit paid commands, see [API services](api-services.md).
+That guide also distinguishes supported runners from planned Google and LlamaParse adapters.
+
 ```bash
 uv run pdf-headings extract pymupdf4llm /path/to/report.pdf --output /path/to/new-run
 ```

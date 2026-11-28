@@ -9,7 +9,8 @@ import time
 from pathlib import Path
 
 import requests
-from runtime import ROOT
+
+from pdf_heading_benchmark.io import data_root
 
 
 def markdown_headings(text, page):
@@ -129,6 +130,7 @@ def main():
     ap.add_argument("--env-file")
     args = ap.parse_args()
     load_env(args.env_file)
+    root = data_root()
     if args.provider == "mistral":
         key = os.environ.get("MISTRAL_API_KEY")
         endpoint = "https://api.mistral.ai/v1/ocr"
@@ -143,8 +145,8 @@ def main():
         if not endpoint.startswith("https://"):
             raise SystemExit("Azure endpoint must use HTTPS")
         method = "azure_layout"
-    for item in json.loads((ROOT / "corpus/manifest.json").read_text()):
-        out = ROOT / "results" / item["id"]
+    for item in json.loads((root / "corpus/manifest.json").read_text()):
+        out = root / "results" / item["id"]
         rawpath = out / f"{method}.document.json"
         reused = rawpath.exists()
         start = time.perf_counter()

@@ -15,6 +15,7 @@ The benchmark uses four public **World Food Programme (WFP)** evaluation reports
 | Recalculate the published scores without downloading models | Run the commands below |
 | Train and use our combined heading method | [Step-by-step guide](docs/rebuild-heading-model.md) · [Notebook](notebooks/rebuild_heading_model.ipynb) |
 | Run a parser on the benchmark or your own PDF | [Parser commands](docs/run-parsers.md) |
+| Configure paid API services and keep credentials out of Git | [API setup and commands](docs/api-services.md) |
 | Check which fresh runs reproduced the table | [Validation record](docs/validation.md) |
 | Inspect settings, predictions and method diagrams | Open `outputs/report/index.html` after cloning |
 

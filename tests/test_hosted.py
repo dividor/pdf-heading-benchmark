@@ -1,6 +1,7 @@
 """Paid requests must not be silently repeated when Azure already returned a job."""
 
 import json
+import secrets
 import sys
 from unittest.mock import Mock
 
@@ -37,4 +38,22 @@ def test_missing_credentials_never_submits(monkeypatch):
     monkeypatch.setattr(hosted.requests, "post", post)
     with pytest.raises(SystemExit, match="Missing MISTRAL_API_KEY"):
         hosted.main()
+    post.assert_not_called()
+
+
+def test_env_file_selects_data_directory_before_reading_manifest(tmp_path, monkeypatch):
+    root = tmp_path / "external-data"
+    (root / "corpus").mkdir(parents=True)
+    (root / "corpus/manifest.json").write_text("[]")
+    env = tmp_path / ".env"
+    env.write_text(f"PDF_BENCHMARK_DATA='{root}'\nMISTRAL_API_KEY=\n")
+    monkeypatch.setenv("PDF_BENCHMARK_DATA", str(tmp_path / "wrong-directory"))
+    monkeypatch.setenv("MISTRAL_API_KEY", "")
+    # A generated value exercises credential loading without embedding a credential.
+    env.write_text(env.read_text().replace("MISTRAL_API_KEY=", "MISTRAL_API_KEY=" + secrets.token_hex(16)))
+    monkeypatch.setattr(sys, "argv", ["runner", "mistral", "--env-file", str(env)])
+    post = Mock(side_effect=AssertionError("An empty manifest must make no requests"))
+    monkeypatch.setattr(hosted.requests, "post", post)
+    hosted.main()
+    assert hosted.os.environ["PDF_BENCHMARK_DATA"] == str(root)
     post.assert_not_called()
