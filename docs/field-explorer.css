@@ -9,7 +9,6 @@
 }
 #field-open-model { cursor: pointer; font-weight: 650; }
 #field-explorer .field-legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; font-size: 14px; font-weight: 600; }
-#field-explorer .field-related { color: #a55a00; }
 #field-explorer .field-study { color: #007d79; }
 #field-explorer .field-local { color: #596c85; }
 #field-explorer .field-hosted { color: #8055b4; }

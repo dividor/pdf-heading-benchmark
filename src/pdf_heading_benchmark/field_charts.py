@@ -7,7 +7,7 @@ import pymupdf
 
 from pdf_heading_benchmark.io import REPO, read_json
 
-COLORS = {"study": "#007d79", "local": "#71839b", "hosted": "#8055b4", "related": "#a55a00"}
+COLORS = {"study": "#007d79", "local": "#71839b", "hosted": "#8055b4"}
 
 
 def eligible_rows(data: dict) -> list[dict]:
@@ -21,10 +21,8 @@ def coordinate(text: float, layout: float) -> tuple[float, float]:
 
 
 def category(row: dict, detail: dict) -> str:
-    if detail["study_method"]:
+    if detail["study_method"] or detail.get("related_study_method"):
         return "study"
-    if detail.get("related_study_method"):
-        return "related"
     return row["category"]
 
 
@@ -181,13 +179,13 @@ def export_svg(data: dict) -> str:
             45, 73, f"{data['benchmark']} · {len(eligible_rows(data))} systems with layout above 70", 18
         )
         + '<circle cx="51" cy="99" r="6" fill="#007d79"/>'
-        + svg_text(65, 105, "Tested in our WFP study", 16)
-        + '<circle cx="314" cy="99" r="6" fill="#71839b"/>'
-        + svg_text(328, 105, "Other open models & tools", 16)
-        + '<rect x="610" y="93" width="12" height="12" fill="#8055b4"/>'
-        + svg_text(636, 105, "Other hosted APIs & services", 16)
-        + '<rect x="45" y="120" width="12" height="12" fill="#a55a00"/>'
-        + svg_text(65, 132, "Related API tested: different version or service (Mistral, Azure)", 16)
+        + svg_text(65, 105, "Tested locally", 16)
+        + '<rect x="308" y="93" width="12" height="12" fill="#007d79"/>'
+        + svg_text(328, 105, "API tested", 16)
+        + '<circle cx="51" cy="126" r="6" fill="#71839b"/>'
+        + svg_text(65, 132, "Other open models & tools", 16)
+        + '<rect x="308" y="120" width="12" height="12" fill="#8055b4"/>'
+        + svg_text(328, 132, "Other hosted APIs & services", 16)
         + plot
         + svg_text(
             45, 909, f"Datalab's published scores · {data['retrieved']} · Not our WFP measurements", 16

@@ -2,7 +2,7 @@
 
 The report has one field chart. It shows the 39 OmniParseBench 1.8.0 systems with layout scores strictly above 70. Eleven systems without layout scores, four scoring 70 or less, and two awaiting rescoring from version 1.5 remain in the source snapshot but are not plotted.
 
-These are Datalab's published results, not our WFP test or the separate OmniDocBench benchmark. Teal identifies eight models or tools also tested in our WFP study; their configurations differ. Amber squares mark two related API trials: our Mistral OCR 3 run differs from the published OCR 4.1 point, and our Azure Document Intelligence run differs from the published Content Understanding point. Purple squares show other hosted services and gray circles show other open models and tools. The hosted filter includes all 12 services. Google Document AI has no point in this source.
+These are Datalab's published results, not our WFP test or the separate OmniDocBench benchmark. Teal identifies eight local methods and two tested APIs, grouped under Tested in our study. Their configurations differ from the published benchmark: our Mistral OCR 3 run differs from the published OCR 4.1 point, and our Azure Document Intelligence run differs from the published Content Understanding point. Purple squares show other hosted services and gray circles show other open models and tools. The hosted filter includes all 12 services. Google Document AI has no point in this source.
 
 Both axis labels open short definitions linked to the pinned OmniParseBench scoring documentation. Layout is labeled beside the vertical axis. The definitions distinguish test pass rates from character accuracy and heading-level accuracy.
 

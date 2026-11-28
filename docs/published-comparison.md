@@ -6,7 +6,7 @@
 
 Published scores from Datalab, retrieved November 28, 2026. The chart includes **12 hosted APIs and services**, including LlamaParse, Mistral OCR, Azure and Reducto. These are external benchmark results, not our WFP measurements. Our trained model has not been evaluated here.
 
-Text score runs left to right; layout runs bottom to top. Only layout scores above 70 are shown. Teal marks eight models or tools also tested in our study, with different configurations. Layout tests classify blocks as text, heading or table. **It does not test heading levels.**
+Text score runs left to right; layout runs bottom to top. Only layout scores above 70 are shown. Teal marks eight local methods and two APIs tested in our study. Configuration differences are explained in each dialog. Layout tests classify blocks as text, heading or table. **It does not test heading levels.**
 
 <details><summary>Benchmark caveats and excluded rows</summary>
 

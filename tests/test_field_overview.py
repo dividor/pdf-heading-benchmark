@@ -43,9 +43,8 @@ def test_field_explorer_has_one_chart_all_apis_and_accessible_selection():
     assert not panel.find("img", src="ocr-field-overview.png")
     assert len(panel.select(".field-point")) == len(panel.select("#field-system option")) == 39
     assert len(panel.select('.field-point[data-category="hosted"]')) == 10
-    assert len(panel.select('.field-point[data-category="related"]')) == 2
     assert len(panel.select('.field-point[data-access="hosted"]')) == 12
-    assert len(panel.select('.field-point[data-category="study"]')) == 8
+    assert len(panel.select('.field-point[data-category="study"]')) == 10
     assert panel.select_one('#field-system option[value="6"]').get_text() == "LlamaParse"
     for name in ("LlamaParse", "Azure", "Mistral OCR", "Reducto"):
         assert panel.select_one(f'.field-point[data-name="{name}"]') is not None
@@ -155,8 +154,19 @@ def test_related_api_points_name_the_actual_tested_version_and_link_evidence():
         ("Azure", "azure_layout_api", "Azure Content Understanding", "Azure Document Intelligence"),
     ]:
         point = soup.select_one(f'.field-point[data-name="{name}"]')
-        assert point["data-category"] == "related"
+        assert point["data-category"] == "study"
+        assert point.find("rect")["fill"] == "#007d79"
         dialog = soup.find(id=point["aria-controls"])
         assert published in dialog.get_text() and tested in dialog.get_text()
         assert "has not been tested" not in dialog.get_text()
         assert any(f"/outputs/api-runs/{method}.json" in a["href"] for a in dialog.select("a"))
+
+
+def test_tested_legend_groups_local_and_api_without_separate_category():
+    soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
+    labels = soup.select(".field-legend span")
+    assert [item.get_text() for item in labels[:2]] == ["● Tested locally", "■ API tested"]
+    assert all(item["class"] == ["field-study"] for item in labels[:2])
+    assert "Related API tested" not in soup.get_text()
+    assert soup.select_one('#field-filter option[value="study"]').get_text() == "Tested in our study (10)"
+    assert not soup.select_one('#field-filter option[value="related"]')
