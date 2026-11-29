@@ -62,6 +62,12 @@ PDFs, weights and raw responses belong there. Git contains code, labels, source 
 - [OCR field comparison](docs/published-comparison.md), [official parsing pipelines](docs/official-pipelines.md), [EvidenceLab and forced OCR](docs/evidencelab-and-ocr.md).
 - [Earlier experiments and illustrations](docs/experiment-notes.md), including why section headings matter for finding relevant text.
 
+## Headings help us find the passages that matter
+
+![For an ERP rollout question, the summary provides outcomes while the acronyms entry defines ERP.](docs/images/heading-relevance.png)
+
+## Heading labels change the document structure
+
 ![Correct heading levels versus incorrect classification](docs/images/heading-classification.png)
 
 *Illustration, not model output. Heading levels help distinguish a summary’s findings from an acronyms section or ordinary body text.*

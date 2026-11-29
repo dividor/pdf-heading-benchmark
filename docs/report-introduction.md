@@ -4,9 +4,11 @@
 
 This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four [World Food Programme (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). Results cover 77 reference headings on 32 selected pages.
 
-*The diagrams below are invented examples, not model outputs.*
+### Headings help us find the passages that matter
 
-![A heading path helps distinguish summary findings from an acronyms entry.](../../docs/images/heading-relevance.png)
+![For an ERP rollout question, the summary provides outcomes while the acronyms entry defines ERP.](../../docs/images/heading-relevance.png)
+
+### Heading labels change the document structure
 
 ![Correct and incorrect heading classifications.](../../docs/images/heading-classification.png)
 

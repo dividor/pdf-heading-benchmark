@@ -58,7 +58,7 @@ def test_introduction_owns_the_opening_and_both_article_diagrams():
     assert "World Food Programme (WFP) evaluation reports" in intro.get_text()
     assert "I started" not in soup.get_text()
     assert "This benchmark measures extraction" not in soup.get_text()
-    assert "invented examples, not model outputs" in intro.get_text()
+    assert "invented examples, not model outputs" not in intro.get_text()
     images = intro.find_all("img")
     assert [image["src"] for image in images] == ["heading-relevance.png", "heading-classification.png"]
     for image in images:
@@ -115,3 +115,24 @@ def test_introduction_scope_matches_the_corpus_and_links_to_wfp():
         training = read_json(REPO / "configs" / filename)
         fitted = {row["sha256"] for row in training if row["split"] in ("train", "validation")}
         assert not fitted.intersection(row["sha256"] for row in corpus)
+
+
+def test_diagram_titles_are_text_headings_outside_the_images():
+    soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
+    intro = soup.find(id="panel-intro")
+    titles = {
+        "heading-relevance": "Headings help us find the passages that matter",
+        "heading-classification": "Heading labels change the document structure",
+    }
+    for name, title in titles.items():
+        image = intro.find("img", src=f"{name}.png")
+        assert image.find_previous("h3").get_text() == title
+        svg = BeautifulSoup((REPO / f"docs/images/{name}.svg").read_text(), "html.parser")
+        visible_text = " ".join(node.get_text() for node in svg.find_all("text"))
+        assert title not in visible_text
+        assert "WFP" not in visible_text
+        assert "ERP" in visible_text
+        for path in ("README.md", "docs/experiment-notes.md", "docs/report-introduction.md"):
+            source = (REPO / path).read_text()
+            assert f"## {title}" in source
+            assert source.index(title) < source.index(f"{name}.png")

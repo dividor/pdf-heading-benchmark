@@ -72,11 +72,15 @@ The frozen classifier has now also been tested on the original four benchmark re
 
 Headings help determine whether a block of text is relevant to the user's question. Someone looking for summary findings may prefer a passage under **Executive summary > Key findings** to an **Acronyms** entry, even if both contain the same search term. The acronyms entry may be exactly what is needed when the question asks for an abbreviation's meaning. Relevance depends on the task; an acronyms section is not inherently unimportant.
 
-![A summary passage and an acronyms entry mention WFP, but their heading paths indicate different relevance to a question about main findings.](../docs/images/heading-relevance.png)
+### Headings help us find the passages that matter
+
+![A summary passage and an acronyms entry mention ERP, but their heading paths indicate different relevance to a question about the ERP rollout.](../docs/images/heading-relevance.png)
 
 *Illustrative example; the sentences are invented, not quotations from the WFP reports.*
 
 Correct classification preserves both a block's role and its place in the hierarchy. In the example below, **Key findings** is an H2 subsection of **Executive summary**, **Acronyms** starts a separate H1 section, and an ordinary sentence remains body text. The incorrect version promotes the subsection and sentence, then incorrectly nests Acronyms under Key findings. Systems that rely on those boundaries could group or label passages incorrectly.
+
+### Heading labels change the document structure
 
 ![Correct classification preserves H1 sections, an H2 subsection and body text; incorrect classification promotes a subsection and a sentence and incorrectly nests Acronyms.](../docs/images/heading-classification.png)
 

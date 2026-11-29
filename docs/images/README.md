@@ -5,7 +5,7 @@ These original explanatory diagrams use invented text. They are not WFP report q
 - `heading-classification.svg` / `.png`: correct section, subsection and body-text labels compared with an incorrect hierarchy.
 - `heading-relevance.svg` / `.png`: why a summary passage and an acronyms entry can have different relevance to a user's question.
 
-The SVGs are editable source artwork. The PNGs are 1920 × 1040 exports for the README and article. Both are covered by this repository's MIT license. Text alternatives and captions accompany the embedded images.
+The SVGs are editable source artwork. The PNGs are 1920 pixels wide, cropped below the titles. Titles are normal text headings in the report, README and article. The relevance example uses an ERP (Enterprise Resource Planning) rollout in the question and both passages. Both are covered by this repository's MIT license. Text alternatives and captions accompany the embedded images.
 
 Regenerate the PNGs from the SVGs using the project's existing PyMuPDF dependency, from the repository root:
 
