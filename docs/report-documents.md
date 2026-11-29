@@ -8,6 +8,6 @@ Source URLs and checksums: [baseline manifest](https://github.com/dividor/pdf-he
 
 ### Main comparison documents — test / regression, never training
 
-Four born-digital WFP evaluation reports: **523 pages**, three English and one Spanish. The league scores **eight selected pages per report**, totaling 77 headings. Page numbers count from the PDF cover. Selection spans front matter, chapters, subsections and annexes and is not random. These reports have been inspected during development, so later comparisons are regression results.
+Four born-digital WFP evaluation reports: **523 pages**, three English and one Spanish. The league scores **eight selected pages per report**, totaling 77 headings. We scored only eight pages per report to keep run times manageable, because the study tests many configurations. Page numbers count from the PDF cover. Selection spans front matter, chapters, subsections and annexes and is not random. These reports have been inspected during development, so later comparisons are regression results.
 
 The original 2018 resilience report was excluded after document-specific exploratory work.

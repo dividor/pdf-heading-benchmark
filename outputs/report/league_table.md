@@ -101,7 +101,7 @@ Source URLs and checksums: [baseline manifest](https://github.com/dividor/pdf-he
 
 ### Main comparison documents — test / regression, never training
 
-Four born-digital WFP evaluation reports: **523 pages**, three English and one Spanish. The league scores **eight selected pages per report**, totaling 77 headings. Page numbers count from the PDF cover. Selection spans front matter, chapters, subsections and annexes and is not random. These reports have been inspected during development, so later comparisons are regression results.
+Four born-digital WFP evaluation reports: **523 pages**, three English and one Spanish. The league scores **eight selected pages per report**, totaling 77 headings. We scored only eight pages per report to keep run times manageable, because the study tests many configurations. Page numbers count from the PDF cover. Selection spans front matter, chapters, subsections and annexes and is not random. These reports have been inspected during development, so later comparisons are regression results.
 
 The original 2018 resilience report was excluded after document-specific exploratory work.
 
@@ -217,6 +217,10 @@ ChatGPT GPT-6 Astra created the reference and training annotations. Matthew Harr
 The main comparison covers 77 headings on 32 selected pages from four World Food Program (WFP) reports. The pages were deliberately chosen, not randomly sampled. These born-digital evaluation reports do not represent scanned documents or the full range of PDF layouts. A larger study should use more test documents, complete-document annotations and new document families.
 
 The four benchmark reports were not used to fit Trained Extra Trees, but their errors informed later development. Previously inspected test sets are now regression sets. A new untouched test set is needed to assess generalization.
+
+### Sampling pages may not suit whole-document models
+
+We scored eight pages per report, not complete documents, to keep run times manageable across 36 configurations. But sampling pages is a poor fit for models that read a whole document in one go. Those models may need the wider context of the complete document to find headings and set their levels.
 
 ### Tuning was limited
 
