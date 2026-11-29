@@ -19,6 +19,7 @@ def runner_command(step: dict) -> list[str]:
         "uv",
         "run",
         "--no-project",
+        "--isolated",
         "--python",
         "3.12",
         "--with-requirements",
@@ -30,8 +31,13 @@ def runner_command(step: dict) -> list[str]:
 
 def run_method(method: str, root: Path) -> None:
     config = read_json(REPO / "configs/methods.json")[method]
+    if not config["steps"]:
+        raise ValueError(
+            "This pipeline requires its dedicated runner and environment. "
+            "Use docs/official-pipelines.md, or docs/evidencelab-and-ocr.md for EvidenceLab and Docling OCR."
+        )
     manifest = read_json(root / "corpus/manifest.json")
-    environment = dict(os.environ, PDF_BENCHMARK_DATA=str(root))
+    environment = dict(os.environ, PDF_BENCHMARK_DATA=str(root), PYTHONPATH=str(REPO / "src"))
     for step in config["steps"]:
         command = runner_command(step)
         arguments = step.get("args", [])

@@ -1,0 +1,718 @@
+{
+  "qwen36_visual_memory": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run qwen36_visual_memory",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_qwen_visual_memory.py",
+    "decoder": "scripts/runners/decode_qwen.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_pymupdf4llm.py",
+      "scripts/runners/extract_tag_context.py",
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/run_qwen_visual_memory.py"
+    ]
+  },
+  "qwen36_27b_compact": {
+    "guide": "docs/qwen-compact.md#reproduce",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run qwen36_27b_compact",
+      "uv run python scripts/qwen_compact_report.py --runs \"$PDF_BENCHMARK_DATA/qwen-compact\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_qwen_compact.py",
+    "decoder": "scripts/runners/decode_qwen.py",
+    "scorer": "scripts/qwen_compact_report.py",
+    "steps": [
+      "scripts/runners/run_pymupdf4llm.py",
+      "scripts/runners/extract_tag_context.py",
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/benchmark_qwen_compact.py"
+    ]
+  },
+  "google_layout_api": {
+    "guide": "docs/api-services.md#run-the-32-page-paid-experiment",
+    "prerequisites": "Configure the provider in .env beside pyproject.toml using the setup guide. Google also requires Application Default Credentials. The --execute command below uploads PDFs and incurs charges; the preceding dry run does not. The spending check uses published rates, not a provider billing cap.",
+    "commands": [
+      "export RUN=\"$PDF_BENCHMARK_DATA/api-trial/google-run-001\"",
+      "uv run python scripts/runners/run_api_benchmark.py google --env-file .env --data \"$PDF_BENCHMARK_DATA\" --output \"$RUN\"",
+      "uv run python scripts/runners/run_api_benchmark.py google --env-file .env --data \"$PDF_BENCHMARK_DATA\" --output \"$RUN\" --max-pages 32 --max-usd 1 --execute",
+      "uv run python scripts/api_report.py --run \"$RUN\" --data \"$PDF_BENCHMARK_DATA\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$RUN/<document-id>/ contains input.pdf, response.json, text.md, pages.json and record.json. Importing writes compact predictions and provenance into this checkout; report generation updates HTML and Markdown.",
+    "driver": "scripts/runners/run_api_benchmark.py",
+    "input": "scripts/runners/run_api_benchmark.py",
+    "decoder": "scripts/runners/hosted_clients.py",
+    "scorer": "src/pdf_heading_benchmark/api_evidence.py",
+    "steps": [
+      "scripts/runners/hosted_clients.py",
+      "scripts/api_report.py"
+    ]
+  },
+  "chandra2_mlx": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run chandra2_mlx",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_chandra_batch.py",
+    "decoder": "scripts/runners/decode_chandra.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/run_chandra_batch.py"
+    ]
+  },
+  "qwen36_35b_compact": {
+    "guide": "docs/qwen-compact.md#reproduce",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run qwen36_35b_compact",
+      "uv run python scripts/qwen_compact_report.py --runs \"$PDF_BENCHMARK_DATA/qwen-compact\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_qwen_compact.py",
+    "decoder": "scripts/runners/decode_qwen.py",
+    "scorer": "scripts/qwen_compact_report.py",
+    "steps": [
+      "scripts/runners/run_pymupdf4llm.py",
+      "scripts/runners/extract_tag_context.py",
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/benchmark_qwen_compact.py"
+    ]
+  },
+  "qwen36_35b_visual_memory": {
+    "guide": "docs/qwen-compact.md#reproduce",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run qwen36_35b_visual_memory",
+      "uv run python scripts/qwen_compact_report.py --runs \"$PDF_BENCHMARK_DATA/qwen-compact\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_qwen_sparse_memory.py",
+    "decoder": "scripts/runners/decode_qwen.py",
+    "scorer": "scripts/qwen_compact_report.py",
+    "steps": [
+      "scripts/runners/run_pymupdf4llm.py",
+      "scripts/runners/extract_tag_context.py",
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/benchmark_qwen_compact.py"
+    ]
+  },
+  "structure_learned_groups": {
+    "guide": "docs/rebuild-heading-model.md#equivalent-terminal-steps",
+    "prerequisites": "Build the training artifacts with the linked guide first; weights are not committed. Set the paths below to the resulting model and selection folders. The run command applies those saved artifacts to the four benchmark PDFs.",
+    "commands": [
+      "export PDF_HEADING_STRUCTURE_RUN=\"/absolute/path/to/rebuild/models\"",
+      "uv run pdf-headings run structure_learned_groups",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "src/pdf_heading_benchmark/structure_inference.py",
+    "decoder": "scripts/runners/run_structure.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_structure.py"
+    ]
+  },
+  "mistral_ocr3_api": {
+    "guide": "docs/api-services.md#run-the-32-page-paid-experiment",
+    "prerequisites": "Configure the provider in .env beside pyproject.toml using the setup guide. The --execute command below uploads PDFs and incurs charges; the preceding dry run does not. The spending check uses published rates, not a provider billing cap.",
+    "commands": [
+      "export RUN=\"$PDF_BENCHMARK_DATA/api-trial/mistral-run-001\"",
+      "uv run python scripts/runners/run_api_benchmark.py mistral --env-file .env --data \"$PDF_BENCHMARK_DATA\" --output \"$RUN\"",
+      "uv run python scripts/runners/run_api_benchmark.py mistral --env-file .env --data \"$PDF_BENCHMARK_DATA\" --output \"$RUN\" --max-pages 32 --max-usd 1 --execute",
+      "uv run python scripts/api_report.py --run \"$RUN\" --data \"$PDF_BENCHMARK_DATA\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$RUN/<document-id>/ contains input.pdf, response.json, text.md, pages.json and record.json. Importing writes compact predictions and provenance into this checkout; report generation updates HTML and Markdown.",
+    "driver": "scripts/runners/run_api_benchmark.py",
+    "input": "scripts/runners/run_api_benchmark.py",
+    "decoder": "scripts/runners/hosted_clients.py",
+    "scorer": "src/pdf_heading_benchmark/api_evidence.py",
+    "steps": [
+      "scripts/runners/hosted_clients.py",
+      "scripts/api_report.py"
+    ]
+  },
+  "structure_context_relations": {
+    "guide": "docs/rebuild-heading-model.md#equivalent-terminal-steps",
+    "prerequisites": "Build the training artifacts with the linked guide first; weights are not committed. Set the paths below to the resulting model and selection folders. The run command applies those saved artifacts to the four benchmark PDFs.",
+    "commands": [
+      "export PDF_HEADING_STRUCTURE_RUN=\"/absolute/path/to/rebuild/models\"",
+      "uv run pdf-headings run structure_context_relations",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "src/pdf_heading_benchmark/structure_inference.py",
+    "decoder": "scripts/runners/run_structure.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_structure.py"
+    ]
+  },
+  "structure_recall": {
+    "guide": "docs/structure-recall.md",
+    "prerequisites": "Prepare the structure training data, then train the recall variant with scripts/structure/retrain_recall.py as described in the guide. Set PDF_HEADING_RECALL_RUN to its output folder, containing selection.json and the exported models.",
+    "commands": [
+      "export PDF_HEADING_RECALL_RUN=\"/absolute/path/to/recall-run\"",
+      "uv run pdf-headings run structure_recall",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "src/pdf_heading_benchmark/precision_inference.py",
+    "decoder": "scripts/runners/run_recall.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_recall.py"
+    ]
+  },
+  "structure_calibrated": {
+    "guide": "docs/structure-calibration.md",
+    "prerequisites": "Build the training artifacts with the linked guide first; weights are not committed. Set the paths below to the resulting model and selection folders. The run command applies those saved artifacts to the four benchmark PDFs.",
+    "commands": [
+      "export PDF_HEADING_STRUCTURE_RUN=\"/absolute/path/to/rebuild/models\"",
+      "export PDF_HEADING_CALIBRATION=\"/absolute/path/to/calibration-run\"",
+      "uv run pdf-headings run structure_calibrated",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "src/pdf_heading_benchmark/structure_inference.py",
+    "decoder": "scripts/runners/run_structure.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_structure.py"
+    ]
+  },
+  "lighton_mlx": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run lighton_mlx",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_lighton_mlx.py",
+    "decoder": "scripts/runners/parse_lighton.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_lighton_mlx.py"
+    ]
+  },
+  "lighton4b_mlx": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run lighton4b_mlx",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_chandra_batch.py",
+    "decoder": "scripts/runners/parse_lighton.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/run_chandra_batch.py"
+    ]
+  },
+  "pdf_tags_audit_only": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run pdf_tags_audit_only",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_pdf_tags.py",
+    "decoder": "scripts/runners/run_pdf_tags.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_pdf_tags.py"
+    ]
+  },
+  "structure_expanded_line": {
+    "guide": "docs/rebuild-heading-model.md#equivalent-terminal-steps",
+    "prerequisites": "Build the training artifacts with the linked guide first; weights are not committed. Set the paths below to the resulting model and selection folders. The run command applies those saved artifacts to the four benchmark PDFs.",
+    "commands": [
+      "export PDF_HEADING_STRUCTURE_RUN=\"/absolute/path/to/rebuild/models\"",
+      "uv run pdf-headings run structure_expanded_line",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "src/pdf_heading_benchmark/structure_inference.py",
+    "decoder": "scripts/runners/run_structure.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_structure.py"
+    ]
+  },
+  "evidencelab": {
+    "guide": "docs/evidencelab-and-ocr.md#evidencelab-including-its-post-processor",
+    "prerequisites": "Install and start Docker. The driver downloads pinned models and launches an isolated container; no running EvidenceLab service or database credentials are needed.",
+    "commands": [
+      "export RUN=\"$PDF_BENCHMARK_DATA/evidencelab/run-001\"",
+      "uv run python scripts/runners/benchmark_evidencelab.py --data \"$PDF_BENCHMARK_DATA\" --output \"$RUN\"",
+      "uv run python scripts/pipeline_report.py evidencelab --data \"$PDF_BENCHMARK_DATA\" --run \"$RUN\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$RUN contains full parser outputs and run evidence. The importer scores the final normalized toc.txt and updates compact evidence in this checkout.",
+    "driver": "scripts/runners/benchmark_evidencelab.py",
+    "input": "scripts/runners/run_evidencelab.py",
+    "decoder": "src/pdf_heading_benchmark/pipeline_evidence.py",
+    "scorer": "scripts/pipeline_report.py",
+    "steps": [
+      "scripts/runners/prepare_evidencelab_models.py",
+      "scripts/runners/run_evidencelab.py"
+    ]
+  },
+  "ovisocr3_official_metal": {
+    "guide": "docs/official-pipelines.md#ovisocr3",
+    "prerequisites": "Apple Silicon required. Follow the guide to install the dedicated ovis environment and download model/layout files first. Set OVIS_MODEL to the pinned OvisOCR3 snapshot, including prompts/document_markdown.txt. The driver loads the model directly; it needs no HTTP server.",
+    "commands": [
+      "export PIPELINE_PYTHON=\"/absolute/path/to/ovis-environment/bin/python\"",
+      "export RUN=\"$PDF_BENCHMARK_DATA/official/ovis-run-001\"",
+      "PYTHONPATH=src \"$PIPELINE_PYTHON\" scripts/runners/run_ovis_official.py --input-data \"$PDF_BENCHMARK_DATA\" --model \"$OVIS_MODEL\" --output \"$RUN\"",
+      "uv run python scripts/official_pipelines_report.py --run \"$RUN\" --data \"$PDF_BENCHMARK_DATA\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.",
+    "driver": "scripts/runners/run_ovis_official.py",
+    "input": "scripts/runners/run_ovis_official.py",
+    "decoder": "src/pdf_heading_benchmark/field_output.py",
+    "scorer": "scripts/official_pipelines_report.py",
+    "steps": [
+      "scripts/runners/prepare_official_models.py"
+    ]
+  },
+  "supervised_extra_trees": {
+    "guide": "docs/supervised-experiment.md",
+    "prerequisites": "Prepare the public training PDFs with scripts/supervised/prepare.py --download, then train using scripts/supervised/train.py. Set PDF_HEADING_MODEL to the exported trees.json, not selection.json. These artifacts are outside Git.",
+    "commands": [
+      "export PDF_HEADING_MODEL=\"/absolute/path/to/supervised-run/trees.json\"",
+      "uv run pdf-headings run supervised_extra_trees",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "src/pdf_heading_benchmark/supervised_inference.py",
+    "decoder": "scripts/runners/run_supervised.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_supervised.py"
+    ]
+  },
+  "structure_precision": {
+    "guide": "docs/rebuild-heading-model.md#equivalent-terminal-steps",
+    "prerequisites": "Build the training artifacts with the linked guide first; weights are not committed. Set the paths below to the resulting model and selection folders. The run command applies those saved artifacts to the four benchmark PDFs.",
+    "commands": [
+      "export PDF_HEADING_STRUCTURE_RUN=\"/absolute/path/to/rebuild/models\"",
+      "export PDF_HEADING_PRECISION_RUN=\"/absolute/path/to/rebuild/precision\"",
+      "uv run pdf-headings run structure_precision",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "src/pdf_heading_benchmark/precision_inference.py",
+    "decoder": "scripts/runners/run_precision.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_precision.py"
+    ]
+  },
+  "azure_layout_api": {
+    "guide": "docs/api-services.md#run-the-32-page-paid-experiment",
+    "prerequisites": "Configure the provider in .env beside pyproject.toml using the setup guide. The --execute command below uploads PDFs and incurs charges; the preceding dry run does not. The spending check uses published rates, not a provider billing cap.",
+    "commands": [
+      "export RUN=\"$PDF_BENCHMARK_DATA/api-trial/azure-run-001\"",
+      "uv run python scripts/runners/run_api_benchmark.py azure --env-file .env --data \"$PDF_BENCHMARK_DATA\" --output \"$RUN\"",
+      "uv run python scripts/runners/run_api_benchmark.py azure --env-file .env --data \"$PDF_BENCHMARK_DATA\" --output \"$RUN\" --max-pages 32 --max-usd 1 --execute",
+      "uv run python scripts/api_report.py --run \"$RUN\" --data \"$PDF_BENCHMARK_DATA\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$RUN/<document-id>/ contains input.pdf, response.json, text.md, pages.json and record.json. Importing writes compact predictions and provenance into this checkout; report generation updates HTML and Markdown.",
+    "driver": "scripts/runners/run_api_benchmark.py",
+    "input": "scripts/runners/run_api_benchmark.py",
+    "decoder": "scripts/runners/hosted_clients.py",
+    "scorer": "src/pdf_heading_benchmark/api_evidence.py",
+    "steps": [
+      "scripts/runners/hosted_clients.py",
+      "scripts/api_report.py"
+    ]
+  },
+  "azure_layout": {
+    "guide": "docs/api-services.md#older-full-document-adapters",
+    "prerequisites": "Configure .env using the setup guide. This older runner uploads all 523 PDF pages and incurs charges without an enforced spending cap. It is not the 32-page API trial.",
+    "commands": [
+      "uv run python scripts/runners/run_hosted_ocr.py azure --env-file .env",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "scripts/runners/run_hosted_ocr.py",
+    "input": "scripts/runners/run_hosted_ocr.py",
+    "decoder": "scripts/runners/run_hosted_ocr.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_hosted_ocr.py"
+    ]
+  },
+  "mineru_basic": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run mineru_basic",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_mineru.py",
+    "decoder": "scripts/runners/run_mineru.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_mineru.py"
+    ]
+  },
+  "xiaomi_ocr0_official_metal": {
+    "guide": "docs/official-pipelines.md#xiaomi",
+    "prerequisites": "Apple Silicon required. Follow the guide to install the dedicated xiaomi environment and download model/layout files first. Start the documented vLLM Metal server on loopback port 8112. Set XIAOMI_MODEL to its pinned snapshot, LAYOUT to native PP-DocLayoutV3, and XIAOMI_UPSTREAM to the pinned upstream checkout.",
+    "commands": [
+      "export PIPELINE_PYTHON=\"/absolute/path/to/xiaomi-environment/bin/python\"",
+      "export RUN=\"$PDF_BENCHMARK_DATA/official/xiaomi-run-001\"",
+      "PYTHONPATH=src \"$PIPELINE_PYTHON\" scripts/runners/run_official_xiaomi.py --input-data \"$PDF_BENCHMARK_DATA\" --model \"$XIAOMI_MODEL\" --layout \"$LAYOUT\" --upstream \"$XIAOMI_UPSTREAM\" --output \"$RUN\"",
+      "uv run python scripts/official_pipelines_report.py --run \"$RUN\" --data \"$PDF_BENCHMARK_DATA\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.",
+    "driver": "scripts/runners/run_official_xiaomi.py",
+    "input": "scripts/runners/run_official_xiaomi.py",
+    "decoder": "src/pdf_heading_benchmark/field_output.py",
+    "scorer": "scripts/official_pipelines_report.py",
+    "steps": [
+      "scripts/runners/prepare_field_candidates.py"
+    ]
+  },
+  "xiaomi_ocr0": {
+    "guide": "docs/field-candidates.md#reproduce",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run xiaomi_ocr0",
+      "# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).",
+      "export RUNS=\"/absolute/path/to/field-trials/timestamp\"",
+      "uv run python scripts/field_candidates_report.py --runs \"$RUNS\" --data \"$PDF_BENCHMARK_DATA\" --candidate xiaomi_ocr0",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_field_candidate.py",
+    "decoder": "src/pdf_heading_benchmark/field_output.py",
+    "scorer": "scripts/field_candidates_report.py",
+    "steps": [
+      "scripts/runners/benchmark_field_candidate.py"
+    ]
+  },
+  "pymupdf4llm": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run pymupdf4llm",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_pymupdf4llm.py",
+    "decoder": "scripts/runners/run_pymupdf4llm.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_pymupdf4llm.py"
+    ]
+  },
+  "qwen_ids_union": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run qwen_ids_union",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_qwen_ids.py",
+    "decoder": "scripts/runners/run_qwen_ids.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_docling.py",
+      "scripts/runners/run_pymupdf4llm.py",
+      "scripts/runners/build_union.py",
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/run_qwen_ids.py"
+    ]
+  },
+  "qwen_ids_mineru_basic": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run qwen_ids_mineru_basic",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_qwen_ids.py",
+    "decoder": "scripts/runners/run_qwen_ids.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_mineru.py",
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/run_qwen_ids.py"
+    ]
+  },
+  "docling_tuned": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run docling_tuned",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_docling.py",
+    "decoder": "scripts/runners/run_docling.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_docling.py"
+    ]
+  },
+  "qwen_ids_pymupdf4llm": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run qwen_ids_pymupdf4llm",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_qwen_ids.py",
+    "decoder": "scripts/runners/run_qwen_ids.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_pymupdf4llm.py",
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/run_qwen_ids.py"
+    ]
+  },
+  "marker": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run marker",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_marker.py",
+    "decoder": "scripts/runners/run_marker.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_marker.py"
+    ]
+  },
+  "paddleocr_vl16_official": {
+    "guide": "docs/official-pipelines.md#paddle",
+    "prerequisites": "Apple Silicon required. Follow the guide to install the dedicated paddle environment and download model/layout files first. Start the MLX recognition server on loopback port 8111 as shown in the guide. Set PADDLE_MODEL to its pinned model snapshot and LAYOUT to the native PP-DocLayoutV3 folder.",
+    "commands": [
+      "export PIPELINE_PYTHON=\"/absolute/path/to/paddle-environment/bin/python\"",
+      "export RUN=\"$PDF_BENCHMARK_DATA/official/paddle-run-001\"",
+      "PYTHONPATH=src \"$PIPELINE_PYTHON\" scripts/runners/run_official_paddle.py --input-data \"$PDF_BENCHMARK_DATA\" --model \"$PADDLE_MODEL\" --layout \"$LAYOUT\" --output \"$RUN\"",
+      "uv run python scripts/official_pipelines_report.py --run \"$RUN\" --data \"$PDF_BENCHMARK_DATA\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.",
+    "driver": "scripts/runners/run_official_paddle.py",
+    "input": "scripts/runners/run_official_paddle.py",
+    "decoder": "src/pdf_heading_benchmark/field_output.py",
+    "scorer": "scripts/official_pipelines_report.py",
+    "steps": [
+      "scripts/runners/prepare_field_candidates.py"
+    ]
+  },
+  "docling_default": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run docling_default",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_docling.py",
+    "decoder": "scripts/runners/run_docling.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_docling.py"
+    ]
+  },
+  "docling_hierarchy": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run docling_hierarchy",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_docling.py",
+    "decoder": "scripts/runners/run_docling.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_docling.py"
+    ]
+  },
+  "minicpm_ocr10": {
+    "guide": "docs/field-candidates.md#reproduce",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run minicpm_ocr10",
+      "# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).",
+      "export RUNS=\"/absolute/path/to/field-trials/timestamp\"",
+      "uv run python scripts/field_candidates_report.py --runs \"$RUNS\" --data \"$PDF_BENCHMARK_DATA\" --candidate minicpm_ocr10",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_field_candidate.py",
+    "decoder": "src/pdf_heading_benchmark/field_output.py",
+    "scorer": "scripts/field_candidates_report.py",
+    "steps": [
+      "scripts/runners/benchmark_field_candidate.py"
+    ]
+  },
+  "paddleocr_vl16": {
+    "guide": "docs/field-candidates.md#reproduce",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run paddleocr_vl16",
+      "# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).",
+      "export RUNS=\"/absolute/path/to/field-trials/timestamp\"",
+      "uv run python scripts/field_candidates_report.py --runs \"$RUNS\" --data \"$PDF_BENCHMARK_DATA\" --candidate paddleocr_vl16",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_field_candidate.py",
+    "decoder": "src/pdf_heading_benchmark/field_output.py",
+    "scorer": "scripts/field_candidates_report.py",
+    "steps": [
+      "scripts/runners/benchmark_field_candidate.py"
+    ]
+  },
+  "minicpm_ocr10_official_ollama": {
+    "guide": "docs/official-pipelines.md#minicpm",
+    "prerequisites": "Apple Silicon required. Follow the guide to install the dedicated minicpm environment and download model/layout files first. Register the pinned Q8 model, projector and DSpark model with Ollama on 127.0.0.1:18499 using the guide. Set LAYOUT to the native PP-DocLayoutV3 folder.",
+    "commands": [
+      "export PIPELINE_PYTHON=\"/absolute/path/to/minicpm-environment/bin/python\"",
+      "export RUN=\"$PDF_BENCHMARK_DATA/official/minicpm-run-001\"",
+      "PYTHONPATH=src \"$PIPELINE_PYTHON\" scripts/runners/run_official_minicpm.py --input-data \"$PDF_BENCHMARK_DATA\" --layout \"$LAYOUT\" --output \"$RUN\"",
+      "uv run python scripts/official_pipelines_report.py --run \"$RUN\" --data \"$PDF_BENCHMARK_DATA\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.",
+    "driver": "scripts/runners/run_official_minicpm.py",
+    "input": "scripts/runners/run_official_minicpm.py",
+    "decoder": "src/pdf_heading_benchmark/field_output.py",
+    "scorer": "scripts/official_pipelines_report.py",
+    "steps": [
+      "scripts/runners/prepare_official_models.py"
+    ]
+  },
+  "popo_docling": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run popo_docling",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_popo_mlx.py",
+    "decoder": "scripts/runners/run_popo_mlx.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_docling.py",
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/run_popo_mlx.py"
+    ]
+  },
+  "docling_ocr": {
+    "guide": "docs/evidencelab-and-ocr.md#docling-with-forced-full-page-ocr",
+    "prerequisites": "Create the docling-ocr Python environment and download its pinned OCR weights using the setup guide first. Keep its model-files.json record beside the model cache.",
+    "commands": [
+      "export RUN=\"$PDF_BENCHMARK_DATA/docling-ocr/run-001\"",
+      "HF_HUB_OFFLINE=1 \"$PDF_BENCHMARK_DATA/envs/docling-ocr/bin/python\" scripts/runners/run_docling_ocr.py --repo \"$PWD\" --corpus \"$PDF_BENCHMARK_DATA/corpus\" --output \"$RUN\"",
+      "cp \"$PDF_BENCHMARK_DATA/docling-ocr/model-files.json\" \"$RUN/model-files.json\"",
+      "uv run python scripts/pipeline_report.py docling_ocr --data \"$PDF_BENCHMARK_DATA\" --run \"$RUN\"",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$RUN contains native Docling outputs, heading predictions and model records. The importer updates compact evidence and the report in this checkout.",
+    "driver": "scripts/runners/run_docling_ocr.py",
+    "input": "scripts/runners/run_docling_ocr.py",
+    "decoder": "scripts/runners/run_docling_ocr.py",
+    "scorer": "scripts/pipeline_report.py",
+    "steps": [
+      "scripts/runners/prepare_docling_ocr_models.py"
+    ]
+  },
+  "mineru_pro_mlx": {
+    "guide": "docs/run-parsers.md",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run mineru_pro_mlx",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_mineru_pro.py",
+    "decoder": "scripts/runners/run_mineru_pro.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/prepare_model.py",
+      "scripts/runners/run_mineru_pro.py"
+    ]
+  },
+  "mistral_ocr41": {
+    "guide": "docs/api-services.md#older-full-document-adapters",
+    "prerequisites": "Configure .env using the setup guide. This older runner uploads all 523 PDF pages and incurs charges without an enforced spending cap. It is not the 32-page API trial.",
+    "commands": [
+      "uv run python scripts/runners/run_hosted_ocr.py mistral --env-file .env",
+      "uv run pdf-headings score"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.",
+    "driver": "scripts/runners/run_hosted_ocr.py",
+    "input": "scripts/runners/run_hosted_ocr.py",
+    "decoder": "scripts/runners/run_hosted_ocr.py",
+    "scorer": "src/pdf_heading_benchmark/evaluation.py",
+    "steps": [
+      "scripts/runners/run_hosted_ocr.py"
+    ]
+  }
+}

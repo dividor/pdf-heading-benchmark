@@ -1,0 +1,1070 @@
+{
+  "protocol": {
+    "created_at": "2026-11-29T21:57:08.208199+00:00",
+    "model": {
+      "repo": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "revision": "38740b847e4cb78f352aba30aa41c76e08e6eb46"
+    },
+    "settings": {
+      "target_long_edge": 1792,
+      "memory_long_edge": 1280,
+      "max_memory_pages": 6,
+      "max_tokens": 4096,
+      "temperature": 0,
+      "seed": 42,
+      "timeout_seconds": 600
+    },
+    "enable_thinking": false,
+    "pages": {
+      "targeting": [
+        7,
+        11,
+        24,
+        27,
+        33,
+        67,
+        96,
+        109
+      ],
+      "midterm": [
+        8,
+        10,
+        26,
+        27,
+        36,
+        61,
+        87,
+        98
+      ],
+      "indonesia": [
+        7,
+        11,
+        20,
+        33,
+        42,
+        48,
+        56,
+        68
+      ],
+      "colombia": [
+        7,
+        13,
+        28,
+        42,
+        56,
+        72,
+        73,
+        93
+      ]
+    },
+    "input_sha256": {
+      "corpus/targeting.pdf": "b6a9ff1f0ca656b5650173f81e10865e2298ca7ee14c4c46538623196ef12463",
+      "results/targeting/pymupdf4llm.headings.json": "e90148d2569aba74e1bf8ab8f37e717c158018cd13e1a5028e2b85e488994117",
+      "results/targeting/pdf_tags_full_context.json": "f28909628447eb609c153631e838d901cd450c6634b98b9a67d6b582be950fb5",
+      "corpus/midterm.pdf": "e36acd375d2f8cc5e7500e1ec9c19bf4088938795fd94830d33abaf7f185733e",
+      "results/midterm/pymupdf4llm.headings.json": "1cb6637ffaeca94f4d86dbd43417b16fd61b18df30e088c109e896f39b198b7d",
+      "results/midterm/pdf_tags_full_context.json": "ef5a0bb45803d4e1ef975dfa7b89ae4916f4fad02ec0d130454c36b2a0abb427",
+      "corpus/indonesia.pdf": "0f501994181b443b86524bd069ecdabb37c7cdd57afb42481c141d7ed86ee853",
+      "results/indonesia/pymupdf4llm.headings.json": "82253bb19e8eb2af239530d2d06f5aec62fab6601f1df8547190515434d2963c",
+      "results/indonesia/pdf_tags_full_context.json": "c53780a0f8f0b2b9d62c56e0196cf86ab8b7a7ce65918e318574f78580bc650c",
+      "corpus/colombia.pdf": "fd250c0dff68adb278dc88701991ba0c80231ad84a89871a2702cbf656727119",
+      "results/colombia/pymupdf4llm.headings.json": "79da035ab30c1682a8cfd7d82017590fbcdb8bcdb584449d13457209a07e2b2c",
+      "results/colombia/pdf_tags_full_context.json": "06a00001db6a63bbdf5307b68196911bb1d7591be676a390c8407315762e6497"
+    },
+    "source_sha256": {
+      "scripts/runners/run_qwen_compact.py": "f8a03414d16fb29d84bd8dbbd7d377b6ab8dc4feedf67390640187686dd5e488",
+      "src/pdf_heading_benchmark/compact_prompt.py": "dc48e6fb8199a29d79249632727b7a6fbdbaa9ff18088e9bbfb402bafbceefe7",
+      "src/pdf_heading_benchmark/llm_prompt.py": "fb78a4a61a4659130af0d0931651d163982b3c348af950f95ebf54e49c13602d",
+      "scripts/runners/decode_qwen.py": "a21409b92f0ba9c3d370bb1fc170cdf23bbf0751854773137bd72ed2dc2490b0",
+      "configs/audit_pages.json": "fba57416f3a86121c8911dfed3c98c39908fc21b13ed04c1b7d815d308134014",
+      "scripts/runners/run_qwen_sparse_memory.py": "1e054e0b91a585208f537fe4dcca57d306342ec3654182b875f1c869b104bccf",
+      "scripts/runners/run_qwen_visual_memory.py": "fc6c623d3099c3f028351d4606e503baaedc8fc02df0e2c69b1e8776db4d25af"
+    },
+    "packages": {
+      "mlx": "0.32.4",
+      "mlx-vlm": "0.8.0",
+      "transformers": "5.23.0",
+      "pymupdf": "2.1",
+      "huggingface-hub": "2.4.0",
+      "pillow": "13.0.0"
+    },
+    "python": "3.12.3",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "scope": "32 historical audit pages; regression, not an independent test",
+    "selection": "Follow-up after two single-image trials: retain sparse weights and restore original visual memory",
+    "memory": "Original visual memory: latest predicted heading per level; earlier audit images",
+    "timing": "Generation includes input processing; excludes downloads, loading and candidate extraction"
+  },
+  "predictions": {
+    "targeting": [
+      {
+        "page": 11,
+        "title": "Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative.",
+        "level": 1
+      },
+      {
+        "page": 11,
+        "title": "Appropriateness",
+        "level": 2
+      },
+      {
+        "page": 11,
+        "title": "TABLE 1: OVERVIEW OF TARGETING AND PRIORITIZATION APPROACHES USED",
+        "level": 3
+      },
+      {
+        "page": 24,
+        "title": "1 Introduction",
+        "level": 1
+      },
+      {
+        "page": 24,
+        "title": "1.1 Evaluation features",
+        "level": 2
+      },
+      {
+        "page": 27,
+        "title": "Figure 2. Resources required and allocated contributions, 2018–2025",
+        "level": 3
+      },
+      {
+        "page": 33,
+        "title": "2 Evaluation findings",
+        "level": 1
+      },
+      {
+        "page": 33,
+        "title": "2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization?",
+        "level": 2
+      },
+      {
+        "page": 33,
+        "title": "2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation",
+        "level": 3
+      },
+      {
+        "page": 33,
+        "title": "2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process",
+        "level": 4
+      },
+      {
+        "page": 67,
+        "title": "2.2.1.4 Good practices in reducing targeting errors are unevenly applied",
+        "level": 4
+      },
+      {
+        "page": 96,
+        "title": "3 Conclusions and recommendations",
+        "level": 1
+      },
+      {
+        "page": 96,
+        "title": "3.1 Conclusions",
+        "level": 2
+      },
+      {
+        "page": 96,
+        "title": "Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.",
+        "level": 2
+      },
+      {
+        "page": 109,
+        "title": "Objectives and users of the evaluation",
+        "level": 2
+      },
+      {
+        "page": 109,
+        "title": "Evaluation questions",
+        "level": 2
+      },
+      {
+        "page": 109,
+        "title": "Methodology and ethical considerations",
+        "level": 2
+      }
+    ],
+    "midterm": [
+      {
+        "page": 8,
+        "title": "Executive summary",
+        "level": 1
+      },
+      {
+        "page": 8,
+        "title": "INTRODUCTION",
+        "level": 2
+      },
+      {
+        "page": 8,
+        "title": "What was evaluated?",
+        "level": 3
+      },
+      {
+        "page": 8,
+        "title": "Why was the evaluation conducted and in which context?",
+        "level": 3
+      },
+      {
+        "page": 10,
+        "title": "FINDINGS",
+        "level": 2
+      },
+      {
+        "page": 10,
+        "title": "Relevance and strategic focus of the design of the strategic plan",
+        "level": 3
+      },
+      {
+        "page": 36,
+        "title": "2. Evaluation findings",
+        "level": 1
+      },
+      {
+        "page": 36,
+        "title": "2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN",
+        "level": 2
+      },
+      {
+        "page": 36,
+        "title": "2.1.1 Did the SP in its design clearly articulate its intended changes?",
+        "level": 3
+      },
+      {
+        "page": 61,
+        "title": "2.2.3 How does the ambition of the SP compare to the evolving reality of funding?",
+        "level": 3
+      },
+      {
+        "page": 87,
+        "title": "3. Conclusions and recommendations",
+        "level": 1
+      },
+      {
+        "page": 87,
+        "title": "2.3 3.1 CONCLUSIONS",
+        "level": 2
+      },
+      {
+        "page": 98,
+        "title": "Annex III. Methodology",
+        "level": 1
+      },
+      {
+        "page": 98,
+        "title": "Overall approach",
+        "level": 2
+      }
+    ],
+    "indonesia": [
+      {
+        "page": 7,
+        "title": "Executive summary",
+        "level": 1
+      },
+      {
+        "page": 7,
+        "title": "Introduction",
+        "level": 2
+      },
+      {
+        "page": 7,
+        "title": "Evaluation features",
+        "level": 2
+      },
+      {
+        "page": 7,
+        "title": "Context",
+        "level": 2
+      },
+      {
+        "page": 11,
+        "title": "Evaluation key insights and conclusions",
+        "level": 1
+      },
+      {
+        "page": 11,
+        "title": "Insight 1. CSP architecture",
+        "level": 2
+      },
+      {
+        "page": 11,
+        "title": "Insight 2. Country capacity strengthening",
+        "level": 2
+      },
+      {
+        "page": 20,
+        "title": "Introduction",
+        "level": 1
+      },
+      {
+        "page": 20,
+        "title": "1.1. Evaluation features",
+        "level": 2
+      },
+      {
+        "page": 20,
+        "title": "1.2. Context",
+        "level": 2
+      },
+      {
+        "page": 20,
+        "title": "Geography, Demography, and Government",
+        "level": 3
+      },
+      {
+        "page": 20,
+        "title": "National policies and Sustainable Development Goals (SDG)",
+        "level": 3
+      },
+      {
+        "page": 33,
+        "title": "Evaluation findings",
+        "level": 1
+      },
+      {
+        "page": 33,
+        "title": "2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?",
+        "level": 2
+      },
+      {
+        "page": 42,
+        "title": "EQ2.1a: CSP Output Achievements and Contributions to Outcomes",
+        "level": 2
+      },
+      {
+        "page": 48,
+        "title": "SO1: Evidence and Data",
+        "level": 2
+      },
+      {
+        "page": 56,
+        "title": "EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective?",
+        "level": 2
+      },
+      {
+        "page": 68,
+        "title": "Conclusions and recommendations",
+        "level": 1
+      },
+      {
+        "page": 68,
+        "title": "3.1. Conclusions",
+        "level": 2
+      }
+    ],
+    "colombia": [
+      {
+        "page": 7,
+        "title": "Resumen ejecutivo",
+        "level": 1
+      },
+      {
+        "page": 7,
+        "title": "Introducción",
+        "level": 2
+      },
+      {
+        "page": 7,
+        "title": "Características de la evaluación",
+        "level": 3
+      },
+      {
+        "page": 7,
+        "title": "Contexto",
+        "level": 3
+      },
+      {
+        "page": 13,
+        "title": "Hallazgos derivados de la evaluación",
+        "level": 1
+      },
+      {
+        "page": 13,
+        "title": "¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?",
+        "level": 2
+      },
+      {
+        "page": 13,
+        "title": "Pertinencia con respecto a las necesidades",
+        "level": 3
+      },
+      {
+        "page": 13,
+        "title": "¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?",
+        "level": 2
+      },
+      {
+        "page": 28,
+        "title": "1. Introducción",
+        "level": 1
+      },
+      {
+        "page": 28,
+        "title": "1.1. CARACTERÍSTICAS DE LA EVALUACIÓN",
+        "level": 2
+      },
+      {
+        "page": 28,
+        "title": "1.2. CONTEXTO",
+        "level": 2
+      },
+      {
+        "page": 28,
+        "title": "Contexto general",
+        "level": 3
+      },
+      {
+        "page": 42,
+        "title": "2. Resultados de la evaluación",
+        "level": 1
+      },
+      {
+        "page": 42,
+        "title": "2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?",
+        "level": 2
+      },
+      {
+        "page": 42,
+        "title": "PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad?",
+        "level": 3
+      },
+      {
+        "page": 56,
+        "title": "Dimensión 2: Entorno político",
+        "level": 3
+      },
+      {
+        "page": 56,
+        "title": "Productos",
+        "level": 3
+      },
+      {
+        "page": 56,
+        "title": "Resultados92",
+        "level": 3
+      },
+      {
+        "page": 72,
+        "title": "2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?",
+        "level": 2
+      },
+      {
+        "page": 72,
+        "title": "PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto?",
+        "level": 3
+      },
+      {
+        "page": 72,
+        "title": "Productos y logros",
+        "level": 3
+      },
+      {
+        "page": 93,
+        "title": "3. Conclusiones y recomendaciones",
+        "level": 1
+      },
+      {
+        "page": 93,
+        "title": "3.1. CONCLUSIONES",
+        "level": 2
+      }
+    ]
+  },
+  "timing": {
+    "load_seconds": 207.30600695800968,
+    "documents": {
+      "targeting": {
+        "seconds": 179.77844687609468,
+        "pages": 8,
+        "outside_generation_seconds": 2.66498541389592,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "midterm": {
+        "seconds": 140.91510366566945,
+        "pages": 8,
+        "outside_generation_seconds": 1.8464624164626002,
+        "errors": 2,
+        "timeouts": 0
+      },
+      "indonesia": {
+        "seconds": 125.07273124891799,
+        "pages": 8,
+        "outside_generation_seconds": 2.075145916081965,
+        "errors": 0,
+        "timeouts": 0
+      },
+      "colombia": {
+        "seconds": 139.49418299878016,
+        "pages": 8,
+        "outside_generation_seconds": 1.2922049610642716,
+        "errors": 0,
+        "timeouts": 0
+      }
+    }
+  },
+  "pages": {
+    "targeting": [
+      {
+        "page": 7,
+        "image_size": null,
+        "seconds": 19.385581084061414,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 11,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 22.91098258,
+        "memory_pages": [],
+        "outside_generation_seconds": 0.16953641595318913
+      },
+      {
+        "page": 11,
+        "image_size": null,
+        "seconds": 18.2034635420423,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 183,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 22.915389876,
+        "memory_pages": [],
+        "outside_generation_seconds": 0.05219437403138727
+      },
+      {
+        "page": 24,
+        "image_size": null,
+        "seconds": 19.626122124958783,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 32,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.066581454,
+        "memory_pages": [
+          11
+        ],
+        "outside_generation_seconds": 0.3945487500168383
+      },
+      {
+        "page": 27,
+        "image_size": null,
+        "seconds": 20.385115000070073,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 49,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.142012034,
+        "memory_pages": [
+          11,
+          24
+        ],
+        "outside_generation_seconds": 0.3200552909402177
+      },
+      {
+        "page": 33,
+        "image_size": null,
+        "seconds": 25.665831250022165,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 168,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.219230582,
+        "memory_pages": [
+          24,
+          27
+        ],
+        "outside_generation_seconds": 0.1694815829396248
+      },
+      {
+        "page": 67,
+        "image_size": null,
+        "seconds": 21.751086417003535,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 36,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.219230582,
+        "memory_pages": [
+          33
+        ],
+        "outside_generation_seconds": 0.2913807079894468
+      },
+      {
+        "page": 96,
+        "image_size": null,
+        "seconds": 27.12906679091975,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 136,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.283423718,
+        "memory_pages": [
+          33,
+          67
+        ],
+        "outside_generation_seconds": 0.43818508414551616
+      },
+      {
+        "page": 109,
+        "image_size": null,
+        "seconds": 27.632180667016655,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 93,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          33,
+          67,
+          96
+        ],
+        "outside_generation_seconds": 0.8296032078796998
+      }
+    ],
+    "midterm": [
+      {
+        "page": 8,
+        "image_size": null,
+        "seconds": 13.15800075000152,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 62,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [],
+        "outside_generation_seconds": 0.08492037502583116
+      },
+      {
+        "page": 10,
+        "image_size": null,
+        "seconds": 17.382286084000953,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 64,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          8
+        ],
+        "outside_generation_seconds": 0.6044886240269989
+      },
+      {
+        "page": 26,
+        "image_size": null,
+        "seconds": 20.951706999912858,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 48,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": "ValueError: Invalid heading schema",
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          8,
+          10
+        ],
+        "outside_generation_seconds": 0.2808360831113532
+      },
+      {
+        "page": 27,
+        "image_size": null,
+        "seconds": 18.682001624954864,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 51,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": "ValueError: Invalid heading schema",
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          8,
+          10
+        ],
+        "outside_generation_seconds": 0.33764133299700916
+      },
+      {
+        "page": 36,
+        "image_size": null,
+        "seconds": 20.199824332958087,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 105,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          8,
+          10
+        ],
+        "outside_generation_seconds": 0.22229516704101115
+      },
+      {
+        "page": 61,
+        "image_size": null,
+        "seconds": 15.805337957921438,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 38,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          36
+        ],
+        "outside_generation_seconds": 0.10183033312205225
+      },
+      {
+        "page": 87,
+        "image_size": null,
+        "seconds": 17.356543749920093,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 51,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          36,
+          61
+        ],
+        "outside_generation_seconds": 0.1274318330688402
+      },
+      {
+        "page": 98,
+        "image_size": null,
+        "seconds": 17.379402165999636,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 67,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          61,
+          87
+        ],
+        "outside_generation_seconds": 0.0870186680695042
+      }
+    ],
+    "indonesia": [
+      {
+        "page": 7,
+        "image_size": null,
+        "seconds": 10.346638333052397,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 52,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [],
+        "outside_generation_seconds": 0.031031624996103346
+      },
+      {
+        "page": 11,
+        "image_size": null,
+        "seconds": 13.831772958044894,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 99,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          7
+        ],
+        "outside_generation_seconds": 0.049563499982468784
+      },
+      {
+        "page": 20,
+        "image_size": null,
+        "seconds": 15.252496458007954,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 148,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          11
+        ],
+        "outside_generation_seconds": 0.06736216694116592
+      },
+      {
+        "page": 33,
+        "image_size": null,
+        "seconds": 13.504356874967925,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 73,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          20
+        ],
+        "outside_generation_seconds": 0.044694166048429906
+      },
+      {
+        "page": 42,
+        "image_size": null,
+        "seconds": 16.178699541953392,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 37,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          20,
+          33
+        ],
+        "outside_generation_seconds": 0.35734029102604836
+      },
+      {
+        "page": 48,
+        "image_size": null,
+        "seconds": 18.401503707980737,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 45,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          20,
+          33,
+          42
+        ],
+        "outside_generation_seconds": 0.6529535000445321
+      },
+      {
+        "page": 56,
+        "image_size": null,
+        "seconds": 18.87765783397481,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 81,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          20,
+          33,
+          48
+        ],
+        "outside_generation_seconds": 0.3899443330010399
+      },
+      {
+        "page": 68,
+        "image_size": null,
+        "seconds": 18.67960554093588,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 69,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          20,
+          33,
+          56
+        ],
+        "outside_generation_seconds": 0.4822563340421766
+      }
+    ],
+    "colombia": [
+      {
+        "page": 7,
+        "image_size": null,
+        "seconds": 12.772325541940518,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 60,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [],
+        "outside_generation_seconds": 0.02904175000730902
+      },
+      {
+        "page": 13,
+        "image_size": null,
+        "seconds": 17.442937167012133,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 171,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          7
+        ],
+        "outside_generation_seconds": 0.06459191697649658
+      },
+      {
+        "page": 28,
+        "image_size": null,
+        "seconds": 17.223874915973283,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 125,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          13
+        ],
+        "outside_generation_seconds": 0.05060866801068187
+      },
+      {
+        "page": 42,
+        "image_size": null,
+        "seconds": 18.479802749934606,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 203,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          28
+        ],
+        "outside_generation_seconds": 0.04415937513113022
+      },
+      {
+        "page": 56,
+        "image_size": null,
+        "seconds": 16.123538207961246,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 50,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          42
+        ],
+        "outside_generation_seconds": 0.04677791695576161
+      },
+      {
+        "page": 72,
+        "image_size": null,
+        "seconds": 20.181496415985748,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 153,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          42,
+          56
+        ],
+        "outside_generation_seconds": 0.0778328760061413
+      },
+      {
+        "page": 73,
+        "image_size": null,
+        "seconds": 17.208348957938142,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 12,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          42,
+          72
+        ],
+        "outside_generation_seconds": 0.8750524580245838
+      },
+      {
+        "page": 93,
+        "image_size": null,
+        "seconds": 20.061859042034484,
+        "preparation_seconds": null,
+        "first_token_seconds": null,
+        "prompt_tokens": null,
+        "tokens": 73,
+        "timeout": false,
+        "hit_token_limit": false,
+        "error": null,
+        "peak_mlx_memory_gb": 23.382432254,
+        "memory_pages": [
+          42,
+          72
+        ],
+        "outside_generation_seconds": 0.10413999995216727
+      }
+    ]
+  }
+}

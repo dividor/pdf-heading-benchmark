@@ -1,0 +1,2405 @@
+{
+  "runs": {
+    "targeting": {
+      "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+      "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+      "source": "pymupdf4llm",
+      "status": "valid",
+      "seconds": 31.696099624969065,
+      "load_seconds": 29.898001833003946,
+      "tokens": 1633,
+      "prompt_tokens": 5434,
+      "peak_memory": 4.016210624,
+      "finish_reason": "stop",
+      "quantization": "MLX 4-bit",
+      "mlx_vlm": "0.8.0",
+      "source_sha256": {
+        "scripts/runners/run_qwen_ids.py": "abaf84b351ce3f2e454ff0cf4e38a981f79fc72f38373157035fc27f69dd14af",
+        "src/pdf_heading_benchmark/llm_prompt.py": "fb78a4a61a4659130af0d0931651d163982b3c348af950f95ebf54e49c13602d"
+      },
+      "input_sha256": {
+        "corpus/targeting.pdf": "b6a9ff1f0ca656b5650173f81e10865e2298ca7ee14c4c46538623196ef12463",
+        "results/targeting/pymupdf4llm.headings.json": "e90148d2569aba74e1bf8ab8f37e717c158018cd13e1a5028e2b85e488994117"
+      },
+      "candidates": 163
+    },
+    "midterm": {
+      "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+      "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+      "source": "pymupdf4llm",
+      "status": "valid",
+      "seconds": 22.899093291023746,
+      "load_seconds": 29.898001833003946,
+      "tokens": 1233,
+      "prompt_tokens": 3627,
+      "peak_memory": 4.016210624,
+      "finish_reason": "stop",
+      "quantization": "MLX 4-bit",
+      "mlx_vlm": "0.8.0",
+      "source_sha256": {
+        "scripts/runners/run_qwen_ids.py": "abaf84b351ce3f2e454ff0cf4e38a981f79fc72f38373157035fc27f69dd14af",
+        "src/pdf_heading_benchmark/llm_prompt.py": "fb78a4a61a4659130af0d0931651d163982b3c348af950f95ebf54e49c13602d"
+      },
+      "input_sha256": {
+        "corpus/midterm.pdf": "e36acd375d2f8cc5e7500e1ec9c19bf4088938795fd94830d33abaf7f185733e",
+        "results/midterm/pymupdf4llm.headings.json": "1cb6637ffaeca94f4d86dbd43417b16fd61b18df30e088c109e896f39b198b7d"
+      },
+      "candidates": 123
+    },
+    "indonesia": {
+      "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+      "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+      "source": "pymupdf4llm",
+      "status": "valid",
+      "seconds": 13.897841917001642,
+      "load_seconds": 29.898001833003946,
+      "tokens": 712,
+      "prompt_tokens": 2475,
+      "peak_memory": 4.016210624,
+      "finish_reason": "stop",
+      "quantization": "MLX 4-bit",
+      "mlx_vlm": "0.8.0",
+      "source_sha256": {
+        "scripts/runners/run_qwen_ids.py": "abaf84b351ce3f2e454ff0cf4e38a981f79fc72f38373157035fc27f69dd14af",
+        "src/pdf_heading_benchmark/llm_prompt.py": "fb78a4a61a4659130af0d0931651d163982b3c348af950f95ebf54e49c13602d"
+      },
+      "input_sha256": {
+        "corpus/indonesia.pdf": "0f501994181b443b86524bd069ecdabb37c7cdd57afb42481c141d7ed86ee853",
+        "results/indonesia/pymupdf4llm.headings.json": "82253bb19e8eb2af239530d2d06f5aec62fab6601f1df8547190515434d2963c"
+      },
+      "candidates": 72
+    },
+    "colombia": {
+      "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+      "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+      "source": "pymupdf4llm",
+      "status": "valid",
+      "seconds": 22.25768091599457,
+      "load_seconds": 29.898001833003946,
+      "tokens": 1123,
+      "prompt_tokens": 3507,
+      "peak_memory": 4.016210624,
+      "finish_reason": "stop",
+      "quantization": "MLX 4-bit",
+      "mlx_vlm": "0.8.0",
+      "source_sha256": {
+        "scripts/runners/run_qwen_ids.py": "abaf84b351ce3f2e454ff0cf4e38a981f79fc72f38373157035fc27f69dd14af",
+        "src/pdf_heading_benchmark/llm_prompt.py": "fb78a4a61a4659130af0d0931651d163982b3c348af950f95ebf54e49c13602d"
+      },
+      "input_sha256": {
+        "corpus/colombia.pdf": "fd250c0dff68adb278dc88701991ba0c80231ad84a89871a2702cbf656727119",
+        "results/colombia/pymupdf4llm.headings.json": "79da035ab30c1682a8cfd7d82017590fbcdb8bcdb584449d13457209a07e2b2c"
+      },
+      "candidates": 112
+    }
+  },
+  "predictions": {
+    "targeting": [
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Acknowledgements**"
+      },
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Disclaimer**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**Key personnel for the evaluation**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**OFFICE OF EVALUATION**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**EXTERNAL EVALUATION TEAM**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**Research partners in case study countries**"
+      },
+      {
+        "page": 4,
+        "level": 1,
+        "title": "**Contents**"
+      },
+      {
+        "page": 5,
+        "level": 1,
+        "title": "**List of figures**"
+      },
+      {
+        "page": 5,
+        "level": 1,
+        "title": "**List of tables**"
+      },
+      {
+        "page": 6,
+        "level": 1,
+        "title": "**Executive summary**"
+      },
+      {
+        "page": 6,
+        "level": 1,
+        "title": "**Introduction**"
+      },
+      {
+        "page": 6,
+        "level": 1,
+        "title": "**Evaluation features**"
+      },
+      {
+        "page": 6,
+        "level": 1,
+        "title": "**Context**"
+      },
+      {
+        "page": 8,
+        "level": 1,
+        "title": "**Subject**"
+      },
+      {
+        "page": 8,
+        "level": 1,
+        "title": "**Box 1: Definitions of targeting and prioritization**<sup>**5**</sup>"
+      },
+      {
+        "page": 9,
+        "level": 1,
+        "title": "**Evaluation conclusions and supporting findings**"
+      },
+      {
+        "page": 9,
+        "level": 1,
+        "title": "**Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.**"
+      },
+      {
+        "page": 11,
+        "level": 1,
+        "title": "**Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative.**"
+      },
+      {
+        "page": 11,
+        "level": 1,
+        "title": "**_Appropriateness_**"
+      },
+      {
+        "page": 12,
+        "level": 1,
+        "title": "**Figure 5: Overview of strengths and weaknesses of various targeting and prioritization approaches**"
+      },
+      {
+        "page": 13,
+        "level": 1,
+        "title": "**Agility**"
+      },
+      {
+        "page": 13,
+        "level": 1,
+        "title": "**Cooperation**"
+      },
+      {
+        "page": 14,
+        "level": 1,
+        "title": "**Conclusion 3: WFP’s targeting and prioritization approaches enable the organization to reach foodinsecure people, but assistance has been spread too thinly and programme integration is insufficient.**"
+      },
+      {
+        "page": 14,
+        "level": 1,
+        "title": "**_Effectiveness_**"
+      },
+      {
+        "page": 14,
+        "level": 1,
+        "title": "**_Breadth versus depth_**"
+      },
+      {
+        "page": 15,
+        "level": 1,
+        "title": "**_Programme integration_**"
+      },
+      {
+        "page": 16,
+        "level": 1,
+        "title": "**Conclusion 4: There is a disconnect between WFP’s clear standards on targeting and prioritization and its practice, which leaves the organization exposed to several risks and requires stronger compliance with minimum standards as well as improvements in data systems.**"
+      },
+      {
+        "page": 24,
+        "level": 1,
+        "title": "**1 Introduction**"
+      },
+      {
+        "page": 24,
+        "level": 2,
+        "title": "**1.1 Evaluation features**"
+      },
+      {
+        "page": 26,
+        "level": 2,
+        "title": "**1.2 Context**"
+      },
+      {
+        "page": 26,
+        "level": 3,
+        "title": "**1.2.1 Increasing need to prioritize due to the growing gap between needs and resources**"
+      },
+      {
+        "page": 28,
+        "level": 3,
+        "title": "**1.2.2 Defining targeting and prioritization**"
+      },
+      {
+        "page": 29,
+        "level": 3,
+        "title": "**1.3 Subject being evaluated**"
+      },
+      {
+        "page": 29,
+        "level": 4,
+        "title": "**1.3.1 Conceptual framework**"
+      },
+      {
+        "page": 30,
+        "level": 4,
+        "title": "**1.3.2 Strategic direction and normative framework**"
+      },
+      {
+        "page": 30,
+        "level": 4,
+        "title": "**Additional components**"
+      },
+      {
+        "page": 30,
+        "level": 4,
+        "title": "**1.3.3 Staff capacity and coordination**"
+      },
+      {
+        "page": 31,
+        "level": 4,
+        "title": "**1.4 Methodology, limitations and ethical considerations**"
+      },
+      {
+        "page": 33,
+        "level": 2,
+        "title": "**2 Evaluation findings**"
+      },
+      {
+        "page": 33,
+        "level": 3,
+        "title": "**2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization?**"
+      },
+      {
+        "page": 33,
+        "level": 4,
+        "title": "**2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process**"
+      },
+      {
+        "page": 36,
+        "level": 4,
+        "title": "**2.1.1.2 While it continues to be developed, the normative framework still has some gaps and is overly fragmented**"
+      },
+      {
+        "page": 38,
+        "level": 3,
+        "title": "**2.1.3 Vulnerability-based targeting and prioritization are a recognized priority; practice has started to reflect this**"
+      },
+      {
+        "page": 40,
+        "level": 3,
+        "title": "**2.1.4 Most vulnerability-based targeting is community-based, although data-driven and hybrid approaches are increasingly common**"
+      },
+      {
+        "page": 40,
+        "level": 3,
+        "title": "**2.1.4.1 Community-based targeting is common and takes many different forms**"
+      },
+      {
+        "page": 41,
+        "level": 4,
+        "title": "**2.1.4.2 Hybrid approaches, combining data-driven and community-based elements, are increasingly common**"
+      },
+      {
+        "page": 42,
+        "level": 3,
+        "title": "**2.1.5 WFP has a clear understanding of the strengths and weaknesses of different targeting and prioritization approaches**"
+      },
+      {
+        "page": 43,
+        "level": 4,
+        "title": "**2.1.5.1 Blanket and status-based approaches**"
+      },
+      {
+        "page": 44,
+        "level": 4,
+        "title": "**2.1.5.2 Targeted approaches**"
+      },
+      {
+        "page": 47,
+        "level": 4,
+        "title": "**2.1.5.3 Evidence about comparative performance and costs of different approaches to targeting and prioritization is inconclusive or incomplete**"
+      },
+      {
+        "page": 49,
+        "level": 3,
+        "title": "**2.1.6 Although WFP’s decisions on which targeting and prioritization approaches to use are constrained by external factors, they are mostly appropriate. Nevertheless, they would benefit from more agility and cross-functional collaboration.**"
+      },
+      {
+        "page": 49,
+        "level": 4,
+        "title": "**2.1.6.1 Donor earmarking, host government positions and other contextual conditions shape the space in which WFP can make decisions on targeting and prioritization**"
+      },
+      {
+        "page": 54,
+        "level": 4,
+        "title": "**2.1.6.2 Targeting and prioritization approaches applied in countries are largely appropriate**"
+      },
+      {
+        "page": 56,
+        "level": 1,
+        "title": "**Figure 10. Fit of targeting and prioritization approaches to different contexts**"
+      },
+      {
+        "page": 57,
+        "level": 1,
+        "title": "**2.1.6.3 WFP could be more agile in adapting its targeting and prioritization approaches to changing conditions**"
+      },
+      {
+        "page": 58,
+        "level": 1,
+        "title": "**Figure 11. Frequency of revision of targeting and prioritization approaches**"
+      },
+      {
+        "page": 58,
+        "level": 1,
+        "title": "**2.1.6.4 A cross-functional approach to targeting and prioritization and adaptive planning support agility, but are currently not used to their full potential**"
+      },
+      {
+        "page": 60,
+        "level": 1,
+        "title": "**_EQ2_**"
+      },
+      {
+        "page": 60,
+        "level": 3,
+        "title": "**2.2 What are the effects of WFP’s targeting and prioritization approaches and practices?**"
+      },
+      {
+        "page": 60,
+        "level": 4,
+        "title": "**2.2.1 Programmes often reach food-insecure people, but WFP does not systematically track targeting errors and does not consistently apply efforts to reduce such errors**"
+      },
+      {
+        "page": 60,
+        "level": 5,
+        "title": "**2.2.1.1 Inclusion and exclusion errors are not systematically tracked, hampering WFP’s ability to assess how well it reaches those most in need**"
+      },
+      {
+        "page": 62,
+        "level": 1,
+        "title": "**Figure 12. Modalities for monitoring inclusion and exclusion errors according to country offices**"
+      },
+      {
+        "page": 62,
+        "level": 1,
+        "title": "**What information is available to assess how effective your country office's targeting and prioritization approach is, with regards to the expected outcomes of the activity?** 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%"
+      },
+      {
+        "page": 62,
+        "level": 5,
+        "title": "**2.2.1.2 Geographic targeting based on IPC results in significant exclusion errors**"
+      },
+      {
+        "page": 63,
+        "level": 1,
+        "title": "**Confidence in IPC: African vs. non-African operations**"
+      },
+      {
+        "page": 65,
+        "level": 5,
+        "title": "**2.2.1.3 Within targeted areas, WFP has a good record of reaching those intended, but little is known about exclusion errors**"
+      },
+      {
+        "page": 67,
+        "level": 5,
+        "title": "**2.2.1.4 Good practices in reducing targeting errors are unevenly applied**"
+      },
+      {
+        "page": 69,
+        "level": 5,
+        "title": "**2.2.1.5 Gender and diversity criteria are strongly reflected in targeting and prioritization approaches but not always based on evidence**"
+      },
+      {
+        "page": 70,
+        "level": 4,
+        "title": "**2.2.2 Insufficient levels of assistance and a lack of programme integration linked to different targeting logics undermine WFP’s ability to reach its programmatic objectives**"
+      },
+      {
+        "page": 70,
+        "level": 5,
+        "title": "**2.2.2.1 Levels of assistance are largely inadequate**"
+      },
+      {
+        "page": 72,
+        "level": 1,
+        "title": "**Figure 15. Global intensity of assistance: caseloads, total distributed food (URT), duration of assistance and ration size (URT), 2022-2024**"
+      },
+      {
+        "page": 75,
+        "level": 1,
+        "title": "**2.2.2.2 Different programme and targeting logics hinder integration between emergency and resilience programmes**"
+      },
+      {
+        "page": 75,
+        "level": 1,
+        "title": "**Table 3: WFP programme and targeting logics for unconditional resource transfer and resilience activities**"
+      },
+      {
+        "page": 78,
+        "level": 3,
+        "title": "**2.2.3 Tensions arise where communities don’t sufficiently understand or trust targeting and prioritization decisions**"
+      },
+      {
+        "page": 79,
+        "level": 4,
+        "title": "**2.2.3.1 Communities report both positive and negative effects of WFP’s targeting and prioritization decisions on social cohesion and other social aspects**"
+      },
+      {
+        "page": 80,
+        "level": 4,
+        "title": "**2.2.3.2 Communities appreciate WFP’s intention to reach the most vulnerable populations, but have concerns about fair and equitable implementation**"
+      },
+      {
+        "page": 80,
+        "level": 4,
+        "title": "**2.2.3.3 Level of transparency and information sharing have a strong effect on social cohesion**"
+      },
+      {
+        "page": 82,
+        "level": 1,
+        "title": "**2.3 How effectively does WFP engage and collaborate with others on targeting and prioritization?**"
+      },
+      {
+        "page": 82,
+        "level": 4,
+        "title": "**2.3.1 Cooperating partners are pivotal for WFP’s targeting practices, but WFP’s reliance on them raises persistent challenges and tensions**"
+      },
+      {
+        "page": 82,
+        "level": 5,
+        "title": "**2.3.1.1 Cooperating partners are central to and valued for implementing WFP’s directions on targeting and prioritization**"
+      },
+      {
+        "page": 84,
+        "level": 1,
+        "title": "**Figure 16. Relevance of external partners for targeting and prioritization**"
+      },
+      {
+        "page": 85,
+        "level": 5,
+        "title": "**2.3.1.2 Risks related to local cooperating partners being responsible for implementing targeting are not always well managed**"
+      },
+      {
+        "page": 87,
+        "level": 4,
+        "title": "**2.3.2 WFP is constructively engaging with UNHCR on targeting and prioritization; less so with other humanitarian partners**"
+      },
+      {
+        "page": 87,
+        "level": 5,
+        "title": "**2.3.2.1 Referrals to WFP are a common good practice**"
+      },
+      {
+        "page": 88,
+        "level": 5,
+        "title": "**2.3.2.2 The collaboration between WFP and UNHCR is highly relevant for WFP’s targeting in refugee settings**"
+      },
+      {
+        "page": 90,
+        "level": 5,
+        "title": "**2.3.2.3 Collaboration with UNICEF is relevant for WFP’s nutrition-related targeting**"
+      },
+      {
+        "page": 91,
+        "level": 5,
+        "title": "**2.3.2.4 Meaningful engagement with other humanitarian stakeholders on targeting and prioritization through humanitarian coordination structures is the exception, not the norm**"
+      },
+      {
+        "page": 92,
+        "level": 4,
+        "title": "**2.3.3.1 WFP expects its support for national social protection systems to also benefit targeting and prioritization**"
+      },
+      {
+        "page": 94,
+        "level": 5,
+        "title": "**2.3.3.2 The expected benefits of social protection mechanisms for effective targeting and prioritization only rarely materialize**"
+      },
+      {
+        "page": 96,
+        "level": 2,
+        "title": "**3 Conclusions and recommendations**"
+      },
+      {
+        "page": 96,
+        "level": 2,
+        "title": "**3.1 Conclusions**"
+      },
+      {
+        "page": 96,
+        "level": 1,
+        "title": "**Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.**"
+      },
+      {
+        "page": 98,
+        "level": 1,
+        "title": "**Conclusion 3: WFP’s targeting and prioritization approaches enable the organization to reach foodinsecure people, but assistance has been spread too thinly, and programme integration is insufficient.**"
+      },
+      {
+        "page": 98,
+        "level": 1,
+        "title": "**Conclusion 4: There is a disconnect between WFP’s clear standards on targeting and prioritization and its practice, which leaves the organization exposed to several risks and requires stronger compliance with minimum standards as well as improvements in data systems.**"
+      },
+      {
+        "page": 99,
+        "level": 1,
+        "title": "**Conclusion 5: Humanitarian funding cuts are forcing WFP to make tough choices about where and how it provides assistance and to whom and for how long. These pressures expose unresolved dilemmas in targeting and prioritization, making it urgent for WFP to clearly define its principles and strategic direction.**"
+      },
+      {
+        "page": 101,
+        "level": 2,
+        "title": "**3.2 Recommendations**"
+      },
+      {
+        "page": 108,
+        "level": 2,
+        "title": "**Annex I. Summary terms of reference**"
+      },
+      {
+        "page": 108,
+        "level": 1,
+        "title": "**Strategic evaluation on WFP’s approaches to Targeting and Prioritization for Food and Nutrition Assistance**"
+      },
+      {
+        "page": 108,
+        "level": 1,
+        "title": "**Subject, focus and scope of the evaluation**"
+      },
+      {
+        "page": 109,
+        "level": 1,
+        "title": "**Objectives and users of the evaluation**"
+      },
+      {
+        "page": 109,
+        "level": 1,
+        "title": "**Evaluation questions**"
+      },
+      {
+        "page": 109,
+        "level": 1,
+        "title": "**Methodology and ethical considerations**"
+      },
+      {
+        "page": 110,
+        "level": 1,
+        "title": "**Roles and responsibilities**"
+      },
+      {
+        "page": 110,
+        "level": 1,
+        "title": "**Communication**"
+      },
+      {
+        "page": 110,
+        "level": 1,
+        "title": "**Timing and key milestones**"
+      },
+      {
+        "page": 111,
+        "level": 1,
+        "title": "**Annex II. Evaluation timeline**"
+      },
+      {
+        "page": 115,
+        "level": 1,
+        "title": "**Annex III. Evaluation matrix**"
+      },
+      {
+        "page": 117,
+        "level": 1,
+        "title": "**EQ 3 How effectively does WFP engage and collaborate with others on targeting and prioritization?**"
+      },
+      {
+        "page": 121,
+        "level": 1,
+        "title": "**Annex IV: Evaluation methodological approach**"
+      },
+      {
+        "page": 121,
+        "level": 1,
+        "title": "**Data collection and sampling**"
+      },
+      {
+        "page": 123,
+        "level": 1,
+        "title": "**Figure 20. Survey respondents by position (n=91)**"
+      },
+      {
+        "page": 123,
+        "level": 1,
+        "title": "**Data analysis and triangulation of findings**"
+      },
+      {
+        "page": 124,
+        "level": 1,
+        "title": "**Limitations, risks and ethical considerations**"
+      },
+      {
+        "page": 125,
+        "level": 1,
+        "title": "**Gender, equity, inclusion and disability**"
+      },
+      {
+        "page": 126,
+        "level": 1,
+        "title": "**Annex V. Targeting and prioritization approaches used**"
+      },
+      {
+        "page": 126,
+        "level": 1,
+        "title": "**Key definitions of targeting approaches**"
+      },
+      {
+        "page": 126,
+        "level": 1,
+        "title": "**Targeting and prioritization for unconditional resource transfers (URT)**"
+      },
+      {
+        "page": 129,
+        "level": 1,
+        "title": "**Targeting and prioritization for nutrition**"
+      },
+      {
+        "page": 130,
+        "level": 1,
+        "title": "**Targeting and prioritization for school meal programmes**"
+      },
+      {
+        "page": 130,
+        "level": 1,
+        "title": "**<u>Targeting and prioritization for resilience</u>**"
+      },
+      {
+        "page": 132,
+        "level": 1,
+        "title": "**Annex VI. Intensity of assistance analysis**"
+      },
+      {
+        "page": 132,
+        "level": 1,
+        "title": "**Nigeria**"
+      },
+      {
+        "page": 133,
+        "level": 1,
+        "title": "**Sri Lanka**"
+      },
+      {
+        "page": 133,
+        "level": 1,
+        "title": "**Jordan**"
+      },
+      {
+        "page": 134,
+        "level": 1,
+        "title": "**DRC**"
+      },
+      {
+        "page": 135,
+        "level": 1,
+        "title": "**Annex VII. Data collection tools**"
+      },
+      {
+        "page": 135,
+        "level": 1,
+        "title": "**Key informant interview guides**"
+      },
+      {
+        "page": 139,
+        "level": 1,
+        "title": "**Interview guide cooperating partners (CPs)**"
+      },
+      {
+        "page": 140,
+        "level": 1,
+        "title": "**Interview guide coordination partners**"
+      },
+      {
+        "page": 141,
+        "level": 1,
+        "title": "**Interview guide donors**"
+      },
+      {
+        "page": 143,
+        "level": 1,
+        "title": "**Interview guide national authorities (where possible due to the funding crisis and following humanitarian reset)**"
+      },
+      {
+        "page": 144,
+        "level": 1,
+        "title": "**Interview guide country experts**"
+      },
+      {
+        "page": 145,
+        "level": 1,
+        "title": "**Interview guides for community representatives**"
+      },
+      {
+        "page": 146,
+        "level": 1,
+        "title": "**Focus Group Discussion guide**"
+      },
+      {
+        "page": 146,
+        "level": 1,
+        "title": "**Introductory remarks**"
+      },
+      {
+        "page": 147,
+        "level": 1,
+        "title": "**Do you have any questions?**"
+      },
+      {
+        "page": 147,
+        "level": 1,
+        "title": "**Questions for discussion**"
+      },
+      {
+        "page": 148,
+        "level": 1,
+        "title": "**Staff survey**"
+      },
+      {
+        "page": 148,
+        "level": 1,
+        "title": "**Introduction**"
+      },
+      {
+        "page": 148,
+        "level": 1,
+        "title": "**First some general questions…**"
+      },
+      {
+        "page": 149,
+        "level": 1,
+        "title": "**Now, some questions specifically about targeting…**"
+      },
+      {
+        "page": 150,
+        "level": 1,
+        "title": "vi. Don’t know"
+      },
+      {
+        "page": 151,
+        "level": 1,
+        "title": "**Now, tell us more about your Country Office’s approach to prioritization…**"
+      },
+      {
+        "page": 152,
+        "level": 1,
+        "title": "**Tell us about your perspective on your Country Office’s approach to targeting and prioritization.**"
+      },
+      {
+        "page": 155,
+        "level": 1,
+        "title": "**Annex VIII. Fieldwork agenda**"
+      },
+      {
+        "page": 155,
+        "level": 1,
+        "title": "**Country case study data collection focus**"
+      },
+      {
+        "page": 155,
+        "level": 1,
+        "title": "**Country case study stakeholders**"
+      },
+      {
+        "page": 156,
+        "level": 1,
+        "title": "**Training of research partners**"
+      },
+      {
+        "page": 156,
+        "level": 1,
+        "title": "**Country case study overview**"
+      },
+      {
+        "page": 156,
+        "level": 1,
+        "title": "**Country case study debriefs and learning webinars**"
+      },
+      {
+        "page": 157,
+        "level": 1,
+        "title": "**Annex IX. Mapping of findings, conclusions and recommendations**"
+      },
+      {
+        "page": 158,
+        "level": 1,
+        "title": "**Annex X. Key informants - overview**"
+      },
+      {
+        "page": 158,
+        "level": 1,
+        "title": "Interviewees: WFP staff (n=215) and external interviewees (n=88)"
+      },
+      {
+        "page": 158,
+        "level": 1,
+        "title": "Interviewees: WFP staff by location (n=215)"
+      },
+      {
+        "page": 159,
+        "level": 1,
+        "title": "**Semi-structured interviews with community members and local officials**<sup>**181**</sup>"
+      },
+      {
+        "page": 159,
+        "level": 1,
+        "title": "**Focus group discussions**<sup>**182**</sup>"
+      },
+      {
+        "page": 160,
+        "level": 1,
+        "title": "**Online survey among WFP country offices implementing unconditional resource transfers**"
+      },
+      {
+        "page": 162,
+        "level": 1,
+        "title": "**Annex XI. Bibliography**"
+      },
+      {
+        "page": 164,
+        "level": 1,
+        "title": "WFP (2024) FSOM reports Nigeria."
+      },
+      {
+        "page": 167,
+        "level": 1,
+        "title": "**Annex XII. Reviewed audit**"
+      },
+      {
+        "page": 167,
+        "level": 1,
+        "title": "**reports**"
+      },
+      {
+        "page": 169,
+        "level": 1,
+        "title": "**Annex XIII. Acronyms and abbreviations**"
+      },
+      {
+        "page": 172,
+        "level": 1,
+        "title": "**World Food Programme**"
+      }
+    ],
+    "midterm": [
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Acknowledgements**"
+      },
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Disclaimer**"
+      },
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Photo credits**"
+      },
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**<mark>Cover page:</mark>**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**Key personnel for the evaluation**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**OFFICE OF EVALUATION**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**EXTERNAL EVALUATION TEAM**"
+      },
+      {
+        "page": 4,
+        "level": 1,
+        "title": "**Contents**"
+      },
+      {
+        "page": 5,
+        "level": 1,
+        "title": "**List of figures**"
+      },
+      {
+        "page": 7,
+        "level": 1,
+        "title": "**List of tables**"
+      },
+      {
+        "page": 8,
+        "level": 1,
+        "title": "**Executive summary**"
+      },
+      {
+        "page": 8,
+        "level": 1,
+        "title": "**INTRODUCTION**"
+      },
+      {
+        "page": 8,
+        "level": 1,
+        "title": "**What was evaluated?**"
+      },
+      {
+        "page": 8,
+        "level": 1,
+        "title": "**Why was the evaluation conducted and in which context?**"
+      },
+      {
+        "page": 9,
+        "level": 1,
+        "title": "**How was the evaluation conducted?**"
+      },
+      {
+        "page": 10,
+        "level": 1,
+        "title": "**FINDINGS**"
+      },
+      {
+        "page": 10,
+        "level": 2,
+        "title": "**_Relevance and strategic focus of the design of the strategic plan_**"
+      },
+      {
+        "page": 11,
+        "level": 2,
+        "title": "**_Policy architecture and guidance_**"
+      },
+      {
+        "page": 12,
+        "level": 2,
+        "title": "**_Evidence-based programming in the strategic plan period_**"
+      },
+      {
+        "page": 13,
+        "level": 2,
+        "title": "**_Institutional mechanisms and organizational structures that support implementation_**"
+      },
+      {
+        "page": 15,
+        "level": 2,
+        "title": "**_Human resources_**"
+      },
+      {
+        "page": 16,
+        "level": 2,
+        "title": "**_Financial resources_**"
+      },
+      {
+        "page": 18,
+        "level": 2,
+        "title": "**_Strategic positioning and external coherence_**"
+      },
+      {
+        "page": 19,
+        "level": 2,
+        "title": "**_Progress towards the strategic plan’s targets_**"
+      },
+      {
+        "page": 22,
+        "level": 1,
+        "title": "**OVERALL ASSESSMENT**"
+      },
+      {
+        "page": 23,
+        "level": 1,
+        "title": "**What did the evaluation recommend?**"
+      },
+      {
+        "page": 26,
+        "level": 2,
+        "title": "**1. Introduction**"
+      },
+      {
+        "page": 26,
+        "level": 3,
+        "title": "**1.1 EVALUATION FEATURES**"
+      },
+      {
+        "page": 27,
+        "level": 3,
+        "title": "**1.2 CONTEXT**"
+      },
+      {
+        "page": 27,
+        "level": 4,
+        "title": "**_Global economic, climate, conflict and inequality trends_**"
+      },
+      {
+        "page": 28,
+        "level": 4,
+        "title": "**_Humanitarian needs_**"
+      },
+      {
+        "page": 29,
+        "level": 4,
+        "title": "**_Food insecurity and malnutrition_**"
+      },
+      {
+        "page": 29,
+        "level": 4,
+        "title": "**_Features of internal context at WFP_**"
+      },
+      {
+        "page": 32,
+        "level": 3,
+        "title": "**1.3 SUBJECTS EVALUATED**"
+      },
+      {
+        "page": 33,
+        "level": 3,
+        "title": "**1.4 METHODOLOGY, LIMITATIONS AND ETHICAL CONSIDERATIONS**"
+      },
+      {
+        "page": 36,
+        "level": 2,
+        "title": "**2. Evaluation findings**"
+      },
+      {
+        "page": 36,
+        "level": 3,
+        "title": "**2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN**"
+      },
+      {
+        "page": 36,
+        "level": 4,
+        "title": "**_2.1.1 Did the SP in its design clearly articulate its intended changes?_**"
+      },
+      {
+        "page": 39,
+        "level": 4,
+        "title": "**_2.1.2 How well is the SP design aligned to the wider normative environment?_**"
+      },
+      {
+        "page": 39,
+        "level": 1,
+        "title": "46. **<mark>The SP commits to the role of WFP within the wider normative environment</mark>** <mark>. WFP has</mark>"
+      },
+      {
+        "page": 41,
+        "level": 2,
+        "title": "**Summary of findings on strength and relevance of SP design**"
+      },
+      {
+        "page": 41,
+        "level": 3,
+        "title": "**2.2 ORGANIZATIONAL READINESS FOR SP IMPLEMENTATION**"
+      },
+      {
+        "page": 41,
+        "level": 4,
+        "title": "**_2.2.1 How well did WFP manage the transition to SP 2022–2025 and strengthen programmatic support?_**"
+      },
+      {
+        "page": 42,
+        "level": 4,
+        "title": "**Figure 7: Strategic Plan implementation 2022 workstreams and governance structure**"
+      },
+      {
+        "page": 43,
+        "level": 4,
+        "title": "**_2.2.2 Have the shifts in the SP been met with adequate investments in policy and guidance, evidence, human resources, innovation, and key systems?_**"
+      },
+      {
+        "page": 44,
+        "level": 4,
+        "title": "**_Policy architecture and guidance_**"
+      },
+      {
+        "page": 46,
+        "level": 4,
+        "title": "**_<mark>Programme i</mark> ntegration_**"
+      },
+      {
+        "page": 48,
+        "level": 4,
+        "title": "**_Regional support to SP implementation_**"
+      },
+      {
+        "page": 50,
+        "level": 4,
+        "title": "**_Optimizing use of evidence_**"
+      },
+      {
+        "page": 52,
+        "level": 4,
+        "title": "**_People/human resources (HR)_**"
+      },
+      {
+        "page": 56,
+        "level": 4,
+        "title": "**_Innovation_**"
+      },
+      {
+        "page": 57,
+        "level": 1,
+        "title": "98. **<mark>The assessment of WFP’s capability, culture and building blocks is positive</mark>** <mark>, with staff</mark>"
+      },
+      {
+        "page": 57,
+        "level": 1,
+        "title": "99. **<mark>WFP recently enhanced strategic prioritization of innovation.</mark>** <mark>This is reflected in</mark>"
+      },
+      {
+        "page": 58,
+        "level": 4,
+        "title": "**_Other corporate systems and structures and operational agility_**"
+      },
+      {
+        "page": 61,
+        "level": 4,
+        "title": "**_2.2.3 How does the ambition of the SP compare to the evolving reality of funding?_**"
+      },
+      {
+        "page": 66,
+        "level": 4,
+        "title": "**_2.2.4 How do restructuring, budget reductions and other major change initiatives impact SP implementation?_**"
+      },
+      {
+        "page": 68,
+        "level": 2,
+        "title": "**Summary of findings on organizational readiness**"
+      },
+      {
+        "page": 68,
+        "level": 3,
+        "title": "**2.3 PROGRESS ON EXTERNAL COHERENCE AND COMPLEMENTARITY**"
+      },
+      {
+        "page": 68,
+        "level": 4,
+        "title": "**_2.3.1 To what extent and in what ways has the SP enabled WFP to strategically pursue partnerships?_**"
+      },
+      {
+        "page": 70,
+        "level": 1,
+        "title": "136. **<mark>The SP supported significant efforts at further strengthening and expanding the</mark>**"
+      },
+      {
+        "page": 72,
+        "level": 4,
+        "title": "**_2.3.2 What progress was made in partnership coherence and complementarity, including working from WFP’s comparative advantage?_**"
+      },
+      {
+        "page": 75,
+        "level": 1,
+        "title": "146. **<mark>Corporately, WFP's prime driver for external engagement continues to be the need to</mark>**"
+      },
+      {
+        "page": 76,
+        "level": 2,
+        "title": "**Summary findings on external coherence and complementarity**"
+      },
+      {
+        "page": 77,
+        "level": 3,
+        "title": "**2.4 PROGRESS TOWARDS STRATEGIC PLAN RESULTS**"
+      },
+      {
+        "page": 77,
+        "level": 4,
+        "title": "**_2.4.1 To what extent are the HLTs set out in the SP fit for purpose?_**"
+      },
+      {
+        "page": 78,
+        "level": 4,
+        "title": "**_2.4.2 Progress towards the HLTs and SOs_**"
+      },
+      {
+        "page": 79,
+        "level": 1,
+        "title": "<mark>Source: WFP, 2024e</mark>"
+      },
+      {
+        "page": 82,
+        "level": 4,
+        "title": "**_2.4.3 Progress against management results_**"
+      },
+      {
+        "page": 84,
+        "level": 4,
+        "title": "**_2.4.4 Progress against cross-cutting priorities_**"
+      },
+      {
+        "page": 84,
+        "level": 1,
+        "title": "167. **<mark>SP implementation included a significant effort to better capture WFP’s work on cross-</mark>**"
+      },
+      {
+        "page": 86,
+        "level": 2,
+        "title": "**Summary of findings on results**"
+      },
+      {
+        "page": 87,
+        "level": 1,
+        "title": "**3. Conclusions and recommendations**"
+      },
+      {
+        "page": 87,
+        "level": 2,
+        "title": "**2.3 3.1 CONCLUSIONS**"
+      },
+      {
+        "page": 89,
+        "level": 2,
+        "title": "**2.3 3.2 RECOMMENDATIONS**"
+      },
+      {
+        "page": 92,
+        "level": 1,
+        "title": "**Annex I. Summary terms of reference**"
+      },
+      {
+        "page": 93,
+        "level": 1,
+        "title": "**Annex II. Evaluation timeline**"
+      },
+      {
+        "page": 96,
+        "level": 1,
+        "title": "**Workstream 2 – Country reality check on strategic plan implementation progress and results**"
+      },
+      {
+        "page": 98,
+        "level": 1,
+        "title": "**Annex III. Methodology**"
+      },
+      {
+        "page": 98,
+        "level": 1,
+        "title": "**Overall approach**"
+      },
+      {
+        "page": 99,
+        "level": 1,
+        "title": "**Evaluation questions and associated criteria**"
+      },
+      {
+        "page": 99,
+        "level": 1,
+        "title": "**Data collection methods**"
+      },
+      {
+        "page": 100,
+        "level": 1,
+        "title": "**Workstream 1 – Thematic Analytical Papers**"
+      },
+      {
+        "page": 102,
+        "level": 1,
+        "title": "**Workstream 3 – Regional Bureau consultations**"
+      },
+      {
+        "page": 103,
+        "level": 1,
+        "title": "**Workstream 5 – Synthesis and reporting**"
+      },
+      {
+        "page": 103,
+        "level": 1,
+        "title": "**Ethical issues**"
+      },
+      {
+        "page": 104,
+        "level": 1,
+        "title": "**Risks and assumptions**"
+      },
+      {
+        "page": 108,
+        "level": 1,
+        "title": "**Annex IV. Evaluation matrix**"
+      },
+      {
+        "page": 113,
+        "level": 1,
+        "title": "**Evaluation sub-questions**<sup>**384**</sup> **Main lines of investigation**"
+      },
+      {
+        "page": 113,
+        "level": 1,
+        "title": "**Data collection/data sources**"
+      },
+      {
+        "page": 117,
+        "level": 1,
+        "title": "**Annex V. Data collection tools**"
+      },
+      {
+        "page": 128,
+        "level": 1,
+        "title": "Interviews with regional bureaux"
+      },
+      {
+        "page": 129,
+        "level": 1,
+        "title": "**Table 11: United Nations Resident Coordinator interview guide**"
+      },
+      {
+        "page": 130,
+        "level": 1,
+        "title": "External stakeholders interview guide"
+      },
+      {
+        "page": 130,
+        "level": 1,
+        "title": "this?"
+      },
+      {
+        "page": 131,
+        "level": 1,
+        "title": "**Guiding questions for Regional bureaux/Country Office roundtables**"
+      },
+      {
+        "page": 131,
+        "level": 1,
+        "title": "**_Programme integration_**"
+      },
+      {
+        "page": 131,
+        "level": 1,
+        "title": "**_Strategic positioning_**"
+      },
+      {
+        "page": 131,
+        "level": 1,
+        "title": "**_Innovation_**"
+      },
+      {
+        "page": 131,
+        "level": 1,
+        "title": "**_Organizational readiness_**"
+      },
+      {
+        "page": 132,
+        "level": 1,
+        "title": "**_Results_**"
+      },
+      {
+        "page": 133,
+        "level": 1,
+        "title": "**Annex VI. Country offices’ survey**"
+      },
+      {
+        "page": 133,
+        "level": 1,
+        "title": "**Purpose of the survey**"
+      },
+      {
+        "page": 133,
+        "level": 1,
+        "title": "**Scope**"
+      },
+      {
+        "page": 133,
+        "level": 1,
+        "title": "**Survey design**"
+      },
+      {
+        "page": 134,
+        "level": 1,
+        "title": "**Survey structure**"
+      },
+      {
+        "page": 134,
+        "level": 1,
+        "title": "depth responses if they wished."
+      },
+      {
+        "page": 134,
+        "level": 1,
+        "title": "**Respondents**"
+      },
+      {
+        "page": 135,
+        "level": 1,
+        "title": "**Survey results**"
+      },
+      {
+        "page": 136,
+        "level": 1,
+        "title": "**_EQ1: Strength and relevance of the design_**"
+      },
+      {
+        "page": 140,
+        "level": 1,
+        "title": "**_EQ3: Coherence and complementarity_**"
+      },
+      {
+        "page": 141,
+        "level": 1,
+        "title": "**_EQ4: Country implementation and delivery_**"
+      },
+      {
+        "page": 142,
+        "level": 1,
+        "title": "**Figure 37: Shifts needed to match ambitions at the country level**"
+      },
+      {
+        "page": 143,
+        "level": 1,
+        "title": "**_Analysis of qualitative answers_**"
+      },
+      {
+        "page": 149,
+        "level": 1,
+        "title": "**Annex VII. Regional bureau consultations agenda**"
+      },
+      {
+        "page": 150,
+        "level": 1,
+        "title": "**Annex VIII. Strategic Plan 2022–2025 Theory of Change**"
+      },
+      {
+        "page": 150,
+        "level": 1,
+        "title": "**Figure 40: WFP Strategic Plan 2022–2025 Theory of Change**"
+      },
+      {
+        "page": 151,
+        "level": 1,
+        "title": "**Annex IX. Mapping of findings, conclusions and recommendations**"
+      },
+      {
+        "page": 154,
+        "level": 1,
+        "title": "**Annex X. Comparison of results frameworks across selected UN system actors**"
+      },
+      {
+        "page": 158,
+        "level": 1,
+        "title": "**Annex XI. Critical Corporate Initiative investments to support Strategic Plan implementation**"
+      },
+      {
+        "page": 159,
+        "level": 1,
+        "title": "**Annex XII. Mapping of changes from Strategic Plan 2017– 2021 to Strategic Plan 2022–2025**"
+      },
+      {
+        "page": 167,
+        "level": 1,
+        "title": "**Bibliography**"
+      },
+      {
+        "page": 173,
+        "level": 1,
+        "title": "**Acronyms and abbreviations**"
+      },
+      {
+        "page": 176,
+        "level": 1,
+        "title": "**Office of Evaluation**"
+      }
+    ],
+    "indonesia": [
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Acknowledgements**"
+      },
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Disclaimer**"
+      },
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Photo credits**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**Key personnel for the evaluation**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**OFFICE OF EVALUATION (OEV)**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**EXTERNAL EVALUATION TEAM (THE KONTERRA GROUP)**"
+      },
+      {
+        "page": 4,
+        "level": 1,
+        "title": "**Contents**"
+      },
+      {
+        "page": 5,
+        "level": 1,
+        "title": "**List of figures**"
+      },
+      {
+        "page": 7,
+        "level": 1,
+        "title": "**Executive summary**"
+      },
+      {
+        "page": 7,
+        "level": 1,
+        "title": "**Introduction**"
+      },
+      {
+        "page": 7,
+        "level": 1,
+        "title": "**Evaluation features**"
+      },
+      {
+        "page": 7,
+        "level": 1,
+        "title": "**Context**"
+      },
+      {
+        "page": 8,
+        "level": 1,
+        "title": "**Country strategic plans**"
+      },
+      {
+        "page": 8,
+        "level": 1,
+        "title": "**TABLE 1. INDONESIA COUNTRY STRATEGIC PLAN FOR 2021–2025: FOCUS AREAS, STRATEGIC OUTCOMES AND ACTIVITIES**"
+      },
+      {
+        "page": 11,
+        "level": 1,
+        "title": "**Evaluation key insights and conclusions**"
+      },
+      {
+        "page": 11,
+        "level": 2,
+        "title": "**Insight 1. CSP architecture**"
+      },
+      {
+        "page": 11,
+        "level": 2,
+        "title": "**Insight 2. Country capacity strengthening**"
+      },
+      {
+        "page": 12,
+        "level": 2,
+        "title": "**Insight 3. Evidence generation and use**"
+      },
+      {
+        "page": 12,
+        "level": 2,
+        "title": "**Insight 4. Human and financial resourcing**"
+      },
+      {
+        "page": 13,
+        "level": 2,
+        "title": "**Insight 5. Cross-cutting issues**"
+      },
+      {
+        "page": 14,
+        "level": 2,
+        "title": "**Insight 6. Performance and sustainability of results**"
+      },
+      {
+        "page": 14,
+        "level": 2,
+        "title": "**Insight 7. Comparative advantage and subnational engagement**"
+      },
+      {
+        "page": 15,
+        "level": 1,
+        "title": "**Recommendations**"
+      },
+      {
+        "page": 20,
+        "level": 1,
+        "title": "**Introduction**"
+      },
+      {
+        "page": 20,
+        "level": 2,
+        "title": "**1.1. Evaluation features**"
+      },
+      {
+        "page": 20,
+        "level": 2,
+        "title": "**1.2. Context**"
+      },
+      {
+        "page": 20,
+        "level": 2,
+        "title": "**Geography, Demography, and Government**"
+      },
+      {
+        "page": 20,
+        "level": 2,
+        "title": "**National policies and Sustainable Development Goals (SDG)**"
+      },
+      {
+        "page": 21,
+        "level": 2,
+        "title": "**Socio-economic conditions**"
+      },
+      {
+        "page": 22,
+        "level": 2,
+        "title": "**Disasters, climate change and preparedness**"
+      },
+      {
+        "page": 22,
+        "level": 2,
+        "title": "**Education**"
+      },
+      {
+        "page": 23,
+        "level": 2,
+        "title": "**Food Security, Nutrition, and Health**"
+      },
+      {
+        "page": 24,
+        "level": 2,
+        "title": "**Gender and inclusion**"
+      },
+      {
+        "page": 24,
+        "level": 2,
+        "title": "**International assistance**"
+      },
+      {
+        "page": 24,
+        "level": 2,
+        "title": "**1.3. Subject being evaluated**"
+      },
+      {
+        "page": 29,
+        "level": 2,
+        "title": "**1.4. Evaluation methodology, limitations, and ethical considerations**"
+      },
+      {
+        "page": 30,
+        "level": 1,
+        "title": "**Figure 5: Evaluation Data Sources**"
+      },
+      {
+        "page": 33,
+        "level": 1,
+        "title": "**Evaluation findings**"
+      },
+      {
+        "page": 33,
+        "level": 2,
+        "title": "**2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?**"
+      },
+      {
+        "page": 36,
+        "level": 2,
+        "title": "**EQ 1.3 To what extent is the CSP design internally coherent and based on a clear theory of change with realistic assumptions?**"
+      },
+      {
+        "page": 40,
+        "level": 2,
+        "title": "**2.2. EQ2: What difference did the CSP make to food security and nutrition in Indonesia through its institutional capacity strengthening?**"
+      },
+      {
+        "page": 42,
+        "level": 2,
+        "title": "**EQ2.1a: CSP Output Achievements and Contributions to Outcomes**"
+      },
+      {
+        "page": 45,
+        "level": 2,
+        "title": "**EQ2.1b: CSP Outcome Achievements and Contributions to CCS Outcomes**"
+      },
+      {
+        "page": 48,
+        "level": 2,
+        "title": "**SO1: Evidence and Data**"
+      },
+      {
+        "page": 50,
+        "level": 2,
+        "title": "**SO2: EPR and DRM**"
+      },
+      {
+        "page": 51,
+        "level": 2,
+        "title": "**SO3: Nutrition**"
+      },
+      {
+        "page": 53,
+        "level": 2,
+        "title": "**EQ 2.2 To what extent did WFP taken into consideration cross-cutting aims in the type of support provided to Government? (protection and AAP; GEWE; nutrition integration; and environment)**"
+      },
+      {
+        "page": 57,
+        "level": 2,
+        "title": "**2.3. EQ3: To what extent has WFP used its resources efficiently?**"
+      },
+      {
+        "page": 57,
+        "level": 2,
+        "title": "**Output Timeliness**"
+      },
+      {
+        "page": 58,
+        "level": 2,
+        "title": "**Expenditure Timeliness**"
+      },
+      {
+        "page": 59,
+        "level": 2,
+        "title": "**EQ 3.2 To what extent and in what ways did the CO reprioritize its country capacity strengthening efforts to optimize limited resources and ensure continued relevance and effectiveness in view of eventual funding gaps?**"
+      },
+      {
+        "page": 59,
+        "level": 2,
+        "title": "**2.4. EQ4: What are the critical factors, internal and external to WFP, explaining performance and results?**"
+      },
+      {
+        "page": 61,
+        "level": 2,
+        "title": "**EQ 4.2 How well and in what ways did WFP establish and leverage strategic and operational partnerships to maximize efficiency, effectiveness and sustainability of WFP supported interventions?**"
+      },
+      {
+        "page": 64,
+        "level": 2,
+        "title": "**Human Resources**"
+      },
+      {
+        "page": 65,
+        "level": 2,
+        "title": "**CSP Implementation and Adaptation**"
+      },
+      {
+        "page": 66,
+        "level": 2,
+        "title": "**Knowledge Management**"
+      },
+      {
+        "page": 66,
+        "level": 2,
+        "title": "**Research and Pilot Take-off Factors**"
+      },
+      {
+        "page": 68,
+        "level": 1,
+        "title": "**Conclusions and recommendations**"
+      },
+      {
+        "page": 68,
+        "level": 2,
+        "title": "**3.1. Conclusions**"
+      },
+      {
+        "page": 72,
+        "level": 2,
+        "title": "**3.2. Recommendations**"
+      },
+      {
+        "page": 72,
+        "level": 1,
+        "title": "**Table 33: Recommendations**"
+      }
+    ],
+    "colombia": [
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Agradecimientos**"
+      },
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Descargo de responsabilidad**"
+      },
+      {
+        "page": 2,
+        "level": 1,
+        "title": "**Créditos de fotografía**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**Personal clave para la evaluación**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**Oficina de Evaluación**"
+      },
+      {
+        "page": 3,
+        "level": 1,
+        "title": "**Equipo de evaluación externa**"
+      },
+      {
+        "page": 4,
+        "level": 1,
+        "title": "**Índice**"
+      },
+      {
+        "page": 5,
+        "level": 1,
+        "title": "**Lista de tablas**"
+      },
+      {
+        "page": 6,
+        "level": 1,
+        "title": "**Lista de figuras**"
+      },
+      {
+        "page": 7,
+        "level": 1,
+        "title": "**Resumen ejecutivo**"
+      },
+      {
+        "page": 7,
+        "level": 1,
+        "title": "**Introducción**"
+      },
+      {
+        "page": 7,
+        "level": 1,
+        "title": "**Características de la evaluación**"
+      },
+      {
+        "page": 7,
+        "level": 1,
+        "title": "**Contexto**"
+      },
+      {
+        "page": 9,
+        "level": 1,
+        "title": "**Intervenciones del PMA en Colombia en el período 2017-2023**"
+      },
+      {
+        "page": 13,
+        "level": 1,
+        "title": "**Hallazgos derivados de la evaluación**"
+      },
+      {
+        "page": 13,
+        "level": 1,
+        "title": "**¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?**"
+      },
+      {
+        "page": 13,
+        "level": 1,
+        "title": "**_Pertinencia con respecto a las necesidades_**"
+      },
+      {
+        "page": 13,
+        "level": 1,
+        "title": "**¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?**"
+      },
+      {
+        "page": 14,
+        "level": 1,
+        "title": "**_Asistencia humanitaria_**"
+      },
+      {
+        "page": 16,
+        "level": 1,
+        "title": "**_Entorno de políticas para el fomento de la seguridad alimentaria y la nutrición_**"
+      },
+      {
+        "page": 17,
+        "level": 1,
+        "title": "**_Apoyo a los servicios nacionales_**"
+      },
+      {
+        "page": 18,
+        "level": 1,
+        "title": "**_Fomento de la resiliencia_**"
+      },
+      {
+        "page": 18,
+        "level": 1,
+        "title": "**_Cohesión social y contribuciones a la paz_**"
+      },
+      {
+        "page": 19,
+        "level": 1,
+        "title": "**_Integración socioeconómica_**"
+      },
+      {
+        "page": 19,
+        "level": 1,
+        "title": "**_Cuestiones transversales_**"
+      },
+      {
+        "page": 19,
+        "level": 1,
+        "title": "_Género y origen étnico_"
+      },
+      {
+        "page": 19,
+        "level": 1,
+        "title": "_Principios humanitarios_"
+      },
+      {
+        "page": 20,
+        "level": 1,
+        "title": "_Protección_"
+      },
+      {
+        "page": 20,
+        "level": 1,
+        "title": "_Rendición de cuentas a las poblaciones afectadas_"
+      },
+      {
+        "page": 20,
+        "level": 1,
+        "title": "_Medio ambiente_"
+      },
+      {
+        "page": 20,
+        "level": 1,
+        "title": "**_Sostenibilidad_**"
+      },
+      {
+        "page": 20,
+        "level": 1,
+        "title": "**¿En qué medida el PMA ha empleado eficazmente sus recursos para contribuir a obtener los productos y los efectos estratégicos definidos en el plan estratégico para el país?**"
+      },
+      {
+        "page": 20,
+        "level": 1,
+        "title": "**_Eficiencia operacional_**"
+      },
+      {
+        "page": 21,
+        "level": 1,
+        "title": "**_Profundidad y alcance de la cobertura_**"
+      },
+      {
+        "page": 21,
+        "level": 1,
+        "title": "**_Eficiencia en función de los costos_**"
+      },
+      {
+        "page": 22,
+        "level": 1,
+        "title": "**¿Qué factores explican los resultados obtenidos por el PMA y la medida en que este ha conseguido poner en práctica la reorientación estratégica prevista en el plan estratégico para el país?**"
+      },
+      {
+        "page": 22,
+        "level": 1,
+        "title": "**_Disponibilidad de recursos suficientes, flexibles y previsibles_**"
+      },
+      {
+        "page": 22,
+        "level": 1,
+        "title": "**Figura 6: Fuentes de financiación como porcentaje del total de recursos asignados, plan estratégico para el país, 2021-2024**"
+      },
+      {
+        "page": 23,
+        "level": 1,
+        "title": "**Figura 7: Recursos asignados por nivel de asignación específica**"
+      },
+      {
+        "page": 23,
+        "level": 1,
+        "title": "**_Procesos internos_**"
+      },
+      {
+        "page": 23,
+        "level": 1,
+        "title": "**_Diseño de los programas y disponibilidad y uso de los datos derivados del seguimiento_**"
+      },
+      {
+        "page": 23,
+        "level": 1,
+        "title": "**_Asociaciones_**"
+      },
+      {
+        "page": 23,
+        "level": 1,
+        "title": "**_Dotación de personal_**"
+      },
+      {
+        "page": 24,
+        "level": 1,
+        "title": "**Conclusiones**"
+      },
+      {
+        "page": 28,
+        "level": 1,
+        "title": "**1. Introducción**"
+      },
+      {
+        "page": 28,
+        "level": 2,
+        "title": "**1.1. CARACTERÍSTICAS DE LA EVALUACIÓN**"
+      },
+      {
+        "page": 28,
+        "level": 2,
+        "title": "**1.2. CONTEXTO**"
+      },
+      {
+        "page": 28,
+        "level": 2,
+        "title": "**Contexto general**"
+      },
+      {
+        "page": 29,
+        "level": 2,
+        "title": "**Políticas nacionales y Objetivos de Desarrollo Sostenible (ODS)**"
+      },
+      {
+        "page": 29,
+        "level": 2,
+        "title": "**Economía y pobreza**"
+      },
+      {
+        "page": 29,
+        "level": 2,
+        "title": "**Seguridad alimentaria y nutricional**"
+      },
+      {
+        "page": 30,
+        "level": 2,
+        "title": "**Agricultura, pesca y silvicultura**"
+      },
+      {
+        "page": 31,
+        "level": 2,
+        "title": "**Desastres, cambio climático y vulnerabilidad**"
+      },
+      {
+        "page": 31,
+        "level": 2,
+        "title": "**Educación**"
+      },
+      {
+        "page": 32,
+        "level": 2,
+        "title": "**Género, equidad e inclusión**"
+      },
+      {
+        "page": 32,
+        "level": 2,
+        "title": "**Migración y desplazamientos forzosos**"
+      },
+      {
+        "page": 33,
+        "level": 2,
+        "title": "**Marco de Cooperación de las Naciones Unidas para el Desarrollo Sostenible**"
+      },
+      {
+        "page": 33,
+        "level": 2,
+        "title": "**1.3. LOS PLANES ESTRATÉGICOS PARA COLOMBIA (2017-2021 Y 2021-2024)**"
+      },
+      {
+        "page": 33,
+        "level": 2,
+        "title": "**Introducción**"
+      },
+      {
+        "page": 34,
+        "level": 2,
+        "title": "**Plan estratégico para Colombia (2017-2021)**<sup>**61**</sup>"
+      },
+      {
+        "page": 34,
+        "level": 2,
+        "title": "**Plan estratégico para Colombia (2021-2024)**"
+      },
+      {
+        "page": 39,
+        "level": 2,
+        "title": "**1.4. METODOLOGÍA DE EVALUACIÓN**"
+      },
+      {
+        "page": 39,
+        "level": 2,
+        "title": "**Particularidades del contexto e implicaciones para la evaluación**"
+      },
+      {
+        "page": 40,
+        "level": 2,
+        "title": "**Implicaciones para el marco analítico de la evaluación**"
+      },
+      {
+        "page": 42,
+        "level": 2,
+        "title": "**2. Resultados de la evaluación**"
+      },
+      {
+        "page": 42,
+        "level": 3,
+        "title": "**2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?**"
+      },
+      {
+        "page": 49,
+        "level": 1,
+        "title": "**Resumen**"
+      },
+      {
+        "page": 50,
+        "level": 1,
+        "title": "**2.2. PE 2: ¿CUÁL ES EL ALCANCE Y LA CALIDAD DE LA CONTRIBUCIÓN ESPECÍFICA DEL PMA A LOS EFECTOS ESTRATÉGICOS DEL PEP Y AL MARCO DE COOPERACIÓN DE LAS NACIONES UNIDAS PARA EL DESARROLLO SOSTENIBLE EN COLOMBIA?**<sup>**86**</sup>"
+      },
+      {
+        "page": 52,
+        "level": 1,
+        "title": "**Resumen**"
+      },
+      {
+        "page": 52,
+        "level": 2,
+        "title": "**Dimensión 1: Asistencia humanitaria**"
+      },
+      {
+        "page": 52,
+        "level": 3,
+        "title": "**_Productos_**"
+      },
+      {
+        "page": 53,
+        "level": 3,
+        "title": "**_Resultados_**"
+      },
+      {
+        "page": 56,
+        "level": 2,
+        "title": "**Dimensión 2: Entorno político**"
+      },
+      {
+        "page": 56,
+        "level": 3,
+        "title": "**_Productos_**"
+      },
+      {
+        "page": 56,
+        "level": 3,
+        "title": "**_Resultados_**<sup>**_92_**</sup>"
+      },
+      {
+        "page": 58,
+        "level": 2,
+        "title": "**Dimensión 3: Apoyo directo a servicios nacionales**"
+      },
+      {
+        "page": 58,
+        "level": 3,
+        "title": "**_Productos_**"
+      },
+      {
+        "page": 58,
+        "level": 3,
+        "title": "**_Resultados_**"
+      },
+      {
+        "page": 59,
+        "level": 2,
+        "title": "**Dimensión 4: Resiliencia**"
+      },
+      {
+        "page": 59,
+        "level": 3,
+        "title": "**_Productos_**"
+      },
+      {
+        "page": 60,
+        "level": 3,
+        "title": "**_Resultados_**"
+      },
+      {
+        "page": 62,
+        "level": 2,
+        "title": "**Dimensión 5: Cohesión social y contribuciones a la paz**"
+      },
+      {
+        "page": 62,
+        "level": 3,
+        "title": "**_Productos_**"
+      },
+      {
+        "page": 62,
+        "level": 3,
+        "title": "**_Resultados_**"
+      },
+      {
+        "page": 64,
+        "level": 2,
+        "title": "**Dimensión 6: Integración socioeconómica**"
+      },
+      {
+        "page": 64,
+        "level": 3,
+        "title": "**_Productos_**"
+      },
+      {
+        "page": 64,
+        "level": 3,
+        "title": "**_Resultados_**"
+      },
+      {
+        "page": 66,
+        "level": 3,
+        "title": "**PE 2.3 ¿En qué medida el PMA contribuyó al logro de los objetivos transversales?**<sup>**107**</sup>"
+      },
+      {
+        "page": 66,
+        "level": 1,
+        "title": "**Resumen**"
+      },
+      {
+        "page": 66,
+        "level": 2,
+        "title": "**Género**"
+      },
+      {
+        "page": 68,
+        "level": 2,
+        "title": "**Principios humanitarios**"
+      },
+      {
+        "page": 68,
+        "level": 2,
+        "title": "**Protección**"
+      },
+      {
+        "page": 69,
+        "level": 2,
+        "title": "**Rendición de cuentas ante las poblaciones afectadas**"
+      },
+      {
+        "page": 69,
+        "level": 2,
+        "title": "**Medioambiente**"
+      },
+      {
+        "page": 70,
+        "level": 1,
+        "title": "**Resumen**"
+      },
+      {
+        "page": 70,
+        "level": 2,
+        "title": "**Sostenibilidad institucional**"
+      },
+      {
+        "page": 71,
+        "level": 2,
+        "title": "**Sostenibilidad de los beneficios de los proyectos**"
+      },
+      {
+        "page": 72,
+        "level": 3,
+        "title": "**2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?**"
+      },
+      {
+        "page": 72,
+        "level": 4,
+        "title": "**PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto?**"
+      },
+      {
+        "page": 72,
+        "level": 4,
+        "title": "**Productos y logros**"
+      },
+      {
+        "page": 74,
+        "level": 4,
+        "title": "**Índice de gastos**"
+      },
+      {
+        "page": 76,
+        "level": 4,
+        "title": "**Percepciones de la puntualidad de la asistencia**"
+      },
+      {
+        "page": 77,
+        "level": 4,
+        "title": "**PE 3.2: ¿En qué medida la profundidad y el alcance de la cobertura han asegurado que los más vulnerables a la inseguridad alimentaria se beneficien del programa?**"
+      },
+      {
+        "page": 79,
+        "level": 4,
+        "title": "**PE 3.3 ¿En qué medida las actividades del PMA tuvieron una buena relación costo-eficacia en la prestación de la asistencia?**"
+      },
+      {
+        "page": 82,
+        "level": 4,
+        "title": "Costos por beneficiario"
+      },
+      {
+        "page": 83,
+        "level": 4,
+        "title": "**PE 3.4 ¿En qué medida se consideraron otras alternativas que tuvieran una mejor relación costoeficacia?**"
+      },
+      {
+        "page": 84,
+        "level": 3,
+        "title": "**2.4. PE 4: ¿CUÁLES SON LOS FACTORES QUE EXPLICAN EL DESEMPEÑO DEL PMA Y EL GRADO EN QUE ESTE LLEVÓ A CABO EL CAMBIO ESTRATÉGICO PREVISTO EN EL PEP?**<sup>**125**</sup>"
+      },
+      {
+        "page": 90,
+        "level": 4,
+        "title": "**PE 4.3: ¿Cómo han influido las asociaciones y las colaboraciones con otros actores en el desempeño y los resultados obtenidos?**"
+      },
+      {
+        "page": 91,
+        "level": 4,
+        "title": "**PE 4.4 ¿En qué medida la oficina en el país ha contado con las capacidades adecuadas en lo referente a los recursos humanos para llevar a cabo el plan estratégico para el país?**"
+      },
+      {
+        "page": 93,
+        "level": 3,
+        "title": "**3. Conclusiones y recomendaciones**"
+      },
+      {
+        "page": 93,
+        "level": 3,
+        "title": "**3.1. CONCLUSIONES**"
+      },
+      {
+        "page": 96,
+        "level": 3,
+        "title": "**3.2. RECOMENDACIONES**"
+      }
+    ]
+  },
+  "pages": {},
+  "timing": {
+    "seconds": 90.75071574898902
+  }
+}

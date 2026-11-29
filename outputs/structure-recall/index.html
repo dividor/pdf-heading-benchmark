@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Heading coverage retraining experiment</title><style>/* Evidence Lab typography and accessible steel-blue palette. See report-branding.md. */
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 400; src: url('fonts/open-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 600; src: url('fonts/open-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 700; src: url('fonts/open-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; src: url('fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+:root {
+  --font-body: 'Open Sans', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  --primary: #4b778d;
+  --primary-dark: #3f637b;
+  --text: #2c3e50;
+  --muted: #5c6766;
+  --page: #fafbfc;
+  --surface: #ffffff;
+  --subtle: #f1f4f4;
+  --tint: #eaf1f5;
+  --border: #d1d9d7;
+  --border-light: #e8eceb;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { font: 16px/1.65 var(--font-body); margin: 0; color: var(--text); background: var(--page); }
+main { padding: 44px 32px 64px; max-width: 1600px; margin: auto; min-width: 0; }
+p { max-width: 1100px; }
+a { color: var(--primary); }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height: 1.3; }
+h1 { font-size: clamp(28px, 3vw, 42px); letter-spacing: -.025em; margin: 0 0 28px; }
+h2 { font-size: 26px; margin: 32px 0 16px; }
+h3 { font-size: 20px; }
+a { text-underline-offset: 3px; }
+a:hover { color: var(--primary-dark); }
+button, select { font-family: var(--font-heading); }
+th { font-family: var(--font-heading); font-weight: 600; }
+td { font-variant-numeric: tabular-nums; }
+.league-table tbody tr:hover > td { background: var(--tint); }
+.report-table-scroll { scrollbar-color: var(--primary) var(--subtle); scrollbar-width: auto; }
+@media (max-width: 600px) { h2 { font-size: 23px; } }
+
+table { border-collapse: collapse; background: white; font-size: 14px; width: 100%; margin: 24px 0; }
+main > p > a > img, main > p > img { max-width: 100%; height: auto; }
+th, td { padding: 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border-light); min-width: 90px; }
+th { background: var(--subtle); }
+td:nth-child(2) { min-width: 240px; }
+.league-table th:nth-child(3), .league-table td:nth-child(3) { background: var(--tint);  }
+.league-table td:nth-child(3) { min-width: 110px; font-size: 20px; color: var(--primary-dark); }
+.league-table td:nth-child(6) { min-width: 240px; }
+code { background: var(--subtle); padding: 2px 4px; }
+@media (max-width: 600px) { main { padding: 16px; } }
+
+tr:has(#our-trained-model) > td { background: var(--tint);  }
+tr:has(#our-trained-model) > td:first-child { border-left: 4px solid var(--primary); min-width: 210px; }
+#our-trained-model { scroll-margin-top: 32px; }
+
+.technique-hint { border-left: 4px solid var(--primary); padding: 10px 16px; background: var(--tint); }
+a[data-technique] { text-underline-offset: 3px; }
+a[data-technique]:hover { color: var(--primary-dark); text-decoration-thickness: 2px; }
+.technique-dialog { border: 0; border-radius: 8px; padding: 0; width: min(1050px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); color: var(--text); background: var(--surface); box-shadow: 0 16px 64px #2c3e502b; }
+.technique-dialog::backdrop { background: #2c3e5080; backdrop-filter: blur(3px); }
+.technique-shell { padding: 28px; }
+.technique-header { display: flex; gap: 24px; align-items: flex-start; justify-content: space-between; }
+.technique-header h2 { margin: 4px 0 12px; line-height: 1.2; font-size: clamp(22px, 3vw, 30px); }
+.technique-family { color: var(--primary); text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 700; margin: 0; }
+.technique-close { flex-shrink: 0; cursor: pointer; background: white; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font: inherit; }
+.technique-description { margin-bottom: 24px; }
+.technique-details { margin: 28px 0; }
+.technique-details h3 { margin: 28px 0 10px; }
+.technique-details table { table-layout: fixed; overflow-wrap: anywhere; }
+.technique-details caption { text-align: left; color: var(--muted); font-size: 13px; padding-bottom: 8px; }
+.technique-details th { width: 28%; }
+.technique-details th, .technique-details td { min-width: 0; }
+.technique-details p { overflow-wrap: anywhere; }
+.technique-flow { margin: 24px 0; }
+.technique-flow figcaption { font-weight: 700; margin-bottom: 12px; }
+.technique-flow ol { display: flex; flex-wrap: wrap; gap: 22px; list-style: none; padding: 0; margin: 0; }
+.technique-flow li { position: relative; flex: 1 1 160px; min-width: 0; padding: 18px 16px; border: 1px solid var(--border); border-radius: 8px; background: white; }
+.technique-flow li:last-child { background: var(--tint); border-color: var(--border); }
+.technique-flow li:not(:last-child)::after { content: '→'; position: absolute; right: -20px; top: 44%; color: var(--primary); font-size: 22px; }
+.step-number { display: block; color: var(--primary); font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.technique-flow strong { display: block; line-height: 1.25; }
+.technique-flow p { font-size: 14px; line-height: 1.45; margin: 10px 0 0; }
+.technique-limit { background: #fff4d9; border-left: 3px solid #cba348; border-radius: 6px; padding: 14px 18px; }
+.technique-limit p { font-size: 14px; margin: 4px 0 0; }
+.technique-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.technique-links a { background: white; border: 1px solid var(--border); padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+.technique-footnote { font-size: 12px; color: var(--muted); margin-top: 20px; }
+:focus-visible { outline: 3px solid #bf6a00; outline-offset: 4px; }
+body:has(.technique-dialog[open]) { overflow: hidden; }
+@media (max-width: 650px) {
+  .technique-shell { padding: 20px; }
+  .technique-flow ol { flex-direction: column; }
+  .technique-flow li { flex-basis: auto; }
+  .technique-flow li:not(:last-child)::after { content: '↓'; top: auto; bottom: -24px; right: 50%; }
+  .technique-header { gap: 8px; }
+}
+@media print {
+  .technique-dialog[open] { position: static; max-height: none; width: auto; box-shadow: none; }
+  .technique-close { display: none; }
+}
+
+
+.info-button { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; margin-left: 4px; border: 1px solid var(--primary); border-radius: 50%; background: white; color: var(--primary); font: bold 14px Georgia, serif; cursor: pointer; vertical-align: middle; flex-shrink: 0; }
+.info-button:hover { background: var(--primary); color: white; }
+.column-dialog { max-width: 680px; }
+.column-dialog h2 { font-size: 24px; margin: 0; }
+
+.method-terms { background: var(--subtle); border-radius: 8px; padding: 8px 20px; margin-top: 24px; }
+.method-terms dt { font-weight: 700; margin-top: 16px; }
+.method-terms dd { margin: 4px 0 16px; font-size: 15px; }
+.technique-flow a { text-underline-offset: 3px; }
+
+.prediction-comparison { margin: 24px 0; padding: 18px; background: white; border: 1px solid var(--border); border-radius: 8px; }
+.prediction-comparison h3 { margin-top: 0; }
+.comparison-counts { font-weight: 700; }
+.comparison-document { border-top: 1px solid var(--border-light); padding: 12px 0; }
+.comparison-document summary { cursor: pointer; font-weight: 600; }
+.comparison-document summary span { display: block; margin: 5px 0 0 20px; font-size: 13px; font-weight: 400; }
+.comparison-scroll { overflow-x: auto; }
+.comparison-scroll table { table-layout: fixed; min-width: 640px; }
+.comparison-scroll th, .comparison-scroll td { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.comparison-scroll th:first-child { width: 6%; }
+.comparison-scroll th:nth-child(2), .comparison-scroll th:nth-child(3) { width: 35%; }
+.comparison-scroll caption { text-align: left; font-size: 13px; }
+.comparison-correct { background: #edf8f2; }
+.comparison-wrong { background: #fff4d9; }
+.comparison-missing { background: #fff0f0; }
+.comparison-extra { background: #f5edff; }
+
+/* Show the run itself first; keep long records available on demand. */
+.technique-shell > details { border-top: 1px solid var(--border); padding: 14px 0; margin: 0; }
+.technique-shell > details > summary { cursor: pointer; font-weight: 600; }
+.technique-shell > .prediction-comparison { background: transparent; border-radius: 0; border-right: 0; border-bottom: 0; border-left: 0; }
+.technique-shell > .technique-limit { margin-top: 16px; }
+.technique-shell .technique-flow { margin: 18px 0; }
+.technique-shell .technique-flow li { padding: 12px; }
+.technique-shell .technique-description { margin-bottom: 12px; }
+.technique-shell .technique-links { margin: 14px 0; }
+
+.score-example { border-top: 1px solid var(--border); margin-top: 20px; padding-top: 8px; }
+.score-example-documents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.score-example-documents h4 { margin: 0 0 8px; }
+.score-example pre { background: var(--subtle); padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.score-example-result { background: var(--tint); padding: 12px; border-radius: 8px; }
+@media (max-width: 600px) {
+  .score-example-documents { grid-template-columns: 1fr; }
+}
+
+.technique-run pre { background: var(--subtle); padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.technique-run code { background: transparent; padding: 0; }
+.technique-run .run-links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-left: 20px; }
+</style></head><body><main><h1>Trained Extra Trees: retraining for greater coverage</h1>
+<p><strong>Outcome: coverage improved over the confidence-filtered model, but the practical quality problem remains.</strong> On the original 77-heading benchmark, this experiment recovers 66 titles (85.7%), with 50 at the right level (64.9%) and 21 extras. The confidence-filtered model recovered 39 titles, with 34 at the right level and two extras. The older unfiltered context model already had 50 correct heading-level pairs and 23 extras. This is not a breakthrough or a production-ready result.</p>
+<p>Published run: <strong>structure-recall/run-002</strong>. It repeats the initial trial after adding explicit Python type annotations; the selected settings and heading predictions are unchanged. Run directories are kept separate.</p>
+<h2>Predeclared experiment</h2>
+<p>We refitted three Extra Trees classifiers from scratch on the unchanged 20-report training set: 6,267 line-join pairs, 6,736 heading/body groups and 867 heading-relation pairs. Data, annotations and feature construction are unchanged from <a href="../../docs/model-provenance.md">the documented training provenance</a>. No original league-table labels were used for fitting or selection.</p>
+<p>Eight tree configurations crossed maximum depth {16, unlimited}, minimum samples per leaf {1, 2}, and feature sampling {0.8, 1.0}. Each classifier had 200 trees, balanced class weighting, random seed 42 and four CPU workers. Each bundle was evaluated with eight decision configurations: body multiplier {0.75, 1}, heading-score cutoff {0, 0.5}, and relationship weight {0, 1}. This is <strong>64 validation configurations</strong>.</p>
+<p>The predeclared objective was highest validation joint F0.5 among configurations reaching <strong>at least 80% joint precision and 80% joint recall</strong>. If none met both, the protocol specified a diagnostic fallback maximizing the smaller of joint precision and recall, then F0.5; exact ties retain grid order. These were pilot targets, not claims of acceptable production quality.</p>
+<p><strong>No configuration met both targets.</strong> The fallback has unlimited tree depth, one sample per leaf and all features available at splits. It uses body multiplier 1, no confidence cutoff and <strong>relationship weight 0</strong>. Three classifiers were fitted, but the selected inference path uses only the line-join and context classifiers (400 trees); its fitted relation model is unused. The output is still a learned classifier using engineered features, not a rule-free or language-understanding model.</p>
+<p>Validation has 21 headings in four reports. The selected configuration gets 16 right, emits 19 predictions, and has 84.2% joint precision / 76.2% joint recall. This small reused validation sample is vulnerable to selection overfitting. The original league and previously inspected 38-heading test were evaluated only after selection; both are regression evidence, not fresh independent tests.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Joint F0.5</th>
+<th>Joint precision</th>
+<th>Joint recall</th>
+<th>Correct + level</th>
+<th>Titles found</th>
+<th>Extras</th>
+<th>Wrong levels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Validation (selection)</td>
+<td>82.5%</td>
+<td>84.2%</td>
+<td>76.2%</td>
+<td>16/21</td>
+<td>16/21</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Inspected 38-heading regression</td>
+<td>84.1%</td>
+<td>81.8%</td>
+<td>94.7%</td>
+<td>36/38</td>
+<td>37/38</td>
+<td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Original 77-heading league (regression)</td>
+<td>58.8%</td>
+<td>57.5%</td>
+<td>64.9%</td>
+<td>50/77</td>
+<td>66/77</td>
+<td>21</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p>The selected model takes <strong>16.42 seconds over all 523 pages</strong>, including native-text extraction, features and inference, excluding model loading and writes. It ran on the local 48 GB M4 Pro. The training record gives Python 3.12.3, scikit-learn 1.9.1 and macOS 26.1 arm64. Full raw text and model weights remain outside Git; compact audit predictions and all validation scores are committed.</p>
+<h2>What this establishes</h2>
+<p>Changing tree capacity and decision settings can recover titles that the confidence filter discarded. It has not solved generalization: the selected model reaches 94.7% joint recall on the inspected 38-heading set but 64.9% on the original league, with substantially more extras. Further threshold or tree-parameter searches on these same small sets risk selecting quirks rather than improving the method.</p>
+<p>The next substantive experiment should expand independently reviewed, fully labeled sections across report styles, including hard negatives such as table labels and captions, and hold out whole template families. Document-level semantic context or a local language-model review stage is another candidate; its extra runtime must be measured. These are proposed next experiments, not completed improvements.</p>
+<h2>Evidence and reproduction</h2>
+<p><a href="evidence/protocol.json">Protocol recorded before fitting</a> · <a href="evidence/selection.json">All 64 validation results and selected model hashes</a> · <a href="evidence/regression.json">Validation and inspected-test results</a> · <a href="evidence/historical.json">Original league results</a> · <a href="evidence/historical-audit.json">Page-restricted predictions</a>.</p>
+<p>Prepare the unchanged dataset using the <a href="../structure-v2/report.md">original instructions</a>, then:</p>
+<pre><code class="language-bash">export STRUCTURE_DATA=/path/outside/the/repository/structure-v2
+export RECALL_RUN=/path/outside/the/repository/structure-recall/new-run
+uv sync --locked --extra training
+uv run python scripts/structure/retrain_recall.py --data &quot;$STRUCTURE_DATA&quot; --output &quot;$RECALL_RUN&quot;
+uv run python scripts/structure/evaluate_recall.py --data &quot;$STRUCTURE_DATA&quot; --output &quot;$RECALL_RUN&quot;
+uv run python scripts/runners/run_recall.py /path/to/new.pdf /path/to/new-output-directory --run &quot;$RECALL_RUN&quot;
+</code></pre>
+<p>Use new output paths. Evaluation checks the training configuration, relevant source hashes and saved model hashes. Raw model JSON hashes include recorded fit times, so they identify saved artifacts rather than promise identical hashes from fresh fitting. The selected model is a diagnostic fallback, not a candidate that met the stated validation targets.</p>
+</main></body></html>

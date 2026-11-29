@@ -1,0 +1,21 @@
+/* Evidence Lab typography and accessible steel-blue palette. See report-branding.md. */
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 400; src: url('fonts/open-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 600; src: url('fonts/open-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 700; src: url('fonts/open-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; src: url('fonts/poppins-latin-600-normal.woff2') format('woff2'); }
+:root {
+  --font-body: 'Open Sans', sans-serif;
+  --font-heading: 'Poppins', sans-serif;
+  --primary: #4b778d;
+  --primary-dark: #3f637b;
+  --text: #2c3e50;
+  --muted: #5c6766;
+  --page: #fafbfc;
+  --surface: #ffffff;
+  --subtle: #f1f4f4;
+  --tint: #eaf1f5;
+  --border: #d1d9d7;
+  --border-light: #e8eceb;
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }

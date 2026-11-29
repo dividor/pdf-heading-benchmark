@@ -1,0 +1,5246 @@
+{
+  "runs": {
+    "targeting": {
+      "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+      "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+      "source": "mineru_basic",
+      "status": "valid",
+      "seconds": 27.900125207961537,
+      "load_seconds": 1.0305052920011804,
+      "tokens": 1523,
+      "prompt_tokens": 4497,
+      "peak_memory": 4.003776198,
+      "finish_reason": "stop",
+      "quantization": "MLX 4-bit",
+      "mlx_vlm": "0.8.0",
+      "source_sha256": {
+        "scripts/runners/run_qwen_ids.py": "abaf84b351ce3f2e454ff0cf4e38a981f79fc72f38373157035fc27f69dd14af",
+        "src/pdf_heading_benchmark/llm_prompt.py": "fb78a4a61a4659130af0d0931651d163982b3c348af950f95ebf54e49c13602d"
+      },
+      "input_sha256": {
+        "corpus/targeting.pdf": "b6a9ff1f0ca656b5650173f81e10865e2298ca7ee14c4c46538623196ef12463",
+        "results/targeting/mineru_basic.headings.json": "c180df1e76105897b331c9ed419ff088bf9d985c079d19f2e698446913ba75db"
+      },
+      "candidates": 152
+    },
+    "midterm": {
+      "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+      "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+      "source": "mineru_basic",
+      "status": "valid",
+      "seconds": 19.21090533293318,
+      "load_seconds": 1.0305052920011804,
+      "tokens": 1123,
+      "prompt_tokens": 2942,
+      "peak_memory": 4.003776198,
+      "finish_reason": "stop",
+      "quantization": "MLX 4-bit",
+      "mlx_vlm": "0.8.0",
+      "source_sha256": {
+        "scripts/runners/run_qwen_ids.py": "abaf84b351ce3f2e454ff0cf4e38a981f79fc72f38373157035fc27f69dd14af",
+        "src/pdf_heading_benchmark/llm_prompt.py": "fb78a4a61a4659130af0d0931651d163982b3c348af950f95ebf54e49c13602d"
+      },
+      "input_sha256": {
+        "corpus/midterm.pdf": "e36acd375d2f8cc5e7500e1ec9c19bf4088938795fd94830d33abaf7f185733e",
+        "results/midterm/mineru_basic.headings.json": "378dde80fecf8e0aa1aef4931cde583fda13a33da740658ef2b955495eac7558"
+      },
+      "candidates": 112
+    },
+    "indonesia": {
+      "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+      "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+      "source": "mineru_basic",
+      "status": "valid",
+      "seconds": 10.476882708026096,
+      "load_seconds": 1.0305052920011804,
+      "tokens": 623,
+      "prompt_tokens": 1671,
+      "peak_memory": 4.003776198,
+      "finish_reason": "stop",
+      "quantization": "MLX 4-bit",
+      "mlx_vlm": "0.8.0",
+      "source_sha256": {
+        "scripts/runners/run_qwen_ids.py": "abaf84b351ce3f2e454ff0cf4e38a981f79fc72f38373157035fc27f69dd14af",
+        "src/pdf_heading_benchmark/llm_prompt.py": "fb78a4a61a4659130af0d0931651d163982b3c348af950f95ebf54e49c13602d"
+      },
+      "input_sha256": {
+        "corpus/indonesia.pdf": "0f501994181b443b86524bd069ecdabb37c7cdd57afb42481c141d7ed86ee853",
+        "results/indonesia/mineru_basic.headings.json": "02f9b8f9a965fe21e345508f50e43bfd66d9e4170e57c2f6a3e5e9b62c644b07"
+      },
+      "candidates": 62
+    },
+    "colombia": {
+      "model": "mlx-community/Qwen3.5-4B-MLX-4bit",
+      "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+      "source": "mineru_basic",
+      "status": "valid",
+      "seconds": 17.37717675010208,
+      "load_seconds": 1.0305052920011804,
+      "tokens": 1023,
+      "prompt_tokens": 2715,
+      "peak_memory": 4.003776198,
+      "finish_reason": "stop",
+      "quantization": "MLX 4-bit",
+      "mlx_vlm": "0.8.0",
+      "source_sha256": {
+        "scripts/runners/run_qwen_ids.py": "abaf84b351ce3f2e454ff0cf4e38a981f79fc72f38373157035fc27f69dd14af",
+        "src/pdf_heading_benchmark/llm_prompt.py": "fb78a4a61a4659130af0d0931651d163982b3c348af950f95ebf54e49c13602d"
+      },
+      "input_sha256": {
+        "corpus/colombia.pdf": "fd250c0dff68adb278dc88701991ba0c80231ad84a89871a2702cbf656727119",
+        "results/colombia/mineru_basic.headings.json": "40cec4d4d97614df010add84bce694cdfddb3b6a718c559f410bc2b7bb3bf6c3"
+      },
+      "candidates": 102
+    }
+  },
+  "predictions": {
+    "targeting": [
+      {
+        "page": 1,
+        "title": "Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance",
+        "level": 1,
+        "bbox": [
+          0.115,
+          0.699,
+          0.732,
+          0.85
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 2,
+        "title": "Acknowledgements",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.092,
+          0.554,
+          0.129
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 2,
+        "title": "Disclaimer",
+        "level": 2,
+        "bbox": [
+          0.121,
+          0.404,
+          0.355,
+          0.435
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "Key personnel for the evaluation",
+        "level": 2,
+        "bbox": [
+          0.12,
+          0.092,
+          0.837,
+          0.129
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 3,
+        "title": "OFFICE OF EVALUATION",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.148,
+          0.301,
+          0.163
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "EXTERNAL EVALUATION TEAM",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.279,
+          0.348,
+          0.293
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "Research partners in case study countries",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.431,
+          0.439,
+          0.447
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "Nigeria: Talatu Onkala Adiwu, PhD",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.453,
+          0.365,
+          0.468
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 4,
+        "title": "Contents",
+        "level": 2,
+        "bbox": [
+          0.119,
+          0.094,
+          0.323,
+          0.126
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 5,
+        "title": "List of figures",
+        "level": 2,
+        "bbox": [
+          0.12,
+          0.092,
+          0.418,
+          0.13
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 5,
+        "title": "List of tables",
+        "level": 2,
+        "bbox": [
+          0.12,
+          0.683,
+          0.4,
+          0.718
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 6,
+        "title": "Executive summary",
+        "level": 2,
+        "bbox": [
+          0.12,
+          0.103,
+          0.568,
+          0.139
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 6,
+        "title": "Introduction",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.16,
+          0.252,
+          0.177
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 6,
+        "title": "Evaluation features",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.189,
+          0.272,
+          0.204
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 6,
+        "title": "Context",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.516,
+          0.185,
+          0.53
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 8,
+        "title": "Subject",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.451,
+          0.181,
+          0.466
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 8,
+        "title": "Box 1: Definitions of targeting and prioritization5",
+        "level": 2,
+        "bbox": [
+          0.126,
+          0.515,
+          0.5,
+          0.531
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 9,
+        "title": "Evaluation conclusions and supporting findings",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.59,
+          0.599,
+          0.608
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 11,
+        "title": "Appropriateness",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.188,
+          0.242,
+          0.203
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 13,
+        "title": "Agility",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.29,
+          0.174,
+          0.305
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 13,
+        "title": "Cooperation",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.45,
+          0.218,
+          0.464
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 14,
+        "title": "Effectiveness",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.137,
+          0.218,
+          0.152
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 14,
+        "title": "Breadth versus depth",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.522,
+          0.277,
+          0.536
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 15,
+        "title": "Programme integration",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.6,
+          0.293,
+          0.614
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 24,
+        "title": "1 Introduction",
+        "level": 2,
+        "bbox": [
+          0.12,
+          0.103,
+          0.442,
+          0.135
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 24,
+        "title": "1.1 Evaluation features",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.233,
+          0.37,
+          0.25
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 26,
+        "title": "1.2 Context",
+        "level": 3,
+        "bbox": [
+          0.118,
+          0.088,
+          0.253,
+          0.104
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 26,
+        "title": "1.2.1 Increasing need to prioritize due to the growing gap between needs and resources",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.116,
+          0.804,
+          0.132
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 28,
+        "title": "1.2.2 Defining targeting and prioritization",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.151,
+          0.459,
+          0.167
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 29,
+        "title": "1.3 Subject being evaluated",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.087,
+          0.413,
+          0.106
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 29,
+        "title": "1.3.1 Conceptual framework",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.116,
+          0.359,
+          0.132
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 30,
+        "title": "1.3.2 Strategic direction and normative framework",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.086,
+          0.527,
+          0.101
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 30,
+        "title": "1.3.3 Staff capacity and coordination",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.663,
+          0.421,
+          0.678
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 31,
+        "title": "1.4 Methodology, limitations and ethical considerations",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.276,
+          0.697,
+          0.294
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 33,
+        "title": "2 Evaluation findings",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.092,
+          0.592,
+          0.129
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 33,
+        "title": "2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization?",
+        "level": 3,
+        "bbox": [
+          0.115,
+          0.15,
+          0.867,
+          0.19
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 33,
+        "title": "2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.306,
+          0.874,
+          0.337
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 33,
+        "title": "2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process",
+        "level": 5,
+        "bbox": [
+          0.115,
+          0.473,
+          0.88,
+          0.503
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 36,
+        "title": "2.1.1.2 While it continues to be developed, the normative framework still has some gaps and is overly fragmented",
+        "level": 5,
+        "bbox": [
+          0.115,
+          0.455,
+          0.856,
+          0.485
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 37,
+        "title": "2.1.2 WFP is using a broad variety of targeting and prioritization approaches",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.326,
+          0.717,
+          0.342
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 38,
+        "title": "EQ1.1",
+        "level": 3,
+        "bbox": [
+          0.039,
+          0.52,
+          0.081,
+          0.534
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 38,
+        "title": "2.1.3 Vulnerability-based targeting and prioritization are a recognized priority; practice has started to reflect this",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.516,
+          0.829,
+          0.546
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 40,
+        "title": "2.1.4 Most vulnerability-based targeting is community-based, although data-driven and hybrid approaches are increasingly common",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.456,
+          0.854,
+          0.486
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 40,
+        "title": "2.1.4.1 Community-based targeting is common and takes many different forms",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.565,
+          0.737,
+          0.58
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 41,
+        "title": "2.1.4.2 Hybrid approaches, combining data-driven and community-based elements, are increasingly common",
+        "level": 5,
+        "bbox": [
+          0.115,
+          0.536,
+          0.798,
+          0.566
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 42,
+        "title": "2.1.5 WFP has a clear understanding of the strengths and weaknesses of different targeting and prioritization approaches",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.708,
+          0.864,
+          0.74
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 43,
+        "title": "2.1.5.1 Blanket and status-based approaches",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.531,
+          0.48,
+          0.546
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 44,
+        "title": "2.1.5.2 Targeted approaches",
+        "level": 5,
+        "bbox": [
+          0.116,
+          0.181,
+          0.356,
+          0.195
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 47,
+        "title": "2.1.5.3 Evidence about comparative performance and costs of different approaches to targeting and prioritization is inconclusive or incomplete",
+        "level": 5,
+        "bbox": [
+          0.115,
+          0.326,
+          0.864,
+          0.355
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 49,
+        "title": "2.1.6 Although WFP’s decisions on which targeting and prioritization approaches to use are constrained by external factors, they are mostly appropriate. Nevertheless, they would benefit from more agility and cross-functional collaboration.",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.508,
+          0.843,
+          0.553
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 49,
+        "title": "2.1.6.1 Donor earmarking, host government positions and other contextual conditions shape the space in which WFP can make decisions on targeting and prioritization",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.675,
+          0.871,
+          0.705
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 54,
+        "title": "2.1.6.2 Targeting and prioritization approaches applied in countries are largely appropriate",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.187,
+          0.829,
+          0.204
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 57,
+        "title": "2.1.6.3 WFP could be more agile in adapting its targeting and prioritization approaches to changing conditions",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.464,
+          0.814,
+          0.494
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 58,
+        "title": "2.1.6.4 A cross-functional approach to targeting and prioritization and adaptive planning support agility, but are currently not used to their full potential",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.66,
+          0.874,
+          0.691
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 60,
+        "title": "2.2 What are the effects of WFP’s targeting and prioritization approaches and practices?",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.275,
+          0.868,
+          0.314
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 60,
+        "title": "2.2.1 Programmes often reach food-insecure people, but WFP does not systematically track targeting errors and does not consistently apply efforts to reduce such errors",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.461,
+          0.831,
+          0.492
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 60,
+        "title": "2.2.1.1 Inclusion and exclusion errors are not systematically tracked, hampering WFP’s ability to assess how well it reaches those most in need",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.774,
+          0.866,
+          0.804
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 62,
+        "title": "2.2.1.2 Geographic targeting based on IPC results in significant exclusion errors",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.509,
+          0.74,
+          0.525
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 65,
+        "title": "2.2.1.3 Within targeted areas, WFP has a good record of reaching those intended, but little is known about exclusion errors",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.42,
+          0.837,
+          0.45
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 67,
+        "title": "2.2.1.4 Good practices in reducing targeting errors are unevenly applied",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.086,
+          0.683,
+          0.102
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 69,
+        "title": "2.2.1.5 Gender and diversity criteria are strongly reflected in targeting and prioritization approaches but not always based on evidence",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.515,
+          0.809,
+          0.545
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 70,
+        "title": "2.2.2 Insufficient levels of assistance and a lack of programme integration linked to different targeting logics undermine WFP’s ability to reach its programmatic objectives",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.275,
+          0.843,
+          0.306
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 70,
+        "title": "2.2.2.1 Levels of assistance are largely inadequate",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.529,
+          0.52,
+          0.544
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 75,
+        "title": "2.2.2.2 Different programme and targeting logics hinder integration between emergency and resilience programmes",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.143,
+          0.843,
+          0.174
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 78,
+        "title": "2.2.3 Tensions arise where communities don’t sufficiently understand or trust targeting and prioritization decisions",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.376,
+          0.837,
+          0.407
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 79,
+        "title": "2.2.3.1 Communities report both positive and negative effects of WFP’s targeting and prioritization decisions on social cohesion and other social aspects",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.086,
+          0.782,
+          0.116
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 80,
+        "title": "2.2.3.2 Communities appreciate WFP’s intention to reach the most vulnerable populations, but have concerns about fair and equitable implementation",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.136,
+          0.856,
+          0.167
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 80,
+        "title": "2.2.3.3 Level of transparency and information sharing have a strong effect on social cohesion",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.673,
+          0.844,
+          0.689
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 82,
+        "title": "2.3 How effectively does WFP engage and collaborate with others on targeting and prioritization?",
+        "level": 3,
+        "bbox": [
+          0.115,
+          0.174,
+          0.822,
+          0.214
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 82,
+        "title": "2.3.1 Cooperating partners are pivotal for WFP’s targeting practices, but WFP’s reliance on them raises persistent challenges and tensions",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.345,
+          0.864,
+          0.376
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 82,
+        "title": "2.3.1.1 Cooperating partners are central to and valued for implementing WFP’s directions on targeting and prioritization",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.614,
+          0.837,
+          0.645
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 85,
+        "title": "2.3.1.2 Risks related to local cooperating partners being responsible for implementing targeting are not always well managed",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.624,
+          0.864,
+          0.654
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 87,
+        "title": "2.3.2 WFP is constructively engaging with UNHCR on targeting and prioritization; less so with other humanitarian partners",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.391,
+          0.842,
+          0.42
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 87,
+        "title": "2.3.2.1 Referrals to WFP are a common good practice",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.551,
+          0.539,
+          0.566
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 88,
+        "title": "2.3.2.2 The collaboration between WFP and UNHCR is highly relevant for WFP’s targeting in refugee settings",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.086,
+          0.825,
+          0.116
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 90,
+        "title": "2.3.2.3 Collaboration with UNICEF is relevant for WFP’s nutrition-related targeting",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.253,
+          0.76,
+          0.269
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 91,
+        "title": "2.3.2.4 Meaningful engagement with other humanitarian stakeholders on targeting and prioritization through humanitarian coordination structures is the exception, not the norm",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.231,
+          0.842,
+          0.275
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 92,
+        "title": "2.3.3 WFP frequently supports national social protection systems but the value of using social registries for WFP’s own targeting and prioritization is limited",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.086,
+          0.85,
+          0.116
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 92,
+        "title": "2.3.3.1 WFP expects its support for national social protection systems to also benefit targeting and prioritization",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.369,
+          0.853,
+          0.399
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 94,
+        "title": "2.3.3.2 The expected benefits of social protection mechanisms for effective targeting and prioritization only rarely materialize",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.129,
+          0.813,
+          0.16
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 96,
+        "title": "3 Conclusions and recommendations",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.092,
+          0.575,
+          0.175
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 96,
+        "title": "3.1 Conclusions",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.2,
+          0.292,
+          0.216
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 101,
+        "title": "3.2 Recommendations",
+        "level": 2,
+        "bbox": [
+          0.082,
+          0.134,
+          0.256,
+          0.158
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 101,
+        "title": "OEV/2024/022",
+        "level": 2,
+        "bbox": [
+          0.083,
+          0.875,
+          0.152,
+          0.892
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 102,
+        "title": "OEV/2024/022",
+        "level": 2,
+        "bbox": [
+          0.083,
+          0.875,
+          0.152,
+          0.892
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 106,
+        "title": "OEV/2024/022",
+        "level": 2,
+        "bbox": [
+          0.083,
+          0.875,
+          0.152,
+          0.891
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 108,
+        "title": "Annex I. Summary terms of reference",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.102,
+          0.743,
+          0.185
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 108,
+        "title": "Strategic evaluation on WFP’s approaches to Targeting and Prioritization for Food and Nutrition Assistance",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.248,
+          0.882,
+          0.338
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 108,
+        "title": "Subject, focus and scope of the evaluation",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.397,
+          0.547,
+          0.414
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 109,
+        "title": "Objectives and users of the evaluation",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.215,
+          0.509,
+          0.231
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 109,
+        "title": "Evaluation questions",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.451,
+          0.335,
+          0.467
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 109,
+        "title": "Methodology and ethical considerations",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.583,
+          0.527,
+          0.6
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 110,
+        "title": "Roles and responsibilities",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.211,
+          0.38,
+          0.228
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 110,
+        "title": "Communication",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.456,
+          0.284,
+          0.472
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 110,
+        "title": "Timing and key milestones",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.541,
+          0.393,
+          0.558
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 111,
+        "title": "Annex II. Evaluation timeline",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.102,
+          0.771,
+          0.138
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 115,
+        "title": "Annex III. Evaluation matrix",
+        "level": 2,
+        "bbox": [
+          0.081,
+          0.135,
+          0.531,
+          0.181
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 121,
+        "title": "Annex IV: Evaluation methodological approach",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.102,
+          0.738,
+          0.189
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 121,
+        "title": "Data collection and sampling",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.207,
+          0.344,
+          0.223
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 123,
+        "title": "Data analysis and triangulation of findings",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.72,
+          0.445,
+          0.735
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 124,
+        "title": "241. The manual analysis followed a three-step approach:",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.086,
+          0.556,
+          0.101
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 124,
+        "title": "Limitations, risks and ethical considerations",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.588,
+          0.459,
+          0.602
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 125,
+        "title": "Gender, equity, inclusion and disability",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.515,
+          0.419,
+          0.53
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 126,
+        "title": "Annex V. Targeting and prioritization approaches used",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.092,
+          0.853,
+          0.179
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 126,
+        "title": "Targeting and prioritization for unconditional resource transfers (URT)",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.747,
+          0.655,
+          0.762
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 129,
+        "title": "Targeting and prioritization for nutrition",
+        "level": 2,
+        "bbox": [
+          0.118,
+          0.481,
+          0.43,
+          0.495
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 130,
+        "title": "Targeting and prioritization for school meal programmes",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.231,
+          0.553,
+          0.247
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 130,
+        "title": "Targeting and prioritization for resilience",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.668,
+          0.436,
+          0.683
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 132,
+        "title": "Annex VI. Intensity of assistance analysis",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.092,
+          0.851,
+          0.178
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 133,
+        "title": "Sri Lanka",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.086,
+          0.194,
+          0.101
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 133,
+        "title": "Jordan",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.343,
+          0.174,
+          0.359
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 133,
+        "title": "South Sudan",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.611,
+          0.219,
+          0.626
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 135,
+        "title": "Annex VII. Data collection tools",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.102,
+          0.825,
+          0.136
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 135,
+        "title": "Key informant interview guides",
+        "level": 2,
+        "bbox": [
+          0.118,
+          0.16,
+          0.44,
+          0.179
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 139,
+        "title": "Interview guide cooperating partners (CPs)",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.086,
+          0.447,
+          0.102
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 140,
+        "title": "Interview guide coordination partners",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.524,
+          0.411,
+          0.539
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 141,
+        "title": "Interview guide donors",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.764,
+          0.298,
+          0.779
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 143,
+        "title": "Interview guide national authorities (where possible due to the funding crisis and following humanitarian reset)",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.21,
+          0.812,
+          0.24
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 144,
+        "title": "Interview guide country experts",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.379,
+          0.365,
+          0.393
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 145,
+        "title": "Interview guides for community representatives",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.553,
+          0.488,
+          0.568
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 146,
+        "title": "Focus Group Discussion guide",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.568,
+          0.42,
+          0.586
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 146,
+        "title": "Introductory remarks",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.598,
+          0.288,
+          0.612
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 147,
+        "title": "Do you have any questions?",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.304,
+          0.334,
+          0.319
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 147,
+        "title": "Questions for discussion",
+        "level": 2,
+        "bbox": [
+          0.118,
+          0.384,
+          0.308,
+          0.398
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 148,
+        "title": "Staff survey",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.116,
+          0.245,
+          0.134
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 148,
+        "title": "Introduction",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.326,
+          0.219,
+          0.341
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 148,
+        "title": "First some general questions…",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.479,
+          0.353,
+          0.494
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 149,
+        "title": "Now, some questions specifically about targeting…",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.612,
+          0.506,
+          0.627
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 150,
+        "title": "vi. Don’t know",
+        "level": 2,
+        "bbox": [
+          0.266,
+          0.086,
+          0.387,
+          0.101
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 150,
+        "title": "c. Multi-sectoral needs assessments",
+        "level": 2,
+        "bbox": [
+          0.207,
+          0.103,
+          0.483,
+          0.117
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 150,
+        "title": "d. Geotar",
+        "level": 2,
+        "bbox": [
+          0.207,
+          0.204,
+          0.295,
+          0.218
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 150,
+        "title": "7. What is the biggest challenge your Country Office faces when choosing areas or groups to target?",
+        "level": 2,
+        "bbox": [
+          0.145,
+          0.353,
+          0.866,
+          0.369
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 150,
+        "title": "8. How are the household eligibility criteria defined for unconditional resource transfers (URT)? (single choice)",
+        "level": 2,
+        "bbox": [
+          0.144,
+          0.435,
+          0.878,
+          0.466
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 150,
+        "title": "9. How are the eligible households identified for unconditional resource transfers (URT)? (multiple choice)",
+        "level": 2,
+        "bbox": [
+          0.145,
+          0.618,
+          0.85,
+          0.649
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 151,
+        "title": "Now, tell us more about your Country Office’s approach to prioritization…",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.252,
+          0.68,
+          0.268
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 152,
+        "title": "Tell us about your perspective on your Country Office’s approach to targeting and prioritization.",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.524,
+          0.846,
+          0.54
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 152,
+        "title": "15. How often do you revise your approach to targeting and prioritization? (single choice)",
+        "level": 2,
+        "bbox": [
+          0.147,
+          0.859,
+          0.782,
+          0.876
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 153,
+        "title": "Now, we would like to hear about your collaboration with others around targeting and prioritization.",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.322,
+          0.777,
+          0.352
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 153,
+        "title": "18. Can you tell us more about the responsibility of the most important actor above for targeting and prioritization?",
+        "level": 2,
+        "bbox": [
+          0.147,
+          0.828,
+          0.868,
+          0.861
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 154,
+        "title": "To conclude, some more general questions about your approach and the guidance/support received…",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.25,
+          0.807,
+          0.279
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 155,
+        "title": "Annex VIII. Fieldwork agenda",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.092,
+          0.775,
+          0.127
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 155,
+        "title": "Country case study data collection focus",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.15,
+          0.462,
+          0.165
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 155,
+        "title": "Country case study stakeholders",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.501,
+          0.398,
+          0.516
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 156,
+        "title": "Training of research partners",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.189,
+          0.369,
+          0.204
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 156,
+        "title": "Country case study overview",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.511,
+          0.365,
+          0.526
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 156,
+        "title": "Country case study debriefs and learning webinars",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.741,
+          0.549,
+          0.757
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 157,
+        "title": "Annex IX. Mapping of findings, conclusions and recommendations",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.092,
+          0.808,
+          0.225
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 158,
+        "title": "Annex X. Key informants - overview",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.092,
+          0.71,
+          0.176
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 159,
+        "title": "Semi-structured interviews with community members and local officials181",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.085,
+          0.685,
+          0.102
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 162,
+        "title": "Annex XI. Bibliography",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.092,
+          0.635,
+          0.13
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 167,
+        "title": "Annex XII. Reviewed audit reports",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.092,
+          0.711,
+          0.178
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 169,
+        "title": "Annex XIII. Acronyms and abbreviations",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.092,
+          0.698,
+          0.175
+        ],
+        "type": "doc_title"
+      }
+    ],
+    "midterm": [
+      {
+        "page": 2,
+        "title": "Acknowledgements",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.087,
+          0.551,
+          0.12
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 2,
+        "title": "Disclaimer",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.286,
+          0.355,
+          0.316
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 2,
+        "title": "Photo credits",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.49,
+          0.414,
+          0.521
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "Key personnel for the evaluation",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.086,
+          0.837,
+          0.121
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 3,
+        "title": "OFFICE OF EVALUATION",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.142,
+          0.32,
+          0.159
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "EXTERNAL EVALUATION TEAM",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.285,
+          0.373,
+          0.301
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 4,
+        "title": "Contents",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.092,
+          0.307,
+          0.121
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 5,
+        "title": "List of figures",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.09,
+          0.397,
+          0.123
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 5,
+        "title": "September 2024 | OEV/2023/019",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.941,
+          0.391,
+          0.958
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 7,
+        "title": "List of tables",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.09,
+          0.381,
+          0.121
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 8,
+        "title": "Executive summary",
+        "level": 1,
+        "bbox": [
+          0.12,
+          0.091,
+          0.519,
+          0.123
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 8,
+        "title": "INTRODUCTION",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.161,
+          0.269,
+          0.177
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 8,
+        "title": "What was evaluated?",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.187,
+          0.32,
+          0.204
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 8,
+        "title": "Why was the evaluation conducted and in which context?",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.676,
+          0.654,
+          0.693
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 9,
+        "title": "How was the evaluation conducted?",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.712,
+          0.456,
+          0.729
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 10,
+        "title": "FINDINGS",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.166,
+          0.215,
+          0.183
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 10,
+        "title": "Relevance and strategic focus of the design of the strategic plan",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.192,
+          0.632,
+          0.21
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 11,
+        "title": "Policy architecture and guidance",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.468,
+          0.383,
+          0.484
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 12,
+        "title": "Evidence-based programming in the strategic plan period",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.122,
+          0.58,
+          0.139
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 13,
+        "title": "Institutional mechanisms and organizational structures that support implementation",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.247,
+          0.803,
+          0.263
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 15,
+        "title": "Human resources",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.087,
+          0.262,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 16,
+        "title": "Financial resources",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.211,
+          0.278,
+          0.227
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 18,
+        "title": "Strategic positioning and external coherence",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.284,
+          0.479,
+          0.301
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 19,
+        "title": "Progress towards the strategic plan’s targets",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.47,
+          0.479,
+          0.486
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 22,
+        "title": "OVERALL ASSESSMENT",
+        "level": 1,
+        "bbox": [
+          0.118,
+          0.087,
+          0.328,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 26,
+        "title": "1. Introduction",
+        "level": 2,
+        "bbox": [
+          0.119,
+          0.092,
+          0.421,
+          0.12
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 26,
+        "title": "1.1 EVALUATION FEATURES",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.162,
+          0.386,
+          0.177
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 26,
+        "title": "3. The MTE’s key features are:",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.377,
+          0.377,
+          0.391
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 27,
+        "title": "1.2 CONTEXT",
+        "level": 3,
+        "bbox": [
+          0.118,
+          0.087,
+          0.257,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 27,
+        "title": "Global economic, climate, conflict and inequality trends",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.118,
+          0.568,
+          0.135
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 28,
+        "title": "Humanitarian needs",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.396,
+          0.287,
+          0.411
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 29,
+        "title": "Food insecurity and malnutrition",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.396,
+          0.385,
+          0.412
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 29,
+        "title": "Features of internal context at WFP",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.705,
+          0.407,
+          0.721
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 32,
+        "title": "1.3 SUBJECTS EVALUATED",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.087,
+          0.369,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 33,
+        "title": "1.4 METHODOLOGY, LIMITATIONS AND ETHICAL CONSIDERATIONS",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.185,
+          0.744,
+          0.201
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 36,
+        "title": "2. Evaluation findings",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.091,
+          0.554,
+          0.123
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 36,
+        "title": "2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN",
+        "level": 3,
+        "bbox": [
+          0.115,
+          0.209,
+          0.667,
+          0.225
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 36,
+        "title": "2.1.1 Did the SP in its design clearly articulate its intended changes?",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.24,
+          0.663,
+          0.257
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 39,
+        "title": "2.1.2 How well is the SP design aligned to the wider normative environment?",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.422,
+          0.747,
+          0.439
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 41,
+        "title": "Summary of findings on strength and relevance of SP design",
+        "level": 2,
+        "bbox": [
+          0.126,
+          0.136,
+          0.586,
+          0.152
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 41,
+        "title": "2.2 ORGANIZATIONAL READINESS FOR SP IMPLEMENTATION",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.275,
+          0.67,
+          0.292
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 41,
+        "title": "2.2.1 How well did WFP manage the transition to SP 2022–2025 and strengthen programmatic support?",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.348,
+          0.86,
+          0.381
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 43,
+        "title": "2.2.2 Have the shifts in the SP been met with adequate investments in policy and guidance, evidence, human resources, innovation, and key systems?",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.522,
+          0.843,
+          0.555
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 44,
+        "title": "Policy architecture and guidance",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.086,
+          0.383,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 46,
+        "title": "Programme integration",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.184,
+          0.311,
+          0.201
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 48,
+        "title": "Regional support to SP implementation",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.134,
+          0.435,
+          0.151
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 50,
+        "title": "Optimizing use of evidence",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.086,
+          0.336,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 52,
+        "title": "People/human resources (HR)",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.087,
+          0.359,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 56,
+        "title": "Innovation",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.218,
+          0.21,
+          0.234
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 58,
+        "title": "Other corporate systems and structures and operational agility",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.305,
+          0.628,
+          0.322
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 61,
+        "title": "2.2.3 How does the ambition of the SP compare to the evolving reality of funding?",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.086,
+          0.768,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 64,
+        "title": "118. Funding the Changing Lives agenda remains challenging, but some regions have",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.329,
+          0.787,
+          0.344
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 66,
+        "title": "2.2.4 How do restructuring, budget reductions and other major change initiatives impact SP implementation?",
+        "level": 3,
+        "bbox": [
+          0.115,
+          0.086,
+          0.849,
+          0.119
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 68,
+        "title": "Summary of findings on organizational readiness",
+        "level": 2,
+        "bbox": [
+          0.126,
+          0.223,
+          0.502,
+          0.239
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 68,
+        "title": "2.3 PROGRESS ON EXTERNAL COHERENCE AND COMPLEMENTARITY",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.395,
+          0.732,
+          0.411
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 68,
+        "title": "2.3.1 To what extent and in what ways has the SP enabled WFP to strategically pursue partnerships?",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.467,
+          0.802,
+          0.5
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 70,
+        "title": "136. The SP supported significant efforts at further strengthening and expanding the",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.407,
+          0.79,
+          0.423
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 72,
+        "title": "2.3.2 What progress was made in partnership coherence and complementarity, including working from WFP’s comparative advantage?",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.573,
+          0.825,
+          0.607
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 77,
+        "title": "2.4 PROGRESS TOWARDS STRATEGIC PLAN RESULTS",
+        "level": 3,
+        "bbox": [
+          0.115,
+          0.087,
+          0.588,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 77,
+        "title": "2.4.1 To what extent are the HLTs set out in the SP fit for purpose?",
+        "level": 4,
+        "bbox": [
+          0.115,
+          0.209,
+          0.649,
+          0.226
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 78,
+        "title": "2.4.2 Progress towards the HLTs and SOs",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.41,
+          0.443,
+          0.425
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 82,
+        "title": "2.4.3 Progress against management results",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.087,
+          0.465,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 84,
+        "title": "2.4.4 Progress against cross-cutting priorities",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.485,
+          0.481,
+          0.501
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 86,
+        "title": "Summary of findings on results",
+        "level": 2,
+        "bbox": [
+          0.126,
+          0.587,
+          0.368,
+          0.602
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 87,
+        "title": "3. Conclusions and recommendations",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.091,
+          0.875,
+          0.121
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 87,
+        "title": "2.3 3.1 CONCLUSIONS",
+        "level": 3,
+        "bbox": [
+          0.115,
+          0.228,
+          0.338,
+          0.244
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 89,
+        "title": "2.3 3.2 RECOMMENDATIONS",
+        "level": 3,
+        "bbox": [
+          0.082,
+          0.138,
+          0.279,
+          0.161
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 92,
+        "title": "Annex I. Summary terms of reference",
+        "level": 1,
+        "bbox": [
+          0.115,
+          0.092,
+          0.876,
+          0.121
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 93,
+        "title": "Annex II. Evaluation timeline",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.091,
+          0.703,
+          0.121
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 96,
+        "title": "Workstream 2 – Country reality check on strategic plan implementation progress and results",
+        "level": 1,
+        "bbox": [
+          0.115,
+          0.086,
+          0.837,
+          0.117
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 98,
+        "title": "Annex III. Methodology",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.091,
+          0.588,
+          0.124
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 98,
+        "title": "Overall approach",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.214,
+          0.268,
+          0.23
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 99,
+        "title": "Evaluation questions and associated criteria",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.086,
+          0.494,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 99,
+        "title": "Data collection methods",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.681,
+          0.328,
+          0.697
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 100,
+        "title": "Workstream 1 – Thematic Analytical Papers",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.425,
+          0.488,
+          0.442
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 102,
+        "title": "Workstream 3 – Regional Bureau consultations",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.177,
+          0.516,
+          0.192
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 102,
+        "title": "Workstream 4 – Headquarter consultations",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.752,
+          0.486,
+          0.767
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 103,
+        "title": "Workstream 5 – Synthesis and reporting",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.174,
+          0.46,
+          0.189
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 103,
+        "title": "Gender inclusion and disability",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.576,
+          0.342,
+          0.59
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 103,
+        "title": "Ethical issues",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.737,
+          0.237,
+          0.752
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 108,
+        "title": "Annex IV. Evaluation matrix",
+        "level": 1,
+        "bbox": [
+          0.038,
+          0.102,
+          0.442,
+          0.143
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 117,
+        "title": "Annex V. Data collection tools",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.09,
+          0.722,
+          0.121
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 117,
+        "title": "Country Offices’ survey instrument",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.16,
+          0.419,
+          0.177
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 117,
+        "title": "Mid-Term Evaluation of WFP's Strategic Plan 2022-2025",
+        "level": 1,
+        "bbox": [
+          0.195,
+          0.201,
+          0.715,
+          0.22
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 117,
+        "title": "Statistical questions",
+        "level": 1,
+        "bbox": [
+          0.182,
+          0.247,
+          0.333,
+          0.262
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 117,
+        "title": "What is your role in the Country Office?",
+        "level": 1,
+        "bbox": [
+          0.196,
+          0.519,
+          0.536,
+          0.535
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 131,
+        "title": "Guiding questions for Regional bureaux/Country Office roundtables",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.086,
+          0.69,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 131,
+        "title": "Programme integration",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.113,
+          0.31,
+          0.129
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 131,
+        "title": "Strategic positioning",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.339,
+          0.288,
+          0.356
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 131,
+        "title": "Innovation",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.55,
+          0.21,
+          0.564
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 131,
+        "title": "Organizational readiness",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.838,
+          0.323,
+          0.853
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 132,
+        "title": "Results",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.438,
+          0.182,
+          0.453
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 133,
+        "title": "Annex VI. Country offices’ survey",
+        "level": 1,
+        "bbox": [
+          0.079,
+          0.071,
+          0.747,
+          0.104
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 133,
+        "title": "Purpose of the survey",
+        "level": 1,
+        "bbox": [
+          0.08,
+          0.177,
+          0.271,
+          0.192
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 133,
+        "title": "Scope",
+        "level": 1,
+        "bbox": [
+          0.08,
+          0.355,
+          0.137,
+          0.37
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 133,
+        "title": "Survey design",
+        "level": 1,
+        "bbox": [
+          0.08,
+          0.509,
+          0.204,
+          0.525
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 134,
+        "title": "Survey structure",
+        "level": 1,
+        "bbox": [
+          0.08,
+          0.068,
+          0.228,
+          0.083
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 134,
+        "title": "Respondents",
+        "level": 1,
+        "bbox": [
+          0.08,
+          0.465,
+          0.197,
+          0.48
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 135,
+        "title": "Figure 24: Characteristics of survey respondents",
+        "level": 1,
+        "bbox": [
+          0.315,
+          0.066,
+          0.684,
+          0.082
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 135,
+        "title": "Survey results",
+        "level": 1,
+        "bbox": [
+          0.08,
+          0.813,
+          0.207,
+          0.829
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 136,
+        "title": "EQ1: Strength and relevance of the design",
+        "level": 1,
+        "bbox": [
+          0.081,
+          0.067,
+          0.452,
+          0.084
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 141,
+        "title": "Figure 35: WFP positioning within global United Nations reform",
+        "level": 1,
+        "bbox": [
+          0.259,
+          0.069,
+          0.74,
+          0.086
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 141,
+        "title": "EQ4: Country implementation and delivery",
+        "level": 1,
+        "bbox": [
+          0.08,
+          0.494,
+          0.46,
+          0.512
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 143,
+        "title": "Analysis of qualitative answers",
+        "level": 1,
+        "bbox": [
+          0.08,
+          0.531,
+          0.36,
+          0.548
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 149,
+        "title": "Annex VII. Regional bureau consultations agenda",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.091,
+          0.664,
+          0.162
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 150,
+        "title": "Annex VIII. Strategic Plan 2022–2025 Theory of Change",
+        "level": 1,
+        "bbox": [
+          0.039,
+          0.077,
+          0.809,
+          0.123
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 151,
+        "title": "Annex IX. Mapping of findings, conclusions and recommendations",
+        "level": 1,
+        "bbox": [
+          0.08,
+          0.127,
+          0.754,
+          0.227
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 154,
+        "title": "Annex X. Comparison of results frameworks across selected UN system actors",
+        "level": 1,
+        "bbox": [
+          0.115,
+          0.064,
+          0.756,
+          0.176
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 158,
+        "title": "Annex XI. Critical Corporate Initiative investments to support Strategic Plan implementation",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.091,
+          0.873,
+          0.2
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 159,
+        "title": "Annex XII. Mapping of changes from Strategic Plan 2017–2021 to Strategic Plan 2022–2025",
+        "level": 1,
+        "bbox": [
+          0.081,
+          0.128,
+          0.889,
+          0.227
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 167,
+        "title": "Bibliography",
+        "level": 1,
+        "bbox": [
+          0.12,
+          0.09,
+          0.38,
+          0.125
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 173,
+        "title": "Acronyms and abbreviations",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.091,
+          0.701,
+          0.123
+        ],
+        "type": "paragraph_title"
+      }
+    ],
+    "indonesia": [
+      {
+        "page": 1,
+        "title": "World Food Programme",
+        "level": 1,
+        "bbox": [
+          0.568,
+          0.532,
+          0.81,
+          0.606
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 2,
+        "title": "Acknowledgements",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.093,
+          0.567,
+          0.128
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 2,
+        "title": "Disclaimer",
+        "level": 1,
+        "bbox": [
+          0.12,
+          0.306,
+          0.363,
+          0.338
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 2,
+        "title": "Photo credits",
+        "level": 1,
+        "bbox": [
+          0.12,
+          0.467,
+          0.424,
+          0.499
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "Key personnel for the evaluation",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.091,
+          0.864,
+          0.13
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 3,
+        "title": "OFFICE OF EVALUATION (OEV)",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.159,
+          0.346,
+          0.175
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "EXTERNAL EVALUATION TEAM (THE KONTERRA GROUP)",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.311,
+          0.535,
+          0.327
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 4,
+        "title": "Contents",
+        "level": 1,
+        "bbox": [
+          0.12,
+          0.09,
+          0.328,
+          0.122
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 5,
+        "title": "List of figures",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.092,
+          0.43,
+          0.129
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 5,
+        "title": "List of tables",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.316,
+          0.411,
+          0.351
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 7,
+        "title": "Executive summary",
+        "level": 1,
+        "bbox": [
+          0.12,
+          0.09,
+          0.567,
+          0.125
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 7,
+        "title": "Introduction",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.149,
+          0.252,
+          0.167
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 7,
+        "title": "Evaluation features",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.181,
+          0.273,
+          0.197
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 7,
+        "title": "Context",
+        "level": 1,
+        "bbox": [
+          0.116,
+          0.448,
+          0.185,
+          0.463
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 8,
+        "title": "Country strategic plans",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.314,
+          0.3,
+          0.329
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 10,
+        "title": "Figure 2 Indonesia country strategic plan (2021–2025) strategic outcomes, budget and expenditures",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.085,
+          0.871,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 10,
+        "title": "Needs based plan日 USD 15.8 MILLION",
+        "level": 2,
+        "bbox": [
+          0.294,
+          0.426,
+          0.58,
+          0.468
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 11,
+        "title": "Evaluation key insights and conclusions",
+        "level": 1,
+        "bbox": [
+          0.117,
+          0.088,
+          0.522,
+          0.105
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 11,
+        "title": "Insight 1. CSP architecture",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.119,
+          0.322,
+          0.134
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 11,
+        "title": "Insight 2. Country capacity strengthening",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.714,
+          0.436,
+          0.729
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 11,
+        "title": "OEV/2024/006",
+        "level": 2,
+        "bbox": [
+          0.118,
+          0.894,
+          0.224,
+          0.908
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 12,
+        "title": "Insight 3. Evidence generation and use",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.307,
+          0.414,
+          0.323
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 12,
+        "title": "Insight 4. Human and financial resourcing",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.637,
+          0.44,
+          0.652
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 12,
+        "title": "Under-resourcing affected both CSP performance and staffing, which delayed the achievement of CSP results.",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.658,
+          0.847,
+          0.687
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 13,
+        "title": "Insight 5. Cross-cutting issues",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.336,
+          0.347,
+          0.351
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 14,
+        "title": "Insight 6. Performance and sustainability of results",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.086,
+          0.51,
+          0.101
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 14,
+        "title": "Insight 7. Comparative advantage and subnational engagement",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.696,
+          0.603,
+          0.712
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 15,
+        "title": "Recommendations",
+        "level": 1,
+        "bbox": [
+          0.118,
+          0.198,
+          0.312,
+          0.214
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 20,
+        "title": "Introduction",
+        "level": 1,
+        "bbox": [
+          0.119,
+          0.09,
+          0.406,
+          0.121
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 20,
+        "title": "1.1. Evaluation features",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.15,
+          0.362,
+          0.166
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 20,
+        "title": "1.2. Context",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.576,
+          0.244,
+          0.592
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 20,
+        "title": "Geography, Demography, and Government",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.601,
+          0.447,
+          0.616
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 20,
+        "title": "National policies and Sustainable Development Goals (SDG)",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.74,
+          0.571,
+          0.755
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 21,
+        "title": "Socio-economic conditions",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.552,
+          0.325,
+          0.567
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 22,
+        "title": "Disasters, climate change and preparedness",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.122,
+          0.457,
+          0.137
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 22,
+        "title": "Education",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.572,
+          0.2,
+          0.586
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 23,
+        "title": "Food Security, Nutrition, and Health",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.218,
+          0.397,
+          0.232
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 24,
+        "title": "Gender and inclusion",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.29,
+          0.285,
+          0.304
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 24,
+        "title": "International assistance",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.477,
+          0.307,
+          0.491
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 24,
+        "title": "1.3. Subject being evaluated",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.653,
+          0.404,
+          0.672
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 29,
+        "title": "1.4. Evaluation methodology, limitations, and ethical considerations",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.502,
+          0.808,
+          0.52
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 33,
+        "title": "Evaluation findings",
+        "level": 1,
+        "bbox": [
+          0.12,
+          0.088,
+          0.555,
+          0.126
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 40,
+        "title": "2.2. EQ2: What difference did the CSP make to food security and nutrition in Indonesia through its institutional capacity strengthening?",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.696,
+          0.858,
+          0.734
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 42,
+        "title": "EQ2.1a: CSP Output Achievements and Contributions to Outcomes",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.086,
+          0.622,
+          0.101
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 45,
+        "title": "EQ2.1b: CSP Outcome Achievements and Contributions to CCS Outcomes",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.862,
+          0.669,
+          0.876
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 48,
+        "title": "SO1: Evidence and Data",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.467,
+          0.3,
+          0.481
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 50,
+        "title": "SO2: EPR and DRM",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.224,
+          0.262,
+          0.238
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 51,
+        "title": "SO3: Nutrition",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.695,
+          0.232,
+          0.709
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 57,
+        "title": "2.3. EQ3: To what extent has WFP used its resources efficiently?",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.203,
+          0.759,
+          0.221
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 57,
+        "title": "Output Timeliness",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.699,
+          0.264,
+          0.715
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 58,
+        "title": "Expenditure Timeliness",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.404,
+          0.301,
+          0.419
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 59,
+        "title": "2.4. EQ4: What are the critical factors, internal and external to WFP, explaining performance and results?",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.764,
+          0.8,
+          0.802
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 62,
+        "title": "120. The timing of planning and agreements have led to missed opportunities for CCS",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.122,
+          0.791,
+          0.136
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 64,
+        "title": "Human Resources",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.311,
+          0.261,
+          0.324
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 65,
+        "title": "CSP Implementation and Adaptation",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.626,
+          0.4,
+          0.64
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 66,
+        "title": "Knowledge Management",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.325,
+          0.313,
+          0.34
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 66,
+        "title": "Research and Pilot Take-off Factors",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.652,
+          0.391,
+          0.667
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 68,
+        "title": "Conclusions and recommendations",
+        "level": 1,
+        "bbox": [
+          0.118,
+          0.096,
+          0.538,
+          0.171
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 68,
+        "title": "3.1. Conclusions",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.197,
+          0.284,
+          0.215
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 69,
+        "title": "146. Conclusion 4 (Resourcing): Under-resourcing created a cascade effect on both CSP performance and staffing profiles which delayed achieving CSP results.",
+        "level": 3,
+        "bbox": [
+          0.117,
+          0.268,
+          0.802,
+          0.298
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 69,
+        "title": "148. Conclusion 5 (Gender and cross cutting themes): Even in the absence of corporate operational guidance, the CSP has made progress in ensuring government integration of cross-cutting themes within supported programming, particularly concerning nutrition-sensitive programming.",
+        "level": 3,
+        "bbox": [
+          0.116,
+          0.472,
+          0.836,
+          0.531
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 72,
+        "title": "3.2. Recommendations",
+        "level": 2,
+        "bbox": [
+          0.082,
+          0.134,
+          0.25,
+          0.158
+        ],
+        "type": "paragraph_title"
+      }
+    ],
+    "colombia": [
+      {
+        "page": 1,
+        "title": "Evaluación del Plan estratégico para Colombia 2021-2024",
+        "level": 1,
+        "bbox": [
+          0.114,
+          0.674,
+          0.739,
+          0.802
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 2,
+        "title": "Agradecimientos",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.091,
+          0.452,
+          0.123
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 2,
+        "title": "Descargo de responsabilidad",
+        "level": 2,
+        "bbox": [
+          0.119,
+          0.379,
+          0.683,
+          0.41
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 2,
+        "title": "Créditos de fotografía",
+        "level": 2,
+        "bbox": [
+          0.118,
+          0.585,
+          0.546,
+          0.618
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "Personal clave para la evaluación",
+        "level": 2,
+        "bbox": [
+          0.119,
+          0.09,
+          0.767,
+          0.122
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 3,
+        "title": "Oficina de Evaluación",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.132,
+          0.323,
+          0.149
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 3,
+        "title": "Equipo de evaluación externa",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.267,
+          0.397,
+          0.285
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 4,
+        "title": "Índice",
+        "level": 2,
+        "bbox": [
+          0.12,
+          0.087,
+          0.241,
+          0.121
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 5,
+        "title": "Lista de tablas",
+        "level": 2,
+        "bbox": [
+          0.12,
+          0.091,
+          0.403,
+          0.12
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 6,
+        "title": "Lista de figuras",
+        "level": 2,
+        "bbox": [
+          0.119,
+          0.091,
+          0.419,
+          0.123
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 7,
+        "title": "Resumen ejecutivo",
+        "level": 2,
+        "bbox": [
+          0.118,
+          0.091,
+          0.492,
+          0.123
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 7,
+        "title": "Introducción",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.14,
+          0.253,
+          0.158
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 7,
+        "title": "Características de la evaluación",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.165,
+          0.389,
+          0.182
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 7,
+        "title": "Contexto",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.495,
+          0.202,
+          0.51
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 9,
+        "title": "Intervenciones del PMA en Colombia en el período 2017-2023",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.763,
+          0.631,
+          0.779
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 13,
+        "title": "Hallazgos derivados de la evaluación",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.087,
+          0.492,
+          0.105
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 13,
+        "title": "Pertinencia con respecto a las necesidades",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.153,
+          0.463,
+          0.168
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 14,
+        "title": "Asistencia humanitaria",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.352,
+          0.309,
+          0.367
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 16,
+        "title": "Entorno de políticas para el fomento de la seguridad alimentaria y la nutrición",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.777,
+          0.747,
+          0.794
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 17,
+        "title": "Apoyo a los servicios nacionales",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.487,
+          0.378,
+          0.501
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 18,
+        "title": "Fomento de la resiliencia",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.138,
+          0.324,
+          0.152
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 18,
+        "title": "Cohesión social y contribuciones a la paz",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.604,
+          0.448,
+          0.619
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 19,
+        "title": "Integración socioeconómica",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.203,
+          0.346,
+          0.218
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 19,
+        "title": "Cuestiones transversales",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.416,
+          0.322,
+          0.43
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 19,
+        "title": "Género y origen étnico",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.439,
+          0.29,
+          0.454
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 19,
+        "title": "Principios humanitarios",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.767,
+          0.3,
+          0.782
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 20,
+        "title": "Protección",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.087,
+          0.202,
+          0.102
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 20,
+        "title": "Medio ambiente",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.359,
+          0.244,
+          0.373
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 20,
+        "title": "Sostenibilidad",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.434,
+          0.238,
+          0.449
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 20,
+        "title": "Eficiencia operacional",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.723,
+          0.3,
+          0.738
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 21,
+        "title": "Profundidad y alcance de la cobertura",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.517,
+          0.426,
+          0.533
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 21,
+        "title": "Eficiencia en función de los costos",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.723,
+          0.394,
+          0.738
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 22,
+        "title": "Disponibilidad de recursos suficientes, flexibles y previsibles",
+        "level": 2,
+        "bbox": [
+          0.116,
+          0.519,
+          0.603,
+          0.537
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 23,
+        "title": "Procesos internos",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.442,
+          0.265,
+          0.457
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 23,
+        "title": "Diseño de los programas y disponibilidad y uso de los datos derivados del seguimiento",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.516,
+          0.808,
+          0.532
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 23,
+        "title": "Asociaciones",
+        "level": 2,
+        "bbox": [
+          0.115,
+          0.634,
+          0.227,
+          0.649
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 23,
+        "title": "Dotación de personal",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.752,
+          0.294,
+          0.767
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 24,
+        "title": "Conclusiones",
+        "level": 2,
+        "bbox": [
+          0.117,
+          0.145,
+          0.256,
+          0.162
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 28,
+        "title": "1. Introducción",
+        "level": 3,
+        "bbox": [
+          0.119,
+          0.091,
+          0.415,
+          0.12
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 28,
+        "title": "1.1. CARACTERÍSTICAS DE LA EVALUACIÓN",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.139,
+          0.505,
+          0.156
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 28,
+        "title": "1.2. CONTEXTO",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.623,
+          0.261,
+          0.638
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 28,
+        "title": "Contexto general",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.647,
+          0.255,
+          0.662
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 29,
+        "title": "Políticas nacionales y Objetivos de Desarrollo Sostenible (ODS)",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.195,
+          0.595,
+          0.21
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 29,
+        "title": "Economía y pobreza",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.311,
+          0.276,
+          0.326
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 29,
+        "title": "Seguridad alimentaria y nutricional",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.493,
+          0.392,
+          0.508
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 30,
+        "title": "Agricultura, pesca y silvicultura",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.656,
+          0.362,
+          0.672
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 31,
+        "title": "Desastres, cambio climático y vulnerabilidad",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.26,
+          0.461,
+          0.275
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 31,
+        "title": "Educación",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.639,
+          0.201,
+          0.653
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 32,
+        "title": "Género, equidad e inclusión",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.195,
+          0.334,
+          0.21
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 32,
+        "title": "Migración y desplazamientos forzosos",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.376,
+          0.411,
+          0.392
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 33,
+        "title": "Marco de Cooperación de las Naciones Unidas para el Desarrollo Sostenible",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.437,
+          0.69,
+          0.452
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 33,
+        "title": "1.3. LOS PLANES ESTRATÉGICOS PARA COLOMBIA (2017-2021 Y 2021-2024)",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.56,
+          0.787,
+          0.578
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 33,
+        "title": "Introducción",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.585,
+          0.222,
+          0.6
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 34,
+        "title": "Plan estratégico para Colombia (2017-2021)61",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.086,
+          0.459,
+          0.101
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 34,
+        "title": "Plan estratégico para Colombia (2021-2024)",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.348,
+          0.448,
+          0.363
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 39,
+        "title": "1.4. METODOLOGÍA DE EVALUACIÓN",
+        "level": 4,
+        "bbox": [
+          0.117,
+          0.086,
+          0.453,
+          0.103
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 39,
+        "title": "Particularidades del contexto e implicaciones para la evaluación",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.372,
+          0.609,
+          0.387
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 40,
+        "title": "Implicaciones para el marco analítico de la evaluación",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.137,
+          0.531,
+          0.151
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 42,
+        "title": "2. Resultados de la evaluación",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.091,
+          0.706,
+          0.121
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 42,
+        "title": "2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?",
+        "level": 5,
+        "bbox": [
+          0.115,
+          0.139,
+          0.881,
+          0.174
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 44,
+        "title": "Resumen",
+        "level": 4,
+        "bbox": [
+          0.131,
+          0.133,
+          0.206,
+          0.147
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 50,
+        "title": "2.2. PE 2: ¿CUÁL ES EL ALCANCE Y LA CALIDAD DE LA CONTRIBUCIÓN ESPECÍFICA DEL PMA A LOS EFECTOS ESTRATÉGICOS DEL PEP Y AL MARCO DE COOPERACIÓN DE LAS NACIONES UNIDAS PARA EL DESARROLLO SOSTENIBLE EN COLOMBIA?86",
+        "level": 5,
+        "bbox": [
+          0.115,
+          0.58,
+          0.878,
+          0.634
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 52,
+        "title": "Dimensión 1: Asistencia humanitaria",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.667,
+          0.401,
+          0.683
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 52,
+        "title": "Productos",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.689,
+          0.197,
+          0.704
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 53,
+        "title": "Resultados",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.304,
+          0.203,
+          0.318
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 56,
+        "title": "Dimensión 2: Entorno político",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.086,
+          0.346,
+          0.101
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 56,
+        "title": "Productos",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.108,
+          0.196,
+          0.122
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 56,
+        "title": "Resultados92",
+        "level": 5,
+        "bbox": [
+          0.116,
+          0.369,
+          0.215,
+          0.383
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 58,
+        "title": "Dimensión 3: Apoyo directo a servicios nacionales",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.122,
+          0.499,
+          0.137
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 58,
+        "title": "Productos",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.144,
+          0.196,
+          0.158
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 58,
+        "title": "Resultados",
+        "level": 5,
+        "bbox": [
+          0.116,
+          0.304,
+          0.203,
+          0.318
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 59,
+        "title": "Dimensión 4: Resiliencia",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.595,
+          0.307,
+          0.61
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 59,
+        "title": "Productos",
+        "level": 5,
+        "bbox": [
+          0.116,
+          0.617,
+          0.196,
+          0.631
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 60,
+        "title": "Resultados",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.086,
+          0.204,
+          0.101
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 62,
+        "title": "Dimensión 5: Cohesión social y contribuciones a la paz",
+        "level": 5,
+        "bbox": [
+          0.116,
+          0.176,
+          0.484,
+          0.206
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 62,
+        "title": "Productos",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.213,
+          0.196,
+          0.227
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 62,
+        "title": "Resultados",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.525,
+          0.203,
+          0.54
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 63,
+        "title": "117. En el primer nivel, los ejemplos más citados se refirieron a la integración de excombatientes y comunidades de acogida en Norte de Santander (véase el cuadro de texto).",
+        "level": 5,
+        "bbox": [
+          0.115,
+          0.086,
+          0.843,
+          0.116
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 63,
+        "title": "118. En el segundo nivel, las acciones colectivas de la programación relativa a la resiliencia y los medios de subsistencia fortalecieron la solidaridad de grupo (véanse los cuadros de texto).",
+        "level": 5,
+        "bbox": [
+          0.115,
+          0.415,
+          0.875,
+          0.446
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 64,
+        "title": "Dimensión 6: Integración socioeconómica",
+        "level": 5,
+        "bbox": [
+          0.116,
+          0.29,
+          0.437,
+          0.304
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 64,
+        "title": "Productos",
+        "level": 5,
+        "bbox": [
+          0.116,
+          0.311,
+          0.197,
+          0.325
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 64,
+        "title": "Resultados",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.471,
+          0.204,
+          0.485
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 66,
+        "title": "Resumen",
+        "level": 5,
+        "bbox": [
+          0.123,
+          0.466,
+          0.199,
+          0.48
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 66,
+        "title": "Género",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.689,
+          0.18,
+          0.703
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 68,
+        "title": "Principios humanitarios",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.224,
+          0.305,
+          0.239
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 68,
+        "title": "Protección",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.682,
+          0.205,
+          0.696
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 69,
+        "title": "Rendición de cuentas ante las poblaciones afectadas",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.137,
+          0.521,
+          0.151
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 69,
+        "title": "Medioambiente",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.69,
+          0.244,
+          0.703
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 70,
+        "title": "Resumen",
+        "level": 5,
+        "bbox": [
+          0.131,
+          0.312,
+          0.206,
+          0.326
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 70,
+        "title": "Sostenibilidad institucional",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.705,
+          0.331,
+          0.719
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 71,
+        "title": "Sostenibilidad de los beneficios de los proyectos",
+        "level": 5,
+        "bbox": [
+          0.116,
+          0.173,
+          0.486,
+          0.187
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 72,
+        "title": "Productos y logros",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.393,
+          0.264,
+          0.408
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 74,
+        "title": "Índice de gastos",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.414,
+          0.246,
+          0.429
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 76,
+        "title": "Percepciones de la puntualidad de la asistencia",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.721,
+          0.481,
+          0.735
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 80,
+        "title": "Eficiencia de costos operativos",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.275,
+          0.34,
+          0.29
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 81,
+        "title": "Eficiencia de las modalidades",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.374,
+          0.33,
+          0.388
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 82,
+        "title": "Costos por beneficiario",
+        "level": 5,
+        "bbox": [
+          0.117,
+          0.249,
+          0.288,
+          0.264
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 83,
+        "title": "Resumen",
+        "level": 5,
+        "bbox": [
+          0.131,
+          0.501,
+          0.206,
+          0.515
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 84,
+        "title": "2.4. PE 4: ¿CUÁLES SON LOS FACTORES QUE EXPLICAN EL DESEMPEÑO DEL PMA Y EL GRADO EN QUE ESTE LLEVÓ A CABO EL CAMBIO ESTRATÉGICO PREVISTO EN EL PEP?125",
+        "level": 5,
+        "bbox": [
+          0.115,
+          0.086,
+          0.882,
+          0.122
+        ],
+        "type": "doc_title"
+      },
+      {
+        "page": 93,
+        "title": "3. Conclusiones y recomendaciones",
+        "level": 4,
+        "bbox": [
+          0.116,
+          0.091,
+          0.812,
+          0.122
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 93,
+        "title": "3.1. CONCLUSIONES",
+        "level": 5,
+        "bbox": [
+          0.116,
+          0.14,
+          0.305,
+          0.156
+        ],
+        "type": "paragraph_title"
+      },
+      {
+        "page": 96,
+        "title": "3.2. RECOMENDACIONES",
+        "level": 5,
+        "bbox": [
+          0.082,
+          0.133,
+          0.246,
+          0.155
+        ],
+        "type": "paragraph_title"
+      }
+    ]
+  },
+  "pages": {},
+  "timing": {
+    "seconds": 74.9650899990229
+  }
+}

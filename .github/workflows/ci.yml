@@ -26,7 +26,7 @@ jobs:
         run: uv python install 3.12
 
       - name: Install the project
-        run: uv sync --locked --extra training
+        run: uv sync --locked --all-extras
 
       - name: Run pre-commit hooks
         run: uv run pre-commit run --all-files --show-diff-on-failure
@@ -46,18 +46,33 @@ jobs:
         run: uv python install 3.12
 
       - name: Install the project
-        run: uv sync --locked --extra training
+        run: uv sync --locked --all-extras
 
       - name: Run unit tests
-        run: uv run --extra training pytest -q
+        run: uv run --all-extras pytest -q
+
+      - name: Test interactive chart controls
+        run: npm test
 
       # The report and the README's results section are built from the committed results alone, so they must
       # come out byte for byte the same.
       - name: Check the report and README match the committed results
         run: |
+          uv run python scripts/structure/report.py
+          uv run python scripts/structure/calibration_report.py
+          uv run python scripts/structure/precision_report.py
+          uv run python scripts/structure/recall_report.py
+          uv run python scripts/qwen_runs_report.py
+          uv run python scripts/qwen_compact_report.py
+          uv run python scripts/repeat_report.py
+          uv run python scripts/field_candidates_report.py
+          uv run python scripts/official_pipelines_report.py
+          uv run python scripts/pipeline_report.py
+          uv run python scripts/level_audit_report.py
           uv run pdf-headings report
+          uv run python scripts/references_report.py
           uv run python scripts/supervised/report.py
-          git diff --exit-code outputs/report outputs/supervised
+          git diff --exit-code outputs docs/level-audit.md
 
   security-scan:
     runs-on: ubuntu-latest
@@ -80,7 +95,7 @@ jobs:
       # Python dependency vulnerability scanning
       - name: Run pip-audit
         run: |
-          uv export --frozen --extra training --no-dev --no-emit-project --format requirements-txt --no-hashes > requirements-audit.txt
+          uv export --frozen --all-extras --no-dev --no-emit-project --format requirements-txt --no-hashes > requirements-audit.txt
           uvx pip-audit -r requirements-audit.txt --desc on
 
       # Python SAST with Bandit (MEDIUM and HIGH severity fail the job)
@@ -109,7 +124,7 @@ jobs:
       # A CycloneDX bill of materials of the locked dependencies, kept with the run.
       - name: Generate the SBOM
         run: |
-          uv export --frozen --extra training --no-dev --no-emit-project --format requirements-txt --no-hashes > requirements-sbom.txt
+          uv export --frozen --all-extras --no-dev --no-emit-project --format requirements-txt --no-hashes > requirements-sbom.txt
           uvx --from cyclonedx-bom cyclonedx-py requirements requirements-sbom.txt -o sbom-python.json \
             --output-format JSON
 

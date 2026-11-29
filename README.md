@@ -1,126 +1,86 @@
 # PDF heading benchmark
 
-How well do PDF parsers recover **heading text, page numbers and hierarchy levels** from long evaluation reports?
+Code and evidence for a blog experiment: how well do local PDF parsers and hosted APIs recover heading text **and its correct level**?
 
-This repository packages a small experiment on four public World Food Programme reports. It includes runnable extraction methods, frozen annotations and predictions, and a reproducible on-premises league table of 17 completed local configurations with scores, processing times and links to the exact method code.
+The benchmark uses four public **World Food Program (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report includes 32 local configurations, completed Azure, Google and Mistral OCR 3 API trials. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
 
-**TL;DR:** Larger models can do a great job of recovering document structure, but their compute overhead and processing times may prevent their use in many practical settings. The strongest configuration here, Qwen3.6-27B with sampled visual memory, recovered 65/77 headings at the correct level (84.4%), all 77 titles, and two extra headings. Its heading stage took about 62 minutes for 32 sampled pages on a shared 48 GB Apple M4 Pro, excluding candidate extraction. These observations do not establish a universal runtime or isolate model size from the rest of the configuration.
+[Results and methods](outputs/report/league_table.md) · [Interactive HTML](outputs/report/index.html) · [References for every model and tool](outputs/references.md) · [Validation status](docs/validation.md) · [Source PDFs and checksums](configs/corpus.json)
 
-Chandra OCR 2 reached 53/77; LightOnOCR-3-0.8B and 4B each reached 46/77. These are configuration-specific results on 32 selected pages, annotated visually by one assistant. They do not establish general document accuracy. Hardware, electricity, setup, review and licensing costs were not measured in dollars.
+**Main finding:** larger models recovered more correct heading levels, but their processing times can limit practical use. Our small trained CPU method is fast, yet its best precision-focused configuration recovered only 34 of 77 headings at the correct level. Read the complete results before choosing a parser.
 
-[Full local scores, timings and methods (Markdown)](outputs/report/league_table.md) · [HTML report](outputs/report/index.html) · [Reproducibility and limitations](docs/reproducibility.md) · [Source documents](configs/corpus.json)
+## Choose a starting point
 
-## Supervised learning pilot on 24 new WFP reports
+| You want to… | Start here |
+| --- | --- |
+| Recalculate the published scores without downloading models | Run the commands below |
+| Train and use our combined heading method | [Step-by-step guide](docs/rebuild-heading-model.md) · [Notebook](notebooks/rebuild_heading_model.ipynb) |
+| Run a parser on the benchmark or your own PDF | [Parser commands](docs/run-parsers.md) |
+| Configure and test Mistral, Azure or Google without exposing keys | [API setup, access checks and capped 32-page runs](docs/api-services.md) |
+| Check which fresh runs reproduced the table | [Validation record](docs/validation.md) |
+| Inspect settings, predictions and method diagrams | Open `outputs/report/index.html` after cloning |
 
-A separate experiment uses assistant annotations to train small CPU classifiers: **202 heading groups across 152 reviewed pages**, with whole-report train/validation/test splits. The selected Extra Trees model reached **82.0% exact-level F1** on 20 held-out pages (22/27 complete headings correct). These are different documents and metrics from the original league table; the test contains H1–H3 only.
+## Recalculate the published scores
 
-[Experiment, complete report table and runnable commands](outputs/supervised/report.md) · [HTML](outputs/supervised/report.html) · [Annotations](configs/supervised/labels.tsv) · [Source manifest](configs/supervised/corpus.json) · [Training scripts](scripts/supervised)
-
-[Visual annotation review: contents pages, overlays and review controls](docs/annotation-review/README.md)
-
-![How the supervised heading method works](docs/images/supervised-method.png)
-
-![Real WFP page with frozen assistant heading-level annotations](docs/images/supervised-annotation-overlay.png)
-
-The frozen classifier has now also been tested on the original four benchmark reports: **35/77 correct heading levels, 59/77 titles recovered, 20 extras**, in 7.7 seconds over all 523 pages. This same-corpus result is included in the main table; it is separate from the 82.0% line F1 above.
-
-## Why heading classification matters
-
-Headings help determine whether a block of text is relevant to the user's question. Someone looking for summary findings may prefer a passage under **Executive summary > Key findings** to an **Acronyms** entry, even if both contain the same search term. The acronyms entry may be exactly what is needed when the question asks for an abbreviation's meaning. Relevance depends on the task; an acronyms section is not inherently unimportant.
-
-![A summary passage and an acronyms entry mention WFP, but their heading paths indicate different relevance to a question about main findings.](docs/images/heading-relevance.png)
-
-*Illustrative example; the sentences are invented, not quotations from the WFP reports.*
-
-Correct classification preserves both a block's role and its place in the hierarchy. In the example below, **Key findings** is an H2 subsection of **Executive summary**, **Acronyms** starts a separate H1 section, and an ordinary sentence remains body text. The incorrect version promotes the subsection and sentence, then incorrectly nests Acronyms under Key findings. Systems that rely on those boundaries could group or label passages incorrectly.
-
-![Correct classification preserves H1 sections, an H2 subsection and body text; incorrect classification promotes a subsection and a sentence and incorrectly nests Acronyms.](docs/images/heading-classification.png)
-
-*Explanatory classifications of the same text, not outputs attributed to any tested model. H1 and H2 follow this experiment's section-level convention.*
-
-Heading titles and hierarchy provide context for passage selection alongside the text and the user's question. This benchmark measures heading extraction, not downstream search or answer quality. Editable SVGs and PNGs are in [docs/images](docs/images/README.md).
-
-## Quick start: reproduce the scores without downloading models
-
-Requires Git, [uv](https://docs.astral.sh/uv/) and Python 3.12 (uv can install it).
+Requires Git and [uv](https://docs.astral.sh/uv/). The repository selects Python 3.12.
 
 ```bash
-git clone https://github.com/dividor/pdf-heading-benchmark.git
+git clone --branch codex/full-method-verification https://github.com/dividor/pdf-heading-benchmark.git
 cd pdf-heading-benchmark
 uv sync --locked
 uv run pdf-headings score --historical
 uv run pdf-headings report
 ```
 
-Open `outputs/report/index.html` locally, or read the Markdown version on GitHub. GitHub's file view displays HTML source, not the rendered report. The scorer recomputes the bundled historical predictions. The report selects the 17 local configurations listed in `configs/report-methods.json`; original historical records remain unchanged. Report generation runs entirely offline.
+The validation work is currently on this feature branch, in [PR #12](https://github.com/dividor/pdf-heading-benchmark/pull/12). These commands score committed predictions and regenerate the report offline; they do not rerun model inference. GitHub shows the HTML source, so download or clone it to open the interactive report.
 
-## Run the benchmark yourself
+## Train the Extra Trees models from scratch
+
+Follow the [rebuild guide](docs/rebuild-heading-model.md). It downloads and verifies 28 public training/validation/regression reports, fits the classifiers, selects settings on validation reports, then predicts headings on the four separate benchmark reports. No original weights, private archive, GPU or API key is needed.
+
+The fresh notebook run reproduced all historical heading predictions for the combined method. It produced **41 predictions, 34 correct heading–level pairs, two extra headings and 70.5% joint F0.5**. It still misses many headings: correct-level recall is **44.2%**. [Acceptance evidence](outputs/rebuild-check/summary.json).
+
+## What is verified?
+
+Fresh runs have reproduced the audit predictions of **12 configurations exactly**, including all seven small trained variants, PyMuPDF4LLM, three Docling variants and Marker. All seven Qwen rows were later rerun in full with one shared neutral instruction, and those fresh runs are the published rows. MinerU basic stopped when host memory pressure rose. Other fresh model runs remain incomplete.
+
+The [validation record](docs/validation.md) distinguishes these checks from the original measured runs. Published scores remain unchanged. A runnable adapter is not, by itself, proof that its fresh installation reproduces the original result.
+
+## Keep downloads outside Git
 
 ```bash
-# Optional: put PDFs, raw model responses and run metadata wherever you have space.
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-
-# Small CPU baseline, with no model downloads:
-uv run pdf-headings run pdf_tags_audit_only
-uv run pdf-headings score
-
-# Other CPU parsers (may download layout models on first use):
-uv run pdf-headings run pymupdf4llm
-uv run pdf-headings run docling_default
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-data"
+export HF_HOME="$PDF_BENCHMARK_DATA/cache/huggingface"
+export UV_CACHE_DIR="$PDF_BENCHMARK_DATA/cache/uv"
 ```
 
-The Docling command writes **default, hierarchy and tolerance-0.15** variants from one conversion. `run docling_hierarchy` and `run docling_tuned` invoke that same three-variant runner. Marker and MinerU basic are also available. Run `uv run pdf-headings run --help` for available configuration identifiers.
+PDFs, weights and raw responses belong there. Git contains code, labels, source manifests and compact result evidence. `.gitignore` and the pre-commit large-file check protect common data and model formats. See the rebuild guide for Python environments on ExFAT drives.
 
-Each backend runs in an isolated uv environment using `configs/environments/*.txt`. Tested top-level backend versions are pinned, including **Docling 2.151.1**. The core environment is fully locked in `uv.lock`; backend transitive dependencies are resolved on installation, so these are not complete historical environment locks. Installation and model loading can take substantially longer than the table's processing times.
+## Methods and limitations
 
-### Apple Silicon models
+- [Scoring and matching rules](docs/joint-metric.md), [sampling and timing limits](docs/reproducibility.md).
+- [Training provenance](docs/model-provenance.md), [annotation viewer](docs/annotation-review/README.md).
+- [OCR field comparison](docs/published-comparison.md), [official parsing pipelines](docs/official-pipelines.md), [EvidenceLab and forced OCR](docs/evidencelab-and-ocr.md).
+- [Earlier experiments and illustrations](docs/experiment-notes.md), including why section headings matter for finding relevant text.
 
-The MLX runners require macOS on Apple Silicon. The original machine had 48 GB unified memory. CPU, Linux CUDA and Apple MLX runs are different configurations; these runners do not silently switch backends.
+## Headings help us find the passages that matter
 
-```bash
-uv run pdf-headings run lighton_mlx
-uv run pdf-headings run chandra2_mlx
-uv run pdf-headings run qwen36_visual_memory
-uv run pdf-headings score
-```
+![For an ERP rollout question, a green check marks the summary with outcomes; a red X marks the glossary entry that only defines ERP.](docs/images/heading-relevance.png)
 
-The last command automatically prepares PyMuPDF candidates and PDF-tag context before running Qwen. Exact model revisions are in `configs/models.json`; upstream helper revisions and quantization are fixed in `scripts/runners/prepare_model.py`. Hugging Face caches use their standard location; set `HF_HOME` to move them. Expect large downloads, particularly Qwen and Popo.
+## Heading labels change the document structure
 
-### Your own PDF
+![Correct heading levels versus incorrect classification](docs/images/heading-classification.png)
 
-```bash
-uv run pdf-headings extract pymupdf4llm /path/to/report.pdf --output /path/to/new-run
-```
+*Illustration, not model output. Heading levels help distinguish a summary’s findings from an acronyms section or ordinary body text.*
 
-Use a **new** output directory. The output includes `results/document/<method>.headings.json`, with original PDF page numbers, and Markdown or structured text depending on the parser. Docling writes three versions. The PDF-tag baseline supplies headings only; Marker retains body text in its structured HTML JSON. Qwen preserves native page text and predicts headings separately; it is not a scanned-document OCR pipeline.
+## Repository and quality checks
 
-For your own document, image methods process every page, including Qwen's sequential memory. The published Qwen score covers only 32 sampled pages across the WFP reports; full-document behavior has not been validated by this pilot. WFP scoring commands are specific to the frozen WFP corpus. To resume an interrupted custom run, set `PDF_BENCHMARK_DATA` to that run directory and use `run <method>`.
-
-## What is in the repository?
-
-| Directory | Purpose |
-| --- | --- |
-| `src/pdf_heading_benchmark/` | CLI, corpus verification, scoring, report generation |
-| `scripts/runners/` | Backend adapters, prompts, decoding and raw-response persistence |
-| `configs/` | Public corpus URLs/hashes, labels, page sample, methods, dependency pins |
-| `outputs/` | Frozen summaries and compact audit predictions; no credentials or full PDFs |
-| `outputs/report/` | Generated HTML and Markdown league table |
-| `tests/` | Offline scoring, decoding, hosted-request and report tests |
-| `scripts/quality/` | Complexity and notebook-output checks |
-| `docs/` | Protocol, limitations and report narrative |
-| `notebooks/` | Reserved for thin exploratory notebooks; no notebook is needed to run the benchmark |
-
-The full original raw experiment archive is not distributed here. New runs save raw responses, timings and errors in your external data directory. Missing levels stay missing; there are no WFP-specific title repairs.
-
-## Quality and contribution
-
-This follows the structure and quality approach in [tiered-taxonomy-tagging](https://github.com/dividor/tiered-taxonomy-tagging): src layout, uv lockfile, pre-commit, Ruff, mypy, Bandit, secret scanning, complexity gates, pytest, dependency auditing, deterministic report checks and an SBOM in CI.
+`src/` contains scoring, the CLI and reporting; `scripts/` contains model adapters and training; `configs/` holds sources, labels and version pins; `outputs/` holds compact published evidence; `tests/` checks application code. Notebooks call the same scripts as the terminal instructions.
 
 ```bash
+uv sync --locked --all-extras
 uv run pre-commit install
 uv run pre-commit run --all-files
 uv run pytest -q
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Code is MIT licensed. Models, parsers and source documents retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+CI checks formatting, types, security, complexity, tests and deterministic reports. Read [CONTRIBUTING.md](CONTRIBUTING.md). Code is MIT licensed; models and documents retain their own [licenses](THIRD_PARTY_NOTICES.md).
