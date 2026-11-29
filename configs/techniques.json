@@ -678,6 +678,10 @@
         "url": "https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit"
       },
       {
+        "label": "Shared neutral instruction",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py"
+      },
+      {
         "label": "Exact PROMPT, sampling and validation",
         "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py"
       },
@@ -718,8 +722,8 @@
         "Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document"
       ],
       [
-        "Tuning",
-        "Fixed prompt and pretrained quantized weights; no fine-tuning or recorded prompt search"
+        "Prompt",
+        "One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning"
       ]
     ],
     "sections": [
@@ -804,6 +808,10 @@
         "url": "https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit"
       },
       {
+        "label": "Shared neutral instruction",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py"
+      },
+      {
         "label": "Exact PROMPT, sampling and validation",
         "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py"
       },
@@ -844,8 +852,8 @@
         "Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document"
       ],
       [
-        "Tuning",
-        "Fixed prompt and pretrained quantized weights; no fine-tuning or recorded prompt search"
+        "Prompt",
+        "One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning"
       ]
     ],
     "sections": [
@@ -930,6 +938,10 @@
         "url": "https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit"
       },
       {
+        "label": "Shared neutral instruction",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py"
+      },
+      {
         "label": "Exact PROMPT, sampling and validation",
         "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py"
       },
@@ -970,8 +982,8 @@
         "Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document"
       ],
       [
-        "Tuning",
-        "Fixed prompt and pretrained quantized weights; no fine-tuning or recorded prompt search"
+        "Prompt",
+        "One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning"
       ]
     ],
     "sections": [
@@ -1056,6 +1068,10 @@
         "url": "https://huggingface.co/mlx-community/Qwen3.6-27B-4bit"
       },
       {
+        "label": "Shared neutral instruction",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py"
+      },
+      {
         "label": "Full instruction and memory update",
         "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py"
       },
@@ -1106,6 +1122,10 @@
       [
         "Timeout",
         "Soft 600-second limit, checked between streamed chunks"
+      ],
+      [
+        "Prompt",
+        "One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning"
       ]
     ],
     "sections": [
@@ -3398,6 +3418,10 @@
       [
         "Scope",
         "32 sampled images, not 523-page visual inference; ascending pages; memory resets per document"
+      ],
+      [
+        "Prompt",
+        "One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning"
       ]
     ],
     "sections": [
@@ -3432,6 +3456,10 @@
       {
         "label": "Tested MLX 4-bit weights",
         "url": "https://huggingface.co/mlx-community/Qwen3.6-27B-4bit"
+      },
+      {
+        "label": "Shared neutral instruction",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py"
       },
       {
         "label": "Exact inference runner",
@@ -3539,6 +3567,10 @@
       [
         "Scope",
         "32 sampled images, not 523-page visual inference; ascending pages; memory resets per document"
+      ],
+      [
+        "Prompt",
+        "One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning"
       ]
     ],
     "sections": [
@@ -3573,6 +3605,10 @@
       {
         "label": "Tested MLX 4-bit weights",
         "url": "https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit"
+      },
+      {
+        "label": "Shared neutral instruction",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py"
       },
       {
         "label": "Exact inference runner",
@@ -3684,6 +3720,10 @@
       [
         "Experiment sequence",
         "Follow-up chosen after the two single-image scores; no claim of independent test-set selection"
+      ],
+      [
+        "Prompt",
+        "One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning"
       ]
     ],
     "sections": [
@@ -3717,6 +3757,10 @@
       {
         "label": "Tested MLX 4-bit weights",
         "url": "https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit"
+      },
+      {
+        "label": "Shared neutral instruction",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py"
       },
       {
         "label": "Experiment and reproduction commands",

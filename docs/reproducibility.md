@@ -28,10 +28,37 @@ A recovered heading counts as a correct pair only if its integer level equals th
 - **LightOnOCR-3-0.8B:** MLX, author's `grounding` prompt, page render at 400 dpi downscaled to 2048 pixels, greedy decoding, 8192-token limit, 300-second soft timeout. Decode native title blocks and documented `+` continuations.
 - **LightOnOCR-3-4B / Chandra OCR 2:** upstream prompt and rendering, MLX batching. LightOn batch size two and 2048-pixel cap; Chandra batch size four, minimum rendering resolution and upstream grid/pixel scaling. 12384-token batch cap. The batch wrapper checks that it preserves the upstream chat template. Historical LightOn 4B retained five earlier single-page outputs (12288-token cap), then used batches. Fresh runs batch all pages. Chandra's pixel budget was 16 million.
 - **MinerU Pro:** direct MLX `two_step_extract`, image analysis disabled, 400 dpi downscaled to 2048. The model detects title blocks, but this interface supplied no heading levels. No hierarchy model was added afterward.
-- **Qwen3.5 candidate reranking:** 4-bit MLX; full-document candidate IDs with titles and pages, no images. Output must map every ID to an integer level or null. Candidate sources are PyMuPDF, MinerU, or the union of Docling + PyMuPDF (0.90 same-page fuzzy deduplication). Greedy, 4096 tokens, thinking disabled. Invalid output rejects the candidates and remains recorded as an error.
+- **Qwen3.5 candidate reranking:** 4-bit MLX; full-document candidate IDs with titles and pages, no images. Output must map every ID to an integer level or null. Candidate sources are PyMuPDF, MinerU, or the union of Docling + PyMuPDF (0.90 same-page fuzzy deduplication). Greedy, 4096 tokens, thinking disabled. Invalid output rejects the candidates and remains recorded as an error. Uses the shared neutral instruction.
 - **Qwen3.6 sampled visual memory:** 27B 4-bit MLX, native page text, full-document PyMuPDF candidate titles without levels, full-document PDF heading tags, current image (1792-pixel cap), and previous sampled-page images (1280 cap) for the latest predicted heading at each H1–H6. Only earlier processed sampled pages can become visual memory. Greedy, 4096-token cap, 600-second soft timeout, seed 42. Generic JSON decoding accepts an array, a `headings` wrapper or one fenced JSON block; no values are repaired. Seven historical formatting deviations were accepted this way. This is not a reproduction of a paper's full-document benchmark. New Markdown output preserves native page text; predicted headings are separate JSON.
 - **Qwen3.6 single-image trials:** the pinned 27B and 35B-A3B MLX 4-bit models use the same full text context and a single current-page image capped at 1280 pixels, with previous predictions as text only. Both are newly executed regression trials on the 32 audit pages. [Exact settings, provenance and commands](qwen-compact.md).
 - **Popo:** experimental 8-bit affine MLX conversion (group size 64), upstream title filtering/chunking/mosaics and overlap bias alignment, eight-page chunks rather than the upstream larger setting. Starts from Docling candidates, demotes unassigned/negative levels according to the upstream acceptance contract. No gold-label correction. Code and model revisions are pinned in the setup runner.
+
+## One instruction for every instructed language model
+
+All seven Qwen rows use one instruction, defined in [llm_prompt.py](../src/pdf_heading_benchmark/llm_prompt.py). It states the task, the output format and what each supplied input is. It does not say which sections are level 1 or which text to exclude, so the model is not told the conventions used to create the reference labels. The four page-image rows share the same wording, with one sentence describing their memory. The three candidate-list rows share the same core sentences, with a task sentence for assigning levels to a list.
+
+Earlier Qwen prompts did state those conventions, for example that the executive summary and annexes are level 1 and that captions and bold lead-ins are not headings. Parsers, OCR models and hosted services were not told this, so the comparison was unfair. Those results were withdrawn. All seven rows were rerun with the shared instruction on November 29, 2026, with the same models, inputs and generation settings. No prompt was tuned against the test pages.
+
+OCR models and MinerU-Popo keep their publishers' fixed prompts, because they are trained to respond to those prompts. [A test](../tests/test_llm_prompt.py) fails if a labelling rule is added to the shared instruction.
+
+### Rerun and import the Qwen rows
+
+Use a new external data directory. Every step below is a repository command; nothing is downloaded or copied by hand.
+
+```bash
+export PDF_BENCHMARK_DATA=/absolute/path/to/new-external-data
+export HF_HOME=/absolute/path/to/external-model-cache
+uv run pdf-headings download
+uv run pdf-headings run qwen36_visual_memory
+uv run pdf-headings run qwen_ids_pymupdf4llm
+uv run pdf-headings run qwen_ids_union
+uv run pdf-headings run qwen_ids_mineru_basic
+uv run python scripts/qwen_runs_report.py --data "$PDF_BENCHMARK_DATA"
+```
+
+`download` fetches the four PDFs and checks their checksums. Each `run` prepares its own inputs, downloads the pinned model revision with `prepare_model.py`, and writes headings, raw replies and a run record. Run one model at a time; on a shared Mac, wrap each command in [the memory guard](run-parsers.md#protect-a-shared-mac). The importer rejects a run whose code, PDF or model revision differs from the repository, then rewrites those four league rows from the saved evidence. Without `--data` it rebuilds them offline.
+
+The three single-image and sparse-model rows use [their own runner and importer](qwen-compact.md#reproduce). Finish with `uv run pdf-headings report`.
 
 ## Costs, timing and text
 

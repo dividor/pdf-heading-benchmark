@@ -12,11 +12,11 @@ The four benchmark reports were not used to fit Trained Extra Trees, but their e
 
 ### Sampling pages may not suit whole-document models
 
-We scored eight pages per report, not complete documents, to keep run times manageable across 36 configurations. But sampling pages is a poor fit for models that read a whole document in one go. Those models may need the wider context of the complete document to find headings and set their levels.
+We scored eight pages per report, not complete documents, to keep run times manageable across 35 configurations. But sampling pages is a poor fit for models that read a whole document in one go. Those models may need the wider context of the complete document to find headings and set their levels.
 
 ### Tuning was limited
 
-The aim was to identify promising techniques, not optimize every model. Most parsers and OCR models used documented settings or fixed adaptations. Trained Extra Trees did include engineered text/layout features, comparisons of feature variants, and bounded searches of tree and decision settings. These trials were not an extensive feature-engineering or hyperparameter study across all techniques. Further tuning might improve individual results; that remains to be tested.
+The aim was to identify promising techniques, not optimize every model. Most parsers and OCR models used documented settings or fixed adaptations. Trained Extra Trees did include engineered text/layout features, comparisons of feature variants, and bounded searches of tree and decision settings. These trials were not an extensive feature-engineering or hyperparameter study across all techniques. No prompt tuning was done: every instructed language model shared one plain instruction that states the task and output format, not the labelling conventions. Further tuning might improve individual results; that remains to be tested.
 
 ### Inputs and timings differ
 

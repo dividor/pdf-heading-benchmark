@@ -30,7 +30,6 @@
   "ovisocr3_official_metal",
   "minicpm_ocr10_official_ollama",
   "xiaomi_ocr0_official_metal",
-  "evidencelab",
   "docling_ocr",
   "mistral_ocr3_api",
   "azure_layout_api",

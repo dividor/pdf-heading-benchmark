@@ -37,7 +37,7 @@ def test_protocol_distinguishes_pipeline_inputs_and_omits_button_instructions():
     heading = panel.find("h3", string="Inputs and processing by technique")
     table = heading.find_next("table")
     assert len(table.select("tbody tr")) == 6
-    assert "EvidenceLab" in table.get_text()
+    assert "EvidenceLab" not in table.get_text()
     assert "Heading refinement" in table.get_text()
     assert "Vision models with document context" in table.get_text()
 
@@ -107,7 +107,7 @@ def test_introduction_scope_matches_the_corpus_and_links_to_wfp():
     assert "77 reference headings on 32 selected pages" in intro.get_text()
     assert "in four World Food Program" in intro.get_text()
     methods = read_json(REPO / "configs/report-methods.json")
-    assert len(methods) == 36
+    assert len(methods) == 35
     assert f"compared {len(methods)} configurations" in intro.get_text()
     assert len(intro.find("p").get_text().split()) < 55
     assert "that particular report" not in intro.get_text()

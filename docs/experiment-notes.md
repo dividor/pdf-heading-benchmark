@@ -6,7 +6,7 @@ This repository packages a small experiment on four public World Food Program re
 
 **Start here to train and use our model:** [fresh-checkout instructions](../docs/rebuild-heading-model.md) and [executable notebook](../notebooks/rebuild_heading_model.ipynb). These rebuild **Trained Extra Trees — confidence-filtered v2** (the combined method), including public downloads, training, validation selection and prediction. They require no private archive or original model files. Other model configurations have separate runners; this rebuild does not verify those installations.
 
-**TL;DR:** Larger models can do a great job of recovering document structure, but their compute overhead and processing times may prevent their use in many practical settings. The strongest configuration here, Qwen3.6-27B with sampled visual memory, recovered 65/77 headings at the correct level (84.4%), all 77 titles, and two extra headings. Its heading stage took **54.0 minutes in the sequential rerun**, versus 61.8 minutes originally, for 32 sampled pages on a shared 48 GB Apple M4 Pro, excluding candidate extraction. These observations do not establish a universal runtime or isolate model size from the rest of the configuration.
+**TL;DR:** Larger models can do a great job of recovering document structure, but their compute overhead and processing times may prevent their use in many practical settings. The strongest configuration here, Qwen3.6-27B with sampled visual memory, recovered 64/77 headings at the correct level (83.1%), 76 of the 77 titles, and eight extra headings. Its heading stage took **52.0 minutes** for 32 sampled pages on a shared 48 GB Apple M4 Pro, excluding candidate extraction. These observations do not establish a universal runtime or isolate model size from the rest of the configuration.
 
 Chandra OCR 2 reached 53/77; LightOnOCR-3-0.8B and 4B each reached 46/77. These are configuration-specific results on 32 selected pages, annotated visually by one assistant. They do not establish general document accuracy. Hardware, electricity, setup, review and licensing costs were not measured in dollars.
 
@@ -14,7 +14,7 @@ Chandra OCR 2 reached 53/77; LightOnOCR-3-0.8B and 4B each reached 46/77. These 
 
 ## EvidenceLab and full-page OCR
 
-EvidenceLab’s complete parsing pipeline is now included, using the pinned Docker image from the local service. Its final contents list gets **37/77 heading-level pairs correct**, with **7 extra headings** and **51.8% joint F0.5**. It processes the 523 pages in **9 min 50 sec** on four CPU cores inside Docker. This includes its hierarchical post-processor and final TOC normalization.
+EvidenceLab’s complete parsing pipeline was also run, using the pinned Docker image from the local service. Its saved result is kept in the repository but is not shown in the report’s tables. Its final contents list gets **37/77 heading-level pairs correct**, with **7 extra headings** and **51.8% joint F0.5**. It processes the 523 pages in **9 min 50 sec** on four CPU cores inside Docker. This includes its hierarchical post-processor and final TOC normalization.
 
 Forced full-page RapidOCR in Docling gets **15/77** correct pairs and **21.2% joint F0.5**, compared with **16/77** and **22.4%** without OCR. It took **9 min 23 sec** for 523 pages. OCR did not improve these selectable-text reports.
 
@@ -26,7 +26,7 @@ The league table reports **average time per page** in readable minutes and secon
 
 ## Original Qwen speed trials
 
-The same 27B 4-bit model with one smaller image took **34.0 minutes**, but drops to **60/77 correct heading-level pairs** (77.1% joint F0.5; one extra heading). The sparse **Qwen3.6-35B-A3B 4-bit** took **5.2 minutes**, but gets **53/77 levels right** (68.8% F0.5), despite recovering all titles with no extras. Restoring visual memory to that sparse model took **8.7 minutes** and gets **52/77 right**, with two titles missed and no extras. None improves the original 27B result’s joint F0.5. These are three local regression trials on the same 32 pages, not an independent test.
+The same 27B 4-bit model with one smaller image took **35.1 minutes** and gets **61/77 correct heading-level pairs** (71.8% joint F0.5; ten extra headings). The sparse **Qwen3.6-35B-A3B 4-bit** took **7.7 minutes** and gets **57/77 levels right** (69.0% F0.5), recovering all titles with seven extras. Restoring visual memory to that sparse model took **9.8 minutes** and gets **52/77 right**, with six titles missed and two extras; two of its replies could not be parsed and were not repaired. None improves the 27B visual-memory result’s joint F0.5 of 77.5%. These are local regression trials on the same 32 pages, not an independent test. All were rerun on November 29, 2026 with [one shared neutral instruction](../docs/reproducibility.md#one-instruction-for-every-instructed-language-model).
 
 [Full speed/quality comparison, telemetry and reproduction](../outputs/qwen-compact/report.md). Each new method has its own diagram, parameters, sources and complete prediction-versus-reference tables in the main HTML report.
 

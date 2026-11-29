@@ -36,6 +36,7 @@ Qwen3.6-27B uses 4-bit MLX weights. Each call receives the current page, up to s
 | Memory | Latest predicted heading page at each of H1–H6; deduplicate pages, sort; at most six earlier sampled images |
 | Generation | enable_thinking=False; temperature=0; max_tokens=4096; seed=42 |
 | Timeout | Soft 600-second limit, checked between streamed chunks |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
 
 **Prompt and memory update**
 
@@ -103,106 +104,7 @@ uv run pdf-headings score
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Structured reply decoder](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Qwen quantization and speed options](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-speed-options.md) · [Measured single-image speed trials](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md)
-
-
-## qwen36-27b-compact
-
-**Qwen3.6-27B 4-bit — single image**
-
-Qwen3.6-27B uses 4-bit MLX weights with one current-page image. Earlier predictions are text only; native text, candidate titles and author tags remain inputs.
-
-
-**Inference:** Keep the document context → Render only the current page → Run Qwen3.6-27B with 4-bit weights → Carry predictions forward as text
-
-- **Keep the document context:** Reuse the full PyMuPDF4LLM title/page outline (without its predicted levels) and author-provided PDF heading tags. No reference labels are supplied.
-- **Render only the current page:** Extract sorted native text; render with PyMuPDF Matrix(2,2) and thumbnail to a maximum 1280-pixel edge. Earlier page images are omitted.
-- **Run Qwen3.6-27B with 4-bit weights:** Use the dense 27B model, retaining its pinned weights so the comparison tests the reduced image inputs. MLX-VLM 0.8.0; thinking disabled; temperature 0; seed 42; 4096-token cap.
-- **Carry predictions forward as text:** Keep the last predicted heading at each H1–H6 level. Reset memory per report. Save raw JSON replies and native page text; validate schema without changing titles or levels.
-
-
-
-**Models and terms explained**
-
-- [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B): A pretrained dense vision-language model used to read a page image together with document text context.
-- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework for local Apple Silicon inference; it is the runtime, not the heading model.
-- [4-bit](https://github.com/ml-explore/mlx-lm): Quantized model weights use reduced numerical precision to lower memory requirements. This does not specify heading depth or guarantee a speedup.
-
-**Parameters used in this run**
-
-| Parameter | Recorded value |
-| --- | --- |
-| Model | mlx-community/Qwen3.6-27B-4bit; revision c000ac2c2057 |
-| Architecture | Dense 27B; 64 text layers; hidden width 5120 |
-| Weight quantization | Affine quantization; 4 bits; group size 64 (from the pinned model configuration) |
-| Runtime | MLX 0.32.4; mlx-vlm 0.8.0; Apple M4 Pro, 48 GB shared memory |
-| Images | Exactly one current-page image; aspect-preserving thumbnail ≤1280 pixels; Matrix(2,2) render |
-| Context | Full candidate titles/pages; full PDF heading tags; current native text; latest prediction per H level as text |
-| Generation | enable_thinking=False; temperature=0; seed=42; max_tokens=4096 |
-| Timeout | Soft 600-second limit checked between streamed chunks |
-| Scope | 32 sampled images, not 523-page visual inference; ascending pages; memory resets per document |
-
-**What the model sees**
-
-The current page image and native text can recover headings absent from the noisy candidate outline. Tags and previous predictions are explicitly described as fallible. Previous page images are absent, but the full document outline and tags are still repeated on each request.
-
-The prompt treats instructions printed in the document as content. The output decoder validates complete heading strings and integer levels 1–6; it does not repair semantic errors.
-
-
-**Training and selection**
-
-These are pretrained, quantized weights. We did not train or fine-tune this Qwen model on WFP annotations. Both model variants and the shared input settings were fixed before scoring their outputs.
-
-The four-report audit has already been inspected during earlier experiments. This is regression evidence, not a new independent test or evidence of generalization to arbitrary PDFs.
-
-
-**Measurement and provenance**
-
-The table sums generation-call times, including input processing. Model download/loading and earlier candidate/tag extraction are excluded. Per-page rendering/preparation, time to first chunk, tokens, errors and peak MLX allocation are stored separately in the linked compact evidence.
-
-Both runs share an M4 Pro with other workloads. Single-run speed ratios are observational; no controlled repeated hardware benchmark was performed. Model revisions, source/input hashes and package versions were recorded before loading.
-
-Removing visual history and shrinking the target image may lose typography clues. Correct title-and-level recall and false headings must be considered together. Only the original 32 sampled pages were scored.
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
-
-```bash
-uv run pdf-headings run qwen36_27b_compact
-uv run python scripts/qwen_compact_report.py --runs "$PDF_BENCHMARK_DATA/qwen-compact"
-uv run pdf-headings report
-```
-
-**Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
-
-</details>
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_27b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit/blob/c000ac2c2057d94be3fa931000c31723aac53282/config.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Structured reply decoder](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Qwen quantization and speed options](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-speed-options.md) · [Measured single-image speed trials](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md)
 
 
 ## google-layout-api
@@ -371,6 +273,106 @@ uv run pdf-headings score
 </details>
 
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) · [Model / Hugging Face](https://huggingface.co/datalab-to/chandra-ocr-2) · [Project / GitHub](https://github.com/datalab-to/chandra) · [Author-code download pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+
+
+## qwen36-27b-compact
+
+**Qwen3.6-27B 4-bit — single image**
+
+Qwen3.6-27B uses 4-bit MLX weights with one current-page image. Earlier predictions are text only; native text, candidate titles and author tags remain inputs.
+
+
+**Inference:** Keep the document context → Render only the current page → Run Qwen3.6-27B with 4-bit weights → Carry predictions forward as text
+
+- **Keep the document context:** Reuse the full PyMuPDF4LLM title/page outline (without its predicted levels) and author-provided PDF heading tags. No reference labels are supplied.
+- **Render only the current page:** Extract sorted native text; render with PyMuPDF Matrix(2,2) and thumbnail to a maximum 1280-pixel edge. Earlier page images are omitted.
+- **Run Qwen3.6-27B with 4-bit weights:** Use the dense 27B model, retaining its pinned weights so the comparison tests the reduced image inputs. MLX-VLM 0.8.0; thinking disabled; temperature 0; seed 42; 4096-token cap.
+- **Carry predictions forward as text:** Keep the last predicted heading at each H1–H6 level. Reset memory per report. Save raw JSON replies and native page text; validate schema without changing titles or levels.
+
+
+
+**Models and terms explained**
+
+- [Qwen3.6-27B](https://huggingface.co/Qwen/Qwen3.6-27B): A pretrained dense vision-language model used to read a page image together with document text context.
+- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework for local Apple Silicon inference; it is the runtime, not the heading model.
+- [4-bit](https://github.com/ml-explore/mlx-lm): Quantized model weights use reduced numerical precision to lower memory requirements. This does not specify heading depth or guarantee a speedup.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model | mlx-community/Qwen3.6-27B-4bit; revision c000ac2c2057 |
+| Architecture | Dense 27B; 64 text layers; hidden width 5120 |
+| Weight quantization | Affine quantization; 4 bits; group size 64 (from the pinned model configuration) |
+| Runtime | MLX 0.32.4; mlx-vlm 0.8.0; Apple M4 Pro, 48 GB shared memory |
+| Images | Exactly one current-page image; aspect-preserving thumbnail ≤1280 pixels; Matrix(2,2) render |
+| Context | Full candidate titles/pages; full PDF heading tags; current native text; latest prediction per H level as text |
+| Generation | enable_thinking=False; temperature=0; seed=42; max_tokens=4096 |
+| Timeout | Soft 600-second limit checked between streamed chunks |
+| Scope | 32 sampled images, not 523-page visual inference; ascending pages; memory resets per document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
+
+**What the model sees**
+
+The current page image and native text can recover headings absent from the noisy candidate outline. Tags and previous predictions are explicitly described as fallible. Previous page images are absent, but the full document outline and tags are still repeated on each request.
+
+The prompt treats instructions printed in the document as content. The output decoder validates complete heading strings and integer levels 1–6; it does not repair semantic errors.
+
+
+**Training and selection**
+
+These are pretrained, quantized weights. We did not train or fine-tune this Qwen model on WFP annotations. Both model variants and the shared input settings were fixed before scoring their outputs.
+
+The four-report audit has already been inspected during earlier experiments. This is regression evidence, not a new independent test or evidence of generalization to arbitrary PDFs.
+
+
+**Measurement and provenance**
+
+The table sums generation-call times, including input processing. Model download/loading and earlier candidate/tag extraction are excluded. Per-page rendering/preparation, time to first chunk, tokens, errors and peak MLX allocation are stored separately in the linked compact evidence.
+
+Both runs share an M4 Pro with other workloads. Single-run speed ratios are observational; no controlled repeated hardware benchmark was performed. Model revisions, source/input hashes and package versions were recorded before loading.
+
+Removing visual history and shrinking the target image may lose typography clues. Correct title-and-level recall and false headings must be considered together. Only the original 32 sampled pages were scored.
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen36_27b_compact
+uv run python scripts/qwen_compact_report.py --runs "$PDF_BENCHMARK_DATA/qwen-compact"
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
+
+</details>
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_27b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit/blob/c000ac2c2057d94be3fa931000c31723aac53282/config.json)
 
 
 ## mistral-ocr3-api
@@ -636,6 +638,7 @@ Qwen3.6-35B-A3B uses the original multi-image prompt with 4-bit weights. It rest
 | Timeout | Soft 600-second limit checked between streamed chunks |
 | Scope | 32 sampled images, not 523-page visual inference; ascending pages; memory resets per document |
 | Experiment sequence | Follow-up chosen after the two single-image scores; no claim of independent test-set selection |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
 
 **Why this follow-up was run**
 
@@ -695,7 +698,7 @@ uv run pdf-headings report
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json) · [Unchanged original instruction and generation function](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_visual_memory.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json) · [Unchanged original instruction and generation function](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_visual_memory.json)
 
 
 ## qwen36-35b-compact
@@ -733,6 +736,7 @@ Qwen3.6-35B-A3B uses 4-bit MLX weights with one current-page image and text hist
 | Generation | enable_thinking=False; temperature=0; seed=42; max_tokens=4096 |
 | Timeout | Soft 600-second limit checked between streamed chunks |
 | Scope | 32 sampled images, not 523-page visual inference; ascending pages; memory resets per document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
 
 **What the model sees**
 
@@ -794,7 +798,7 @@ uv run pdf-headings report
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json)
 
 
 ## ovisocr3-official-metal
@@ -1410,92 +1414,6 @@ uv run pdf-headings score
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Exact estimator constructor and JSON export](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py) · [Native line features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_features.py) · [Group/context/pair features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py) · [Recorded validation scores and training settings](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/evidence/selection.json) · [PDF sources and report splits](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json) · [Reviewable heading annotations](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/annotations.json) · [Inference, grouping and Viterbi](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Configuration source / evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md)
 
 
-## evidencelab
-
-**EvidenceLab — Docling + hierarchical post-processing**
-
-EvidenceLab combines Docling 2.58.0 with a hierarchical post-processor, font and numbering rules, and final contents-list normalization. We score that final list exactly as returned.
-
-
-**Inference:** Parse the full PDF with Docling → Run EvidenceLab’s hierarchy processing → Keep the final contents list
-
-- **Parse the full PDF with Docling:** Docling 2.58.0 uses Heron layout detection and TableFormer fast. OCR is disabled. The isolated Linux ARM64 container has four CPU cores and a 12 GB memory limit.
-- **Run EvidenceLab’s hierarchy processing:** docling-hierarchical-pdf 0.1.2 assigns levels from PDF hierarchy metadata when available, otherwise from heading geometry and font style. EvidenceLab applies its built-in safeguards afterward.
-- **Keep the final contents list:** EvidenceLab creates and normalizes toc.txt, including front matter and numbered sections. We preserve its H levels and 80-character title limit.
-
-
-
-**Models and terms explained**
-
-- [Docling](https://github.com/docling-project/docling): PDF conversion software used here to detect text, layout and headings.
-- [EvidenceLab](https://github.com/dividor/evidencelab): An evaluation-document application whose parsing pipeline adds hierarchy and contents-list processing to Docling.
-- [docling-hierarchical-pdf](https://github.com/krrome/docling-hierarchical-pdf): The post-processor used by EvidenceLab to infer hierarchy from PDF metadata or heading layout and font measurements.
-
-**Parameters used in this run**
-
-| Parameter | Recorded value |
-| --- | --- |
-| Source | dividor/evidencelab @ 40c4ae48296d68814af8d308a4aa5388c71cdd9e |
-| Image | sha256:cab774211d7bd5a2287f5f8948d7698411c4169a4b56e346d2b52c75fa292bee |
-| Packages | Docling 2.58.0; docling-hierarchical-pdf 0.1.2; runtime versions and image digest recorded |
-| Runtime | Linux ARM64; 4 CPU cores; 12 GB memory limit; OMP_NUM_THREADS=4 |
-| Parser | no_ocr=True; table_mode=fast; enable_chunking=False; use_subprocess=False; enable_superscripts=True; ocr_fallback=False |
-| Hierarchy | hierarchical.postprocessor.ResultPostprocessor; upstream safeguards, hybrid font/numbering rules and TOC normalization remain unchanged |
-| Models | Heron revision 8f39ad3c0b4c58e9c2d2c84a38465abf757272d8; docling-models revision fc0f2d45e2218ea24bce5045f58a389aed16dc23 |
-| Scored output | Final toc.txt; native H levels and title truncation retained |
-| Time | 9 min 50 sec for 523 pages; first-document time includes lazy model loading/download; constructor setup is recorded separately |
-| Post-processor | docling-hierarchical-pdf 0.1.2; ResultPostprocessor(result, source=PDF, raise_on_error=False) |
-
-**Training and selection**
-
-No WFP-specific training or setting search was performed. This configuration reproduces the parser and post-processing in the running EvidenceLab image. It uses an older Docling release than our Docling-only rows, so the difference cannot be attributed to post-processing alone.
-
-
-**Reproducibility**
-
-The runner calls ParseProcessor.process_document without a database. The image digest, source revision, model revisions, file hashes, native headings, full-PDF timings and archived runner hash are recorded. Repeated runs download the recorded model revisions before switching Hugging Face to offline mode.
-
-37/77 heading-level pairs are correct. There are 26 matched headings at the wrong level, 14 missing headings and 7 extra headings. This is not a complete, accurate outline.
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Install and start Docker. The driver downloads pinned models and launches an isolated container; no running EvidenceLab service or database credentials are needed.
-
-```bash
-export RUN="$PDF_BENCHMARK_DATA/evidencelab/run-001"
-uv run python scripts/runners/benchmark_evidencelab.py --data "$PDF_BENCHMARK_DATA" --output "$RUN"
-uv run python scripts/pipeline_report.py evidencelab --data "$PDF_BENCHMARK_DATA" --run "$RUN"
-uv run pdf-headings report
-```
-
-**Output folder:** $RUN contains full parser outputs and run evidence. The importer scores the final normalized toc.txt and updates compact evidence in this checkout.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/evidencelab-and-ocr.md#evidencelab-including-its-post-processor)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_evidencelab.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/pipeline_evidence.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/pipeline_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: prepare_evidencelab_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_evidencelab_models.py)
-- [Execution step: run_evidencelab.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_evidencelab.py)
-
-</details>
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py) · [Reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/evidencelab-and-ocr.md) · [Importer and output checks](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/pipeline_evidence.py) · [Pinned EvidenceLab parser](https://github.com/dividor/evidencelab/blob/40c4ae48296d68814af8d308a4aa5388c71cdd9e/pipeline/processors/parsing/parser.py) · [Pinned heading post-processing](https://github.com/dividor/evidencelab/blob/40c4ae48296d68814af8d308a4aa5388c71cdd9e/pipeline/processors/parsing/parser_headings.py) · [Saved evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/pipeline-runs/evidencelab.json) · [Hierarchy post-processor source](https://github.com/krrome/docling-hierarchical-pdf) · [Configuration source / evidence](https://github.com/dividor/evidencelab)
-
-
 ## azure-layout-api
 
 **Azure Document Intelligence Layout (API)**
@@ -1967,102 +1885,6 @@ uv run pdf-headings report
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py) · [Model / Hugging Face](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) · [Official evaluation instructions](https://github.com/SeerRay-Lab/Xiaomi-OCR-0/blob/4abc240285b69a2965cf64762101ddb4ab35f32d/evaluation_pipeline/README.md) · [Official heading formatter](https://github.com/SeerRay-Lab/Xiaomi-OCR-0/blob/4abc240285b69a2965cf64762101ddb4ab35f32d/postprocess/markdown_merge.py#L301) · [Measured evidence and predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/official-pipelines/xiaomi_ocr0_official_metal.json) · [Reproduction and runtime differences](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md) · [Metal runtime](https://github.com/vllm-project/vllm-metal/tree/v0.34.0)
 
 
-## qwen-ids-union
-
-**Qwen3.5-4B / union candidates**
-
-Qwen3.5-4B, quantized to 4 bits, assigns levels to the combined Docling and PyMuPDF4LLM candidate list. It receives text and page numbers only.
-
-
-**Inference:** Collect possible headings → Give each title a reference ID → Ask Qwen to assign levels → Validate the reply
-
-- **Collect possible headings:** Combine headings proposed by both parsers. Merge same-page titles with normalized similarity of at least 0.90.
-- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
-- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
-- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
-
-
-
-**Models and terms explained**
-
-- [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B): A pretrained language model with approximately four billion parameters. Here it reads lists of possible headings and assigns levels.
-- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.
-- [4-bit / 8-bit weights](https://github.com/ml-explore/mlx-lm): Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.
-
-**Parameters used in this run**
-
-| Parameter | Recorded value |
-| --- | --- |
-| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
-| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
-| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
-| Candidate source | Docling + PyMuPDF4LLM |
-| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
-| Tuning | Fixed prompt and pretrained quantized weights; no fine-tuning or recorded prompt search |
-
-**Candidate construction**
-
-The union uses same-page greedy one-to-one matching at normalized title similarity ≥0.90. It strips HTML, normalizes Unicode and alphanumeric text, and uses SequenceMatcher with autojunk=False. Matched source candidates are deduplicated; unmatched candidates are merged while preserving relative order. This operates on parser outputs, not gold labels.
-
-
-**Prompt and decoding**
-
-The same PROMPT is used for each report. It asks for logical hierarchy, treats executive summaries/main sections/annexes as top level, rejects captions, table cells, running headers, emphasis and TOC entries, and requires consistent parallel sections. Cover text must not shift body levels; absolute page number must not determine level. The complete prompt is linked in the runner.
-
-The decoder strips a code-fence wrapper, then validates every ID and value. Accepted IDs are joined back to their original titles and pages; null rejects a candidate. A missing source title cannot be created by this method. Invalid responses are recorded as errors and yield no accepted headings for that document.
-
-
-**Measured scope and timing**
-
-All four complete PDFs (523 pages) were parsed. Scores use only the shared 32 audited pages / 77 reference headings; they are not full-document accuracy. Runs used an Apple M4 Pro with 48 GB memory.
-
-Reported time covers the hierarchy-generation stage only. Candidate extraction and model loading/download are excluded; end-to-end deployment must also pay for the source parser.
-
-The main table matches titles on the same physical PDF page at normalized similarity ≥0.90, with one-to-one assignment, then checks exact H level. False headings are reported separately. This is different from the supervised group-and-level F1 used for model selection.
-
-A missing candidate cannot be recovered by this refinement. JSON is validated; invalid replies are not silently repaired.
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
-
-```bash
-uv run pdf-headings run qwen_ids_union
-uv run pdf-headings score
-```
-
-**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: build_union.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-
-</details>
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate union and order preservation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-
-
 ## xiaomi-ocr0
 
 **Xiaomi-OCR-0 — MLX whole page**
@@ -2151,100 +1973,6 @@ uv run pdf-headings report
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) · [Official model and model card](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) · [Upstream implementation and documentation](https://github.com/xiaomi-research/Xiaomi-OCR-0) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/field-candidates/xiaomi_ocr0.json)
 
 
-## qwen-ids-pymupdf4llm
-
-**Qwen3.5-4B / PyMuPDF candidates**
-
-Qwen3.5-4B, quantized to 4 bits, assigns levels to PyMuPDF4LLM candidates. It receives text and page numbers only.
-
-
-**Inference:** Collect possible headings → Give each title a reference ID → Ask Qwen to assign levels → Validate the reply
-
-- **Collect possible headings:** Use the headings marked in PyMuPDF4LLM’s Markdown for the full PDF.
-- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
-- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
-- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
-
-
-
-**Models and terms explained**
-
-- [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B): A pretrained language model with approximately four billion parameters. Here it reads lists of possible headings and assigns levels.
-- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.
-- [4-bit / 8-bit weights](https://github.com/ml-explore/mlx-lm): Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.
-
-**Parameters used in this run**
-
-| Parameter | Recorded value |
-| --- | --- |
-| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
-| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
-| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
-| Candidate source | PyMuPDF4LLM |
-| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
-| Tuning | Fixed prompt and pretrained quantized weights; no fine-tuning or recorded prompt search |
-
-**Candidate construction**
-
-Only PyMuPDF4LLM supplies candidates. This variant changes the candidate source, while keeping the Qwen model, prompt and generation settings the same as the other ID-refinement rows.
-
-
-**Prompt and decoding**
-
-The same PROMPT is used for each report. It asks for logical hierarchy, treats executive summaries/main sections/annexes as top level, rejects captions, table cells, running headers, emphasis and TOC entries, and requires consistent parallel sections. Cover text must not shift body levels; absolute page number must not determine level. The complete prompt is linked in the runner.
-
-The decoder strips a code-fence wrapper, then validates every ID and value. Accepted IDs are joined back to their original titles and pages; null rejects a candidate. A missing source title cannot be created by this method. Invalid responses are recorded as errors and yield no accepted headings for that document.
-
-
-**Measured scope and timing**
-
-All four complete PDFs (523 pages) were parsed. Scores use only the shared 32 audited pages / 77 reference headings; they are not full-document accuracy. Runs used an Apple M4 Pro with 48 GB memory.
-
-Reported time covers the hierarchy-generation stage only. Candidate extraction and model loading/download are excluded; end-to-end deployment must also pay for the source parser.
-
-The main table matches titles on the same physical PDF page at normalized similarity ≥0.90, with one-to-one assignment, then checks exact H level. False headings are reported separately. This is different from the supervised group-and-level F1 used for model selection.
-
-A missing candidate cannot be recovered by this refinement. JSON is validated; invalid replies are not silently repaired.
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
-
-```bash
-uv run pdf-headings run qwen_ids_pymupdf4llm
-uv run pdf-headings score
-```
-
-**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-
-</details>
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-
-
 ## pymupdf4llm
 
 **PyMuPDF4LLM 2.1**
@@ -2324,100 +2052,6 @@ uv run pdf-headings score
 </details>
 
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) · [Project / GitHub](https://github.com/pymupdf/pymupdf4llm) · [Documentation](https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/pymupdf.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-
-
-## qwen-ids-mineru-basic
-
-**Qwen3.5-4B / MinerU candidates**
-
-Qwen3.5-4B, quantized to 4 bits, assigns levels to MinerU basic candidates. It receives text and page numbers only.
-
-
-**Inference:** Collect possible headings → Give each title a reference ID → Ask Qwen to assign levels → Validate the reply
-
-- **Collect possible headings:** Use the document-title and paragraph-title blocks proposed by MinerU across the full PDF.
-- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
-- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
-- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
-
-
-
-**Models and terms explained**
-
-- [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B): A pretrained language model with approximately four billion parameters. Here it reads lists of possible headings and assigns levels.
-- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.
-- [4-bit / 8-bit weights](https://github.com/ml-explore/mlx-lm): Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.
-
-**Parameters used in this run**
-
-| Parameter | Recorded value |
-| --- | --- |
-| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
-| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
-| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
-| Candidate source | MinerU basic |
-| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
-| Tuning | Fixed prompt and pretrained quantized weights; no fine-tuning or recorded prompt search |
-
-**Candidate construction**
-
-Only MinerU basic supplies candidates. This variant changes the candidate source, while keeping the Qwen model, prompt and generation settings the same as the other ID-refinement rows.
-
-
-**Prompt and decoding**
-
-The same PROMPT is used for each report. It asks for logical hierarchy, treats executive summaries/main sections/annexes as top level, rejects captions, table cells, running headers, emphasis and TOC entries, and requires consistent parallel sections. Cover text must not shift body levels; absolute page number must not determine level. The complete prompt is linked in the runner.
-
-The decoder strips a code-fence wrapper, then validates every ID and value. Accepted IDs are joined back to their original titles and pages; null rejects a candidate. A missing source title cannot be created by this method. Invalid responses are recorded as errors and yield no accepted headings for that document.
-
-
-**Measured scope and timing**
-
-All four complete PDFs (523 pages) were parsed. Scores use only the shared 32 audited pages / 77 reference headings; they are not full-document accuracy. Runs used an Apple M4 Pro with 48 GB memory.
-
-Reported time covers the hierarchy-generation stage only. Candidate extraction and model loading/download are excluded; end-to-end deployment must also pay for the source parser.
-
-The main table matches titles on the same physical PDF page at normalized similarity ≥0.90, with one-to-one assignment, then checks exact H level. False headings are reported separately. This is different from the supervised group-and-level F1 used for model selection.
-
-A missing candidate cannot be recovered by this refinement. JSON is validated; invalid replies are not silently repaired.
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
-
-```bash
-uv run pdf-headings run qwen_ids_mineru_basic
-uv run pdf-headings score
-```
-
-**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-
-</details>
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## docling-tuned
@@ -2502,6 +2136,290 @@ uv run pdf-headings score
 </details>
 
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) · [Project / GitHub](https://github.com/docling-project/docling) · [Docling technical report (2024)](https://arxiv.org/abs/2408.09869) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/docling.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+
+
+## qwen-ids-mineru-basic
+
+**Qwen3.5-4B / MinerU candidates**
+
+Qwen3.5-4B, quantized to 4 bits, assigns levels to MinerU basic candidates. It receives text and page numbers only.
+
+
+**Inference:** Collect possible headings → Give each title a reference ID → Ask Qwen to assign levels → Validate the reply
+
+- **Collect possible headings:** Use the document-title and paragraph-title blocks proposed by MinerU across the full PDF.
+- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
+- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
+- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
+
+
+
+**Models and terms explained**
+
+- [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B): A pretrained language model with approximately four billion parameters. Here it reads lists of possible headings and assigns levels.
+- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.
+- [4-bit / 8-bit weights](https://github.com/ml-explore/mlx-lm): Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
+| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
+| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
+| Candidate source | MinerU basic |
+| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
+
+**Candidate construction**
+
+Only MinerU basic supplies candidates. This variant changes the candidate source, while keeping the Qwen model, prompt and generation settings the same as the other ID-refinement rows.
+
+
+**Prompt and decoding**
+
+The same PROMPT is used for each report. It asks for logical hierarchy, treats executive summaries/main sections/annexes as top level, rejects captions, table cells, running headers, emphasis and TOC entries, and requires consistent parallel sections. Cover text must not shift body levels; absolute page number must not determine level. The complete prompt is linked in the runner.
+
+The decoder strips a code-fence wrapper, then validates every ID and value. Accepted IDs are joined back to their original titles and pages; null rejects a candidate. A missing source title cannot be created by this method. Invalid responses are recorded as errors and yield no accepted headings for that document.
+
+
+**Measured scope and timing**
+
+All four complete PDFs (523 pages) were parsed. Scores use only the shared 32 audited pages / 77 reference headings; they are not full-document accuracy. Runs used an Apple M4 Pro with 48 GB memory.
+
+Reported time covers the hierarchy-generation stage only. Candidate extraction and model loading/download are excluded; end-to-end deployment must also pay for the source parser.
+
+The main table matches titles on the same physical PDF page at normalized similarity ≥0.90, with one-to-one assignment, then checks exact H level. False headings are reported separately. This is different from the supervised group-and-level F1 used for model selection.
+
+A missing candidate cannot be recovered by this refinement. JSON is validated; invalid replies are not silently repaired.
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen_ids_mineru_basic
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+
+</details>
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+
+
+## qwen-ids-union
+
+**Qwen3.5-4B / union candidates**
+
+Qwen3.5-4B, quantized to 4 bits, assigns levels to the combined Docling and PyMuPDF4LLM candidate list. It receives text and page numbers only.
+
+
+**Inference:** Collect possible headings → Give each title a reference ID → Ask Qwen to assign levels → Validate the reply
+
+- **Collect possible headings:** Combine headings proposed by both parsers. Merge same-page titles with normalized similarity of at least 0.90.
+- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
+- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
+- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
+
+
+
+**Models and terms explained**
+
+- [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B): A pretrained language model with approximately four billion parameters. Here it reads lists of possible headings and assigns levels.
+- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.
+- [4-bit / 8-bit weights](https://github.com/ml-explore/mlx-lm): Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
+| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
+| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
+| Candidate source | Docling + PyMuPDF4LLM |
+| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
+
+**Candidate construction**
+
+The union uses same-page greedy one-to-one matching at normalized title similarity ≥0.90. It strips HTML, normalizes Unicode and alphanumeric text, and uses SequenceMatcher with autojunk=False. Matched source candidates are deduplicated; unmatched candidates are merged while preserving relative order. This operates on parser outputs, not gold labels.
+
+
+**Prompt and decoding**
+
+The same PROMPT is used for each report. It asks for logical hierarchy, treats executive summaries/main sections/annexes as top level, rejects captions, table cells, running headers, emphasis and TOC entries, and requires consistent parallel sections. Cover text must not shift body levels; absolute page number must not determine level. The complete prompt is linked in the runner.
+
+The decoder strips a code-fence wrapper, then validates every ID and value. Accepted IDs are joined back to their original titles and pages; null rejects a candidate. A missing source title cannot be created by this method. Invalid responses are recorded as errors and yield no accepted headings for that document.
+
+
+**Measured scope and timing**
+
+All four complete PDFs (523 pages) were parsed. Scores use only the shared 32 audited pages / 77 reference headings; they are not full-document accuracy. Runs used an Apple M4 Pro with 48 GB memory.
+
+Reported time covers the hierarchy-generation stage only. Candidate extraction and model loading/download are excluded; end-to-end deployment must also pay for the source parser.
+
+The main table matches titles on the same physical PDF page at normalized similarity ≥0.90, with one-to-one assignment, then checks exact H level. False headings are reported separately. This is different from the supervised group-and-level F1 used for model selection.
+
+A missing candidate cannot be recovered by this refinement. JSON is validated; invalid replies are not silently repaired.
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen_ids_union
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: build_union.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+
+</details>
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate union and order preservation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+
+
+## qwen-ids-pymupdf4llm
+
+**Qwen3.5-4B / PyMuPDF candidates**
+
+Qwen3.5-4B, quantized to 4 bits, assigns levels to PyMuPDF4LLM candidates. It receives text and page numbers only.
+
+
+**Inference:** Collect possible headings → Give each title a reference ID → Ask Qwen to assign levels → Validate the reply
+
+- **Collect possible headings:** Use the headings marked in PyMuPDF4LLM’s Markdown for the full PDF.
+- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
+- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
+- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
+
+
+
+**Models and terms explained**
+
+- [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B): A pretrained language model with approximately four billion parameters. Here it reads lists of possible headings and assigns levels.
+- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.
+- [4-bit / 8-bit weights](https://github.com/ml-explore/mlx-lm): Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
+| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
+| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
+| Candidate source | PyMuPDF4LLM |
+| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
+
+**Candidate construction**
+
+Only PyMuPDF4LLM supplies candidates. This variant changes the candidate source, while keeping the Qwen model, prompt and generation settings the same as the other ID-refinement rows.
+
+
+**Prompt and decoding**
+
+The same PROMPT is used for each report. It asks for logical hierarchy, treats executive summaries/main sections/annexes as top level, rejects captions, table cells, running headers, emphasis and TOC entries, and requires consistent parallel sections. Cover text must not shift body levels; absolute page number must not determine level. The complete prompt is linked in the runner.
+
+The decoder strips a code-fence wrapper, then validates every ID and value. Accepted IDs are joined back to their original titles and pages; null rejects a candidate. A missing source title cannot be created by this method. Invalid responses are recorded as errors and yield no accepted headings for that document.
+
+
+**Measured scope and timing**
+
+All four complete PDFs (523 pages) were parsed. Scores use only the shared 32 audited pages / 77 reference headings; they are not full-document accuracy. Runs used an Apple M4 Pro with 48 GB memory.
+
+Reported time covers the hierarchy-generation stage only. Candidate extraction and model loading/download are excluded; end-to-end deployment must also pay for the source parser.
+
+The main table matches titles on the same physical PDF page at normalized similarity ≥0.90, with one-to-one assignment, then checks exact H level. False headings are reported separately. This is different from the supervised group-and-level F1 used for model selection.
+
+A missing candidate cannot be recovered by this refinement. JSON is validated; invalid replies are not silently repaired.
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen_ids_pymupdf4llm
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+
+</details>
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## marker

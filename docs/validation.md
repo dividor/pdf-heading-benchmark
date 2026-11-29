@@ -6,17 +6,17 @@ Status recorded on November 28, 2026. This checks that a new checkout can reprod
 
 | Configuration | Fresh validation |
 | --- | --- |
-| `qwen36_visual_memory` | Configuration and adapter checks; no generation rerun |
+| `qwen36_visual_memory` | Rerun in full on November 29, 2026 with the shared neutral instruction; that fresh run is the published row |
 | `chandra2_mlx` | Not yet rerun |
 | `lighton_mlx` | Start blocked by elevated host memory pressure |
 | `lighton4b_mlx` | Not yet rerun |
 | `supervised_extra_trees` | Exact published audit predictions reproduced |
 | `mineru_basic` | Stopped when host memory pressure rose; incomplete |
 | `pymupdf4llm` | Exact published audit predictions reproduced |
-| `qwen_ids_union` | Configuration and adapter checks; no generation rerun |
-| `qwen_ids_mineru_basic` | Configuration and adapter checks; no generation rerun |
+| `qwen_ids_union` | Rerun in full on November 29, 2026 with the shared neutral instruction; that fresh run is the published row |
+| `qwen_ids_mineru_basic` | Rerun in full on November 29, 2026 with the shared neutral instruction; that fresh run is the published row |
 | `docling_tuned` | Exact published audit predictions reproduced |
-| `qwen_ids_pymupdf4llm` | Configuration and adapter checks; no generation rerun |
+| `qwen_ids_pymupdf4llm` | Rerun in full on November 29, 2026 with the shared neutral instruction; that fresh run is the published row |
 | `marker` | Exact published audit predictions reproduced |
 | `docling_default` | Exact published audit predictions reproduced |
 | `docling_hierarchy` | Exact published audit predictions reproduced |
@@ -28,9 +28,9 @@ Status recorded on November 28, 2026. This checks that a new checkout can reprod
 | `structure_calibrated` | Exact published audit predictions reproduced |
 | `structure_precision` | Exact published audit predictions reproduced |
 | `structure_recall` | Exact published audit predictions reproduced |
-| `qwen36_27b_compact` | Configuration and adapter checks; no generation rerun |
-| `qwen36_35b_compact` | Configuration and adapter checks; no generation rerun |
-| `qwen36_35b_visual_memory` | Configuration and adapter checks; no generation rerun |
+| `qwen36_27b_compact` | Rerun in full on November 29, 2026 with the shared neutral instruction; that fresh run is the published row |
+| `qwen36_35b_compact` | Rerun in full on November 29, 2026 with the shared neutral instruction; that fresh run is the published row |
+| `qwen36_35b_visual_memory` | Rerun in full on November 29, 2026 with the shared neutral instruction; that fresh run is the published row |
 | `minicpm_ocr10` | Not yet rerun |
 | `xiaomi_ocr0` | Not yet rerun |
 | `paddleocr_vl16` | Not yet rerun |
@@ -70,7 +70,7 @@ This command rejects an unfinished job and changed PDFs. Dedicated runners can s
 
 ## Remaining work
 
-Continue the pending parsers sequentially when the host has enough memory. MinerU basic needs a completed retry. Qwen generation will not be repeated in this audit, following the requested limited check. Do not read the original table’s completed measurements as a claim that all 34 fresh installations have passed this validation.
+Continue the pending parsers sequentially when the host has enough memory. MinerU basic needs a completed retry. All seven Qwen rows were rerun in full on November 29, 2026, after their prompts were replaced by [one shared neutral instruction](reproducibility.md#one-instruction-for-every-instructed-language-model). Do not read the original table’s completed measurements as a claim that all 34 fresh installations have passed this validation.
 
 
 ## Hosted API additions — November 28, 2026

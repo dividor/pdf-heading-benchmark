@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four [World Food Program (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). Results cover 77 reference headings on 32 selected pages.
+This study compared 35 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four [World Food Program (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). Results cover 77 reference headings on 32 selected pages.
 
 ### Headings help us find the passages that matter
 
@@ -14,9 +14,9 @@ This study compared 36 configurations of local tools, models and hosted APIs for
 
 ## Results at a glance
 
-**33 local configurations + 3 completed APIs · 4 World Food Program (WFP) reports · 32 audited pages · 77 reference headings**
+**32 local configurations + 3 completed APIs · 4 World Food Program (WFP) reports · 32 audited pages · 77 reference headings**
 
-- **Highest score:** Qwen3.6-27B with visual memory gets **65/77** heading-level pairs right; **54 min 2 sec** for 32 pages. It receives extra PDF text, tags and document context.
+- **Highest score:** Qwen3.6-27B with visual memory gets **64/77** heading-level pairs right; **52 min 2 sec** for 32 pages. It receives extra PDF text, tags and document context.
 - **Image-only alternative:** Chandra OCR 2 gets **53/77** right in **14 min 46 sec**. OvisOCR3 gets **36/77** right in **6 min 58 sec**.
 - **Trained Extra Trees:** small trained CPU classifiers get **34/77** right with two extra headings. Fast, but the missing headings make this configuration unsuitable when coverage matters.
 
@@ -29,31 +29,30 @@ See [methods and scoring](#panel-methods) for more details on metrics
 | Configuration | Time for 32 pages | Primary score: joint F0.5 | Joint precision | Correct level (%) | Method / code | Status | Headings recovered | Extra Headings | Incorrect level (%) | Native prose retention | Time per page | API USD / 500 pages |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Qwen3.6-27B / MLX 4-bit / sampled visual memory](https://huggingface.co/Qwen/Qwen3.6-27B) | **52 min 2 sec**<br>Measured | **77.5%** | 76.2% (64/84) | 83.1% | [Ask Qwen3.6-27B to identify headings using the current page’s image and text, possible headings from the whole document, author-supplied tags and selected earlier page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) | completed | 98.7% (76/77) | 8 | 15.6% | — | **1 min 38 sec** | Local; not priced |
-| [Qwen3.6-27B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **33 min 58 sec**<br>Measured | **77.1%** | 76.9% (60/78) | 77.9% | [Qwen3.6-27B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 1 | 22.1% | — | **1 min 4 sec** | Local; not priced |
 | [Google Gemini Layout Parser (API)](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) | **3 min 56 sec**<br>Measured | **73.5%** | 73.7% (56/76) | 72.7% | [Google Gemini Layout Parser: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 97.4% (75/77) | 1 | 24.7% | 99.0% | **7.4 sec** | $5.00<br>Published rate |
 | [Chandra OCR 2 / MLX](https://huggingface.co/datalab-to/chandra-ocr-2) | **14 min 46 sec**<br>Measured | **72.6%** | 73.6% (53/72) | 68.8% | [Chandra OCR 2 reads page images using its authors’ layout-reading prompt and image preparation.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) | completed | 90.9% (70/77) | 2 | 22.1% | 98.7% | **27.7 sec**<br>Latest sequential run | Local; not priced |
+| [Qwen3.6-27B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **35 min 8 sec**<br>Measured | **71.8%** | 70.1% (61/87) | 79.2% | [Qwen3.6-27B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 10 | 20.8% | — | **1 min 6 sec** | Local; not priced |
 | [Mistral OCR 3 (API)](https://docs.mistral.ai/models/ocr-3-25-12) | **32.4 sec**<br>Measured | **71.6%** | 73.5% (50/68) | 64.9% | [Mistral OCR 3: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 87.0% (67/77) | 1 | 22.1% | 99.1% | **1 sec** | $1.00<br>Published rate |
 | <span id="our-trained-model"></span>[**Trained Extra Trees — confidence-filtered (F0.5-selected)**](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md) | **0.714 sec**<br>Estimated from 11.7 sec measured over 523 pages | **70.5%** | 82.9% (34/41) | 44.2% | [Three Extra Trees classifiers trained locally for this benchmark on 20 WFP reports: join lines, assign heading levels and compare successive levels. Reuse those models with a validation-selected 0.70 confidence filter.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/optimize_precision.py) | completed | 50.6% (39/77) | 2 | 6.5% | — | **0.022 sec** | Local; not priced |
-| [Qwen3.6-35B-A3B 4-bit — visual memory](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **8 min 40 sec**<br>Measured | **69.0%** | 69.3% (52/75) | 67.5% | [Qwen3.6-35B-A3B MLX 4-bit; original prompt, larger current image and up to six previous page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) | completed | 97.4% (75/77) | 0 | 29.9% | — | **16.3 sec** | Local; not priced |
-| [Qwen3.6-35B-A3B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **5 min 13 sec**<br>Measured | **68.8%** | 68.8% (53/77) | 68.8% | [Qwen3.6-35B-A3B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 0 | 31.2% | — | **9.8 sec** | Local; not priced |
+| [Qwen3.6-35B-A3B 4-bit — visual memory](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **9 min 45 sec**<br>Measured | **70.5%** | 71.2% (52/73) | 67.5% | [Qwen3.6-35B-A3B MLX 4-bit; original prompt, larger current image and up to six previous page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) | completed | 92.2% (71/77) | 2 | 24.7% | — | **18.3 sec** | Local; not priced |
+| [Qwen3.6-35B-A3B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **7 min 44 sec**<br>Measured | **69.0%** | 67.9% (57/84) | 74.0% | [Qwen3.6-35B-A3B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 7 | 26.0% | — | **14.5 sec** | Local; not priced |
 | [OvisOCR3 — upstream prompt and vLLM Metal](https://huggingface.co/ATH-MaaS/OvisOCR3) | **6 min 58 sec**<br>Measured | **65.0%** | 72.0% (36/50) | 46.8% | [OvisOCR3 reads each page with its official Markdown prompt through vLLM Metal. We use the upstream cleanup and preserve the model’s heading levels.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py) | completed | 63.6% (49/77) | 1 | 16.9% | 99.5% | **13.1 sec** | Local; not priced |
 | <span id="our-original-model"></span>[Trained Extra Trees — grouped context (previous selection)](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.768 sec**<br>Estimated from 12.6 sec measured over 523 pages | **58.8%** | 57.5% (50/87) | 64.9% | [Use three Extra Trees classifiers to join wrapped titles, recognize headings and levels, and compare the levels of neighboring headings.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 83.1% (64/77) | 23 | 18.2% | — | **0.024 sec** | Local; not priced |
 | [Trained Extra Trees — coverage trial](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-recall/report.md) | **1 sec**<br>Estimated from 16.4 sec measured over 523 pages | **58.8%** | 57.5% (50/87) | 64.9% | [Refit Extra Trees on the same 20 training reports; compare 64 validation settings for precision and coverage. No setting met both 80% targets; this is the predeclared diagnostic fallback.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/retrain_recall.py) | completed | 85.7% (66/77) | 21 | 20.8% | — | **0.031 sec** | Local; not priced |
 | [LightOnOCR-3-0.8B / MLX](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) | **6 min 9 sec**<br>Measured | **57.9%** | 57.5% (46/80) | 59.7% | [LightOnOCR-3-0.8B reads one page image at a time and returns text with locations on the page.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py) | completed | 93.5% (72/77) | 8 | 33.8% | 99.5% | **11.5 sec**<br>Latest sequential run | Local; not priced |
 | [LightOnOCR-3-4B / MLX grounding](https://huggingface.co/lightonai/LightOnOCR-3-4B) | **17 min 36 sec**<br>Measured | **57.9%** | 57.5% (46/80) | 59.7% | [LightOnOCR-3-4B reads page images and returns text with page locations, using the same output convention as the 0.8-billion-parameter model.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) | completed | 93.5% (72/77) | 8 | 33.8% | 99.3% | **33 sec**<br>Latest sequential run | Local; not priced |
 | [Trained Extra Trees — learned grouping](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.732 sec**<br>Estimated from 12 sec measured over 523 pages | **55.8%** | 53.7% (51/95) | 66.2% | [Train two Extra Trees classifiers: one decides which neighboring lines belong to the same heading, and one labels the resulting text groups as body text or H1–H5.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 96.1% (74/77) | 21 | 29.9% | — | **0.023 sec** | Local; not priced |
-| [EvidenceLab — Docling + hierarchical post-processing](https://github.com/dividor/evidencelab) | **36.1 sec**<br>Estimated from 9 min 50 sec measured over 523 pages | **51.8%** | 52.9% (37/70) | 48.1% | [Parse full PDFs with EvidenceLab’s pinned Docker image, including its hierarchy and final TOC processing.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py) | completed | 81.8% (63/77) | 7 | 33.8% | 96.7% | **1.1 sec** | Local; not priced |
 | [Azure Document Intelligence Layout (API)](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) | **50.9 sec**<br>Measured | **47.3%** | 48.5% (33/68) | 42.9% | [Azure Document Intelligence Layout: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 84.4% (65/77) | 3 | 41.6% | 99.9% | **1.6 sec** | $5.00<br>Published rate |
 | [Trained Extra Trees — more annotations](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.567 sec**<br>Estimated from 9.3 sec measured over 523 pages | **44.9%** | 43.2% (41/95) | 53.2% | [Test whether more labeled examples improve the original single-classifier design.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 89.6% (69/77) | 26 | 36.4% | — | **0.018 sec** | Local; not priced |
 | [Trained Extra Trees — original line classifier](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py) | **0.473 sec**<br>Estimated from 7.7 sec measured over 523 pages | **44.5%** | 44.3% (35/79) | 45.5% | [Train one Extra Trees classifier to decide whether each PDF text line is body text or a heading at a particular level.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/supervised/compare.py) | completed | 76.6% (59/77) | 20 | 31.2% | — | **0.015 sec** | Local; not priced |
 | [MinerU 4.2.3 basic CPU](https://github.com/opendatalab/MinerU) | **41.1 sec**<br>Estimated from 11 min 12 sec measured over 523 pages | **44.4%** | 45.6% (31/68) | 40.3% | [MinerU 4.2.3 uses its basic PDF parser on the CPU through ONNX Runtime.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py) | completed | 85.7% (66/77) | 2 | 45.5% | 99.1% | **1.3 sec** | Local; not priced |
 | [Xiaomi-OCR-0 — upstream two-stage pipeline, Metal](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) | **7 min 52 sec**<br>Measured | **42.9%** | 43.7% (31/71) | 40.3% | [Xiaomi’s upstream two-stage pipeline detects page regions with PaddleX on CPU, recognizes each crop with original BF16 weights on Metal, and assembles Markdown using its default title profile.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py) | completed | 88.3% (68/77) | 3 | 48.1% | 98.6% | **14.8 sec** | Local; not priced |
-| [Qwen3.5-4B / union candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **41.0%** | 43.9% (25/57) | 32.5% | [Ask Qwen3.5-4B to assign levels to possible headings extracted by Docling and PyMuPDF4LLM.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 70.1% (54/77) | 3 | 37.7% | — | Page average unavailable<br>1 min 41 sec for the hierarchy stage | Local; not priced |
 | [Xiaomi-OCR-0 — MLX whole page](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) | **6 min 12 sec**<br>Measured | **39.7%** | 40.3% (29/72) | 37.7% | [Xiaomi-OCR-0 reads each complete page through MLX and returns native Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) | completed | 89.6% (69/77) | 3 | 51.9% | 98.8% | **11.6 sec** | Local; not priced |
-| [Qwen3.5-4B / PyMuPDF candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **37.5%** | 40.7% (22/54) | 28.6% | [Ask Qwen3.5-4B to assign levels to possible headings extracted by PyMuPDF4LLM.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 70.1% (54/77) | 0 | 41.6% | — | Page average unavailable<br>1 min 29 sec for the hierarchy stage | Local; not priced |
 | [PyMuPDF4LLM 2.1](https://github.com/pymupdf/pymupdf4llm) | **3.2 sec**<br>Estimated from 51.8 sec measured over 523 pages | **37.5%** | 37.8% (28/74) | 36.4% | [PyMuPDF4LLM 2.1 turns the PDF’s existing text into Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) | completed | 93.5% (72/77) | 2 | 57.1% | 98.8% | **0.099 sec** | Local; not priced |
-| [Qwen3.5-4B / MinerU candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **33.3%** | 34.3% (23/67) | 29.9% | [Ask Qwen3.5-4B to assign levels to possible headings extracted by MinerU’s basic parser.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 85.7% (66/77) | 1 | 55.8% | — | Page average unavailable<br>1 min 16 sec for the hierarchy stage | Local; not priced |
 | [Docling fixed tolerance 0.15](https://github.com/docling-project/docling) | **6.3 sec**<br>Estimated from 1 min 42 sec measured over 523 pages | **30.8%** | 31.4% (22/70) | 28.6% | [Use Docling 2.151.1 with a fixed font-style tolerance of 0.15 in its hierarchy step.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) | completed | 88.3% (68/77) | 2 | 59.7% | 98.4% | **0.196 sec** | Local; not priced |
+| [Qwen3.5-4B / MinerU candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **30.1%** | 30.9% (21/68) | 27.3% | [Ask Qwen3.5-4B to assign levels to possible headings extracted by MinerU’s basic parser.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 85.7% (66/77) | 2 | 58.4% | — | Page average unavailable<br>1 min 15 sec for the hierarchy stage | Local; not priced |
+| [Qwen3.5-4B / union candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **29.9%** | 29.9% (23/77) | 29.9% | [Ask Qwen3.5-4B to assign levels to possible headings extracted by Docling and PyMuPDF4LLM.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 94.8% (73/77) | 4 | 64.9% | — | Page average unavailable<br>1 min 39 sec for the hierarchy stage | Local; not priced |
+| [Qwen3.5-4B / PyMuPDF candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **28.8%** | 29.2% (21/72) | 27.3% | [Ask Qwen3.5-4B to assign levels to possible headings extracted by PyMuPDF4LLM.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 93.5% (72/77) | 0 | 66.2% | — | Page average unavailable<br>1 min 31 sec for the hierarchy stage | Local; not priced |
 | [Marker 2.2 no OCR/LLM](https://github.com/datalab-to/marker) | **2.7 sec**<br>Estimated from 44 sec measured over 523 pages | **25.5%** | 25.7% (19/74) | 24.7% | [Marker 2.2 parses the complete PDF locally on the CPU.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py) | completed | 84.4% (65/77) | 9 | 59.7% | 98.8% | **0.084 sec** | Local; not priced |
 | [PaddleOCR-VL-1.6 — official Apple Silicon pipeline](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) | **4 min 52 sec**<br>Measured | **24.9%** | 25.4% (18/71) | 23.4% | [PaddleOCR 3.7.0 runs its complete v1.6 pipeline: native PaddleX layout on CPU, PaddleOCR-VL-1.6 on Metal, then Paddle’s own Markdown assembly.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_paddle.py) | completed | 88.3% (68/77) | 3 | 64.9% | 98.4% | **9.1 sec** | Local; not priced |
 | [Docling 2.151.1 default](https://github.com/docling-project/docling) | **6.3 sec**<br>Estimated from 1 min 42 sec measured over 523 pages | **22.4%** | 22.9% (16/70) | 20.8% | [Use the heading levels returned by Docling 2.151.1 when it first reads the PDF.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) | completed | 88.3% (68/77) | 2 | 67.5% | 98.4% | **0.196 sec** | Local; not priced |
@@ -162,7 +161,7 @@ The original 2018 resilience report was excluded after document-specific explora
 ## How the experiment works
 
 1. **Set the reference:** ChatGPT GPT-6 Astra annotated heading text, physical PDF page and level on eight pages from each of four WFP reports: 32 pages and 77 headings. Matthew Harris checked all test annotations. [Pages](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/audit_pages.json) · [Reference labels](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/gold.json).
-2. **Run each configuration:** inputs and processing differ as shown below. Reference labels are not supplied at inference. Trained Extra Trees learns from assistant annotations on separate training reports, with settings selected on validation reports.
+2. **Run each configuration:** inputs and processing differ as shown below. Reference labels are not supplied at inference. All seven Qwen rows share [one neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) that gives the task and output format, not the labelling conventions; OCR models keep their publishers’ prompts. Trained Extra Trees learns from assistant annotations on separate training reports, with settings selected on validation reports.
 3. **Score the same pages:** retain predictions on the 32 audited pages. Match titles one-to-one on the same page, then accept matches with normalized text similarity of at least 90%. Joint credit requires the correct level too. Unknown levels receive no joint credit. [Scorer](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py).
 4. **Report time and quality separately:** the table identifies measured and estimated times. Timing scope varies: some records cover full pipelines, others a hierarchy stage. Sequential reruns ran large models one at a time. API time includes network and service time. These are configuration comparisons, not identical-input or identical-hardware tests.
 
@@ -170,7 +169,7 @@ The original 2018 resilience report was excluded after document-specific explora
 
 | Technique | Input and processing | Examples |
 | --- | --- | --- |
-| PDF parsing pipelines | Process complete PDFs using text, layout or OCR. Preserve the pipeline’s final headings, including its hierarchy rules and post-processing. | Docling, Docling with RapidOCR, PyMuPDF4LLM, MinerU basic, Marker, EvidenceLab |
+| PDF parsing pipelines | Process complete PDFs using text, layout or OCR. Preserve the pipeline’s final headings, including its hierarchy rules and post-processing. | Docling, Docling with RapidOCR, PyMuPDF4LLM, MinerU basic, Marker |
 | Heading refinement | Start with parser candidates. Qwen3.5 assigns or rejects levels from title text and page numbers. MinerU-Popo also receives page images and title positions. These methods depend on the candidate detector. | Qwen candidate-list variants; Docling + MinerU-Popo |
 | Image-only OCR pipelines | Process the selected page images, either as whole pages or detected regions. Read heading levels from the model output or the pipeline’s Markdown assembly. Official pipelines and experimental Mac adaptations are separate rows. | Chandra, LightOnOCR, MiniCPM, Xiaomi, PaddleOCR, OvisOCR3, MinerU Pro |
 | Vision models with document context | Combine selected page images with native text, a full-document candidate outline and author PDF tags. Some variants also receive earlier sampled images; others retain only text history. | Qwen3.6 compact and visual-memory variants |
@@ -220,11 +219,11 @@ The four benchmark reports were not used to fit Trained Extra Trees, but their e
 
 ### Sampling pages may not suit whole-document models
 
-We scored eight pages per report, not complete documents, to keep run times manageable across 36 configurations. But sampling pages is a poor fit for models that read a whole document in one go. Those models may need the wider context of the complete document to find headings and set their levels.
+We scored eight pages per report, not complete documents, to keep run times manageable across 35 configurations. But sampling pages is a poor fit for models that read a whole document in one go. Those models may need the wider context of the complete document to find headings and set their levels.
 
 ### Tuning was limited
 
-The aim was to identify promising techniques, not optimize every model. Most parsers and OCR models used documented settings or fixed adaptations. Trained Extra Trees did include engineered text/layout features, comparisons of feature variants, and bounded searches of tree and decision settings. These trials were not an extensive feature-engineering or hyperparameter study across all techniques. Further tuning might improve individual results; that remains to be tested.
+The aim was to identify promising techniques, not optimize every model. Most parsers and OCR models used documented settings or fixed adaptations. Trained Extra Trees did include engineered text/layout features, comparisons of feature variants, and bounded searches of tree and decision settings. These trials were not an extensive feature-engineering or hyperparameter study across all techniques. No prompt tuning was done: every instructed language model shared one plain instruction that states the task and output format, not the labelling conventions. Further tuning might improve individual results; that remains to be tested.
 
 ### Inputs and timings differ
 
@@ -236,7 +235,7 @@ Some configurations read complete PDFs; others receive sampled page images. Qwen
 This was a quick study to identify promising approaches for parsing PDFs and recovering document structure. Potential next steps include:
 
 1. **More test data.** Four documents were used in the scored comparison to keep the study manageable. A more rigorous study should test more documents and better represent different languages.
-2. **Feature and model tuning.** Most methods used documented default settings or fixed configurations, alongside limited tuning of Trained Extra Trees. A dedicated project could invest in feature engineering, model settings and pipeline refinement. This may improve scores; improvements should be verified on new test documents.
+2. **Feature and model tuning.** Most methods used documented default settings or fixed configurations, alongside limited tuning of Trained Extra Trees. No prompts were tuned: the language models shared one plain instruction. A dedicated project could invest in prompt design, feature engineering, model settings and pipeline refinement. This may improve scores; improvements should be verified on new test documents.
 3. **Other methods.** This comparison is not exhaustive. Other techniques and newer models may perform better and should be tested using the same scoring procedure.
 
 4. **Different document types.** This study focused on World Food Program (WFP) evaluation reports. Test other organizations and document families, including research papers, policy documents, manuals and scanned PDFs, to learn whether the results generalize beyond these reports.
@@ -298,7 +297,7 @@ Recheck all displayed percentages against the saved model predictions with `uv r
 ## How to read the table
 
 - **Timing:** large models ran one at a time on a shared 48 GB M4 Pro. Other workloads were not controlled. Setup exclusions vary by configuration; each method records its timing scope.
-- **Scope:** Full-document parsers, including Docling OCR and EvidenceLab, read all 523 pages. Vision-to-text models read 32 audit pages. Qwen3.6 timing excludes candidate extraction; Qwen3.5 and Popo time only the hierarchy stage.
+- **Scope:** Full-document parsers, including Docling OCR, read all 523 pages. Vision-to-text models read 32 audit pages. Qwen3.6 timing excludes candidate extraction; Qwen3.5 and Popo time only the hierarchy stage.
 - **Measured versus estimated:** a 32-page run is measured. Scaling a longer run’s average to 32 pages is estimated. Neither is a promise of individual-page latency.
 - **Prose retention:** the share of five-word sequences retained from native PDF blocks with at least 50 words. This does not measure reading order, table accuracy or meaning.
 - **API cost:** the USD/500-page column normalizes published rates. Azure and Google each processed 32 pages at a published-rate charge of $0.32; invoices have not been reconciled. Mistral also processed 32 pages, at a published-rate charge of $0.064.
@@ -389,18 +388,6 @@ GPU and swap measurements are system-wide; they include other applications and m
 | run_popo_mlx.py / popo_docling | midterm | 17/18 | 27.8% | 66.7% | 0 | 100.0% |
 | run_popo_mlx.py / popo_docling | indonesia | 17/21 | 23.8% | 57.1% | 0 | 100.0% |
 | run_popo_mlx.py / popo_docling | colombia | 21/23 | 21.7% | 69.6% | 2 | 91.3% |
-| run_qwen_ids.py / qwen_ids_union | targeting | 0/15 | 0.0% | 0.0% | 0 | 0.0% |
-| run_qwen_ids.py / qwen_ids_union | midterm | 14/18 | 33.3% | 44.4% | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_union | indonesia | 18/21 | 57.1% | 28.6% | 1 | 94.7% |
-| run_qwen_ids.py / qwen_ids_union | colombia | 22/23 | 30.4% | 65.2% | 2 | 91.7% |
-| run_qwen_ids.py / qwen_ids_mineru_basic | targeting | 13/15 | 13.3% | 73.3% | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_mineru_basic | midterm | 18/18 | 55.6% | 44.4% | 1 | 94.7% |
-| run_qwen_ids.py / qwen_ids_mineru_basic | indonesia | 17/21 | 38.1% | 42.9% | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_mineru_basic | colombia | 18/23 | 13.0% | 65.2% | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_pymupdf4llm | targeting | 14/15 | 26.7% | 66.7% | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_pymupdf4llm | midterm | 0/18 | 0.0% | 0.0% | 0 | 0.0% |
-| run_qwen_ids.py / qwen_ids_pymupdf4llm | indonesia | 18/21 | 28.6% | 57.1% | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_pymupdf4llm | colombia | 22/23 | 52.2% | 43.5% | 0 | 100.0% |
 | run_mineru_pro.py / mineru_pro_mlx | targeting | 13/15 | 0.0% | 86.7% | 0 | 100.0% |
 | run_mineru_pro.py / mineru_pro_mlx | midterm | 18/18 | 0.0% | 100.0% | 1 | 94.7% |
 | run_mineru_pro.py / mineru_pro_mlx | indonesia | 19/21 | 0.0% | 90.5% | 0 | 100.0% |
@@ -453,18 +440,30 @@ GPU and swap measurements are system-wide; they include other applications and m
 | run_qwen_visual_memory.py / qwen36_visual_memory | midterm | 18/18 | 100.0% | 0.0% | 0 | 100.0% |
 | run_qwen_visual_memory.py / qwen36_visual_memory | indonesia | 21/21 | 85.7% | 14.3% | 5 | 80.8% |
 | run_qwen_visual_memory.py / qwen36_visual_memory | colombia | 23/23 | 69.6% | 30.4% | 2 | 92.0% |
+| run_qwen_ids.py / qwen_ids_union | targeting | 15/15 | 46.7% | 53.3% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_union | midterm | 18/18 | 11.1% | 88.9% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_union | indonesia | 18/21 | 38.1% | 47.6% | 2 | 90.0% |
+| run_qwen_ids.py / qwen_ids_union | colombia | 22/23 | 26.1% | 69.6% | 2 | 91.7% |
+| run_qwen_ids.py / qwen_ids_pymupdf4llm | targeting | 14/15 | 26.7% | 66.7% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_pymupdf4llm | midterm | 18/18 | 22.2% | 77.8% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_pymupdf4llm | indonesia | 18/21 | 38.1% | 47.6% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_pymupdf4llm | colombia | 22/23 | 21.7% | 73.9% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_mineru_basic | targeting | 13/15 | 33.3% | 53.3% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_mineru_basic | midterm | 18/18 | 16.7% | 83.3% | 1 | 94.7% |
+| run_qwen_ids.py / qwen_ids_mineru_basic | indonesia | 17/21 | 42.9% | 38.1% | 1 | 94.4% |
+| run_qwen_ids.py / qwen_ids_mineru_basic | colombia | 18/23 | 17.4% | 60.9% | 0 | 100.0% |
 | run_qwen_compact.py / qwen36_27b_compact | targeting | 15/15 | 86.7% | 13.3% | 0 | 100.0% |
 | run_qwen_compact.py / qwen36_27b_compact | midterm | 18/18 | 88.9% | 11.1% | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_27b_compact | indonesia | 21/21 | 76.2% | 23.8% | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_27b_compact | colombia | 23/23 | 65.2% | 34.8% | 1 | 95.8% |
-| run_qwen_compact.py / qwen36_35b_compact | targeting | 15/15 | 66.7% | 33.3% | 0 | 100.0% |
+| run_qwen_compact.py / qwen36_27b_compact | indonesia | 21/21 | 76.2% | 23.8% | 6 | 77.8% |
+| run_qwen_compact.py / qwen36_27b_compact | colombia | 23/23 | 69.6% | 30.4% | 4 | 85.2% |
+| run_qwen_compact.py / qwen36_35b_compact | targeting | 15/15 | 86.7% | 13.3% | 1 | 93.8% |
 | run_qwen_compact.py / qwen36_35b_compact | midterm | 18/18 | 88.9% | 11.1% | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_35b_compact | indonesia | 21/21 | 57.1% | 42.9% | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_35b_compact | colombia | 23/23 | 65.2% | 34.8% | 0 | 100.0% |
-| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | targeting | 15/15 | 86.7% | 13.3% | 0 | 100.0% |
-| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | midterm | 18/18 | 88.9% | 11.1% | 0 | 100.0% |
+| run_qwen_compact.py / qwen36_35b_compact | indonesia | 21/21 | 61.9% | 38.1% | 3 | 87.5% |
+| run_qwen_compact.py / qwen36_35b_compact | colombia | 23/23 | 65.2% | 34.8% | 3 | 88.5% |
+| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | targeting | 15/15 | 80.0% | 20.0% | 2 | 88.2% |
+| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | midterm | 14/18 | 77.8% | 0.0% | 0 | 100.0% |
 | run_qwen_sparse_memory.py / qwen36_35b_visual_memory | indonesia | 19/21 | 52.4% | 38.1% | 0 | 100.0% |
-| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | colombia | 23/23 | 52.2% | 47.8% | 0 | 100.0% |
+| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | colombia | 23/23 | 65.2% | 34.8% | 0 | 100.0% |
 | run_field_candidate.py / minicpm_ocr10 | targeting | 13/15 | 26.7% | 60.0% | 1 | 92.9% |
 | run_field_candidate.py / minicpm_ocr10 | midterm | 18/18 | 27.8% | 72.2% | 1 | 94.7% |
 | run_field_candidate.py / minicpm_ocr10 | indonesia | 17/21 | 14.3% | 66.7% | 1 | 94.4% |
@@ -493,10 +492,6 @@ GPU and swap measurements are system-wide; they include other applications and m
 | run_official_xiaomi.py / xiaomi_ocr0_official_metal | midterm | 18/18 | 50.0% | 50.0% | 1 | 94.7% |
 | run_official_xiaomi.py / xiaomi_ocr0_official_metal | indonesia | 17/21 | 28.6% | 52.4% | 1 | 94.4% |
 | run_official_xiaomi.py / xiaomi_ocr0_official_metal | colombia | 20/23 | 39.1% | 47.8% | 0 | 100.0% |
-| benchmark_evidencelab.py / evidencelab | targeting | 11/15 | 46.7% | 26.7% | 2 | 84.6% |
-| benchmark_evidencelab.py / evidencelab | midterm | 18/18 | 27.8% | 72.2% | 0 | 100.0% |
-| benchmark_evidencelab.py / evidencelab | indonesia | 17/21 | 71.4% | 9.5% | 0 | 100.0% |
-| benchmark_evidencelab.py / evidencelab | colombia | 17/23 | 43.5% | 30.4% | 5 | 77.3% |
 | run_docling_ocr.py / docling_ocr | targeting | 13/15 | 6.7% | 80.0% | 0 | 100.0% |
 | run_docling_ocr.py / docling_ocr | midterm | 17/18 | 5.6% | 88.9% | 0 | 100.0% |
 | run_docling_ocr.py / docling_ocr | indonesia | 17/21 | 19.0% | 61.9% | 0 | 100.0% |
@@ -524,8 +519,9 @@ Qwen3.6-27B uses 4-bit MLX weights. Each call receives the current page, up to s
 | Memory | Latest predicted heading page at each of H1–H6; deduplicate pages, sort; at most six earlier sampled images |
 | Generation | enable_thinking=False; temperature=0; max_tokens=4096; seed=42 |
 | Timeout | Soft 600-second limit, checked between streamed chunks |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Structured reply decoder](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Qwen quantization and speed options](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-speed-options.md) · [Measured single-image speed trials](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Structured reply decoder](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Qwen quantization and speed options](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-speed-options.md) · [Measured single-image speed trials](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md)
 
 </details>
 
@@ -689,191 +685,6 @@ uv run pdf-headings score
 - [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
 - [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
 - [Execution step: run_qwen_visual_memory.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py)
-
-</details>
-
-
-### Qwen3.6-27B 4-bit — single image
-
-Qwen3.6-27B uses 4-bit MLX weights with one current-page image. Earlier predictions are text only; native text, candidate titles and author tags remain inputs.
-
-- **Keep the document context:** Reuse the full PyMuPDF4LLM title/page outline (without its predicted levels) and author-provided PDF heading tags. No reference labels are supplied.
-- **Render only the current page:** Extract sorted native text; render with PyMuPDF Matrix(2,2) and thumbnail to a maximum 1280-pixel edge. Earlier page images are omitted.
-- **Run Qwen3.6-27B with 4-bit weights:** Use the dense 27B model, retaining its pinned weights so the comparison tests the reduced image inputs. MLX-VLM 0.8.0; thinking disabled; temperature 0; seed 42; 4096-token cap.
-- **Carry predictions forward as text:** Keep the last predicted heading at each H1–H6 level. Reset memory per report. Save raw JSON replies and native page text; validate schema without changing titles or levels.
-
-<details><summary>Settings, training and sources</summary>
-
-| Setting | Value |
-| --- | --- |
-| Model | mlx-community/Qwen3.6-27B-4bit; revision c000ac2c2057 |
-| Architecture | Dense 27B; 64 text layers; hidden width 5120 |
-| Weight quantization | Affine quantization; 4 bits; group size 64 (from the pinned model configuration) |
-| Runtime | MLX 0.32.4; mlx-vlm 0.8.0; Apple M4 Pro, 48 GB shared memory |
-| Images | Exactly one current-page image; aspect-preserving thumbnail ≤1280 pixels; Matrix(2,2) render |
-| Context | Full candidate titles/pages; full PDF heading tags; current native text; latest prediction per H level as text |
-| Generation | enable_thinking=False; temperature=0; seed=42; max_tokens=4096 |
-| Timeout | Soft 600-second limit checked between streamed chunks |
-| Scope | 32 sampled images, not 523-page visual inference; ascending pages; memory resets per document |
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_27b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit/blob/c000ac2c2057d94be3fa931000c31723aac53282/config.json)
-
-</details>
-
-<details><summary>All predictions versus reference</summary>
-
-
-**Predicted headings versus reference (all scored pages)**
-
-60 correct · 17 wrong/absent level · 0 missed · 1 extra
-
-Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
-
-
-**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
-
-13 correct · 2 wrong/absent level · 0 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | H2 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | Wrong or absent level |
-| 11 | H4 — Appropriateness | H3 — Appropriateness | Wrong or absent level |
-| 24 | H1 — 1 Introduction | H1 — 1 Introduction | Correct heading + level |
-| 24 | H2 — 1.1 Evaluation features | H2 — 1.1 Evaluation features | Correct heading + level |
-| 33 | H1 — 2 Evaluation findings | H1 — 2 Evaluation findings | Correct heading + level |
-| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | Correct heading + level |
-| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | Correct heading + level |
-| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | Correct heading + level |
-| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Correct heading + level |
-| 96 | H1 — 3 Conclusions and recommendations | H1 — 3 Conclusions and recommendations | Correct heading + level |
-| 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
-| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | Correct heading + level |
-| 109 | H2 — Objectives and users of the evaluation | H2 — Objectives and users of the evaluation | Correct heading + level |
-| 109 | H2 — Evaluation questions | H2 — Evaluation questions | Correct heading + level |
-| 109 | H2 — Methodology and ethical considerations | H2 — Methodology and ethical considerations | Correct heading + level |
-
-**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
-
-16 correct · 2 wrong/absent level · 0 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 8 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
-| 8 | H2 — INTRODUCTION | H2 — INTRODUCTION | Correct heading + level |
-| 8 | H3 — What was evaluated? | H3 — What was evaluated? | Correct heading + level |
-| 8 | H3 — Why was the evaluation conducted and in which context? | H3 — Why was the evaluation conducted and in which context? | Correct heading + level |
-| 10 | H2 — FINDINGS | H1 — FINDINGS | Wrong or absent level |
-| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H2 — Relevance and strategic focus of the design of the strategic plan | Wrong or absent level |
-| 26 | H1 — 1. Introduction | H1 — 1. Introduction | Correct heading + level |
-| 26 | H2 — 1.1 EVALUATION FEATURES | H2 — 1.1 EVALUATION FEATURES | Correct heading + level |
-| 27 | H2 — 1.2 CONTEXT | H2 — 1.2 CONTEXT | Correct heading + level |
-| 27 | H3 — Global economic, climate, conflict and inequality trends | H3 — Global economic, climate, conflict and inequality trends | Correct heading + level |
-| 36 | H1 — 2. Evaluation findings | H1 — 2. Evaluation findings | Correct heading + level |
-| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Correct heading + level |
-| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Correct heading + level |
-| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | Correct heading + level |
-| 87 | H1 — 3. Conclusions and recommendations | H1 — 3. Conclusions and recommendations | Correct heading + level |
-| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 3.1 CONCLUSIONS | Correct heading + level |
-| 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
-| 98 | H2 — Overall approach | H2 — Overall approach | Correct heading + level |
-
-**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
-
-16 correct · 5 wrong/absent level · 0 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
-| 7 | H2 — Introduction | H2 — Introduction | Correct heading + level |
-| 7 | H3 — Evaluation features | H3 — Evaluation features | Correct heading + level |
-| 7 | H3 — Context | H3 — Context | Correct heading + level |
-| 11 | H2 — Evaluation key insights and conclusions | H1 — Evaluation key insights and conclusions | Wrong or absent level |
-| 11 | H3 — Insight 1. CSP architecture | H2 — Insight 1. CSP architecture | Wrong or absent level |
-| 11 | H3 — Insight 2. Country capacity strengthening | H2 — Insight 2. Country capacity strengthening | Wrong or absent level |
-| 20 | H1 — Introduction | H1 — Introduction | Correct heading + level |
-| 20 | H2 — 1.1. Evaluation features | H2 — 1.1. Evaluation features | Correct heading + level |
-| 20 | H2 — 1.2. Context | H2 — 1.2. Context | Correct heading + level |
-| 20 | H3 — Geography, Demography, and Government | H3 — Geography, Demography, and Government | Correct heading + level |
-| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H3 — National policies and Sustainable Development Goals (SDG) | Correct heading + level |
-| 33 | H1 — Evaluation findings | H1 — Evaluation findings | Correct heading + level |
-| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | Correct heading + level |
-| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | Correct heading + level |
-| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | Correct heading + level |
-| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H3 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Wrong or absent level |
-| 48 | H5 — SO1: Evidence and Data | H3 — SO1: Evidence and Data | Wrong or absent level |
-| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | Correct heading + level |
-| 68 | H1 — Conclusions and recommendations | H1 — Conclusions and recommendations | Correct heading + level |
-| 68 | H2 — 3.1. Conclusions | H2 — 3.1. Conclusions | Correct heading + level |
-
-**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
-
-15 correct · 8 wrong/absent level · 0 missed · 1 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Resumen ejecutivo | H1 — Resumen ejecutivo | Correct heading + level |
-| 7 | H2 — Introducción | H2 — Introducción | Correct heading + level |
-| 7 | H3 — Características de la evaluación | H3 — Características de la evaluación | Correct heading + level |
-| 7 | H3 — Contexto | H3 — Contexto | Correct heading + level |
-| 13 | H2 — Hallazgos derivados de la evaluación | H1 — Hallazgos derivados de la evaluación | Wrong or absent level |
-| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | H2 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | Wrong or absent level |
-| 13 | H4 — Pertinencia con respecto a las necesidades | H3 — Pertinencia con respecto a las necesidades | Wrong or absent level |
-| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | H2 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | Wrong or absent level |
-| 28 | H1 — 1. Introducción | H1 — 1. Introducción | Correct heading + level |
-| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | Correct heading + level |
-| 28 | H2 — 1.2. CONTEXTO | H2 — 1.2. CONTEXTO | Correct heading + level |
-| 28 | H3 — Contexto general | H3 — Contexto general | Correct heading + level |
-| 42 | H1 — 2. Resultados de la evaluación | H1 — 2. Resultados de la evaluación | Correct heading + level |
-| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | Correct heading + level |
-| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | Correct heading + level |
-| 42 | — | H4 — Resumen | Extra prediction |
-| 56 | H4 — Dimensión 2: Entorno político | H3 — Dimensión 2: Entorno político | Wrong or absent level |
-| 56 | H5 — Productos | H4 — Productos | Wrong or absent level |
-| 56 | H5 — Resultados | H4 — Resultados | Wrong or absent level |
-| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | Correct heading + level |
-| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | Correct heading + level |
-| 72 | H4 — Productos y logros | H3 — Productos y logros | Wrong or absent level |
-| 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
-| 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
-
-
-</details>
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
-
-```bash
-uv run pdf-headings run qwen36_27b_compact
-uv run python scripts/qwen_compact_report.py --runs "$PDF_BENCHMARK_DATA/qwen-compact"
-uv run pdf-headings report
-```
-
-**Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
 
 </details>
 
@@ -1238,6 +1049,201 @@ uv run pdf-headings score
 - [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
 - [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
 - [Execution step: run_chandra_batch.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py)
+
+</details>
+
+
+### Qwen3.6-27B 4-bit — single image
+
+Qwen3.6-27B uses 4-bit MLX weights with one current-page image. Earlier predictions are text only; native text, candidate titles and author tags remain inputs.
+
+- **Keep the document context:** Reuse the full PyMuPDF4LLM title/page outline (without its predicted levels) and author-provided PDF heading tags. No reference labels are supplied.
+- **Render only the current page:** Extract sorted native text; render with PyMuPDF Matrix(2,2) and thumbnail to a maximum 1280-pixel edge. Earlier page images are omitted.
+- **Run Qwen3.6-27B with 4-bit weights:** Use the dense 27B model, retaining its pinned weights so the comparison tests the reduced image inputs. MLX-VLM 0.8.0; thinking disabled; temperature 0; seed 42; 4096-token cap.
+- **Carry predictions forward as text:** Keep the last predicted heading at each H1–H6 level. Reset memory per report. Save raw JSON replies and native page text; validate schema without changing titles or levels.
+
+<details><summary>Settings, training and sources</summary>
+
+| Setting | Value |
+| --- | --- |
+| Model | mlx-community/Qwen3.6-27B-4bit; revision c000ac2c2057 |
+| Architecture | Dense 27B; 64 text layers; hidden width 5120 |
+| Weight quantization | Affine quantization; 4 bits; group size 64 (from the pinned model configuration) |
+| Runtime | MLX 0.32.4; mlx-vlm 0.8.0; Apple M4 Pro, 48 GB shared memory |
+| Images | Exactly one current-page image; aspect-preserving thumbnail ≤1280 pixels; Matrix(2,2) render |
+| Context | Full candidate titles/pages; full PDF heading tags; current native text; latest prediction per H level as text |
+| Generation | enable_thinking=False; temperature=0; seed=42; max_tokens=4096 |
+| Timeout | Soft 600-second limit checked between streamed chunks |
+| Scope | 32 sampled images, not 523-page visual inference; ascending pages; memory resets per document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_27b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit/blob/c000ac2c2057d94be3fa931000c31723aac53282/config.json)
+
+</details>
+
+<details><summary>All predictions versus reference</summary>
+
+
+**Predicted headings versus reference (all scored pages)**
+
+61 correct · 16 wrong/absent level · 0 missed · 10 extra
+
+Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
+
+
+**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
+
+13 correct · 2 wrong/absent level · 0 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | H2 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | Wrong or absent level |
+| 11 | H4 — Appropriateness | H3 — Appropriateness | Wrong or absent level |
+| 24 | H1 — 1 Introduction | H1 — 1 Introduction | Correct heading + level |
+| 24 | H2 — 1.1 Evaluation features | H2 — 1.1 Evaluation features | Correct heading + level |
+| 33 | H1 — 2 Evaluation findings | H1 — 2 Evaluation findings | Correct heading + level |
+| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | Correct heading + level |
+| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | Correct heading + level |
+| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | Correct heading + level |
+| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Correct heading + level |
+| 96 | H1 — 3 Conclusions and recommendations | H1 — 3 Conclusions and recommendations | Correct heading + level |
+| 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
+| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | Correct heading + level |
+| 109 | H2 — Objectives and users of the evaluation | H2 — Objectives and users of the evaluation | Correct heading + level |
+| 109 | H2 — Evaluation questions | H2 — Evaluation questions | Correct heading + level |
+| 109 | H2 — Methodology and ethical considerations | H2 — Methodology and ethical considerations | Correct heading + level |
+
+**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
+
+16 correct · 2 wrong/absent level · 0 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 8 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 8 | H2 — INTRODUCTION | H2 — INTRODUCTION | Correct heading + level |
+| 8 | H3 — What was evaluated? | H3 — What was evaluated? | Correct heading + level |
+| 8 | H3 — Why was the evaluation conducted and in which context? | H3 — Why was the evaluation conducted and in which context? | Correct heading + level |
+| 10 | H2 — FINDINGS | H1 — FINDINGS | Wrong or absent level |
+| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H2 — Relevance and strategic focus of the design of the strategic plan | Wrong or absent level |
+| 26 | H1 — 1. Introduction | H1 — 1. Introduction | Correct heading + level |
+| 26 | H2 — 1.1 EVALUATION FEATURES | H2 — 1.1 EVALUATION FEATURES | Correct heading + level |
+| 27 | H2 — 1.2 CONTEXT | H2 — 1.2 CONTEXT | Correct heading + level |
+| 27 | H3 — Global economic, climate, conflict and inequality trends | H3 — Global economic, climate, conflict and inequality trends | Correct heading + level |
+| 36 | H1 — 2. Evaluation findings | H1 — 2. Evaluation findings | Correct heading + level |
+| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Correct heading + level |
+| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Correct heading + level |
+| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | Correct heading + level |
+| 87 | H1 — 3. Conclusions and recommendations | H1 — 3. Conclusions and recommendations | Correct heading + level |
+| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 2.3 3.1 CONCLUSIONS | Correct heading + level |
+| 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
+| 98 | H2 — Overall approach | H2 — Overall approach | Correct heading + level |
+
+**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
+
+16 correct · 5 wrong/absent level · 0 missed · 6 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 7 | H2 — Introduction | H2 — Introduction | Correct heading + level |
+| 7 | H3 — Evaluation features | H3 — Evaluation features | Correct heading + level |
+| 7 | H3 — Context | H3 — Context | Correct heading + level |
+| 11 | H2 — Evaluation key insights and conclusions | H1 — Evaluation key insights and conclusions | Wrong or absent level |
+| 11 | H3 — Insight 1. CSP architecture | H2 — Insight 1. CSP architecture | Wrong or absent level |
+| 11 | H3 — Insight 2. Country capacity strengthening | H2 — Insight 2. Country capacity strengthening | Wrong or absent level |
+| 20 | H1 — Introduction | H1 — Introduction | Correct heading + level |
+| 20 | H2 — 1.1. Evaluation features | H2 — 1.1. Evaluation features | Correct heading + level |
+| 20 | H2 — 1.2. Context | H2 — 1.2. Context | Correct heading + level |
+| 20 | H3 — Geography, Demography, and Government | H3 — Geography, Demography, and Government | Correct heading + level |
+| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H3 — National policies and Sustainable Development Goals (SDG) | Correct heading + level |
+| 33 | H1 — Evaluation findings | H1 — Evaluation findings | Correct heading + level |
+| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | Correct heading + level |
+| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | Correct heading + level |
+| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | Correct heading + level |
+| 33 | — | H3 — Table 9: Strategic Review Gaps and CSP Interventions | Extra prediction |
+| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H3 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Wrong or absent level |
+| 42 | — | H4 — Table 15: Output Indicators Annual Achievements Against Targets | Extra prediction |
+| 42 | — | H5 — SO1: Provide policy engagement, technical assistance and advocacy for government and other partners to enhance attention to, and the use of, food security and nutrition evidence | Extra prediction |
+| 42 | — | H5 — SO2: By 2025 the Government, other partners and communities have enhanced capacity to mitigate the impact of disaster and climate change on food security and nutrition. | Extra prediction |
+| 42 | — | H5 — SO3: By 2025, populations at risk of multiple forms of malnutrition benefit from increased national capacity to design and implement programmes that enhance access to and promote positive behaviours on healthy diets and prevent stunting and other nutritional deficiencies. | Extra prediction |
+| 48 | H5 — SO1: Evidence and Data | H3 — SO1: Evidence and Data | Wrong or absent level |
+| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | Correct heading + level |
+| 56 | — | H4 — Table 25: Sustainability Ratings by Workstream | Extra prediction |
+| 68 | H1 — Conclusions and recommendations | H1 — Conclusions and recommendations | Correct heading + level |
+| 68 | H2 — 3.1. Conclusions | H2 — 3.1. Conclusions | Correct heading + level |
+
+**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
+
+16 correct · 7 wrong/absent level · 0 missed · 4 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Resumen ejecutivo | H1 — Resumen ejecutivo | Correct heading + level |
+| 7 | H2 — Introducción | H2 — Introducción | Correct heading + level |
+| 7 | H3 — Características de la evaluación | H3 — Características de la evaluación | Correct heading + level |
+| 7 | H3 — Contexto | H3 — Contexto | Correct heading + level |
+| 13 | H2 — Hallazgos derivados de la evaluación | H1 — Hallazgos derivados de la evaluación | Wrong or absent level |
+| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | H2 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | Wrong or absent level |
+| 13 | H4 — Pertinencia con respecto a las necesidades | H3 — Pertinencia con respecto a las necesidades | Wrong or absent level |
+| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | H2 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | Wrong or absent level |
+| 28 | H1 — 1. Introducción | H1 — 1. Introducción | Correct heading + level |
+| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | Correct heading + level |
+| 28 | H2 — 1.2. CONTEXTO | H2 — 1.2. CONTEXTO | Correct heading + level |
+| 28 | H3 — Contexto general | H3 — Contexto general | Correct heading + level |
+| 42 | H1 — 2. Resultados de la evaluación | H1 — 2. Resultados de la evaluación | Correct heading + level |
+| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | Correct heading + level |
+| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | Correct heading + level |
+| 42 | — | H4 — Resumen | Extra prediction |
+| 56 | H4 — Dimensión 2: Entorno político | H3 — Dimensión 2: Entorno político | Wrong or absent level |
+| 56 | H5 — Productos | H4 — Productos | Wrong or absent level |
+| 56 | H5 — Resultados | H4 — Resultados | Wrong or absent level |
+| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | Correct heading + level |
+| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | Correct heading + level |
+| 72 | H4 — Productos y logros | H4 — Productos y logros | Correct heading + level |
+| 72 | — | H4 — Resumen | Extra prediction |
+| 73 | — | H4 — Figura 11: Total de dólares anuales en transferencias de efectivo ejecutadas | Extra prediction |
+| 73 | — | H4 — Figura 12: Total de dólares anuales en transferencias de alimentos ejecutadas | Extra prediction |
+| 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
+| 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
+
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen36_27b_compact
+uv run python scripts/qwen_compact_report.py --runs "$PDF_BENCHMARK_DATA/qwen-compact"
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
 
 </details>
 
@@ -1639,8 +1645,9 @@ Qwen3.6-35B-A3B uses the original multi-image prompt with 4-bit weights. It rest
 | Timeout | Soft 600-second limit checked between streamed chunks |
 | Scope | 32 sampled images, not 523-page visual inference; ascending pages; memory resets per document |
 | Experiment sequence | Follow-up chosen after the two single-image scores; no claim of independent test-set selection |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json) · [Unchanged original instruction and generation function](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_visual_memory.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json) · [Unchanged original instruction and generation function](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_visual_memory.json)
 
 </details>
 
@@ -1649,21 +1656,23 @@ Qwen3.6-35B-A3B uses the original multi-image prompt with 4-bit weights. It rest
 
 **Predicted headings versus reference (all scored pages)**
 
-52 correct · 23 wrong/absent level · 2 missed · 0 extra
+52 correct · 19 wrong/absent level · 6 missed · 2 extra
 
 Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
 
 
 **[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
 
-13 correct · 2 wrong/absent level · 0 missed · 0 extra
+12 correct · 3 wrong/absent level · 0 missed · 2 extra
 
 | Page | Reference heading and level | Predicted heading and level | Result |
 | --- | --- | --- | --- |
 | 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | H1 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | Wrong or absent level |
 | 11 | H4 — Appropriateness | H2 — Appropriateness | Wrong or absent level |
+| 11 | — | H3 — TABLE 1: OVERVIEW OF TARGETING AND PRIORITIZATION APPROACHES USED | Extra prediction |
 | 24 | H1 — 1 Introduction | H1 — 1 Introduction | Correct heading + level |
 | 24 | H2 — 1.1 Evaluation features | H2 — 1.1 Evaluation features | Correct heading + level |
+| 27 | — | H3 — Figure 2. Resources required and allocated contributions, 2018–2025 | Extra prediction |
 | 33 | H1 — 2 Evaluation findings | H1 — 2 Evaluation findings | Correct heading + level |
 | 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | Correct heading + level |
 | 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | Correct heading + level |
@@ -1671,14 +1680,14 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Correct heading + level |
 | 96 | H1 — 3 Conclusions and recommendations | H1 — 3 Conclusions and recommendations | Correct heading + level |
 | 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
-| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | Correct heading + level |
+| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | H2 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | Wrong or absent level |
 | 109 | H2 — Objectives and users of the evaluation | H2 — Objectives and users of the evaluation | Correct heading + level |
 | 109 | H2 — Evaluation questions | H2 — Evaluation questions | Correct heading + level |
 | 109 | H2 — Methodology and ethical considerations | H2 — Methodology and ethical considerations | Correct heading + level |
 
 **[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
 
-16 correct · 2 wrong/absent level · 0 missed · 0 extra
+14 correct · 0 wrong/absent level · 4 missed · 0 extra
 
 | Page | Reference heading and level | Predicted heading and level | Result |
 | --- | --- | --- | --- |
@@ -1686,18 +1695,18 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 8 | H2 — INTRODUCTION | H2 — INTRODUCTION | Correct heading + level |
 | 8 | H3 — What was evaluated? | H3 — What was evaluated? | Correct heading + level |
 | 8 | H3 — Why was the evaluation conducted and in which context? | H3 — Why was the evaluation conducted and in which context? | Correct heading + level |
-| 10 | H2 — FINDINGS | H1 — FINDINGS | Wrong or absent level |
-| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H2 — Relevance and strategic focus of the design of the strategic plan | Wrong or absent level |
-| 26 | H1 — 1. Introduction | H1 — 1. Introduction | Correct heading + level |
-| 26 | H2 — 1.1 EVALUATION FEATURES | H2 — 1.1 EVALUATION FEATURES | Correct heading + level |
-| 27 | H2 — 1.2 CONTEXT | H2 — 1.2 CONTEXT | Correct heading + level |
-| 27 | H3 — Global economic, climate, conflict and inequality trends | H3 — Global economic, climate, conflict and inequality trends | Correct heading + level |
+| 10 | H2 — FINDINGS | H2 — FINDINGS | Correct heading + level |
+| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H3 — Relevance and strategic focus of the design of the strategic plan | Correct heading + level |
+| 26 | H1 — 1. Introduction | — | Missed heading |
+| 26 | H2 — 1.1 EVALUATION FEATURES | — | Missed heading |
+| 27 | H2 — 1.2 CONTEXT | — | Missed heading |
+| 27 | H3 — Global economic, climate, conflict and inequality trends | — | Missed heading |
 | 36 | H1 — 2. Evaluation findings | H1 — 2. Evaluation findings | Correct heading + level |
 | 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Correct heading + level |
 | 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Correct heading + level |
 | 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | Correct heading + level |
 | 87 | H1 — 3. Conclusions and recommendations | H1 — 3. Conclusions and recommendations | Correct heading + level |
-| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 3.1 CONCLUSIONS | Correct heading + level |
+| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 2.3 3.1 CONCLUSIONS | Correct heading + level |
 | 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
 | 98 | H2 — Overall approach | H2 — Overall approach | Correct heading + level |
 
@@ -1731,14 +1740,14 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 
 **[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
 
-12 correct · 11 wrong/absent level · 0 missed · 0 extra
+15 correct · 8 wrong/absent level · 0 missed · 0 extra
 
 | Page | Reference heading and level | Predicted heading and level | Result |
 | --- | --- | --- | --- |
 | 7 | H1 — Resumen ejecutivo | H1 — Resumen ejecutivo | Correct heading + level |
-| 7 | H2 — Introducción | H1 — Introducción | Wrong or absent level |
-| 7 | H3 — Características de la evaluación | H2 — Características de la evaluación | Wrong or absent level |
-| 7 | H3 — Contexto | H2 — Contexto | Wrong or absent level |
+| 7 | H2 — Introducción | H2 — Introducción | Correct heading + level |
+| 7 | H3 — Características de la evaluación | H3 — Características de la evaluación | Correct heading + level |
+| 7 | H3 — Contexto | H3 — Contexto | Correct heading + level |
 | 13 | H2 — Hallazgos derivados de la evaluación | H1 — Hallazgos derivados de la evaluación | Wrong or absent level |
 | 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | H2 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | Wrong or absent level |
 | 13 | H4 — Pertinencia con respecto a las necesidades | H3 — Pertinencia con respecto a las necesidades | Wrong or absent level |
@@ -1752,7 +1761,7 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | Correct heading + level |
 | 56 | H4 — Dimensión 2: Entorno político | H3 — Dimensión 2: Entorno político | Wrong or absent level |
 | 56 | H5 — Productos | H3 — Productos | Wrong or absent level |
-| 56 | H5 — Resultados | H3 — Resultados | Wrong or absent level |
+| 56 | H5 — Resultados | H3 — Resultados92 | Wrong or absent level |
 | 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | Correct heading + level |
 | 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | Correct heading + level |
 | 72 | H4 — Productos y logros | H3 — Productos y logros | Wrong or absent level |
@@ -1823,8 +1832,9 @@ Qwen3.6-35B-A3B uses 4-bit MLX weights with one current-page image and text hist
 | Generation | enable_thinking=False; temperature=0; seed=42; max_tokens=4096 |
 | Timeout | Soft 600-second limit checked between streamed chunks |
 | Scope | 32 sampled images, not 523-page visual inference; ascending pages; memory resets per document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json)
 
 </details>
 
@@ -1833,17 +1843,18 @@ Qwen3.6-35B-A3B uses 4-bit MLX weights with one current-page image and text hist
 
 **Predicted headings versus reference (all scored pages)**
 
-53 correct · 24 wrong/absent level · 0 missed · 0 extra
+57 correct · 20 wrong/absent level · 0 missed · 7 extra
 
 Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
 
 
 **[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
 
-10 correct · 5 wrong/absent level · 0 missed · 0 extra
+13 correct · 2 wrong/absent level · 0 missed · 1 extra
 
 | Page | Reference heading and level | Predicted heading and level | Result |
 | --- | --- | --- | --- |
+| 7 | — | H1 — Figure 1: Global humanitarian requirements and resources (2019–2025) | Extra prediction |
 | 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | H1 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | Wrong or absent level |
 | 11 | H4 — Appropriateness | H2 — Appropriateness | Wrong or absent level |
 | 24 | H1 — 1 Introduction | H1 — 1 Introduction | Correct heading + level |
@@ -1856,9 +1867,9 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 96 | H1 — 3 Conclusions and recommendations | H1 — 3 Conclusions and recommendations | Correct heading + level |
 | 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
 | 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | Correct heading + level |
-| 109 | H2 — Objectives and users of the evaluation | H1 — Objectives and users of the evaluation | Wrong or absent level |
-| 109 | H2 — Evaluation questions | H1 — Evaluation questions | Wrong or absent level |
-| 109 | H2 — Methodology and ethical considerations | H1 — Methodology and ethical considerations | Wrong or absent level |
+| 109 | H2 — Objectives and users of the evaluation | H2 — Objectives and users of the evaluation | Correct heading + level |
+| 109 | H2 — Evaluation questions | H2 — Evaluation questions | Correct heading + level |
+| 109 | H2 — Methodology and ethical considerations | H2 — Methodology and ethical considerations | Correct heading + level |
 
 **[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
 
@@ -1881,13 +1892,13 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Correct heading + level |
 | 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | Correct heading + level |
 | 87 | H1 — 3. Conclusions and recommendations | H1 — 3. Conclusions and recommendations | Correct heading + level |
-| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 3.1 CONCLUSIONS | Correct heading + level |
+| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 2.3 3.1 CONCLUSIONS | Correct heading + level |
 | 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
 | 98 | H2 — Overall approach | H2 — Overall approach | Correct heading + level |
 
 **[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
 
-12 correct · 9 wrong/absent level · 0 missed · 0 extra
+13 correct · 8 wrong/absent level · 0 missed · 3 extra
 
 | Page | Reference heading and level | Predicted heading and level | Result |
 | --- | --- | --- | --- |
@@ -1898,7 +1909,7 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 11 | H2 — Evaluation key insights and conclusions | H1 — Evaluation key insights and conclusions | Wrong or absent level |
 | 11 | H3 — Insight 1. CSP architecture | H2 — Insight 1. CSP architecture | Wrong or absent level |
 | 11 | H3 — Insight 2. Country capacity strengthening | H2 — Insight 2. Country capacity strengthening | Wrong or absent level |
-| 20 | H1 — Introduction | H2 — Introduction | Wrong or absent level |
+| 20 | H1 — Introduction | H1 — Introduction | Correct heading + level |
 | 20 | H2 — 1.1. Evaluation features | H2 — 1.1. Evaluation features | Correct heading + level |
 | 20 | H2 — 1.2. Context | H2 — 1.2. Context | Correct heading + level |
 | 20 | H3 — Geography, Demography, and Government | H3 — Geography, Demography, and Government | Correct heading + level |
@@ -1906,8 +1917,11 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 33 | H1 — Evaluation findings | H1 — Evaluation findings | Correct heading + level |
 | 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | Correct heading + level |
 | 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | Correct heading + level |
-| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | Correct heading + level |
+| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? 51 | Correct heading + level |
 | 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H2 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Wrong or absent level |
+| 42 | — | H3 — SO1: Provide policy engagement, technical assistance and advocacy for government and other partners to enhance attention to, and the use of, food security and nutrition evidence | Extra prediction |
+| 42 | — | H3 — SO2: By 2025 the Government, other partners and communities have enhanced capacity to mitigate the impact of disaster and climate change on food security and nutrition. | Extra prediction |
+| 42 | — | H3 — SO3: By 2025, populations at risk of multiple forms of malnutrition benefit from increased national capacity to design and implement programmes that enhance access to and promote positive behaviours on healthy diets and prevent stunting and other nutritional deficiencies. | Extra prediction |
 | 48 | H5 — SO1: Evidence and Data | H2 — SO1: Evidence and Data | Wrong or absent level |
 | 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | H2 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | Wrong or absent level |
 | 68 | H1 — Conclusions and recommendations | H1 — Conclusions and recommendations | Correct heading + level |
@@ -1915,7 +1929,7 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 
 **[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
 
-15 correct · 8 wrong/absent level · 0 missed · 0 extra
+15 correct · 8 wrong/absent level · 0 missed · 3 extra
 
 | Page | Reference heading and level | Predicted heading and level | Result |
 | --- | --- | --- | --- |
@@ -1940,6 +1954,9 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | Correct heading + level |
 | 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | Correct heading + level |
 | 72 | H4 — Productos y logros | H3 — Productos y logros | Wrong or absent level |
+| 72 | — | H3 — Resumen | Extra prediction |
+| 73 | — | H1 — Figura 11: Total de dólares anuales en transferencias de efectivo ejecutadas | Extra prediction |
+| 73 | — | H1 — Figura 12: Total de dólares anuales en transferencias de alimentos ejecutadas | Extra prediction |
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
@@ -3152,195 +3169,6 @@ uv run pdf-headings score
 </details>
 
 
-### EvidenceLab — Docling + hierarchical post-processing
-
-EvidenceLab combines Docling 2.58.0 with a hierarchical post-processor, font and numbering rules, and final contents-list normalization. We score that final list exactly as returned.
-
-- **Parse the full PDF with Docling:** Docling 2.58.0 uses Heron layout detection and TableFormer fast. OCR is disabled. The isolated Linux ARM64 container has four CPU cores and a 12 GB memory limit.
-- **Run EvidenceLab’s hierarchy processing:** docling-hierarchical-pdf 0.1.2 assigns levels from PDF hierarchy metadata when available, otherwise from heading geometry and font style. EvidenceLab applies its built-in safeguards afterward.
-- **Keep the final contents list:** EvidenceLab creates and normalizes toc.txt, including front matter and numbered sections. We preserve its H levels and 80-character title limit.
-
-<details><summary>Settings, training and sources</summary>
-
-| Setting | Value |
-| --- | --- |
-| Source | dividor/evidencelab @ 40c4ae48296d68814af8d308a4aa5388c71cdd9e |
-| Image | sha256:cab774211d7bd5a2287f5f8948d7698411c4169a4b56e346d2b52c75fa292bee |
-| Packages | Docling 2.58.0; docling-hierarchical-pdf 0.1.2; runtime versions and image digest recorded |
-| Runtime | Linux ARM64; 4 CPU cores; 12 GB memory limit; OMP_NUM_THREADS=4 |
-| Parser | no_ocr=True; table_mode=fast; enable_chunking=False; use_subprocess=False; enable_superscripts=True; ocr_fallback=False |
-| Hierarchy | hierarchical.postprocessor.ResultPostprocessor; upstream safeguards, hybrid font/numbering rules and TOC normalization remain unchanged |
-| Models | Heron revision 8f39ad3c0b4c58e9c2d2c84a38465abf757272d8; docling-models revision fc0f2d45e2218ea24bce5045f58a389aed16dc23 |
-| Scored output | Final toc.txt; native H levels and title truncation retained |
-| Time | 9 min 50 sec for 523 pages; first-document time includes lazy model loading/download; constructor setup is recorded separately |
-| Post-processor | docling-hierarchical-pdf 0.1.2; ResultPostprocessor(result, source=PDF, raise_on_error=False) |
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py) · [Reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/evidencelab-and-ocr.md) · [Importer and output checks](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/pipeline_evidence.py) · [Pinned EvidenceLab parser](https://github.com/dividor/evidencelab/blob/40c4ae48296d68814af8d308a4aa5388c71cdd9e/pipeline/processors/parsing/parser.py) · [Pinned heading post-processing](https://github.com/dividor/evidencelab/blob/40c4ae48296d68814af8d308a4aa5388c71cdd9e/pipeline/processors/parsing/parser_headings.py) · [Saved evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/pipeline-runs/evidencelab.json) · [Hierarchy post-processor source](https://github.com/krrome/docling-hierarchical-pdf) · [Configuration source / evidence](https://github.com/dividor/evidencelab)
-
-</details>
-
-<details><summary>All predictions versus reference</summary>
-
-
-**Predicted headings versus reference (all scored pages)**
-
-37 correct · 26 wrong/absent level · 14 missed · 7 extra
-
-Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
-
-
-**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
-
-7 correct · 4 wrong/absent level · 4 missed · 2 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 11 | H4 — Appropriateness | H1 — Appropriateness | Wrong or absent level |
-| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | — | Missed heading |
-| 24 | H1 — 1 Introduction | H1 — 1 Introduction | Correct heading + level |
-| 24 | H2 — 1.1 Evaluation features | H2 — 1.1 Evaluation features | Correct heading + level |
-| 33 | H1 — 2 Evaluation findings | H1 — 2 Evaluation findings | Correct heading + level |
-| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H2 — 2.1 How relevant and appropriate are WFP&#x27;s approaches to targeting and prioritiz | Correct heading + level |
-| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | — | Missed heading |
-| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | — | Missed heading |
-| 33 | — | H3 — 2.1.1 WFP&#x27;s normative framework and support structures for targeting and priorit | Extra prediction |
-| 33 | — | H4 — 2.1.1.1 WFP&#x27;s normative framework on targeting and prioritization has clarified | Extra prediction |
-| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Correct heading + level |
-| 96 | H1 — 3 Conclusions and recommendations | H1 — 3 Conclusions and recommendations | Correct heading + level |
-| 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
-| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | — | Missed heading |
-| 109 | H2 — Objectives and users of the evaluation | H3 — Objectives and users of the evaluation | Wrong or absent level |
-| 109 | H2 — Evaluation questions | H3 — Evaluation questions | Wrong or absent level |
-| 109 | H2 — Methodology and ethical considerations | H3 — Methodology and ethical considerations | Wrong or absent level |
-
-**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
-
-5 correct · 13 wrong/absent level · 0 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 8 | H1 — Executive summary | H2 — Executive summary | Wrong or absent level |
-| 8 | H2 — INTRODUCTION | H3 — INTRODUCTION | Wrong or absent level |
-| 8 | H3 — What was evaluated? | H3 — What was evaluated? | Correct heading + level |
-| 8 | H3 — Why was the evaluation conducted and in which context? | H3 — Why was the evaluation conducted and in which context? | Correct heading + level |
-| 10 | H2 — FINDINGS | H3 — FINDINGS | Wrong or absent level |
-| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H4 — Relevance and strategic focus of the design of the strategic plan | Wrong or absent level |
-| 26 | H1 — 1. Introduction | H2 — 1. Introduction | Wrong or absent level |
-| 26 | H2 — 1.1 EVALUATION FEATURES | H3 — 1.1 EVALUATION FEATURES | Wrong or absent level |
-| 27 | H2 — 1.2 CONTEXT | H3 — 1.2 CONTEXT | Wrong or absent level |
-| 27 | H3 — Global economic, climate, conflict and inequality trends | H4 — Global economic, climate, conflict and inequality trends | Wrong or absent level |
-| 36 | H1 — 2. Evaluation findings | H2 — 2. Evaluation findings | Wrong or absent level |
-| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H3 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Wrong or absent level |
-| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H4 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Wrong or absent level |
-| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding | Correct heading + level |
-| 87 | H1 — 3. Conclusions and recommendations | H1 — 3. Conclusions and recommendations | Correct heading + level |
-| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 2.3 3.1 CONCLUSIONS | Correct heading + level |
-| 98 | H1 — Annex III. Methodology | H2 — Annex III. Methodology | Wrong or absent level |
-| 98 | H2 — Overall approach | H3 — Overall approach | Wrong or absent level |
-
-**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
-
-15 correct · 2 wrong/absent level · 4 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
-| 7 | H2 — Introduction | H2 — Introduction | Correct heading + level |
-| 7 | H3 — Evaluation features | H3 — Evaluation features | Correct heading + level |
-| 7 | H3 — Context | H3 — Context | Correct heading + level |
-| 11 | H2 — Evaluation key insights and conclusions | H2 — Evaluation key insights and conclusions | Correct heading + level |
-| 11 | H3 — Insight 1. CSP architecture | H3 — Insight 1. CSP architecture | Correct heading + level |
-| 11 | H3 — Insight 2. Country capacity strengthening | H3 — Insight 2. Country capacity strengthening | Correct heading + level |
-| 20 | H1 — Introduction | H1 — Introduction | Correct heading + level |
-| 20 | H2 — 1.1. Evaluation features | H2 — 1.1. Evaluation features | Correct heading + level |
-| 20 | H2 — 1.2. Context | H2 — 1.2. Context | Correct heading + level |
-| 20 | H3 — Geography, Demography, and Government | H3 — Geography, Demography, and Government | Correct heading + level |
-| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H3 — National policies and Sustainable Development Goals (SDG) | Correct heading + level |
-| 33 | H1 — Evaluation findings | H1 — Evaluation findings | Correct heading + level |
-| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | — | Missed heading |
-| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | — | Missed heading |
-| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | — | Missed heading |
-| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H3 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Wrong or absent level |
-| 48 | H5 — SO1: Evidence and Data | H3 — SO1: Evidence and Data | Wrong or absent level |
-| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | — | Missed heading |
-| 68 | H1 — Conclusions and recommendations | H1 — Conclusions and recommendations | Correct heading + level |
-| 68 | H2 — 3.1. Conclusions | H2 — 3.1. Conclusions | Correct heading + level |
-
-**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
-
-10 correct · 7 wrong/absent level · 6 missed · 5 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Resumen ejecutivo | H2 — Resumen ejecutivo | Wrong or absent level |
-| 7 | H2 — Introducción | H3 — Introducción | Wrong or absent level |
-| 7 | H3 — Características de la evaluación | H3 — Características de la evaluación | Correct heading + level |
-| 7 | H3 — Contexto | H3 — Contexto | Correct heading + level |
-| 13 | H2 — Hallazgos derivados de la evaluación | H3 — Hallazgos derivados de la evaluación | Wrong or absent level |
-| 13 | H4 — Pertinencia con respecto a las necesidades | H4 — Pertinencia con respecto a las necesidades | Correct heading + level |
-| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | — | Missed heading |
-| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | — | Missed heading |
-| 13 | — | H4 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos est | Extra prediction |
-| 28 | H1 — 1. Introducción | H1 — 1. Introducción | Correct heading + level |
-| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | Correct heading + level |
-| 28 | H2 — 1.2. CONTEXTO | H2 — 1.2. CONTEXTO | Correct heading + level |
-| 28 | H3 — Contexto general | H3 — Contexto general | Correct heading + level |
-| 42 | H1 — 2. Resultados de la evaluación | H1 — 2. Resultados de la evaluación | Correct heading + level |
-| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | — | Missed heading |
-| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | — | Missed heading |
-| 42 | — | H2 — 2.1.  PE 1:  ¿EN  QUÉ  MEDIDA  EL  PEP  ESTÁ  BASADO  EN  EVIDENCIA  Y  ORIENTAD | Extra prediction |
-| 42 | — | H3 — Resumen | Extra prediction |
-| 56 | H4 — Dimensión 2: Entorno político | H3 — Dimensión 2: Entorno político | Wrong or absent level |
-| 56 | H5 — Productos | H4 — Productos | Wrong or absent level |
-| 56 | H5 — Resultados | H3 — Resultados 92 | Wrong or absent level |
-| 72 | H4 — Productos y logros | H3 — Productos y logros | Wrong or absent level |
-| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | — | Missed heading |
-| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | — | Missed heading |
-| 72 | — | H2 — 2.3.  PE 3:  ¿EN  QUÉ  MEDIDA  EL  PMA  HA  UTILIZADO  SUS  RECURSOS  DE  MANERA | Extra prediction |
-| 72 | — | H3 — Resumen | Extra prediction |
-| 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
-| 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
-
-
-</details>
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Install and start Docker. The driver downloads pinned models and launches an isolated container; no running EvidenceLab service or database credentials are needed.
-
-```bash
-export RUN="$PDF_BENCHMARK_DATA/evidencelab/run-001"
-uv run python scripts/runners/benchmark_evidencelab.py --data "$PDF_BENCHMARK_DATA" --output "$RUN"
-uv run python scripts/pipeline_report.py evidencelab --data "$PDF_BENCHMARK_DATA" --run "$RUN"
-uv run pdf-headings report
-```
-
-**Output folder:** $RUN contains full parser outputs and run evidence. The importer scores the final normalized toc.txt and updates compact evidence in this checkout.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/evidencelab-and-ocr.md#evidencelab-including-its-post-processor)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_evidencelab.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/pipeline_evidence.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/pipeline_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: prepare_evidencelab_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_evidencelab_models.py)
-- [Execution step: run_evidencelab.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_evidencelab.py)
-
-</details>
-
-
 ### Azure Document Intelligence Layout (API)
 
 Azure Document Intelligence Layout processes the same 32 audited pages as four eight-page PDFs. We score its native headings and levels without correction.
@@ -4297,190 +4125,6 @@ uv run pdf-headings report
 </details>
 
 
-### Qwen3.5-4B / union candidates
-
-Qwen3.5-4B, quantized to 4 bits, assigns levels to the combined Docling and PyMuPDF4LLM candidate list. It receives text and page numbers only.
-
-- **Collect possible headings:** Combine headings proposed by both parsers. Merge same-page titles with normalized similarity of at least 0.90.
-- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
-- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
-- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
-
-<details><summary>Settings, training and sources</summary>
-
-| Setting | Value |
-| --- | --- |
-| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
-| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
-| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
-| Candidate source | Docling + PyMuPDF4LLM |
-| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
-| Tuning | Fixed prompt and pretrained quantized weights; no fine-tuning or recorded prompt search |
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate union and order preservation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-
-</details>
-
-<details><summary>All predictions versus reference</summary>
-
-
-**Predicted headings versus reference (all scored pages)**
-
-25 correct · 29 wrong/absent level · 23 missed · 3 extra
-
-Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
-
-
-**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
-
-0 correct · 0 wrong/absent level · 15 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | — | Missed heading |
-| 11 | H4 — Appropriateness | — | Missed heading |
-| 24 | H1 — 1 Introduction | — | Missed heading |
-| 24 | H2 — 1.1 Evaluation features | — | Missed heading |
-| 33 | H1 — 2 Evaluation findings | — | Missed heading |
-| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | — | Missed heading |
-| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | — | Missed heading |
-| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | — | Missed heading |
-| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | — | Missed heading |
-| 96 | H1 — 3 Conclusions and recommendations | — | Missed heading |
-| 96 | H2 — 3.1 Conclusions | — | Missed heading |
-| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | — | Missed heading |
-| 109 | H2 — Objectives and users of the evaluation | — | Missed heading |
-| 109 | H2 — Evaluation questions | — | Missed heading |
-| 109 | H2 — Methodology and ethical considerations | — | Missed heading |
-
-**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
-
-6 correct · 8 wrong/absent level · 4 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 8 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
-| 8 | H2 — INTRODUCTION | H2 — INTRODUCTION | Correct heading + level |
-| 8 | H3 — What was evaluated? | H3 — What was evaluated? | Correct heading + level |
-| 8 | H3 — Why was the evaluation conducted and in which context? | H3 — Why was the evaluation conducted and in which context? | Correct heading + level |
-| 10 | H2 — FINDINGS | H2 — FINDINGS | Correct heading + level |
-| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H3 — Relevance and strategic focus of the design of the strategic plan | Correct heading + level |
-| 26 | H1 — 1. Introduction | H2 — 1. Introduction | Wrong or absent level |
-| 26 | H2 — 1.1 EVALUATION FEATURES | H3 — 1.1 EVALUATION FEATURES | Wrong or absent level |
-| 27 | H2 — 1.2 CONTEXT | H3 — **1.2 CONTEXT** | Wrong or absent level |
-| 27 | H3 — Global economic, climate, conflict and inequality trends | H4 — Global economic, climate, conflict and inequality trends | Wrong or absent level |
-| 36 | H1 — 2. Evaluation findings | H2 — 2. Evaluation findings | Wrong or absent level |
-| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H3 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Wrong or absent level |
-| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H4 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Wrong or absent level |
-| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | — | Missed heading |
-| 87 | H1 — 3. Conclusions and recommendations | H2 — 3. Conclusions and recommendations | Wrong or absent level |
-| 87 | H2 — 2.3 3.1 CONCLUSIONS | — | Missed heading |
-| 98 | H1 — Annex III. Methodology | — | Missed heading |
-| 98 | H2 — Overall approach | — | Missed heading |
-
-**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
-
-12 correct · 6 wrong/absent level · 3 missed · 1 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
-| 7 | H2 — Introduction | H2 — Introduction | Correct heading + level |
-| 7 | H3 — Evaluation features | H3 — Evaluation features | Correct heading + level |
-| 7 | H3 — Context | H4 — Context | Wrong or absent level |
-| 11 | H2 — Evaluation key insights and conclusions | H2 — Evaluation key insights and conclusions | Correct heading + level |
-| 11 | H3 — Insight 1. CSP architecture | H3 — Insight 1. CSP architecture | Correct heading + level |
-| 11 | H3 — Insight 2. Country capacity strengthening | H3 — Insight 2. Country capacity strengthening | Correct heading + level |
-| 20 | H1 — Introduction | H1 — Introduction | Correct heading + level |
-| 20 | H2 — 1.1. Evaluation features | H2 — 1.1. Evaluation features | Correct heading + level |
-| 20 | H2 — 1.2. Context | H2 — 1.2. Context | Correct heading + level |
-| 20 | H3 — Geography, Demography, and Government | H3 — Geography, Demography, and Government | Correct heading + level |
-| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H3 — National policies and Sustainable Development Goals (SDG) | Correct heading + level |
-| 33 | H1 — Evaluation findings | H2 — Evaluation findings | Wrong or absent level |
-| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H3 — **2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?** | Wrong or absent level |
-| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | — | Missed heading |
-| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | — | Missed heading |
-| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Correct heading + level |
-| 48 | H5 — SO1: Evidence and Data | H4 — SO1: Evidence and Data | Wrong or absent level |
-| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | — | Missed heading |
-| 68 | H1 — Conclusions and recommendations | H2 — Conclusions and recommendations | Wrong or absent level |
-| 68 | H2 — 3.1. Conclusions | H3 — 3.1. Conclusions | Wrong or absent level |
-| 68 | — | H3 — 142. **Conclusion 2 (CCS): There is an absence of strategic documentation guiding the operationalization of the CCS pathways, even though there is considerable evidence of emergent support to government via the CCS pathways.** | Extra prediction |
-
-**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
-
-7 correct · 15 wrong/absent level · 1 missed · 2 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Resumen ejecutivo | H2 — Resumen ejecutivo | Wrong or absent level |
-| 7 | H2 — Introducción | H2 — Introducción | Correct heading + level |
-| 7 | H3 — Características de la evaluación | H2 — Características de la evaluación | Wrong or absent level |
-| 7 | H3 — Contexto | H3 — Contexto | Correct heading + level |
-| 13 | H2 — Hallazgos derivados de la evaluación | H2 — Hallazgos derivados de la evaluación | Correct heading + level |
-| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | H3 — **¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?** | Correct heading + level |
-| 13 | H4 — Pertinencia con respecto a las necesidades | H3 — Pertinencia con respecto a las necesidades | Wrong or absent level |
-| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | Correct heading + level |
-| 28 | H1 — 1. Introducción | H2 — 1. Introducción | Wrong or absent level |
-| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H3 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | Wrong or absent level |
-| 28 | H2 — 1.2. CONTEXTO | H3 — 1.2. CONTEXTO | Wrong or absent level |
-| 28 | H3 — Contexto general | H4 — Contexto general | Wrong or absent level |
-| 42 | H1 — 2. Resultados de la evaluación | H2 — 2. Resultados de la evaluación | Wrong or absent level |
-| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H3 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | Wrong or absent level |
-| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | — | Missed heading |
-| 42 | — | H3 — Resumen | Extra prediction |
-| 56 | H4 — Dimensión 2: Entorno político | H3 — Dimensión 2: Entorno político | Wrong or absent level |
-| 56 | H5 — Productos | H3 — Productos | Wrong or absent level |
-| 56 | H5 — Resultados | H3 — Resultados 92 | Wrong or absent level |
-| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | Correct heading + level |
-| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | Correct heading + level |
-| 72 | H4 — Productos y logros | H3 — Productos y logros | Wrong or absent level |
-| 72 | — | H3 — Resumen | Extra prediction |
-| 93 | H1 — 3. Conclusiones y recomendaciones | H2 — 3. Conclusiones y recomendaciones | Wrong or absent level |
-| 93 | H2 — 3.1. CONCLUSIONES | H3 — 3.1. CONCLUSIONES | Wrong or absent level |
-
-
-</details>
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
-
-```bash
-uv run pdf-headings run qwen_ids_union
-uv run pdf-headings score
-```
-
-**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: build_union.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-
-</details>
-
-
 ### Xiaomi-OCR-0 — MLX whole page
 
 Xiaomi-OCR-0 reads whole-page images through MLX using e2e_img2md. Its generated Markdown supplies the heading levels.
@@ -4667,185 +4311,6 @@ uv run pdf-headings report
 </details>
 
 
-### Qwen3.5-4B / PyMuPDF candidates
-
-Qwen3.5-4B, quantized to 4 bits, assigns levels to PyMuPDF4LLM candidates. It receives text and page numbers only.
-
-- **Collect possible headings:** Use the headings marked in PyMuPDF4LLM’s Markdown for the full PDF.
-- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
-- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
-- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
-
-<details><summary>Settings, training and sources</summary>
-
-| Setting | Value |
-| --- | --- |
-| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
-| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
-| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
-| Candidate source | PyMuPDF4LLM |
-| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
-| Tuning | Fixed prompt and pretrained quantized weights; no fine-tuning or recorded prompt search |
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-
-</details>
-
-<details><summary>All predictions versus reference</summary>
-
-
-**Predicted headings versus reference (all scored pages)**
-
-22 correct · 32 wrong/absent level · 23 missed · 0 extra
-
-Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
-
-
-**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
-
-4 correct · 10 wrong/absent level · 1 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | H2 — **Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative.** | Wrong or absent level |
-| 11 | H4 — Appropriateness | H2 — **_Appropriateness_** | Wrong or absent level |
-| 24 | H1 — 1 Introduction | H1 — **1 Introduction** | Correct heading + level |
-| 24 | H2 — 1.1 Evaluation features | H2 — **1.1 Evaluation features** | Correct heading + level |
-| 33 | H1 — 2 Evaluation findings | H2 — **2 Evaluation findings** | Wrong or absent level |
-| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H3 — **2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization?** | Wrong or absent level |
-| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | H4 — **2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process** | Correct heading + level |
-| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | — | Missed heading |
-| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H4 — **2.2.1.4 Good practices in reducing targeting errors are unevenly applied** | Correct heading + level |
-| 96 | H1 — 3 Conclusions and recommendations | H2 — **3 Conclusions and recommendations** | Wrong or absent level |
-| 96 | H2 — 3.1 Conclusions | H1 — **3.1 Conclusions** | Wrong or absent level |
-| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | H2 — **Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.** | Wrong or absent level |
-| 109 | H2 — Objectives and users of the evaluation | H1 — **Objectives and users of the evaluation** | Wrong or absent level |
-| 109 | H2 — Evaluation questions | H1 — **Evaluation questions** | Wrong or absent level |
-| 109 | H2 — Methodology and ethical considerations | H1 — **Methodology and ethical considerations** | Wrong or absent level |
-
-**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
-
-0 correct · 0 wrong/absent level · 18 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 8 | H1 — Executive summary | — | Missed heading |
-| 8 | H2 — INTRODUCTION | — | Missed heading |
-| 8 | H3 — What was evaluated? | — | Missed heading |
-| 8 | H3 — Why was the evaluation conducted and in which context? | — | Missed heading |
-| 10 | H2 — FINDINGS | — | Missed heading |
-| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | — | Missed heading |
-| 26 | H1 — 1. Introduction | — | Missed heading |
-| 26 | H2 — 1.1 EVALUATION FEATURES | — | Missed heading |
-| 27 | H2 — 1.2 CONTEXT | — | Missed heading |
-| 27 | H3 — Global economic, climate, conflict and inequality trends | — | Missed heading |
-| 36 | H1 — 2. Evaluation findings | — | Missed heading |
-| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | — | Missed heading |
-| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | — | Missed heading |
-| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | — | Missed heading |
-| 87 | H1 — 3. Conclusions and recommendations | — | Missed heading |
-| 87 | H2 — 2.3 3.1 CONCLUSIONS | — | Missed heading |
-| 98 | H1 — Annex III. Methodology | — | Missed heading |
-| 98 | H2 — Overall approach | — | Missed heading |
-
-**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
-
-6 correct · 12 wrong/absent level · 3 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Executive summary | H1 — **Executive summary** | Correct heading + level |
-| 7 | H2 — Introduction | H2 — **Introduction** | Correct heading + level |
-| 7 | H3 — Evaluation features | H2 — **Evaluation features** | Wrong or absent level |
-| 7 | H3 — Context | H2 — **Context** | Wrong or absent level |
-| 11 | H2 — Evaluation key insights and conclusions | H2 — **Evaluation key insights and conclusions** | Correct heading + level |
-| 11 | H3 — Insight 1. CSP architecture | H3 — **Insight 1. CSP architecture** | Correct heading + level |
-| 11 | H3 — Insight 2. Country capacity strengthening | H3 — **Insight 2. Country capacity strengthening** | Correct heading + level |
-| 20 | H1 — Introduction | H2 — **Introduction** | Wrong or absent level |
-| 20 | H2 — 1.1. Evaluation features | H3 — **1.1. Evaluation features** | Wrong or absent level |
-| 20 | H2 — 1.2. Context | H3 — **1.2. Context** | Wrong or absent level |
-| 20 | H3 — Geography, Demography, and Government | H4 — **Geography, Demography, and Government** | Wrong or absent level |
-| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H4 — **National policies and Sustainable Development Goals (SDG)** | Wrong or absent level |
-| 33 | H1 — Evaluation findings | H2 — **Evaluation findings** | Wrong or absent level |
-| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H3 — **2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?** | Wrong or absent level |
-| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | — | Missed heading |
-| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | — | Missed heading |
-| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H4 — **EQ2.1a: CSP Output Achievements and Contributions to Outcomes** | Correct heading + level |
-| 48 | H5 — SO1: Evidence and Data | H4 — **SO1: Evidence and Data** | Wrong or absent level |
-| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | — | Missed heading |
-| 68 | H1 — Conclusions and recommendations | H2 — **Conclusions and recommendations** | Wrong or absent level |
-| 68 | H2 — 3.1. Conclusions | H3 — **3.1. Conclusions** | Wrong or absent level |
-
-**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
-
-12 correct · 10 wrong/absent level · 1 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Resumen ejecutivo | H1 — **Resumen ejecutivo** | Correct heading + level |
-| 7 | H2 — Introducción | H1 — **Introducción** | Wrong or absent level |
-| 7 | H3 — Características de la evaluación | H1 — **Características de la evaluación** | Wrong or absent level |
-| 7 | H3 — Contexto | H1 — **Contexto** | Wrong or absent level |
-| 13 | H2 — Hallazgos derivados de la evaluación | H1 — **Hallazgos derivados de la evaluación** | Wrong or absent level |
-| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | H1 — **¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?** | Wrong or absent level |
-| 13 | H4 — Pertinencia con respecto a las necesidades | H2 — **_Pertinencia con respecto a las necesidades_** | Wrong or absent level |
-| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | H1 — **¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?** | Wrong or absent level |
-| 28 | H1 — 1. Introducción | H1 — **1. Introducción** | Correct heading + level |
-| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H2 — **1.1. CARACTERÍSTICAS DE LA EVALUACIÓN** | Correct heading + level |
-| 28 | H2 — 1.2. CONTEXTO | H2 — **1.2. CONTEXTO** | Correct heading + level |
-| 28 | H3 — Contexto general | H3 — **Contexto general** | Correct heading + level |
-| 42 | H1 — 2. Resultados de la evaluación | H1 — **2. Resultados de la evaluación** | Correct heading + level |
-| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H2 — **2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?** | Correct heading + level |
-| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | — | Missed heading |
-| 56 | H4 — Dimensión 2: Entorno político | H3 — **Dimensión 2: Entorno político** | Wrong or absent level |
-| 56 | H5 — Productos | H4 — **_Productos_** | Wrong or absent level |
-| 56 | H5 — Resultados | H4 — **_Resultados_**&lt;sup&gt;**_92_**&lt;/sup&gt; | Wrong or absent level |
-| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H2 — **2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?** | Correct heading + level |
-| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — **PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto?** | Correct heading + level |
-| 72 | H4 — Productos y logros | H4 — **Productos y logros** | Correct heading + level |
-| 93 | H1 — 3. Conclusiones y recomendaciones | H1 — **3. Conclusiones y recomendaciones** | Correct heading + level |
-| 93 | H2 — 3.1. CONCLUSIONES | H2 — **3.1. CONCLUSIONES** | Correct heading + level |
-
-
-</details>
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
-
-```bash
-uv run pdf-headings run qwen_ids_pymupdf4llm
-uv run pdf-headings score
-```
-
-**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-
-</details>
-
-
 ### PyMuPDF4LLM 2.1
 
 PyMuPDF4LLM 2.1 converts selectable text to Markdown. Its heading markers supply the levels; OCR is disabled.
@@ -5019,186 +4484,6 @@ uv run pdf-headings score
 - [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
 - [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
 - [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-
-</details>
-
-
-### Qwen3.5-4B / MinerU candidates
-
-Qwen3.5-4B, quantized to 4 bits, assigns levels to MinerU basic candidates. It receives text and page numbers only.
-
-- **Collect possible headings:** Use the document-title and paragraph-title blocks proposed by MinerU across the full PDF.
-- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
-- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
-- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
-
-<details><summary>Settings, training and sources</summary>
-
-| Setting | Value |
-| --- | --- |
-| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
-| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
-| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
-| Candidate source | MinerU basic |
-| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
-| Tuning | Fixed prompt and pretrained quantized weights; no fine-tuning or recorded prompt search |
-
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-
-</details>
-
-<details><summary>All predictions versus reference</summary>
-
-
-**Predicted headings versus reference (all scored pages)**
-
-23 correct · 43 wrong/absent level · 11 missed · 1 extra
-
-Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
-
-
-**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
-
-2 correct · 11 wrong/absent level · 2 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 11 | H4 — Appropriateness | H2 — Appropriateness | Wrong or absent level |
-| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | — | Missed heading |
-| 24 | H1 — 1 Introduction | H3 — 1 Introduction | Wrong or absent level |
-| 24 | H2 — 1.1 Evaluation features | H3 — 1.1 Evaluation features | Wrong or absent level |
-| 33 | H1 — 2 Evaluation findings | H4 — 2 Evaluation findings | Wrong or absent level |
-| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H4 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | Wrong or absent level |
-| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | H4 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | Wrong or absent level |
-| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | Correct heading + level |
-| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Correct heading + level |
-| 96 | H1 — 3 Conclusions and recommendations | H5 — 3 Conclusions and recommendations | Wrong or absent level |
-| 96 | H2 — 3.1 Conclusions | H5 — 3.1 Conclusions | Wrong or absent level |
-| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | — | Missed heading |
-| 109 | H2 — Objectives and users of the evaluation | H5 — Objectives and users of the evaluation | Wrong or absent level |
-| 109 | H2 — Evaluation questions | H5 — Evaluation questions | Wrong or absent level |
-| 109 | H2 — Methodology and ethical considerations | H5 — Methodology and ethical considerations | Wrong or absent level |
-
-**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
-
-10 correct · 8 wrong/absent level · 0 missed · 1 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 8 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
-| 8 | H2 — INTRODUCTION | H1 — INTRODUCTION | Wrong or absent level |
-| 8 | H3 — What was evaluated? | H2 — What was evaluated? | Wrong or absent level |
-| 8 | H3 — Why was the evaluation conducted and in which context? | H2 — Why was the evaluation conducted and in which context? | Wrong or absent level |
-| 10 | H2 — FINDINGS | H1 — FINDINGS | Wrong or absent level |
-| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H2 — Relevance and strategic focus of the design of the strategic plan | Wrong or absent level |
-| 26 | H1 — 1. Introduction | H1 — 1. Introduction | Correct heading + level |
-| 26 | H2 — 1.1 EVALUATION FEATURES | H2 — 1.1 EVALUATION FEATURES | Correct heading + level |
-| 26 | — | H2 — 3. The MTE’s key features are: | Extra prediction |
-| 27 | H2 — 1.2 CONTEXT | H2 — 1.2 CONTEXT | Correct heading + level |
-| 27 | H3 — Global economic, climate, conflict and inequality trends | H3 — Global economic, climate, conflict and inequality trends | Correct heading + level |
-| 36 | H1 — 2. Evaluation findings | H2 — 2. Evaluation findings | Wrong or absent level |
-| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H3 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Wrong or absent level |
-| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H4 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Wrong or absent level |
-| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | Correct heading + level |
-| 87 | H1 — 3. Conclusions and recommendations | H1 — 3. Conclusions and recommendations | Correct heading + level |
-| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 2.3 3.1 CONCLUSIONS | Correct heading + level |
-| 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
-| 98 | H2 — Overall approach | H2 — Overall approach | Correct heading + level |
-
-**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
-
-8 correct · 9 wrong/absent level · 4 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Executive summary | H2 — Executive summary | Wrong or absent level |
-| 7 | H2 — Introduction | H3 — Introduction | Wrong or absent level |
-| 7 | H3 — Evaluation features | H3 — Evaluation features | Correct heading + level |
-| 7 | H3 — Context | H3 — Context | Correct heading + level |
-| 11 | H2 — Evaluation key insights and conclusions | H2 — Evaluation key insights and conclusions | Correct heading + level |
-| 11 | H3 — Insight 1. CSP architecture | H3 — Insight 1. CSP architecture | Correct heading + level |
-| 11 | H3 — Insight 2. Country capacity strengthening | H3 — Insight 2. Country capacity strengthening | Correct heading + level |
-| 20 | H1 — Introduction | H2 — Introduction | Wrong or absent level |
-| 20 | H2 — 1.1. Evaluation features | H3 — 1.1. Evaluation features | Wrong or absent level |
-| 20 | H2 — 1.2. Context | H3 — 1.2. Context | Wrong or absent level |
-| 20 | H3 — Geography, Demography, and Government | H3 — Geography, Demography, and Government | Correct heading + level |
-| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H3 — National policies and Sustainable Development Goals (SDG) | Correct heading + level |
-| 33 | H1 — Evaluation findings | H2 — Evaluation findings | Wrong or absent level |
-| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | — | Missed heading |
-| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | — | Missed heading |
-| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | — | Missed heading |
-| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Correct heading + level |
-| 48 | H5 — SO1: Evidence and Data | H4 — SO1: Evidence and Data | Wrong or absent level |
-| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | — | Missed heading |
-| 68 | H1 — Conclusions and recommendations | H2 — Conclusions and recommendations | Wrong or absent level |
-| 68 | H2 — 3.1. Conclusions | H3 — 3.1. Conclusions | Wrong or absent level |
-
-**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
-
-3 correct · 15 wrong/absent level · 5 missed · 0 extra
-
-| Page | Reference heading and level | Predicted heading and level | Result |
-| --- | --- | --- | --- |
-| 7 | H1 — Resumen ejecutivo | H2 — Resumen ejecutivo | Wrong or absent level |
-| 7 | H2 — Introducción | H2 — Introducción | Correct heading + level |
-| 7 | H3 — Características de la evaluación | H2 — Características de la evaluación | Wrong or absent level |
-| 7 | H3 — Contexto | H3 — Contexto | Correct heading + level |
-| 13 | H2 — Hallazgos derivados de la evaluación | H2 — Hallazgos derivados de la evaluación | Correct heading + level |
-| 13 | H4 — Pertinencia con respecto a las necesidades | H3 — Pertinencia con respecto a las necesidades | Wrong or absent level |
-| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | — | Missed heading |
-| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | — | Missed heading |
-| 28 | H1 — 1. Introducción | H2 — 1. Introducción | Wrong or absent level |
-| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H3 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | Wrong or absent level |
-| 28 | H2 — 1.2. CONTEXTO | H3 — 1.2. CONTEXTO | Wrong or absent level |
-| 28 | H3 — Contexto general | H4 — Contexto general | Wrong or absent level |
-| 42 | H1 — 2. Resultados de la evaluación | H2 — 2. Resultados de la evaluación | Wrong or absent level |
-| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H3 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | Wrong or absent level |
-| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | — | Missed heading |
-| 56 | H4 — Dimensión 2: Entorno político | H3 — Dimensión 2: Entorno político | Wrong or absent level |
-| 56 | H5 — Productos | H4 — Productos | Wrong or absent level |
-| 56 | H5 — Resultados | H4 — Resultados92 | Wrong or absent level |
-| 72 | H4 — Productos y logros | H3 — Productos y logros | Wrong or absent level |
-| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | — | Missed heading |
-| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | — | Missed heading |
-| 93 | H1 — 3. Conclusiones y recomendaciones | H2 — 3. Conclusiones y recomendaciones | Wrong or absent level |
-| 93 | H2 — 3.1. CONCLUSIONES | H3 — 3.1. CONCLUSIONES | Wrong or absent level |
-
-
-</details>
-
-
-<details><summary>Run this configuration</summary>
-
-Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
-
-```bash
-cd /absolute/path/to/pdf-heading-benchmark
-uv sync --locked
-export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
-uv run pdf-headings download
-```
-
-**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
-
-```bash
-uv run pdf-headings run qwen_ids_mineru_basic
-uv run pdf-headings score
-```
-
-**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
-
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
 
 </details>
 
@@ -5377,6 +4662,551 @@ uv run pdf-headings score
 - [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
 - [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
 - [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+
+</details>
+
+
+### Qwen3.5-4B / MinerU candidates
+
+Qwen3.5-4B, quantized to 4 bits, assigns levels to MinerU basic candidates. It receives text and page numbers only.
+
+- **Collect possible headings:** Use the document-title and paragraph-title blocks proposed by MinerU across the full PDF.
+- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
+- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
+- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
+
+<details><summary>Settings, training and sources</summary>
+
+| Setting | Value |
+| --- | --- |
+| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
+| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
+| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
+| Candidate source | MinerU basic |
+| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+
+</details>
+
+<details><summary>All predictions versus reference</summary>
+
+
+**Predicted headings versus reference (all scored pages)**
+
+21 correct · 45 wrong/absent level · 11 missed · 2 extra
+
+Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
+
+
+**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
+
+5 correct · 8 wrong/absent level · 2 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 11 | H4 — Appropriateness | H2 — Appropriateness | Wrong or absent level |
+| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | — | Missed heading |
+| 24 | H1 — 1 Introduction | H2 — 1 Introduction | Wrong or absent level |
+| 24 | H2 — 1.1 Evaluation features | H3 — 1.1 Evaluation features | Wrong or absent level |
+| 33 | H1 — 2 Evaluation findings | H2 — 2 Evaluation findings | Wrong or absent level |
+| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H3 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | Wrong or absent level |
+| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | H4 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | Wrong or absent level |
+| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | H5 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | Wrong or absent level |
+| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Correct heading + level |
+| 96 | H1 — 3 Conclusions and recommendations | H2 — 3 Conclusions and recommendations | Wrong or absent level |
+| 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
+| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | — | Missed heading |
+| 109 | H2 — Objectives and users of the evaluation | H2 — Objectives and users of the evaluation | Correct heading + level |
+| 109 | H2 — Evaluation questions | H2 — Evaluation questions | Correct heading + level |
+| 109 | H2 — Methodology and ethical considerations | H2 — Methodology and ethical considerations | Correct heading + level |
+
+**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
+
+3 correct · 15 wrong/absent level · 0 missed · 1 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 8 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 8 | H2 — INTRODUCTION | H1 — INTRODUCTION | Wrong or absent level |
+| 8 | H3 — What was evaluated? | H1 — What was evaluated? | Wrong or absent level |
+| 8 | H3 — Why was the evaluation conducted and in which context? | H1 — Why was the evaluation conducted and in which context? | Wrong or absent level |
+| 10 | H2 — FINDINGS | H1 — FINDINGS | Wrong or absent level |
+| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H1 — Relevance and strategic focus of the design of the strategic plan | Wrong or absent level |
+| 26 | H1 — 1. Introduction | H2 — 1. Introduction | Wrong or absent level |
+| 26 | H2 — 1.1 EVALUATION FEATURES | H3 — 1.1 EVALUATION FEATURES | Wrong or absent level |
+| 26 | — | H2 — 3. The MTE’s key features are: | Extra prediction |
+| 27 | H2 — 1.2 CONTEXT | H3 — 1.2 CONTEXT | Wrong or absent level |
+| 27 | H3 — Global economic, climate, conflict and inequality trends | H4 — Global economic, climate, conflict and inequality trends | Wrong or absent level |
+| 36 | H1 — 2. Evaluation findings | H2 — 2. Evaluation findings | Wrong or absent level |
+| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H3 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Wrong or absent level |
+| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H4 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Wrong or absent level |
+| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | Correct heading + level |
+| 87 | H1 — 3. Conclusions and recommendations | H2 — 3. Conclusions and recommendations | Wrong or absent level |
+| 87 | H2 — 2.3 3.1 CONCLUSIONS | H3 — 2.3 3.1 CONCLUSIONS | Wrong or absent level |
+| 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
+| 98 | H2 — Overall approach | H1 — Overall approach | Wrong or absent level |
+
+**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
+
+9 correct · 8 wrong/absent level · 4 missed · 1 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 7 | H2 — Introduction | H1 — Introduction | Wrong or absent level |
+| 7 | H3 — Evaluation features | H1 — Evaluation features | Wrong or absent level |
+| 7 | H3 — Context | H1 — Context | Wrong or absent level |
+| 11 | H2 — Evaluation key insights and conclusions | H1 — Evaluation key insights and conclusions | Wrong or absent level |
+| 11 | H3 — Insight 1. CSP architecture | H2 — Insight 1. CSP architecture | Wrong or absent level |
+| 11 | H3 — Insight 2. Country capacity strengthening | H2 — Insight 2. Country capacity strengthening | Wrong or absent level |
+| 11 | — | H2 — OEV/2024/006 | Extra prediction |
+| 20 | H1 — Introduction | H1 — Introduction | Correct heading + level |
+| 20 | H2 — 1.1. Evaluation features | H2 — 1.1. Evaluation features | Correct heading + level |
+| 20 | H2 — 1.2. Context | H2 — 1.2. Context | Correct heading + level |
+| 20 | H3 — Geography, Demography, and Government | H3 — Geography, Demography, and Government | Correct heading + level |
+| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H3 — National policies and Sustainable Development Goals (SDG) | Correct heading + level |
+| 33 | H1 — Evaluation findings | H1 — Evaluation findings | Correct heading + level |
+| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | — | Missed heading |
+| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | — | Missed heading |
+| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | — | Missed heading |
+| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H3 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Wrong or absent level |
+| 48 | H5 — SO1: Evidence and Data | H3 — SO1: Evidence and Data | Wrong or absent level |
+| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | — | Missed heading |
+| 68 | H1 — Conclusions and recommendations | H1 — Conclusions and recommendations | Correct heading + level |
+| 68 | H2 — 3.1. Conclusions | H2 — 3.1. Conclusions | Correct heading + level |
+
+**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
+
+4 correct · 14 wrong/absent level · 5 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Resumen ejecutivo | H2 — Resumen ejecutivo | Wrong or absent level |
+| 7 | H2 — Introducción | H2 — Introducción | Correct heading + level |
+| 7 | H3 — Características de la evaluación | H2 — Características de la evaluación | Wrong or absent level |
+| 7 | H3 — Contexto | H2 — Contexto | Wrong or absent level |
+| 13 | H2 — Hallazgos derivados de la evaluación | H2 — Hallazgos derivados de la evaluación | Correct heading + level |
+| 13 | H4 — Pertinencia con respecto a las necesidades | H2 — Pertinencia con respecto a las necesidades | Wrong or absent level |
+| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | — | Missed heading |
+| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | — | Missed heading |
+| 28 | H1 — 1. Introducción | H3 — 1. Introducción | Wrong or absent level |
+| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H4 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | Wrong or absent level |
+| 28 | H2 — 1.2. CONTEXTO | H4 — 1.2. CONTEXTO | Wrong or absent level |
+| 28 | H3 — Contexto general | H4 — Contexto general | Wrong or absent level |
+| 42 | H1 — 2. Resultados de la evaluación | H4 — 2. Resultados de la evaluación | Wrong or absent level |
+| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H5 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | Wrong or absent level |
+| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | — | Missed heading |
+| 56 | H4 — Dimensión 2: Entorno político | H5 — Dimensión 2: Entorno político | Wrong or absent level |
+| 56 | H5 — Productos | H5 — Productos | Correct heading + level |
+| 56 | H5 — Resultados | H5 — Resultados92 | Correct heading + level |
+| 72 | H4 — Productos y logros | H5 — Productos y logros | Wrong or absent level |
+| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | — | Missed heading |
+| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | — | Missed heading |
+| 93 | H1 — 3. Conclusiones y recomendaciones | H4 — 3. Conclusiones y recomendaciones | Wrong or absent level |
+| 93 | H2 — 3.1. CONCLUSIONES | H5 — 3.1. CONCLUSIONES | Wrong or absent level |
+
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen_ids_mineru_basic
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+
+</details>
+
+
+### Qwen3.5-4B / union candidates
+
+Qwen3.5-4B, quantized to 4 bits, assigns levels to the combined Docling and PyMuPDF4LLM candidate list. It receives text and page numbers only.
+
+- **Collect possible headings:** Combine headings proposed by both parsers. Merge same-page titles with normalized similarity of at least 0.90.
+- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
+- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
+- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
+
+<details><summary>Settings, training and sources</summary>
+
+| Setting | Value |
+| --- | --- |
+| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
+| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
+| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
+| Candidate source | Docling + PyMuPDF4LLM |
+| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate union and order preservation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+
+</details>
+
+<details><summary>All predictions versus reference</summary>
+
+
+**Predicted headings versus reference (all scored pages)**
+
+23 correct · 50 wrong/absent level · 4 missed · 4 extra
+
+Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
+
+
+**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
+
+7 correct · 8 wrong/absent level · 0 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | H1 — **Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative.** | Wrong or absent level |
+| 11 | H4 — Appropriateness | H1 — Appropriateness | Wrong or absent level |
+| 24 | H1 — 1 Introduction | H1 — 1 Introduction | Correct heading + level |
+| 24 | H2 — 1.1 Evaluation features | H2 — 1.1 Evaluation features | Correct heading + level |
+| 33 | H1 — 2 Evaluation findings | H2 — 2 Evaluation findings | Wrong or absent level |
+| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H3 — 2.1 How relevant and appropriate are WFP&#x27;s approaches to targeting and prioritization? | Wrong or absent level |
+| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | H4 — 2.1.1 WFP&#x27;s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | Wrong or absent level |
+| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | H5 — 2.1.1.1 WFP&#x27;s normative framework on targeting and prioritization has clarified key aspects of the process | Wrong or absent level |
+| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Correct heading + level |
+| 96 | H1 — 3 Conclusions and recommendations | H3 — 3 Conclusions and recommendations | Wrong or absent level |
+| 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
+| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | H1 — **Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.** | Wrong or absent level |
+| 109 | H2 — Objectives and users of the evaluation | H2 — Objectives and users of the evaluation | Correct heading + level |
+| 109 | H2 — Evaluation questions | H2 — Evaluation questions | Correct heading + level |
+| 109 | H2 — Methodology and ethical considerations | H2 — Methodology and ethical considerations | Correct heading + level |
+
+**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
+
+2 correct · 16 wrong/absent level · 0 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 8 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 8 | H2 — INTRODUCTION | H1 — INTRODUCTION | Wrong or absent level |
+| 8 | H3 — What was evaluated? | H1 — What was evaluated? | Wrong or absent level |
+| 8 | H3 — Why was the evaluation conducted and in which context? | H1 — Why was the evaluation conducted and in which context? | Wrong or absent level |
+| 10 | H2 — FINDINGS | H1 — FINDINGS | Wrong or absent level |
+| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H1 — Relevance and strategic focus of the design of the strategic plan | Wrong or absent level |
+| 26 | H1 — 1. Introduction | H2 — 1. Introduction | Wrong or absent level |
+| 26 | H2 — 1.1 EVALUATION FEATURES | H3 — 1.1 EVALUATION FEATURES | Wrong or absent level |
+| 27 | H2 — 1.2 CONTEXT | H3 — **1.2 CONTEXT** | Wrong or absent level |
+| 27 | H3 — Global economic, climate, conflict and inequality trends | H4 — Global economic, climate, conflict and inequality trends | Wrong or absent level |
+| 36 | H1 — 2. Evaluation findings | H2 — 2. Evaluation findings | Wrong or absent level |
+| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H3 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Wrong or absent level |
+| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H4 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Wrong or absent level |
+| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H4 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | Wrong or absent level |
+| 87 | H1 — 3. Conclusions and recommendations | H2 — 3. Conclusions and recommendations | Wrong or absent level |
+| 87 | H2 — 2.3 3.1 CONCLUSIONS | H3 — 2.3 3.1 CONCLUSIONS | Wrong or absent level |
+| 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
+| 98 | H2 — Overall approach | H1 — Overall approach | Wrong or absent level |
+
+**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
+
+8 correct · 10 wrong/absent level · 3 missed · 2 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 7 | H2 — Introduction | H1 — Introduction | Wrong or absent level |
+| 7 | H3 — Evaluation features | H1 — Evaluation features | Wrong or absent level |
+| 7 | H3 — Context | H1 — Context | Wrong or absent level |
+| 11 | H2 — Evaluation key insights and conclusions | H1 — Evaluation key insights and conclusions | Wrong or absent level |
+| 11 | H3 — Insight 1. CSP architecture | H1 — Insight 1. CSP architecture | Wrong or absent level |
+| 11 | H3 — Insight 2. Country capacity strengthening | H1 — Insight 2. Country capacity strengthening | Wrong or absent level |
+| 11 | — | H1 — **_There is an absence of strategic documentation guiding the operationalization of the CCS pathways, even though there is considerable evidence that the Government was starting to benefit from these pathways._** | Extra prediction |
+| 20 | H1 — Introduction | H1 — Introduction | Correct heading + level |
+| 20 | H2 — 1.1. Evaluation features | H2 — 1.1. Evaluation features | Correct heading + level |
+| 20 | H2 — 1.2. Context | H2 — 1.2. Context | Correct heading + level |
+| 20 | H3 — Geography, Demography, and Government | H2 — Geography, Demography, and Government | Wrong or absent level |
+| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H2 — National policies and Sustainable Development Goals (SDG) | Wrong or absent level |
+| 33 | H1 — Evaluation findings | H1 — Evaluation findings | Correct heading + level |
+| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H2 — **2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?** | Correct heading + level |
+| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | — | Missed heading |
+| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | — | Missed heading |
+| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H2 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Wrong or absent level |
+| 48 | H5 — SO1: Evidence and Data | H2 — SO1: Evidence and Data | Wrong or absent level |
+| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | — | Missed heading |
+| 68 | H1 — Conclusions and recommendations | H1 — Conclusions and recommendations | Correct heading + level |
+| 68 | H2 — 3.1. Conclusions | H2 — 3.1. Conclusions | Correct heading + level |
+| 68 | — | H2 — 142. **Conclusion 2 (CCS): There is an absence of strategic documentation guiding the operationalization of the CCS pathways, even though there is considerable evidence of emergent support to government via the CCS pathways.** | Extra prediction |
+
+**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
+
+6 correct · 16 wrong/absent level · 1 missed · 2 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Resumen ejecutivo | H2 — Resumen ejecutivo | Wrong or absent level |
+| 7 | H2 — Introducción | H2 — Introducción | Correct heading + level |
+| 7 | H3 — Características de la evaluación | H2 — Características de la evaluación | Wrong or absent level |
+| 7 | H3 — Contexto | H3 — Contexto | Correct heading + level |
+| 13 | H2 — Hallazgos derivados de la evaluación | H3 — Hallazgos derivados de la evaluación | Wrong or absent level |
+| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | H3 — **¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?** | Correct heading + level |
+| 13 | H4 — Pertinencia con respecto a las necesidades | H3 — Pertinencia con respecto a las necesidades | Wrong or absent level |
+| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | Correct heading + level |
+| 28 | H1 — 1. Introducción | H2 — 1. Introducción | Wrong or absent level |
+| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H3 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | Wrong or absent level |
+| 28 | H2 — 1.2. CONTEXTO | H3 — 1.2. CONTEXTO | Wrong or absent level |
+| 28 | H3 — Contexto general | H3 — Contexto general | Correct heading + level |
+| 42 | H1 — 2. Resultados de la evaluación | H2 — 2. Resultados de la evaluación | Wrong or absent level |
+| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H3 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | Wrong or absent level |
+| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | — | Missed heading |
+| 42 | — | H3 — Resumen | Extra prediction |
+| 56 | H4 — Dimensión 2: Entorno político | H3 — Dimensión 2: Entorno político | Wrong or absent level |
+| 56 | H5 — Productos | H3 — Productos | Wrong or absent level |
+| 56 | H5 — Resultados | H3 — Resultados 92 | Wrong or absent level |
+| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H3 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | Wrong or absent level |
+| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | Correct heading + level |
+| 72 | H4 — Productos y logros | H3 — Productos y logros | Wrong or absent level |
+| 72 | — | H3 — Resumen | Extra prediction |
+| 93 | H1 — 3. Conclusiones y recomendaciones | H2 — 3. Conclusiones y recomendaciones | Wrong or absent level |
+| 93 | H2 — 3.1. CONCLUSIONES | H3 — 3.1. CONCLUSIONES | Wrong or absent level |
+
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen_ids_union
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: build_union.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+
+</details>
+
+
+### Qwen3.5-4B / PyMuPDF candidates
+
+Qwen3.5-4B, quantized to 4 bits, assigns levels to PyMuPDF4LLM candidates. It receives text and page numbers only.
+
+- **Collect possible headings:** Use the headings marked in PyMuPDF4LLM’s Markdown for the full PDF.
+- **Give each title a reference ID:** Send one list per document containing IDs such as h0000, title text and page number. An ID lets the reply refer unambiguously to an input title.
+- **Ask Qwen to assign levels:** Use Qwen3.5-4B with temperature=0, max_tokens=4096, seed=42 and thinking disabled. These are fixed generation settings, not training.
+- **Validate the reply:** Require a JSON mapping from every supplied ID to a level 1–20 or null. Null means rejected as a heading. Invalid replies are rejected rather than silently repaired.
+
+<details><summary>Settings, training and sources</summary>
+
+| Setting | Value |
+| --- | --- |
+| Model | mlx-community/Qwen3.5-4B-MLX-4bit; revision 32f3e8ecf654 (full pin in configs/models.json) |
+| Input | One full-document text candidate list; num_images=0; enable_thinking=False |
+| Generation | temperature=0; max_tokens=4096; prefill_step_size=256; MLX seed=42 |
+| Candidate source | PyMuPDF4LLM |
+| Output contract | Exact input-ID key set; integer level 1–20 or null; invalid response produces null levels for that document |
+| Prompt | One neutral instruction shared by all seven Qwen rows: the task, the output format and what each input is. It states no labelling rules. Pretrained weights; no fine-tuning or prompt tuning |
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+
+</details>
+
+<details><summary>All predictions versus reference</summary>
+
+
+**Predicted headings versus reference (all scored pages)**
+
+21 correct · 51 wrong/absent level · 5 missed · 0 extra
+
+Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
+
+
+**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
+
+4 correct · 10 wrong/absent level · 1 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | H1 — **Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative.** | Wrong or absent level |
+| 11 | H4 — Appropriateness | H1 — **_Appropriateness_** | Wrong or absent level |
+| 24 | H1 — 1 Introduction | H1 — **1 Introduction** | Correct heading + level |
+| 24 | H2 — 1.1 Evaluation features | H2 — **1.1 Evaluation features** | Correct heading + level |
+| 33 | H1 — 2 Evaluation findings | H2 — **2 Evaluation findings** | Wrong or absent level |
+| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H3 — **2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization?** | Wrong or absent level |
+| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | H4 — **2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process** | Correct heading + level |
+| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | — | Missed heading |
+| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H5 — **2.2.1.4 Good practices in reducing targeting errors are unevenly applied** | Wrong or absent level |
+| 96 | H1 — 3 Conclusions and recommendations | H2 — **3 Conclusions and recommendations** | Wrong or absent level |
+| 96 | H2 — 3.1 Conclusions | H2 — **3.1 Conclusions** | Correct heading + level |
+| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | H1 — **Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.** | Wrong or absent level |
+| 109 | H2 — Objectives and users of the evaluation | H1 — **Objectives and users of the evaluation** | Wrong or absent level |
+| 109 | H2 — Evaluation questions | H1 — **Evaluation questions** | Wrong or absent level |
+| 109 | H2 — Methodology and ethical considerations | H1 — **Methodology and ethical considerations** | Wrong or absent level |
+
+**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
+
+4 correct · 14 wrong/absent level · 0 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 8 | H1 — Executive summary | H1 — **Executive summary** | Correct heading + level |
+| 8 | H2 — INTRODUCTION | H1 — **INTRODUCTION** | Wrong or absent level |
+| 8 | H3 — What was evaluated? | H1 — **What was evaluated?** | Wrong or absent level |
+| 8 | H3 — Why was the evaluation conducted and in which context? | H1 — **Why was the evaluation conducted and in which context?** | Wrong or absent level |
+| 10 | H2 — FINDINGS | H1 — **FINDINGS** | Wrong or absent level |
+| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H2 — **_Relevance and strategic focus of the design of the strategic plan_** | Wrong or absent level |
+| 26 | H1 — 1. Introduction | H2 — **1. Introduction** | Wrong or absent level |
+| 26 | H2 — 1.1 EVALUATION FEATURES | H3 — **1.1 EVALUATION FEATURES** | Wrong or absent level |
+| 27 | H2 — 1.2 CONTEXT | H3 — **1.2 CONTEXT** | Wrong or absent level |
+| 27 | H3 — Global economic, climate, conflict and inequality trends | H4 — **_Global economic, climate, conflict and inequality trends_** | Wrong or absent level |
+| 36 | H1 — 2. Evaluation findings | H2 — **2. Evaluation findings** | Wrong or absent level |
+| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H3 — **2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN** | Wrong or absent level |
+| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H4 — **_2.1.1 Did the SP in its design clearly articulate its intended changes?_** | Wrong or absent level |
+| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H4 — **_2.2.3 How does the ambition of the SP compare to the evolving reality of funding?_** | Wrong or absent level |
+| 87 | H1 — 3. Conclusions and recommendations | H1 — **3. Conclusions and recommendations** | Correct heading + level |
+| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — **2.3 3.1 CONCLUSIONS** | Correct heading + level |
+| 98 | H1 — Annex III. Methodology | H1 — **Annex III. Methodology** | Correct heading + level |
+| 98 | H2 — Overall approach | H1 — **Overall approach** | Wrong or absent level |
+
+**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
+
+8 correct · 10 wrong/absent level · 3 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Executive summary | H1 — **Executive summary** | Correct heading + level |
+| 7 | H2 — Introduction | H1 — **Introduction** | Wrong or absent level |
+| 7 | H3 — Evaluation features | H1 — **Evaluation features** | Wrong or absent level |
+| 7 | H3 — Context | H1 — **Context** | Wrong or absent level |
+| 11 | H2 — Evaluation key insights and conclusions | H1 — **Evaluation key insights and conclusions** | Wrong or absent level |
+| 11 | H3 — Insight 1. CSP architecture | H2 — **Insight 1. CSP architecture** | Wrong or absent level |
+| 11 | H3 — Insight 2. Country capacity strengthening | H2 — **Insight 2. Country capacity strengthening** | Wrong or absent level |
+| 20 | H1 — Introduction | H1 — **Introduction** | Correct heading + level |
+| 20 | H2 — 1.1. Evaluation features | H2 — **1.1. Evaluation features** | Correct heading + level |
+| 20 | H2 — 1.2. Context | H2 — **1.2. Context** | Correct heading + level |
+| 20 | H3 — Geography, Demography, and Government | H2 — **Geography, Demography, and Government** | Wrong or absent level |
+| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H2 — **National policies and Sustainable Development Goals (SDG)** | Wrong or absent level |
+| 33 | H1 — Evaluation findings | H1 — **Evaluation findings** | Correct heading + level |
+| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H2 — **2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?** | Correct heading + level |
+| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | — | Missed heading |
+| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | — | Missed heading |
+| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H2 — **EQ2.1a: CSP Output Achievements and Contributions to Outcomes** | Wrong or absent level |
+| 48 | H5 — SO1: Evidence and Data | H2 — **SO1: Evidence and Data** | Wrong or absent level |
+| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | — | Missed heading |
+| 68 | H1 — Conclusions and recommendations | H1 — **Conclusions and recommendations** | Correct heading + level |
+| 68 | H2 — 3.1. Conclusions | H2 — **3.1. Conclusions** | Correct heading + level |
+
+**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
+
+5 correct · 17 wrong/absent level · 1 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Resumen ejecutivo | H1 — **Resumen ejecutivo** | Correct heading + level |
+| 7 | H2 — Introducción | H1 — **Introducción** | Wrong or absent level |
+| 7 | H3 — Características de la evaluación | H1 — **Características de la evaluación** | Wrong or absent level |
+| 7 | H3 — Contexto | H1 — **Contexto** | Wrong or absent level |
+| 13 | H2 — Hallazgos derivados de la evaluación | H1 — **Hallazgos derivados de la evaluación** | Wrong or absent level |
+| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | H1 — **¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?** | Wrong or absent level |
+| 13 | H4 — Pertinencia con respecto a las necesidades | H1 — **_Pertinencia con respecto a las necesidades_** | Wrong or absent level |
+| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | H1 — **¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?** | Wrong or absent level |
+| 28 | H1 — 1. Introducción | H1 — **1. Introducción** | Correct heading + level |
+| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H2 — **1.1. CARACTERÍSTICAS DE LA EVALUACIÓN** | Correct heading + level |
+| 28 | H2 — 1.2. CONTEXTO | H2 — **1.2. CONTEXTO** | Correct heading + level |
+| 28 | H3 — Contexto general | H2 — **Contexto general** | Wrong or absent level |
+| 42 | H1 — 2. Resultados de la evaluación | H2 — **2. Resultados de la evaluación** | Wrong or absent level |
+| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H3 — **2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?** | Wrong or absent level |
+| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | — | Missed heading |
+| 56 | H4 — Dimensión 2: Entorno político | H2 — **Dimensión 2: Entorno político** | Wrong or absent level |
+| 56 | H5 — Productos | H3 — **_Productos_** | Wrong or absent level |
+| 56 | H5 — Resultados | H3 — **_Resultados_**&lt;sup&gt;**_92_**&lt;/sup&gt; | Wrong or absent level |
+| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H3 — **2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?** | Wrong or absent level |
+| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H4 — **PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto?** | Wrong or absent level |
+| 72 | H4 — Productos y logros | H4 — **Productos y logros** | Correct heading + level |
+| 93 | H1 — 3. Conclusiones y recomendaciones | H3 — **3. Conclusiones y recomendaciones** | Wrong or absent level |
+| 93 | H2 — 3.1. CONCLUSIONES | H3 — **3.1. CONCLUSIONES** | Wrong or absent level |
+
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen_ids_pymupdf4llm
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
 
 </details>
 

@@ -1,6 +1,6 @@
 # References for every tested configuration
 
-Model cards, papers, upstream projects and provider documentation for the 36 configurations in the results table, in alphabetical order. Links to this repository's own code, settings and saved predictions are in the [method records](report/method-records.md).
+Model cards, papers, upstream projects and provider documentation for the 35 configurations in the results table, in alphabetical order. Links to this repository's own code, settings and saved predictions are in the [method records](report/method-records.md).
 
 ## Azure Document Intelligence Layout (API)
 
@@ -31,12 +31,6 @@ Model cards, papers, upstream projects and provider documentation for the 36 con
 - [Docling model catalog](https://docling-project.github.io/docling/usage/model_catalog/)
 - [RapidOCR](https://github.com/RapidAI/RapidOCR)
 - [Docling technical report](https://arxiv.org/abs/2408.09869)
-
-## EvidenceLab — Docling + hierarchical post-processing
-
-- [Pinned EvidenceLab parser](https://github.com/dividor/evidencelab/blob/40c4ae48296d68814af8d308a4aa5388c71cdd9e/pipeline/processors/parsing/parser.py)
-- [Pinned heading post-processing](https://github.com/dividor/evidencelab/blob/40c4ae48296d68814af8d308a4aa5388c71cdd9e/pipeline/processors/parsing/parser_headings.py)
-- [Hierarchy post-processor source](https://github.com/krrome/docling-hierarchical-pdf)
 
 ## Google Gemini Layout Parser (API)
 

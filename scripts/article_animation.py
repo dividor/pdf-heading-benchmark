@@ -31,7 +31,7 @@ TYPES = {
     "api": ("API", "#7c3aed", "#ede9fe", "Hosted document parsing service"),
     "llm": ("LLM + context", "#ca8a04", "#fdecc8", "Page image plus text, candidates and PDF tags"),
 }
-# Configurations the author chose not to feature on the card; they stay in the report.
+# Configurations the author chose not to feature on the card or in the report tables.
 LEFT_OUT = {"evidencelab"}
 OUTLINE = [(1, "Executive summary"), (2, "Key findings"), (3, "Finding 1"), (1, "Acronyms")]
 EXAMPLES = [

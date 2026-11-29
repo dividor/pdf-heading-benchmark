@@ -72,7 +72,7 @@ def test_cli_recipe_invokes_the_declared_execution_steps(method, tmp_path):
 def test_every_visible_method_has_run_instructions_at_bottom():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     dialogs = soup.select('.technique-dialog[id^="technique-"]')
-    assert len(dialogs) == 36
+    assert len(dialogs) == 35
     for dialog in dialogs:
         key = dialog["id"].removeprefix("technique-")
         block = dialog.select_one(".technique-run")

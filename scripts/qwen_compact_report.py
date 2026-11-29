@@ -1,6 +1,6 @@
 """Import completed Qwen speed trials and regenerate their league evidence.
 
-Use --runs EXTERNAL_ROOT once to import 27b-run-003, 35b-run-002 and 35b-memory-run-002. Without it,
+Use --runs EXTERNAL_ROOT once to import 27b-run-005, 35b-run-002 and 35b-memory-run-002. Without it,
 rebuild entirely offline from the compact committed evidence.
 """
 
@@ -19,7 +19,7 @@ from pdf_heading_benchmark.report_styles import report_styles
 OUT = REPO / "outputs/qwen-compact"
 REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
 VARIANTS = {
-    "qwen36_27b_compact": ("27b-run-003", "Qwen3.6-27B 4-bit — single image"),
+    "qwen36_27b_compact": ("27b-run-005", "Qwen3.6-27B 4-bit — single image"),
     "qwen36_35b_compact": ("35b-run-002", "Qwen3.6-35B-A3B 4-bit — single image"),
     "qwen36_35b_visual_memory": ("35b-memory-run-002", "Qwen3.6-35B-A3B 4-bit — visual memory"),
 }

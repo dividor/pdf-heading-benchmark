@@ -2,7 +2,7 @@
 
 Code and evidence for a blog experiment: how well do local PDF parsers and hosted APIs recover heading text **and its correct level**?
 
-The benchmark uses four public **World Food Program (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report includes 33 local configurations, completed Azure, Google and Mistral OCR 3 API trials. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
+The benchmark uses four public **World Food Program (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report includes 32 local configurations, completed Azure, Google and Mistral OCR 3 API trials. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
 
 [Results and methods](outputs/report/league_table.md) · [Interactive HTML](outputs/report/index.html) · [References for every model and tool](outputs/references.md) · [Validation status](docs/validation.md) · [Source PDFs and checksums](configs/corpus.json)
 
@@ -41,7 +41,7 @@ The fresh notebook run reproduced all historical heading predictions for the com
 
 ## What is verified?
 
-Fresh runs have reproduced the audit predictions of **12 configurations exactly**, including all seven small trained variants, PyMuPDF4LLM, three Docling variants and Marker. Qwen received configuration and adapter checks without another generation run, as requested. MinerU basic stopped when host memory pressure rose. Other fresh model runs remain incomplete.
+Fresh runs have reproduced the audit predictions of **12 configurations exactly**, including all seven small trained variants, PyMuPDF4LLM, three Docling variants and Marker. All seven Qwen rows were later rerun in full with one shared neutral instruction, and those fresh runs are the published rows. MinerU basic stopped when host memory pressure rose. Other fresh model runs remain incomplete.
 
 The [validation record](docs/validation.md) distinguishes these checks from the original measured runs. Published scores remain unchanged. A runnable adapter is not, by itself, proof that its fresh installation reproduces the original result.
 
