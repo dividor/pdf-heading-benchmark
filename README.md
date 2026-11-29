@@ -33,7 +33,7 @@ uv run pdf-headings report
 
 The validation work is currently on this feature branch, in [PR #12](https://github.com/dividor/pdf-heading-benchmark/pull/12). These commands score committed predictions and regenerate the report offline; they do not rerun model inference. GitHub shows the HTML source, so download or clone it to open the interactive report.
 
-## Train our method from scratch
+## Train the Extra Trees models from scratch
 
 Follow the [rebuild guide](docs/rebuild-heading-model.md). It downloads and verifies 28 public training/validation/regression reports, fits the classifiers, selects settings on validation reports, then predicts headings on the four separate benchmark reports. No original weights, private archive, GPU or API key is needed.
 

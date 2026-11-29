@@ -1,4 +1,4 @@
-# Provenance of OUR METHOD’s three classifiers
+# Provenance of Trained Extra Trees’s three classifiers
 
 These classifiers were **trained from scratch for this benchmark**, using assistant annotations of WFP reports. They are three separate scikit-learn Extra Trees classifiers, not downloaded pretrained language models. The later confidence-filter experiment reuses their fitted trees without training them again.
 

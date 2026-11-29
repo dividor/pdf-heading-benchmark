@@ -8,7 +8,7 @@ Matthew Harris confirmed checking all training and test annotations on November 
 
 ### Which models were trained?
 
-We trained classical CPU classifiers for **OUR METHOD**. We did not fine-tune the other local language/OCR models or hosted services.
+We trained classical CPU classifiers for **Trained Extra Trees**. We did not fine-tune the other local language/OCR models or hosted services.
 
 | Experiment | Training data | Models and selection |
 | --- | --- | --- |

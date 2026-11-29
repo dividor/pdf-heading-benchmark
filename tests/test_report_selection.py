@@ -16,7 +16,7 @@ def test_our_method_names_and_removed_calibration_are_consistent():
     ):
         label = soup.find(id=anchor).parent.get_text(" ", strip=True)
         dialog = soup.find(id="title-" + method).get_text()
-        assert "OUR METHOD" in label
+        assert "Trained Extra Trees" in label
         assert "v2" not in label
         assert dialog in label
         assert dialog in (REPO / "outputs/report/league_table.md").read_text()

@@ -83,7 +83,14 @@ COLUMN_DESCRIPTIONS = {
             "character-perfect transcription test."
         ),
     ],
-    "False headings": [
+    "Incorrect level": [
+        "The percentage of reference headings matched on the correct page but assigned a wrong or "
+        "missing level: (M minus C) / G. The denominator is all 77 reference headings, just as for "
+        "joint recall, rather than only the headings found.",
+        "Extra Headings is a separate count of unmatched predictions. A missed reference heading "
+        "is not an incorrect-level prediction. Lower is better.",
+    ],
+    "Extra Headings": [
         (
             "Predictions on audited pages that do not match a reference heading title on that page: P "
             "minus M. Lower is better."

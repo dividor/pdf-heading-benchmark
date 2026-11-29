@@ -138,7 +138,7 @@
   },
   {
     "method": "structure_precision",
-    "name": "OUR METHOD — confidence-filtered (F0.5-selected)",
+    "name": "Trained Extra Trees — confidence-filtered (F0.5-selected)",
     "source_url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md",
     "status": "completed",
     "documents_scored": 4,
@@ -242,7 +242,7 @@
   },
   {
     "method": "structure_context_relations",
-    "name": "OUR METHOD — grouped context (previous selection)",
+    "name": "Trained Extra Trees — grouped context (previous selection)",
     "source_url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md",
     "status": "completed",
     "documents_scored": 4,
@@ -267,7 +267,7 @@
   },
   {
     "method": "structure_recall",
-    "name": "OUR METHOD — retrained trees (coverage trial; target not met)",
+    "name": "Trained Extra Trees — coverage trial",
     "source_url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-recall/report.md",
     "status": "completed",
     "documents_scored": 4,
@@ -346,7 +346,7 @@
   },
   {
     "method": "structure_learned_groups",
-    "name": "v2: learned grouping",
+    "name": "Trained Extra Trees — learned grouping",
     "source_url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md",
     "status": "completed",
     "documents_scored": 4,
@@ -424,7 +424,7 @@
   },
   {
     "method": "structure_expanded_line",
-    "name": "v2: more annotations",
+    "name": "Trained Extra Trees — more annotations",
     "source_url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md",
     "status": "completed",
     "documents_scored": 4,
@@ -449,7 +449,7 @@
   },
   {
     "method": "supervised_extra_trees",
-    "name": "Supervised Extra Trees / CPU / assistant labels",
+    "name": "Trained Extra Trees — original line classifier",
     "source_url": "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py",
     "status": "completed",
     "documents_scored": 4,

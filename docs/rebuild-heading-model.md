@@ -1,6 +1,6 @@
 # Rebuild and use our combined heading method
 
-This guide covers **OUR METHOD — confidence-filtered v2**, also called the combined method in the discussion. Its three deployed Extra Trees classifiers join text lines, classify headings and predict relationships between heading levels. A validation-selected confidence filter rejects uncertain headings. This is a CPU model for PDFs with selectable text, not an OCR model.
+This guide covers **Trained Extra Trees — confidence-filtered v2**, also called the combined method in the discussion. Its three deployed Extra Trees classifiers join text lines, classify headings and predict relationships between heading levels. A validation-selected confidence filter rejects uncertain headings. This is a CPU model for PDFs with selectable text, not an OCR model.
 
 The workflow downloads the exact 28 public World Food Programme (WFP) PDFs in the training manifest, checks every SHA-256 checksum, prepares the committed annotations, fits the trees, selects settings on validation reports and predicts headings. It also downloads the four historical benchmark reports for regression. No private catalogue, archive, original weights, API key or GPU is required.
 

@@ -456,9 +456,9 @@ uv run pdf-headings report
 
 ## structure-precision
 
-**OUR METHOD — confidence-filtered (F0.5-selected)**
+**Trained Extra Trees — confidence-filtered (F0.5-selected)**
 
-OUR METHOD reuses three locally trained Extra Trees classifiers. A validation-selected 0.70 score cutoff rejects uncertain headings before sequence decoding. Correct heading-level pairs fall from 50 to 34; extras fall from 23 to two.
+Trained Extra Trees reuses three locally trained Extra Trees classifiers. A validation-selected 0.70 score cutoff rejects uncertain headings before sequence decoding. Correct heading-level pairs fall from 50 to 34; extras fall from 23 to two.
 
 
 **Training:** Fit three classifiers locally → Keep tree settings fixed → Select the confidence cutoff
@@ -892,7 +892,7 @@ uv run pdf-headings report
 
 ## structure-context-relations
 
-**OUR METHOD — grouped context (previous selection)**
+**Trained Extra Trees — grouped context (previous selection)**
 
 Three 200-tree Extra Trees classifiers learn line joining, heading levels and relationships. Viterbi selects a level sequence using document context and relationship weight 1.
 
@@ -1033,7 +1033,7 @@ uv run pdf-headings score
 
 ## structure-recall
 
-**OUR METHOD — retrained trees (coverage trial; target not met)**
+**Trained Extra Trees — coverage trial**
 
 Extra Trees are retrained with eight tree settings and eight decision settings. No candidate meets both 80% joint precision and recall; this row is the recorded diagnostic selection.
 
@@ -1301,7 +1301,7 @@ uv run pdf-headings score
 
 ## structure-learned-groups
 
-**v2: learned grouping**
+**Trained Extra Trees — learned grouping**
 
 Two 200-tree Extra Trees classifiers learn line joining and heading levels. This variant uses 100 join features and 43 group features, without document context.
 
@@ -1578,7 +1578,7 @@ uv run pdf-headings report
 
 ## structure-expanded-line
 
-**v2: more annotations**
+**Trained Extra Trees — more annotations**
 
 The line-only Extra Trees classifier is retrained on 20 reports and 887 heading groups. It uses 33 features and joins titles within PDF blocks.
 
@@ -1686,9 +1686,9 @@ uv run pdf-headings score
 
 ## supervised-extra-trees
 
-**Supervised Extra Trees / CPU / assistant labels**
+**Trained Extra Trees — original line classifier**
 
-OUR METHOD v1 uses one 200-tree Extra Trees classifier trained on 16 WFP reports. It labels PDF text lines, then joins adjacent same-level lines within each block.
+Trained Extra Trees v1 uses one 200-tree Extra Trees classifier trained on 16 WFP reports. It labels PDF text lines, then joins adjacent same-level lines within each block.
 
 
 **Training:** Label training examples → Compare two classifiers → Choose the validation winner

@@ -1844,7 +1844,7 @@
         "detail": "Extra Trees scored 69.1% exact-level line F1 versus 47.6% for logistic regression. Save the winning trained classifier without fitting it on the benchmark PDFs."
       }
     ],
-    "summary": "OUR METHOD v1 uses one 200-tree Extra Trees classifier trained on 16 WFP reports. It labels PDF text lines, then joins adjacent same-level lines within each block.",
+    "summary": "Trained Extra Trees v1 uses one 200-tree Extra Trees classifier trained on 16 WFP reports. It labels PDF text lines, then joins adjacent same-level lines within each block.",
     "parameters": [
       [
         "Estimator",
@@ -3011,7 +3011,7 @@
         "detail": "Four validation reports, 21 headings, 36 decision settings. Maximize joint F0.5 subject to 95% heading-only precision. Selected cutoff: 0.70."
       }
     ],
-    "summary": "OUR METHOD reuses three locally trained Extra Trees classifiers. A validation-selected 0.70 score cutoff rejects uncertain headings before sequence decoding. Correct heading-level pairs fall from 50 to 34; extras fall from 23 to two.",
+    "summary": "Trained Extra Trees reuses three locally trained Extra Trees classifiers. A validation-selected 0.70 score cutoff rejects uncertain headings before sequence decoding. Correct heading-level pairs fall from 50 to 34; extras fall from 23 to two.",
     "parameters": [
       [
         "Estimator",

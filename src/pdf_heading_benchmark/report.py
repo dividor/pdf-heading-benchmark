@@ -14,8 +14,12 @@ from pdf_heading_benchmark.timing_updates import latest_timings
 
 REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
 DISPLAY_NAMES = {
-    "structure_context_relations": "OUR METHOD — grouped context (previous selection)",
-    "structure_precision": "OUR METHOD — confidence-filtered (F0.5-selected)",
+    "structure_recall": "Trained Extra Trees — coverage trial",
+    "structure_learned_groups": "Trained Extra Trees — learned grouping",
+    "structure_expanded_line": "Trained Extra Trees — more annotations",
+    "supervised_extra_trees": "Trained Extra Trees — original line classifier",
+    "structure_context_relations": "Trained Extra Trees — grouped context (previous selection)",
+    "structure_precision": "Trained Extra Trees — confidence-filtered (F0.5-selected)",
 }
 HEADERS = [
     "Configuration",
@@ -26,7 +30,8 @@ HEADERS = [
     "Method / code",
     "Status",
     "Headings recovered",
-    "False headings",
+    "Extra Headings",
+    "Incorrect level",
     "Native prose retention",
     "Time per page",
     "API USD / 500 pages",
@@ -75,8 +80,6 @@ def cells(row, method):
         recall += f" ({row['correct_level']}/{row['gold']})"
         recovered += f" ({row['matched']}/{row['gold']})"
     configuration = f"[{row['name']}]({row['source_url']})"
-    if row["method"] == "supervised_extra_trees":
-        configuration = f"[LLM annotations → Extra Trees v1 (CPU)]({row['source_url']})"
     if row["method"] == "structure_context_relations":
         configuration = f'<span id="our-original-model"></span>[{row["name"]}]({row["source_url"]})'
     if row["method"] == "structure_precision":
@@ -91,6 +94,7 @@ def cells(row, method):
         row["status"],
         recovered,
         str(row["false_headings"]) if completed else "—",
+        percent((row["matched"] - row["correct_level"]) / row["gold"]) if completed else "—",
         percent(row["native_prose_retention"]),
         duration(row),
         f"${row['usd_per_page'] * 500:.2f}<br>Published rate"
