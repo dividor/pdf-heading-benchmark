@@ -31,3 +31,18 @@ def test_report_repository_links_use_the_documented_checkout_and_existing_paths(
     readme = (REPO / "README.md").read_text()
     assert "git clone https://github.com/dividor/pdf-heading-benchmark.git" in readme
     assert "git clone --branch" not in readme
+
+
+def test_no_committed_page_links_to_a_feature_branch():
+    """Links must survive branch deletion, so they point at main or a pinned commit."""
+    pattern = re.compile(
+        r"dividor/pdf-heading-benchmark/(?:blob|tree)/(?!main[/\"#)\s]|[0-9a-f]{7,40}/)[^\s\"')]*"
+    )
+    folders = [REPO / name for name in ("docs", "outputs", "configs", "src", "scripts")]
+    files = [REPO / "README.md", *(p for folder in folders for p in folder.rglob("*") if p.is_file())]
+    found = []
+    for path in files:
+        if path.name.startswith("._") or path.suffix not in {".md", ".html", ".json", ".py", ".js"}:
+            continue
+        found += [f"{path.relative_to(REPO)}: {match}" for match in pattern.findall(path.read_text())]
+    assert found == []
