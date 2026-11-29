@@ -164,6 +164,7 @@ def build_report():
         for r in details
     ]
     markdown = intro + "\n" + results_table()
+    markdown += "\n\n" + (REPO / "docs/report-table-notes.md").read_text()
     markdown += "\n\n" + (REPO / "docs/published-comparison.md").read_text()
     markdown += "\n\n" + (REPO / "docs/report-documents.md").read_text() + "\n" + corpus_table()
     markdown += "\n\n" + protocol

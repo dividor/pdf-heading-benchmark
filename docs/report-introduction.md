@@ -14,8 +14,4 @@ Knowing the structure of a document is key to using its content, and section hea
 
 See [methods and scoring](#panel-methods) for more details on metrics
 
-## Full configuration results
-
-Select a row’s **i** for its exact model, steps, settings and predictions. **Estimated** times scale longer runs to 32 pages.
-
-API inputs contain eight selected pages per report, with no intervening pages. API timings include network and service time; local runs used an Apple M4 Pro with 48 GB. Costs are published rates, not reconciled invoices.
+## Results

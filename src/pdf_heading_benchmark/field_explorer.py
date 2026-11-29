@@ -135,7 +135,7 @@ def explorer(data: dict) -> str:
         f'<option value="hosted">Hosted APIs &amp; services ({counts["hosted"]})</option>'
         f'<option value="local">Other open models &amp; tools ({counts["local"]})</option></select></label>'
         f'<label>Find a model <select id="field-system">{options}</select></label>'
-        '<button id="field-open-model" type="button">Model details ⓘ</button></div>'
+        '<button id="field-open-model" type="button">Model details</button></div>'
         '<div class="field-legend"><span class="field-study">● Tested locally</span>'
         '<span class="field-study">■ API tested</span>'
         '<span class="field-local">● Other open models &amp; tools</span>'

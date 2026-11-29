@@ -1,0 +1,1 @@
+API inputs contain eight selected pages per report, with no intervening pages. API timings include network and service time; local runs used an Apple M4 Pro with 48 GB. Costs are published rates, not reconciled invoices.

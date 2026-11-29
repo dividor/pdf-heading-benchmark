@@ -13,7 +13,7 @@ TABS = (
 )
 SECTIONS = {
     "Results at a glance": "results",
-    "Full configuration results": "results",
+    "Results": "results",
     "Published comparison": "field",
     "Documents and their sources": "documents",
     "How the experiment works": "methods",

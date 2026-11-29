@@ -1,25 +1,21 @@
 ## How the experiment works
 
-1. **Annotate:** identify heading text, page and level on the same 32 pages. Main chapters and annexes are H1. [Pages](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/audit_pages.json) · [Reference labels](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/gold.json).
-2. **Extract:** run each configuration without reference labels. CPU parsers process the complete PDFs; later OCR models process page images. Some Qwen runs also receive native text, tags and document context. These are different input conditions.
-3. **Match and score:** match titles one-to-one on the same page, using normalized similarity ≥90%. Award joint credit only when the level also matches. [Scorer](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py).
-4. **Measure:** record processing time and, where applicable, retained prose. Run large models one at a time. No per-report heading corrections are applied.
+1. **Set the reference:** the assistant annotated heading text, physical PDF page and level on eight pages from each of four WFP reports: 32 pages and 77 headings. These labels have not had independent review. [Pages](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/audit_pages.json) · [Reference labels](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/gold.json).
+2. **Run each configuration:** inputs and processing differ as shown below. Reference labels are not supplied at inference. OUR METHOD learns from assistant annotations on separate training reports, with settings selected on validation reports.
+3. **Score the same pages:** retain predictions on the 32 audited pages. Match titles one-to-one on the same page, then accept matches with normalized text similarity of at least 90%. Joint credit requires the correct level too. Unknown levels receive no joint credit. [Scorer](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py).
+4. **Report time and quality separately:** the table identifies measured and estimated times. Timing scope varies: some records cover full pipelines, others a hierarchy stage. Sequential reruns ran large models one at a time. API time includes network and service time. These are configuration comparisons, not identical-input or identical-hardware tests.
 
-### Four kinds of technique
+### Inputs and processing by technique
 
-| Approach | What happens | Examples |
+| Technique | Input and processing | Examples |
 | --- | --- | --- |
-| PDF parser | Read PDF text or use OCR; infer heading styles and hierarchy. | Docling, PyMuPDF4LLM, MinerU basic |
-| Local vision model | Read page images; generate text and structure. Some configurations add text or document context. | Chandra, Qwen, MiniCPM, Xiaomi, Paddle |
-| Hosted API | Submit eight selected pages per report; preserve native heading levels and map pages back to the originals. | Mistral OCR 3, Azure Layout, Google Gemini Layout Parser |
-| OUR METHOD | Use assistant-labeled reports to train small Extra Trees classifiers for line grouping, heading levels and neighboring-heading relationships. No LLM runs at inference. | Original, confidence-filtered and coverage-trial variants |
+| PDF parsing pipelines | Process complete PDFs using text, layout or OCR. Preserve the pipeline’s final headings, including its hierarchy rules and post-processing. | Docling, Docling with RapidOCR, PyMuPDF4LLM, MinerU basic, Marker, EvidenceLab |
+| Heading refinement | Start with parser candidates. Qwen3.5 assigns or rejects levels from title text and page numbers. MinerU-Popo also receives page images and title positions. These methods depend on the candidate detector. | Qwen candidate-list variants; Docling + MinerU-Popo |
+| Image-only OCR pipelines | Process the selected page images, either as whole pages or detected regions. Read heading levels from the model output or the pipeline’s Markdown assembly. Official pipelines and experimental Mac adaptations are separate rows. | Chandra, LightOnOCR, MiniCPM, Xiaomi, PaddleOCR, OvisOCR3, MinerU Pro |
+| Vision models with document context | Combine selected page images with native text, a full-document candidate outline and author PDF tags. Some variants also receive earlier sampled images; others retain only text history. | Qwen3.6 compact and visual-memory variants |
+| OUR METHOD | Extract native PDF text and layout measurements. Extra Trees classifiers identify heading levels; variants also learn line joining and relationships between headings, or reject uncertain predictions. No language model runs at inference. | Original, learned-group, context, confidence-filtered and coverage-trial variants |
+| Hosted document APIs | Submit four eight-page PDFs per provider, containing only the selected pages. Read the provider’s native heading output and map pages back to the originals. | Mistral OCR 3, Azure Document Intelligence, Google Document AI |
 
-A row’s **i** opens only that configuration’s flow and settings. Expand its predictions to inspect misses and wrong levels. [Runnable repository](https://github.com/dividor/pdf-heading-benchmark) · [Reproduction guide](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/reproducibility.md).
+We score the output of each stated pipeline, including its built-in rules. We do not apply extra per-report level corrections before scoring. Missing headings, extra headings and wrong levels remain in the results.
 
-### What is shared across the runs?
-
-We preserve each pipeline’s output without WFP-specific level repairs. Different inputs are explicit: native-text parsers, image-only OCR, and Qwen with additional document context. Page numbers count from the cover. Predictions and references use the same scorer in the table and dialogs.
-
-OUR METHOD uses Extra Trees: classifiers that combine randomized decision trees. Its variants learn from assistant annotations on separate reports. Each dialog identifies the fitted components and the validation choices for that variant; it links the full training record.
-
-The API experiment uses four sequential eight-page requests per provider. Its measured 32-page time includes upload, processing, polling and response saving. The providers do not see the reference labels. [Exact setup and paid-test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md).
+[Runnable repository](https://github.com/dividor/pdf-heading-benchmark) · [Reproduction guide](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/reproducibility.md) · [API setup and test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md).

@@ -14,11 +14,7 @@ Knowing the structure of a document is key to using its content, and section hea
 
 See [methods and scoring](#panel-methods) for more details on metrics
 
-## Full configuration results
-
-Select a row’s **i** for its exact model, steps, settings and predictions. **Estimated** times scale longer runs to 32 pages.
-
-API inputs contain eight selected pages per report, with no intervening pages. API timings include network and service time; local runs used an Apple M4 Pro with 48 GB. Costs are published rates, not reconciled invoices.
+## Results
 
 | Configuration | Time for 32 pages | Primary score: joint F0.5 | Joint precision | Joint recall | Method / code | Status | Headings recovered | False headings | Native prose retention | Time per page | API USD / 500 pages |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -59,6 +55,9 @@ API inputs contain eight selected pages per report, with no intervening pages. A
 | [Popo + Docling / experimental MLX 8-bit](https://github.com/opendatalab/MinerU-Popo) | Unavailable | **21.0%** | 21.4% (15/70) | 19.5% (15/77) | [Use MinerU-Popo to assign levels to headings first detected by Docling.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py) | completed | 88.3% (68/77) | 2 | 98.4% | Page average unavailable<br>14 min 57 sec for the hierarchy stage | Local; not priced |
 | [MinerU2.5-Pro-2605-1.2B / direct MLX interface](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B) | **9 min 30 sec**<br>Measured | **0.0%** | 0.0% (0/72) | 0.0% (0/77) | [MinerU2.5-Pro-2605-1.2B reads the layout and text of page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py) | completed | 89.6% (69/77) | 3 | 99.0% | **17.8 sec** | Local; not priced |
 
+API inputs contain eight selected pages per report, with no intervening pages. API timings include network and service time; local runs used an Apple M4 Pro with 48 GB. Costs are published rates, not reconciled invoices.
+
+
 ## Published comparison
 
 ### OmniParseBench 1.8.0 · 39 systems
@@ -79,21 +78,6 @@ Direct Gemini, Claude and GPT calls are separate configurations from managed doc
 
 [Pinned source and run notes](https://github.com/datalab-to/omni_parse_bench/blob/65cc5b63f7f7f7e126416558b03bd107a417ac64/README.md#leaderboard) · [Chart data](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/field-overview.json) · [Reproduce the chart](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-overview.md).
 
-### Cloud services in this experiment
-
-These requested API configurations are the next comparison group. They are not included in the 33 local result rows. Use the same WFP reference headings and joint F0.5; record service version, request settings, elapsed time and billed usage separately.
-
-| Service | Configuration to test | Status |
-| --- | --- | --- |
-| [Mistral OCR 3](https://docs.mistral.ai/models/ocr-3-25-12) | `mistral-ocr-2512`; native Markdown, without custom annotations | Completed: 71.6% joint F0.5, 50/77 correct levels, one extra heading; 32.4 sec for 32 pages. |
-| [Azure Document Intelligence](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout?view=doc-intel-4.0.0) | `prebuilt-layout`, API `2024-11-30`, Markdown and section hierarchy | Completed on 32 selected pages: 47.3% joint F0.5; 33/77 correct heading–level pairs. |
-| [Google Document AI Layout Parser](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) | Gemini Layout Parser `pretrained-layout-parser-v3.5-2026-07-09`, listed as stable November 18, 2026 | Completed on 32 selected pages: 73.5% joint F0.5; 56/77 correct heading–level pairs. |
-| [LlamaParse](https://www.llamaindex.ai/pricing) | Cost Effective, Agentic and Agentic Plus as separate configurations; record the resolved model version | Queued. Compare price against heading-level quality. |
-
-**Published league tables and diagrams (checked November 26, 2026):** [ParseBench-2 interactive charts](https://www.llamaindex.ai/blog/introducing-parsebench-v2) and [leaderboard](https://www.parsebench.ai/) cover current LlamaParse, Azure and Mistral OCR 4.1. [Mistral's OCR 3 comparison chart](https://mistral.ai/news/mistral-ocr-3/) covers the requested OCR 3 alongside Azure and Google, but dates from December 2025 and omits LlamaParse. [OmniParseBench](https://github.com/datalab-to/omni_parse_bench) provides another open leaderboard.
-
-These are vendor-produced benchmarks of broader parsing quality, not our heading-and-level score. The sources do not establish a common ranking of all four exact requested configurations. In particular, OCR 4.1 results are not OCR 3 results, and direct Gemini results are not Document AI Layout Parser results.
-
 
 ## Documents and their sources
 
@@ -112,29 +96,25 @@ The original 2018 resilience report was excluded after document-specific explora
 
 ## How the experiment works
 
-1. **Annotate:** identify heading text, page and level on the same 32 pages. Main chapters and annexes are H1. [Pages](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/audit_pages.json) · [Reference labels](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/gold.json).
-2. **Extract:** run each configuration without reference labels. CPU parsers process the complete PDFs; later OCR models process page images. Some Qwen runs also receive native text, tags and document context. These are different input conditions.
-3. **Match and score:** match titles one-to-one on the same page, using normalized similarity ≥90%. Award joint credit only when the level also matches. [Scorer](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py).
-4. **Measure:** record processing time and, where applicable, retained prose. Run large models one at a time. No per-report heading corrections are applied.
+1. **Set the reference:** the assistant annotated heading text, physical PDF page and level on eight pages from each of four WFP reports: 32 pages and 77 headings. These labels have not had independent review. [Pages](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/audit_pages.json) · [Reference labels](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/gold.json).
+2. **Run each configuration:** inputs and processing differ as shown below. Reference labels are not supplied at inference. OUR METHOD learns from assistant annotations on separate training reports, with settings selected on validation reports.
+3. **Score the same pages:** retain predictions on the 32 audited pages. Match titles one-to-one on the same page, then accept matches with normalized text similarity of at least 90%. Joint credit requires the correct level too. Unknown levels receive no joint credit. [Scorer](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py).
+4. **Report time and quality separately:** the table identifies measured and estimated times. Timing scope varies: some records cover full pipelines, others a hierarchy stage. Sequential reruns ran large models one at a time. API time includes network and service time. These are configuration comparisons, not identical-input or identical-hardware tests.
 
-### Four kinds of technique
+### Inputs and processing by technique
 
-| Approach | What happens | Examples |
+| Technique | Input and processing | Examples |
 | --- | --- | --- |
-| PDF parser | Read PDF text or use OCR; infer heading styles and hierarchy. | Docling, PyMuPDF4LLM, MinerU basic |
-| Local vision model | Read page images; generate text and structure. Some configurations add text or document context. | Chandra, Qwen, MiniCPM, Xiaomi, Paddle |
-| Hosted API | Submit eight selected pages per report; preserve native heading levels and map pages back to the originals. | Mistral OCR 3, Azure Layout, Google Gemini Layout Parser |
-| OUR METHOD | Use assistant-labeled reports to train small Extra Trees classifiers for line grouping, heading levels and neighboring-heading relationships. No LLM runs at inference. | Original, confidence-filtered and coverage-trial variants |
+| PDF parsing pipelines | Process complete PDFs using text, layout or OCR. Preserve the pipeline’s final headings, including its hierarchy rules and post-processing. | Docling, Docling with RapidOCR, PyMuPDF4LLM, MinerU basic, Marker, EvidenceLab |
+| Heading refinement | Start with parser candidates. Qwen3.5 assigns or rejects levels from title text and page numbers. MinerU-Popo also receives page images and title positions. These methods depend on the candidate detector. | Qwen candidate-list variants; Docling + MinerU-Popo |
+| Image-only OCR pipelines | Process the selected page images, either as whole pages or detected regions. Read heading levels from the model output or the pipeline’s Markdown assembly. Official pipelines and experimental Mac adaptations are separate rows. | Chandra, LightOnOCR, MiniCPM, Xiaomi, PaddleOCR, OvisOCR3, MinerU Pro |
+| Vision models with document context | Combine selected page images with native text, a full-document candidate outline and author PDF tags. Some variants also receive earlier sampled images; others retain only text history. | Qwen3.6 compact and visual-memory variants |
+| OUR METHOD | Extract native PDF text and layout measurements. Extra Trees classifiers identify heading levels; variants also learn line joining and relationships between headings, or reject uncertain predictions. No language model runs at inference. | Original, learned-group, context, confidence-filtered and coverage-trial variants |
+| Hosted document APIs | Submit four eight-page PDFs per provider, containing only the selected pages. Read the provider’s native heading output and map pages back to the originals. | Mistral OCR 3, Azure Document Intelligence, Google Document AI |
 
-A row’s **i** opens only that configuration’s flow and settings. Expand its predictions to inspect misses and wrong levels. [Runnable repository](https://github.com/dividor/pdf-heading-benchmark) · [Reproduction guide](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/reproducibility.md).
+We score the output of each stated pipeline, including its built-in rules. We do not apply extra per-report level corrections before scoring. Missing headings, extra headings and wrong levels remain in the results.
 
-### What is shared across the runs?
-
-We preserve each pipeline’s output without WFP-specific level repairs. Different inputs are explicit: native-text parsers, image-only OCR, and Qwen with additional document context. Page numbers count from the cover. Predictions and references use the same scorer in the table and dialogs.
-
-OUR METHOD uses Extra Trees: classifiers that combine randomized decision trees. Its variants learn from assistant annotations on separate reports. Each dialog identifies the fitted components and the validation choices for that variant; it links the full training record.
-
-The API experiment uses four sequential eight-page requests per provider. Its measured 32-page time includes upload, processing, polling and response saving. The providers do not see the reference labels. [Exact setup and paid-test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md).
+[Runnable repository](https://github.com/dividor/pdf-heading-benchmark) · [Reproduction guide](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/reproducibility.md) · [API setup and test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md).
 
 
 ## Heading-level audit
@@ -165,20 +145,26 @@ In the earlier Xiaomi whole-page run, 65 of its 69 matched titles were H2. Those
 
 ## Primary metric: heading-and-level F0.5
 
-A correct prediction must match **title, page and exact level**. Let **C** be correct predictions, **P** all predictions and **G** reference headings. Counts are pooled across the four reports before scoring.
+A prediction earns credit when its **title matches on the same physical PDF page and its level is exactly right**. Title matching is approximate, not character-perfect. The scorer removes punctuation and whitespace, normalizes Unicode and case, then finds a one-to-one assignment maximizing total title similarity. Assigned pairs need at least 90% similarity; levels are checked afterward. [Matching code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py).
+
+Let **C** be accepted pairs with the correct level, **P** all predicted headings on the audited pages, and **G** reference headings. Counts are pooled across the four reports before scoring; **G = 77**. The score is not an average of report percentages.
 
 | Measure | Formula | Meaning |
 | --- | --- | --- |
-| **Joint F0.5** | **1.25C / (P + 0.25G)** | Primary score; weights precision more than recall. |
-| Joint precision | C / P | How much of the output is correct, including level? |
-| Joint recall | C / G | How much of the reference was recovered correctly? |
+| **Joint F0.5** | **1.25C / (P + 0.25G)** | Primary ranking score; gives more weight to precision than recall. |
+| Joint precision | C / P | Fraction of predictions with a matching title, page and level. |
+| Joint recall | C / G | Fraction of reference headings recovered with the correct level. |
 | Joint F1 | 2C / (P + G) | Equal emphasis on precision and recall. |
 
-**Wrong level = both a false positive and a false negative.** An invented heading is a false positive; a missed heading is a false negative. Unknown levels receive no joint credit. No predictions scores zero. Heading-only detection ignores level mistakes and is available as a diagnostic; there is no separate PASS/FAIL gate.
+Joint false positives are **P − C**; joint false negatives are **G − C**. A matched title with a wrong or unknown level contributes one of each. An unmatched prediction contributes a false positive; an unmatched reference contributes a false negative. Extra duplicates cannot share credit for one reference. A heading on the wrong page cannot match that reference.
 
-**Example:** 10 reference headings, 12 predictions and 9 correct heading-level pairs give precision **75%**, recall **90%**, and F0.5 **77.6%**. Recovering every title is not enough if the levels are wrong.
+Equivalently, **F0.5 = C / (C + 0.8 × false positives + 0.2 × false negatives)**. This makes the precision preference explicit. **It is not the percentage of reference headings recovered.** OUR METHOD scores **70.5%** from C = 34, P = 41 and G = 77, while its joint recall is **44.2% (34/77)**. It has seven joint false positives: two extra titles and five wrong levels.
 
-**Selection history:** OUR METHOD’s confidence filter was selected on separate validation reports using joint F0.5 with a heading-only precision constraint. The published training procedure has not been changed retrospectively. Its full selection rule, thresholds and provenance are in the method modal and [experiment record](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md).
+**Examples:** C = 9, P = 12, G = 10 gives precision **75%**, recall **90%** and F0.5 **77.6%**. The four-heading example in the score details has C = 2, P = 4, G = 4 and scores **50%**. Empty output scores zero. A zero denominator gives zero by the implementation’s convention. [Metric code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/joint_metrics.py).
+
+The league table ranks all completed configurations by joint F0.5, without a PASS/FAIL gate. Heading-only precision ignores level errors and remains a diagnostic. Historically, OUR METHOD’s confidence filter maximized validation joint F0.5 **among settings with at least 95% heading-only precision**. That selection rule remains unchanged in the [experiment record](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md).
+
+These scores measure agreement with assistant annotations on the sampled pages. They do not establish full-document accuracy, independent human agreement or performance on other document collections.
 
 
 ## How to read the table

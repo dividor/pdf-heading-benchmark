@@ -1,4 +1,4 @@
-#field-explorer { border: 1px solid #d5e1e7; border-radius: 12px; background: #fff; padding: 20px; max-width: 1100px; }
+#field-explorer { border: 1px solid #d5e1e7; border-radius: 12px; background: #fff; padding: 20px; }
 #field-explorer .field-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
 #field-explorer label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 650; flex: 1 1 220px; min-width: 0; }
 #field-explorer select, #field-open-model { min-height: 44px; padding: 8px 12px; font: inherit; font-size: 14px; color: #263b4a; background: #fff; border: 1px solid #9fb7c6; border-radius: 6px; }

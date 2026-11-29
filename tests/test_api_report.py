@@ -25,11 +25,9 @@ def test_table_includes_all_three_measured_apis():
     assert "billing blocked" not in report
     assert "mistral_ocr41" not in report
     field = soup.select_one("#panel-field").get_text()
-    for candidate in (
-        "mistral-ocr-2512",
-        "prebuilt-layout",
-        "pretrained-layout-parser-v3.5-2026-07-09",
-        "LlamaParse",
-    ):
-        assert candidate in field
-    assert "Cloud services in this experiment" in field
+    methods = ("mistral_ocr3_api", "azure_layout_api", "google_layout_api")
+    models = ("mistral-ocr-2512", "prebuilt-layout", "pretrained-layout-parser-v3.5-2026-07-09")
+    for method, model in zip(methods, models, strict=True):
+        assert model in soup.find(id="technique-" + method).get_text()
+    assert "LlamaParse" in field
+    assert "Cloud services in this experiment" not in field

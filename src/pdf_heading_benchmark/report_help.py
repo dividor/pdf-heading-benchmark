@@ -16,10 +16,6 @@ COLUMN_DESCRIPTIONS = {
             "The exact parser, model and settings used for this measured run. Variants of the same "
             "model are separate configurations."
         ),
-        (
-            "Use the information button beside a configuration to see its diagram, parameters, "
-            "training or tuning, limitations, and links to code and original sources."
-        ),
     ],
     "Primary score: joint F0.5": [
         (
