@@ -132,10 +132,9 @@ Use Python 3.12 and the committed uv.lock. This run used scikit-learn 1.9.1. PDF
 
 ```bash
 uv sync --locked --extra training
-# Set these to your existing local archive and an external output directory.
-ARCHIVE=/path/to/wfp-20261121T043910Z.tar
+# Download the pinned public PDFs into an external directory.
 DATA=/path/to/external/supervised-v1
-uv run python scripts/supervised/prepare.py --archive "$ARCHIVE" --data "$DATA"
+uv run python scripts/supervised/prepare.py --download --data "$DATA"
 # Optional: generate page images and line IDs for reviewing or expanding annotations.
 uv run python scripts/supervised/review.py --data "$DATA" --output "$DATA/review-pack"
 uv run --extra training python scripts/supervised/train.py --data "$DATA" --output "$DATA/my-run"

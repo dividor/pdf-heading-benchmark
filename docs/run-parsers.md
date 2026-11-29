@@ -2,6 +2,8 @@
 
 Start with the installation and external-data settings in the [README](../README.md). Check [validation status](validation.md) before treating a fresh run as a reproduction of the published table.
 
+Every method dialog ends with **Run this configuration**: commands to run from the repository root, required setup, external output folders, and links to the driver, PDF input and output parsing. The same instructions are included in the Markdown report. [The recipe manifest](../configs/run-instructions.json) records the per-method commands.
+
 ## Benchmark PDFs
 
 ```bash
@@ -18,8 +20,8 @@ Backend environments are isolated from the core environment. Their manifests pin
 
 ## Your own PDF
 
-For Mistral and Azure credentials and explicit paid commands, see [API services](api-services.md).
-That guide also distinguishes supported runners from planned Google and LlamaParse adapters.
+For Mistral, Azure and Google credentials and explicit paid commands, see [API services](api-services.md).
+That guide also distinguishes the completed API trials from the planned LlamaParse adapter.
 
 ```bash
 uv run pdf-headings extract pymupdf4llm /path/to/report.pdf --output /path/to/new-run

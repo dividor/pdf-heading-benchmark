@@ -110,6 +110,10 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .score-example-documents { grid-template-columns: 1fr; }
 }
+
+.technique-run pre { background: #edf4f7; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.technique-run code { background: transparent; padding: 0; }
+.technique-run .run-links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-left: 20px; }
 img{max-width:100%}</style></head><body><main><h1>Training a small local heading model: second experiment</h1>
 <p><strong>Current comparison metric:</strong> the league now ranks by joint heading-and-level F0.5 with joint precision and joint recall alongside it; no league-table PASS/FAIL gate. <a href="../../docs/joint-metric.md">Definitions and worked example</a> · <a href="../structure-precision/report.md">New precision experiment</a>. The F1 results and selection criteria below describe the original frozen experiment; they have not been retroactively changed. Published primary scores use the league's same-page title matching rule.</p>
 <p>The selected model improved exact heading-group-and-level F1 from <strong>71.6% to 85.7%</strong> on 32 fully reviewed pages from four fresh WFP reports. It recovered all 38 reference groups, assigned 36 the correct level, and emitted eight extra groups. This is a small pilot using one assistant's labels, without independent human adjudication.</p>

@@ -443,10 +443,9 @@
 <h2>Reproduce locally</h2>
 <p>Use Python 3.12 and the committed uv.lock. This run used scikit-learn 1.9.1. PDFs, extracted full text and fitted models remain outside Git. Source PDF and package licences are separate from the repository licence.</p>
 <pre><code class="language-bash">uv sync --locked --extra training
-# Set these to your existing local archive and an external output directory.
-ARCHIVE=/path/to/wfp-20261121T043910Z.tar
+# Download the pinned public PDFs into an external directory.
 DATA=/path/to/external/supervised-v1
-uv run python scripts/supervised/prepare.py --archive &quot;$ARCHIVE&quot; --data &quot;$DATA&quot;
+uv run python scripts/supervised/prepare.py --download --data &quot;$DATA&quot;
 # Optional: generate page images and line IDs for reviewing or expanding annotations.
 uv run python scripts/supervised/review.py --data &quot;$DATA&quot; --output &quot;$DATA/review-pack&quot;
 uv run --extra training python scripts/supervised/train.py --data &quot;$DATA&quot; --output &quot;$DATA/my-run&quot;

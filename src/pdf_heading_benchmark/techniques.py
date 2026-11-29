@@ -12,6 +12,7 @@ from pdf_heading_benchmark.prediction_comparison import (
     comparisons,
 )
 from pdf_heading_benchmark.report_help import column_help, info_button
+from pdf_heading_benchmark.run_instructions import instructions, run_html, run_markdown
 
 REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
 
@@ -81,10 +82,10 @@ def dialog(row: dict, method: dict, technique: dict, documents: list[dict]) -> s
         f"<p>{escape(technique['limitation'])}</p>"
         '</aside><details class="technique-resources"><summary>Code, model and source records</summary>'
         '<nav class="technique-links" aria-label="Technique resources">'
-        f'{links}</nav></details><p class="technique-footnote">'
+        f'{links}</nav></details>{run_html(row["method"])}<p class="technique-footnote">'
         '<a href="#panel-methods" data-overview>Shared methods and scoring</a> · '
-        f'<a href="{method.get("code_url", REMOTE + method["code"])}" target="_blank" '
-        'rel="noopener noreferrer">Run code</a> · '
+        f'<a href="{REMOTE + instructions(row["method"])["driver"]}" target="_blank" '
+        'rel="noopener noreferrer">Driver code</a> · '
         f'<a href="{REMOTE}outputs/report/method-records.md'
         f'#{key.replace("_", "-")}" target="_blank" rel="noopener noreferrer">Full run record</a>'
         "</p></div></dialog>"
@@ -175,6 +176,7 @@ def method_records(rows: list[dict], methods: dict) -> str:
             parts.append(f"\n**{section['title']}**\n")
             parts.extend(p + "\n" for p in section["paragraphs"])
         parts.append(technique["limitation"] + "\n")
+        parts.append(run_markdown(row["method"]))
         parts.append(
             " · ".join(
                 f"[{x['label']}]({x['url']})" for x in resources(row, methods[row["method"]], technique)
@@ -213,5 +215,6 @@ def markdown_appendix(rows: list[dict], methods: dict) -> str:
             "<details><summary>All predictions versus reference</summary>\n",
             comparison_markdown(audits[row["method"]]),
             "\n</details>\n",
+            run_markdown(row["method"]),
         ]
     return "\n".join(parts)

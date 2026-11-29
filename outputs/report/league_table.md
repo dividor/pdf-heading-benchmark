@@ -542,6 +542,43 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen36_visual_memory
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_visual_memory.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py)
+
+</details>
+
+
 ### Qwen3.6-27B 4-bit — single image
 
 Qwen3.6-27B uses 4-bit MLX weights with one current-page image. Earlier predictions are text only; native text, candidate titles and author tags remain inputs.
@@ -685,6 +722,44 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen36_27b_compact
+uv run python scripts/qwen_compact_report.py --runs "$PDF_BENCHMARK_DATA/qwen-compact"
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
 
 </details>
 
@@ -836,6 +911,43 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Configure the provider in .env beside pyproject.toml using the setup guide. Google also requires Application Default Credentials. The --execute command below uploads PDFs and incurs charges; the preceding dry run does not. The spending check uses published rates, not a provider billing cap.
+
+```bash
+export RUN="$PDF_BENCHMARK_DATA/api-trial/google-run-001"
+uv run python scripts/runners/run_api_benchmark.py google --env-file .env --data "$PDF_BENCHMARK_DATA" --output "$RUN"
+uv run python scripts/runners/run_api_benchmark.py google --env-file .env --data "$PDF_BENCHMARK_DATA" --output "$RUN" --max-pages 32 --max-usd 1 --execute
+uv run python scripts/api_report.py --run "$RUN" --data "$PDF_BENCHMARK_DATA"
+uv run pdf-headings report
+```
+
+**Output folder:** $RUN/<document-id>/ contains input.pdf, response.json, text.md, pages.json and record.json. Importing writes compact predictions and provenance into this checkout; report generation updates HTML and Markdown.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md#run-the-32-page-paid-experiment)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/api_evidence.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Execution step: hosted_clients.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
+- [Execution step: api_report.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/api_report.py)
+
+</details>
+
+
 ### Chandra OCR 2 / MLX
 
 Chandra OCR 2 uses its authors’ layout prompt and image preparation. MLX processes four pages per batch with BF16 weights; HTML heading tags supply levels.
@@ -977,6 +1089,41 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run chandra2_mlx
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_chandra.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_chandra_batch.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py)
 
 </details>
 
@@ -1125,6 +1272,43 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Configure the provider in .env beside pyproject.toml using the setup guide. The --execute command below uploads PDFs and incurs charges; the preceding dry run does not. The spending check uses published rates, not a provider billing cap.
+
+```bash
+export RUN="$PDF_BENCHMARK_DATA/api-trial/mistral-run-001"
+uv run python scripts/runners/run_api_benchmark.py mistral --env-file .env --data "$PDF_BENCHMARK_DATA" --output "$RUN"
+uv run python scripts/runners/run_api_benchmark.py mistral --env-file .env --data "$PDF_BENCHMARK_DATA" --output "$RUN" --max-pages 32 --max-usd 1 --execute
+uv run python scripts/api_report.py --run "$RUN" --data "$PDF_BENCHMARK_DATA"
+uv run pdf-headings report
+```
+
+**Output folder:** $RUN/<document-id>/ contains input.pdf, response.json, text.md, pages.json and record.json. Importing writes compact predictions and provenance into this checkout; report generation updates HTML and Markdown.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md#run-the-32-page-paid-experiment)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/api_evidence.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Execution step: hosted_clients.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
+- [Execution step: api_report.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/api_report.py)
 
 </details>
 
@@ -1282,6 +1466,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Build the training artifacts with the linked guide first; weights are not committed. Set the paths below to the resulting model and selection folders. The run command applies those saved artifacts to the four benchmark PDFs.
+
+```bash
+export PDF_HEADING_STRUCTURE_RUN="/absolute/path/to/rebuild/models"
+export PDF_HEADING_PRECISION_RUN="/absolute/path/to/rebuild/precision"
+uv run pdf-headings run structure_precision
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md#equivalent-terminal-steps)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/precision_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_precision.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_precision.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_precision.py)
+
+</details>
+
+
 ### Qwen3.6-35B-A3B 4-bit — visual memory
 
 Qwen3.6-35B-A3B uses the original multi-image prompt with 4-bit weights. It restores up to six earlier sampled images alongside text, candidates and author tags.
@@ -1425,6 +1645,44 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen36_35b_visual_memory
+uv run python scripts/qwen_compact_report.py --runs "$PDF_BENCHMARK_DATA/qwen-compact"
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
 
 </details>
 
@@ -1575,6 +1833,44 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen36_35b_compact
+uv run python scripts/qwen_compact_report.py --runs "$PDF_BENCHMARK_DATA/qwen-compact"
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
+
+</details>
+
+
 ### OvisOCR3 — upstream prompt and vLLM Metal
 
 OvisOCR3 uses original 0.8B BF16 weights through vLLM Metal. The official document_markdown prompt and cleanup produce the scored Markdown.
@@ -1720,6 +2016,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Apple Silicon required. Follow the guide to install the dedicated ovis environment and download model/layout files first. Set OVIS_MODEL to the pinned OvisOCR3 snapshot, including prompts/document_markdown.txt. The driver loads the model directly; it needs no HTTP server.
+
+```bash
+export PIPELINE_PYTHON="/absolute/path/to/ovis-environment/bin/python"
+export RUN="$PDF_BENCHMARK_DATA/official/ovis-run-001"
+PYTHONPATH=src "$PIPELINE_PYTHON" scripts/runners/run_ovis_official.py --input-data "$PDF_BENCHMARK_DATA" --model "$OVIS_MODEL" --output "$RUN"
+uv run python scripts/official_pipelines_report.py --run "$RUN" --data "$PDF_BENCHMARK_DATA"
+uv run pdf-headings report
+```
+
+**Output folder:** $RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md#ovisocr3)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/official_pipelines_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Execution step: prepare_official_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_official_models.py)
 
 </details>
 
@@ -1896,6 +2228,41 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Build the training artifacts with the linked guide first; weights are not committed. Set the paths below to the resulting model and selection folders. The run command applies those saved artifacts to the four benchmark PDFs.
+
+```bash
+export PDF_HEADING_STRUCTURE_RUN="/absolute/path/to/rebuild/models"
+uv run pdf-headings run structure_context_relations
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md#equivalent-terminal-steps)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_structure.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
+
+</details>
+
+
 ### OUR METHOD — retrained trees (coverage trial; target not met)
 
 Extra Trees are retrained with eight tree settings and eight decision settings. No candidate meets both 80% joint precision and recall; this row is the recorded diagnostic selection.
@@ -2062,6 +2429,41 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Prepare the structure training data, then train the recall variant with scripts/structure/retrain_recall.py as described in the guide. Set PDF_HEADING_RECALL_RUN to its output folder, containing selection.json and the exported models.
+
+```bash
+export PDF_HEADING_RECALL_RUN="/absolute/path/to/recall-run"
+uv run pdf-headings run structure_recall
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/structure-recall.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/precision_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_recall.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_recall.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_recall.py)
+
+</details>
+
+
 ### LightOnOCR-3-0.8B / MLX
 
 LightOnOCR-3-0.8B reads one page image through MLX. Its grounding output supplies title regions; Markdown markers supply levels.
@@ -2213,6 +2615,40 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run lighton_mlx
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/parse_lighton.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_lighton_mlx.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py)
+
+</details>
+
+
 ### LightOnOCR-3-4B / MLX grounding
 
 LightOnOCR-3-4B reads two independent page images per MLX batch using BF16 weights. Title blocks and Markdown markers supply the outline.
@@ -2360,6 +2796,41 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run lighton4b_mlx
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/parse_lighton.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_chandra_batch.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py)
 
 </details>
 
@@ -2532,6 +3003,41 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Build the training artifacts with the linked guide first; weights are not committed. Set the paths below to the resulting model and selection folders. The run command applies those saved artifacts to the four benchmark PDFs.
+
+```bash
+export PDF_HEADING_STRUCTURE_RUN="/absolute/path/to/rebuild/models"
+uv run pdf-headings run structure_learned_groups
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md#equivalent-terminal-steps)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_structure.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
+
+</details>
+
+
 ### EvidenceLab — Docling + hierarchical post-processing
 
 EvidenceLab combines Docling 2.58.0 with a hierarchical post-processor, font and numbering rules, and final contents-list normalization. We score that final list exactly as returned.
@@ -2685,6 +3191,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Install and start Docker. The driver downloads pinned models and launches an isolated container; no running EvidenceLab service or database credentials are needed.
+
+```bash
+export RUN="$PDF_BENCHMARK_DATA/evidencelab/run-001"
+uv run python scripts/runners/benchmark_evidencelab.py --data "$PDF_BENCHMARK_DATA" --output "$RUN"
+uv run python scripts/pipeline_report.py evidencelab --data "$PDF_BENCHMARK_DATA" --run "$RUN"
+uv run pdf-headings report
+```
+
+**Output folder:** $RUN contains full parser outputs and run evidence. The importer scores the final normalized toc.txt and updates compact evidence in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/evidencelab-and-ocr.md#evidencelab-including-its-post-processor)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_evidencelab.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/pipeline_evidence.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/pipeline_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Execution step: prepare_evidencelab_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_evidencelab_models.py)
+- [Execution step: run_evidencelab.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_evidencelab.py)
+
+</details>
+
+
 ### Azure Document Intelligence Layout (API)
 
 Azure Document Intelligence Layout processes the same 32 audited pages as four eight-page PDFs. We score its native headings and levels without correction.
@@ -2830,6 +3372,43 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H2 — 3. Conclusiones y recomendaciones | Wrong or absent level |
 | 93 | H2 — 3.1. CONCLUSIONES | H3 — 3.1. CONCLUSIONES | Wrong or absent level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Configure the provider in .env beside pyproject.toml using the setup guide. The --execute command below uploads PDFs and incurs charges; the preceding dry run does not. The spending check uses published rates, not a provider billing cap.
+
+```bash
+export RUN="$PDF_BENCHMARK_DATA/api-trial/azure-run-001"
+uv run python scripts/runners/run_api_benchmark.py azure --env-file .env --data "$PDF_BENCHMARK_DATA" --output "$RUN"
+uv run python scripts/runners/run_api_benchmark.py azure --env-file .env --data "$PDF_BENCHMARK_DATA" --output "$RUN" --max-pages 32 --max-usd 1 --execute
+uv run python scripts/api_report.py --run "$RUN" --data "$PDF_BENCHMARK_DATA"
+uv run pdf-headings report
+```
+
+**Output folder:** $RUN/<document-id>/ contains input.pdf, response.json, text.md, pages.json and record.json. Importing writes compact predictions and provenance into this checkout; report generation updates HTML and Markdown.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md#run-the-32-page-paid-experiment)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/api_evidence.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Execution step: hosted_clients.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
+- [Execution step: api_report.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/api_report.py)
 
 </details>
 
@@ -3006,6 +3585,41 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Build the training artifacts with the linked guide first; weights are not committed. Set the paths below to the resulting model and selection folders. The run command applies those saved artifacts to the four benchmark PDFs.
+
+```bash
+export PDF_HEADING_STRUCTURE_RUN="/absolute/path/to/rebuild/models"
+uv run pdf-headings run structure_expanded_line
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md#equivalent-terminal-steps)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_structure.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
+
+</details>
+
+
 ### Supervised Extra Trees / CPU / assistant labels
 
 OUR METHOD v1 uses one 200-tree Extra Trees classifier trained on 16 WFP reports. It labels PDF text lines, then joins adjacent same-level lines within each block.
@@ -3172,6 +3786,41 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Prepare the public training PDFs with scripts/supervised/prepare.py --download, then train using scripts/supervised/train.py. Set PDF_HEADING_MODEL to the exported trees.json, not selection.json. These artifacts are outside Git.
+
+```bash
+export PDF_HEADING_MODEL="/absolute/path/to/supervised-run/trees.json"
+uv run pdf-headings run supervised_extra_trees
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/supervised-experiment.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_supervised.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_supervised.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_supervised.py)
+
+</details>
+
+
 ### MinerU 4.2.3 basic CPU
 
 MinerU 4.2.3 uses its basic ONNX CPU parser. We retain its document-title and paragraph-title blocks and supplied levels.
@@ -3312,6 +3961,40 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H2 — 3. Conclusiones y recomendaciones | Wrong or absent level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run mineru_basic
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
 
 </details>
 
@@ -3464,6 +4147,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Apple Silicon required. Follow the guide to install the dedicated xiaomi environment and download model/layout files first. Start the documented vLLM Metal server on loopback port 8112. Set XIAOMI_MODEL to its pinned snapshot, LAYOUT to native PP-DocLayoutV3, and XIAOMI_UPSTREAM to the pinned upstream checkout.
+
+```bash
+export PIPELINE_PYTHON="/absolute/path/to/xiaomi-environment/bin/python"
+export RUN="$PDF_BENCHMARK_DATA/official/xiaomi-run-001"
+PYTHONPATH=src "$PIPELINE_PYTHON" scripts/runners/run_official_xiaomi.py --input-data "$PDF_BENCHMARK_DATA" --model "$XIAOMI_MODEL" --layout "$LAYOUT" --upstream "$XIAOMI_UPSTREAM" --output "$RUN"
+uv run python scripts/official_pipelines_report.py --run "$RUN" --data "$PDF_BENCHMARK_DATA"
+uv run pdf-headings report
+```
+
+**Output folder:** $RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md#xiaomi)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/official_pipelines_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Execution step: prepare_field_candidates.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_field_candidates.py)
+
+</details>
+
+
 ### Qwen3.5-4B / union candidates
 
 Qwen3.5-4B, quantized to 4 bits, assigns levels to the combined Docling and PyMuPDF4LLM candidate list. It receives text and page numbers only.
@@ -3606,6 +4325,44 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H2 — 3. Conclusiones y recomendaciones | Wrong or absent level |
 | 93 | H2 — 3.1. CONCLUSIONES | H3 — 3.1. CONCLUSIONES | Wrong or absent level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen_ids_union
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: build_union.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
 
 </details>
 
@@ -3759,6 +4516,43 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run xiaomi_ocr0
+# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).
+export RUNS="/absolute/path/to/field-trials/timestamp"
+uv run python scripts/field_candidates_report.py --runs "$RUNS" --data "$PDF_BENCHMARK_DATA" --candidate xiaomi_ocr0
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/field_candidates_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_field_candidate.py)
+
+</details>
+
+
 ### Qwen3.5-4B / PyMuPDF candidates
 
 Qwen3.5-4B, quantized to 4 bits, assigns levels to PyMuPDF4LLM candidates. It receives text and page numbers only.
@@ -3902,6 +4696,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen_ids_pymupdf4llm
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+
+</details>
+
+
 ### PyMuPDF4LLM 2.1
 
 PyMuPDF4LLM 2.1 converts selectable text to Markdown. Its heading markers supply the levels; OCR is disabled.
@@ -4041,6 +4871,40 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — **3. Conclusiones y recomendaciones** | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H3 — **3.1. CONCLUSIONES** | Wrong or absent level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run pymupdf4llm
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
 
 </details>
 
@@ -4189,6 +5053,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run qwen_ids_mineru_basic
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+
+</details>
+
+
 ### Docling fixed tolerance 0.15
 
 Docling 2.151.1 runs HeadingHierarchyModel with style_size_tolerance=0.15. Detection is shared with the default run.
@@ -4329,6 +5229,40 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run docling_tuned
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
 
 </details>
 
@@ -4484,6 +5418,40 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run marker
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_marker.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py)
+
+</details>
+
+
 ### PaddleOCR-VL-1.6 — official Apple Silicon pipeline
 
 PaddleOCR 3.7.0 runs the complete v1.6 pipeline: native PaddleX layout on CPU, PaddleOCR-VL-1.6 on Metal, then Paddle’s Markdown assembler.
@@ -4634,6 +5602,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Apple Silicon required. Follow the guide to install the dedicated paddle environment and download model/layout files first. Start the MLX recognition server on loopback port 8111 as shown in the guide. Set PADDLE_MODEL to its pinned model snapshot and LAYOUT to the native PP-DocLayoutV3 folder.
+
+```bash
+export PIPELINE_PYTHON="/absolute/path/to/paddle-environment/bin/python"
+export RUN="$PDF_BENCHMARK_DATA/official/paddle-run-001"
+PYTHONPATH=src "$PIPELINE_PYTHON" scripts/runners/run_official_paddle.py --input-data "$PDF_BENCHMARK_DATA" --model "$PADDLE_MODEL" --layout "$LAYOUT" --output "$RUN"
+uv run python scripts/official_pipelines_report.py --run "$RUN" --data "$PDF_BENCHMARK_DATA"
+uv run pdf-headings report
+```
+
+**Output folder:** $RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md#paddle)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_paddle.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_paddle.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/official_pipelines_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Execution step: prepare_field_candidates.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_field_candidates.py)
+
+</details>
+
+
 ### Docling 2.151.1 default
 
 Docling 2.151.1 reads native PDF text on CPU. This row uses its original heading levels, without a second hierarchy pass.
@@ -4778,6 +5782,40 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run docling_default
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+
+</details>
+
+
 ### Docling built-in hierarchy
 
 Docling 2.151.1 detects headings, then HeadingHierarchyModel assigns levels using its default settings.
@@ -4918,6 +5956,40 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run docling_hierarchy
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
 
 </details>
 
@@ -5075,6 +6147,43 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run minicpm_ocr10
+# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).
+export RUNS="/absolute/path/to/field-trials/timestamp"
+uv run python scripts/field_candidates_report.py --runs "$RUNS" --data "$PDF_BENCHMARK_DATA" --candidate minicpm_ocr10
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/field_candidates_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_field_candidate.py)
+
+</details>
+
+
 ### PaddleOCR-VL-1.6 — MLX + CPU layout
 
 PP-DocLayoutV3 finds crops on CPU. PaddleOCR-VL-1.6 reads them through MLX, but MiniCPM SDK assembles the Markdown in this adaptation.
@@ -5224,6 +6333,43 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H4 — 3.1. CONCLUSIONES | Wrong or absent level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run paddleocr_vl16
+# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).
+export RUNS="/absolute/path/to/field-trials/timestamp"
+uv run python scripts/field_candidates_report.py --runs "$RUNS" --data "$PDF_BENCHMARK_DATA" --candidate paddleocr_vl16
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/field_candidates_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_field_candidate.py)
 
 </details>
 
@@ -5379,6 +6525,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Apple Silicon required. Follow the guide to install the dedicated minicpm environment and download model/layout files first. Register the pinned Q8 model, projector and DSpark model with Ollama on 127.0.0.1:18499 using the guide. Set LAYOUT to the native PP-DocLayoutV3 folder.
+
+```bash
+export PIPELINE_PYTHON="/absolute/path/to/minicpm-environment/bin/python"
+export RUN="$PDF_BENCHMARK_DATA/official/minicpm-run-001"
+PYTHONPATH=src "$PIPELINE_PYTHON" scripts/runners/run_official_minicpm.py --input-data "$PDF_BENCHMARK_DATA" --layout "$LAYOUT" --output "$RUN"
+uv run python scripts/official_pipelines_report.py --run "$RUN" --data "$PDF_BENCHMARK_DATA"
+uv run pdf-headings report
+```
+
+**Output folder:** $RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md#minicpm)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_minicpm.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_minicpm.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/official_pipelines_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Execution step: prepare_official_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_official_models.py)
+
+</details>
+
+
 ### Docling — full-page RapidOCR + heading hierarchy
 
 Docling 2.151.1 reads every page image with RapidOCR, using PP-OCRv5 mobile detection and Latin-script recognition. Heron detects layout, then HeadingHierarchyModel assigns heading levels.
@@ -5523,6 +6705,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
 | 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Create the docling-ocr Python environment and download its pinned OCR weights using the setup guide first. Keep its model-files.json record beside the model cache.
+
+```bash
+export RUN="$PDF_BENCHMARK_DATA/docling-ocr/run-001"
+HF_HUB_OFFLINE=1 "$PDF_BENCHMARK_DATA/envs/docling-ocr/bin/python" scripts/runners/run_docling_ocr.py --repo "$PWD" --corpus "$PDF_BENCHMARK_DATA/corpus" --output "$RUN"
+cp "$PDF_BENCHMARK_DATA/docling-ocr/model-files.json" "$RUN/model-files.json"
+uv run python scripts/pipeline_report.py docling_ocr --data "$PDF_BENCHMARK_DATA" --run "$RUN"
+uv run pdf-headings report
+```
+
+**Output folder:** $RUN contains native Docling outputs, heading predictions and model records. The importer updates compact evidence and the report in this checkout.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/evidencelab-and-ocr.md#docling-with-forced-full-page-ocr)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/pipeline_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Execution step: prepare_docling_ocr_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_docling_ocr_models.py)
 
 </details>
 
@@ -5672,6 +6890,42 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 </details>
 
 
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run popo_docling
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_popo_mlx.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py)
+
+</details>
+
+
 ### MinerU2.5-Pro-2605-1.2B / direct MLX interface
 
 MinerU2.5-Pro-2605-1.2B uses two_step_extract through MLX. This interface returned title blocks without heading levels.
@@ -5813,5 +7067,40 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 93 | H1 — 3. Conclusiones y recomendaciones | Level not supplied — 3. Conclusiones y recomendaciones | Wrong or absent level |
 | 93 | H2 — 3.1. CONCLUSIONES | Level not supplied — 3.1. CONCLUSIONES | Wrong or absent level |
 
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run mineru_pro_mlx
+uv run pdf-headings score
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
+- [Execution step: run_mineru_pro.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py)
 
 </details>

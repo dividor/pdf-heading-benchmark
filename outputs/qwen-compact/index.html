@@ -110,6 +110,10 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .score-example-documents { grid-template-columns: 1fr; }
 }
+
+.technique-run pre { background: #edf4f7; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.technique-run code { background: transparent; padding: 0; }
+.technique-run .run-links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-left: 20px; }
 </style></head><body><main><h1>Qwen local speed and hierarchy experiments</h1>
 <p>We tested whether removing earlier page images could make Qwen practical without sacrificing correct heading text and level. Two fixed configurations use the same input construction: <strong>Qwen3.6-27B MLX 4-bit</strong> and <strong>Qwen3.6-35B-A3B MLX 4-bit</strong>. A third follow-up restores the original multi-image memory with the sparse model. None was fine-tuned on WFP labels. The second is a mixture-of-experts model with 35 billion total parameters and approximately 3 billion activated per token; it still stores the full model weights. <a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B">Official model card</a>.</p>
 <table>

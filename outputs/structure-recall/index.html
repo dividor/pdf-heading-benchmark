@@ -110,6 +110,10 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 @media (max-width: 600px) {
   .score-example-documents { grid-template-columns: 1fr; }
 }
+
+.technique-run pre { background: #edf4f7; padding: 12px; border-radius: 8px; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.technique-run code { background: transparent; padding: 0; }
+.technique-run .run-links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-left: 20px; }
 </style></head><body><main><h1>OUR METHOD: retraining for greater coverage</h1>
 <p><strong>Outcome: coverage improved over the confidence-filtered model, but the practical quality problem remains.</strong> On the original 77-heading benchmark, this experiment recovers 66 titles (85.7%), with 50 at the right level (64.9%) and 21 extras. The confidence-filtered model recovered 39 titles, with 34 at the right level and two extras. The older unfiltered context model already had 50 correct heading-level pairs and 23 extras. This is not a breakthrough or a production-ready result.</p>
 <p>Published run: <strong>structure-recall/run-002</strong>. It repeats the initial trial after adding explicit Python type annotations; the selected settings and heading predictions are unchanged. Run directories are kept separate.</p>
