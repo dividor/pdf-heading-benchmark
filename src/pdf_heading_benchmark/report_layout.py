@@ -9,20 +9,23 @@ TABS = (
     ("field", "The OCR field"),
     ("methods", "Methods & scoring"),
     ("documents", "Documents"),
-    ("evidence", "Timing & evidence"),
+    ("limitations", "Limitations"),
+    ("future", "Future Work"),
 )
 SECTIONS = {
     "Results at a glance": "results",
     "Results": "results",
     "Published comparison": "field",
     "Documents and their sources": "documents",
+    "Limitations": "limitations",
+    "Future Work": "future",
     "How the experiment works": "methods",
-    "Heading-level audit": "evidence",
+    "Heading-level audit": "results",
     "Primary metric: heading-and-level F0.5": "methods",
-    "How to read the table": "evidence",
-    "Sequential GPU reruns": "evidence",
-    "GPU and memory observations": "evidence",
-    "Results by report": "evidence",
+    "How to read the table": "results",
+    "Sequential GPU reruns": "results",
+    "GPU and memory observations": "results",
+    "Results by report": "results",
 }
 
 
@@ -70,6 +73,15 @@ def fold_evidence(soup, panel):
     current = None
     for node in list(panel.contents):
         if isinstance(node, Tag) and node.name == "h2":
+            if node.get_text() not in {
+                "Heading-level audit",
+                "How to read the table",
+                "Sequential GPU reruns",
+                "GPU and memory observations",
+                "Results by report",
+            }:
+                current = None
+                continue
             current = soup.new_tag("details", attrs={"class": "evidence-section"})
             summary = soup.new_tag("summary")
             summary.string = node.get_text()
@@ -94,7 +106,7 @@ def tabbed_report(rendered: str) -> str:
     for panel in panels.values():
         soup.append(panel)
     compact_tables(soup)
-    fold_evidence(soup, panels["evidence"])
+    fold_evidence(soup, panels["results"])
     script = soup.new_tag("script")
     script.string = (REPO / "docs/report-tabs.js").read_text()
     soup.append(script)

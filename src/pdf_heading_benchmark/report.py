@@ -5,6 +5,7 @@ from markdown_it import MarkdownIt
 from pdf_heading_benchmark.field_explorer import enhance_field
 from pdf_heading_benchmark.io import REPO, read_json, write_json
 from pdf_heading_benchmark.joint_metrics import scored_counts
+from pdf_heading_benchmark.reference_documents import training_document_tables, write_annotation_pages
 from pdf_heading_benchmark.report_layout import tabbed_report
 from pdf_heading_benchmark.techniques import enhance_html, markdown_appendix, method_records
 from pdf_heading_benchmark.timing_format import readable_time
@@ -114,11 +115,19 @@ def corpus_table():
             r["pages"],
             ", ".join(str(page) for page in audit[r["id"]]),
             len(gold[r["id"]]),
+            f"[View annotations](annotations/benchmark-{r['id']}.html)",
         ]
         for r in corpus
     ]
     return table(
-        ["WFP report / official PDF", "Language", "PDF pages", "Audited PDF pages", "Reference headings"],
+        [
+            "WFP report / official PDF",
+            "Language",
+            "PDF pages",
+            "Audited PDF pages",
+            "Reference headings",
+            "Expected headings",
+        ],
         documents,
     )
 
@@ -167,7 +176,11 @@ def build_report():
     markdown += "\n\n" + (REPO / "docs/report-table-notes.md").read_text()
     markdown += "\n\n" + (REPO / "docs/published-comparison.md").read_text()
     markdown += "\n\n" + (REPO / "docs/report-documents.md").read_text() + "\n" + corpus_table()
+    markdown += "\n\n" + training_document_tables(table)
     markdown += "\n\n" + protocol
+    markdown += "\n\n" + (REPO / "docs/report-training.md").read_text()
+    markdown += "\n\n" + (REPO / "docs/report-limitations.md").read_text()
+    markdown += "\n\n" + (REPO / "docs/report-future-work.md").read_text()
     markdown += "\n\n" + (REPO / "docs/level-audit.md").read_text()
     metric = (REPO / "docs/joint-metric.md").read_text()
     markdown += "\n\n" + metric + "\n\n" + notes
@@ -188,6 +201,7 @@ def build_report():
     markdown += "\n"
     output = REPO / "outputs/report"
     output.mkdir(exist_ok=True)
+    write_annotation_pages(output)
     write_json(output / "results.json", report_rows("league_table.json"))
     summary_keys = ("method", "document", "gold", "matched", "correct_level", "predicted")
     write_json(output / "details.json", [{key: row[key] for key in summary_keys} for row in details])

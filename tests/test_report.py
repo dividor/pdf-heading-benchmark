@@ -189,7 +189,8 @@ def test_tabs_preserve_deep_links_and_keep_results_first():
         "The OCR field",
         "Methods & scoring",
         "Documents",
-        "Timing & evidence",
+        "Limitations",
+        "Future Work",
     ]
     for tab in tabs:
         panel = soup.find(id=tab["aria-controls"])
@@ -198,7 +199,7 @@ def test_tabs_preserve_deep_links_and_keep_results_first():
     assert results.select_one(".league-table")
     assert results.find(id="our-trained-model")
     assert soup.find(id="published-comparison").find_parent(class_="report-panel")["id"] == "panel-field"
-    assert soup.find(id="sequential-gpu-reruns").find_parent(class_="report-panel")["id"] == "panel-evidence"
+    assert soup.find(id="sequential-gpu-reruns").find_parent(class_="report-panel")["id"] == "panel-results"
     assert soup.find(id="show-diagnostics")
     assert "OvisOCR3" in soup.find(id="panel-field").get_text()
     assert not soup.select('.report-panel dialog[id^="technique-"]')
@@ -225,7 +226,7 @@ def test_dialogs_prioritize_specific_steps_and_keep_long_records_closed():
     assert "142 measurements" in visible_flow
     assert (
         soup.find("summary", string="Heading-level audit").find_parent(class_="report-panel")["id"]
-        == "panel-evidence"
+        == "panel-results"
     )
 
 

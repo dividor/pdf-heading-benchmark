@@ -1,0 +1,15 @@
+{
+  "annotator": "ChatGPT GPT-6 Astra",
+  "reviewer": "Matthew Harris",
+  "confirmed_on": "2026-11-29",
+  "confirmation_source": "Project owner confirmed in conversation: All training and test annotations.",
+  "scope": "All training and test annotations; validation review scope was not separately specified.",
+  "model_identity_source": "Project owner identified the annotating model in this conversation; original run records did not pin its exact version.",
+  "limitations": "Human checking is not an independent blind annotation pass or an agreement measurement. Training annotations may still contain errors.",
+  "annotation_sha256": {
+    "configs/gold.json": "f075ccd56f0e54248f8ffc5b7500a1b7e689e81f65333e262b8e58969533e4db",
+    "outputs/supervised/evidence/annotations.json": "832f3eff5582e42d53d53e94af722ab357db308092e57868353fde9754186f39",
+    "configs/structure-v2/annotations.json": "c07ca112f2172b09d32cbefaea21dcddbf4d2cf9da2862b707d12e401a8c59ce"
+  },
+  "historical_records": "Original run manifests and labels are unchanged. This record adds subsequent owner-confirmed provenance."
+}

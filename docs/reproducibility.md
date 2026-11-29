@@ -4,7 +4,7 @@
 
 Four born-digital WFP evaluation reports, 523 pages in total; three English reports and one Spanish report. `configs/corpus.json` records source URLs, page counts and SHA256 hashes. Downloads fail if a source changes. `configs/audit_pages.json` identifies eight selected pages per report. `configs/gold.json` contains 77 visually annotated headings (15 targeting, 18 midterm, 21 Indonesia, 23 Colombia).
 
-The annotation was produced by a single assistant, without independent human adjudication or inter-annotator measurement. Page selection was purposive, not randomized. Cover titles do not shift chapter levels; main chapters and individual annexes are H1. The older 2018 resilience evaluation was excluded after document-specific investigation. No special correction for any of these four reports is applied.
+ChatGPT GPT-6 Astra produced the annotations. Matthew Harris confirmed checking all training and test annotations on November 29, 2026; see [the review record](../configs/annotation-review.json). No independent blind annotation or inter-annotator agreement measurement was recorded. Page selection was purposive, not randomized. Cover titles do not shift chapter levels; main chapters and individual annexes are H1. The older 2018 resilience evaluation was excluded after document-specific investigation. No special correction for any of these four reports is applied.
 
 The original gold file SHA256 was `6cd638fb840879fd997238c599aa6e1db5ec4063852a8177f2fbf2e811a675db`. Repository JSON formatting adds a trailing newline; the bundled file's hash is in `configs/gold.sha256`. Parsed labels are unchanged. The historical source hashes and new-model package versions are preserved in `outputs/historical_environment.json`.
 
@@ -35,7 +35,7 @@ A recovered heading counts as a correct pair only if its integer level equals th
 
 ## Costs, timing and text
 
-The current report includes local inference configurations only. Hardware, electricity, licensing, engineering and review were not priced in dollars. Model licenses may affect commercial use.
+The current report includes local inference configurations and three hosted APIs. Published-rate API charges are shown separately from local computing costs. Hardware, electricity, licensing, engineering and review were not priced in dollars. Model licenses may affect commercial use.
 
 Timings are observational on a shared 48 GB Apple M4 Pro. Earlier CPU inputs span all 523 pages; the new image models span 32 audit pages; hierarchy-only methods omit the upstream candidate-extraction time. New-model measurements exclude loading, downloads and aborted adapter attempts; earlier CPU runs may include setup. Batch wall time was allocated equally to pages. Do not compare these as controlled pages-per-second benchmarks.
 
@@ -75,3 +75,7 @@ See [the field-trial protocol](field-candidates.md) for pinned MiniCPM-OCR 1.0, 
 ## EvidenceLab and forced OCR
 
 [The full-document pipeline protocol](evidencelab-and-ocr.md) records the pinned EvidenceLab image and post-processor, and Docling’s forced RapidOCR configuration. Both ran on all four complete PDFs, one parser at a time. Model revisions and weight hashes are committed; the runner archives its source, options and input hashes. `scripts/pipeline_report.py` rebuilds their scores from compact published evidence, and CI checks that the report regenerates unchanged.
+
+## Inspect the reference annotations
+
+`uv run pdf-headings report` rebuilds the Documents tab and all 56 annotation previews from committed labels, without downloading PDFs or loading models. Open `outputs/report/index.html`, choose **Documents**, and follow a document’s annotation link. Each preview lists every recorded heading, level and physical PDF page, with links to the original source pages. Baseline and expanded training labels are kept separate. Downloaded PDFs and model files remain outside Git.

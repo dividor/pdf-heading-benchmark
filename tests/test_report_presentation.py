@@ -30,7 +30,7 @@ def test_protocol_distinguishes_pipeline_inputs_and_omits_button_instructions():
     assert "A row" not in text
     assert "Use the information button" not in soup.get_text()
     assert "Reference labels are not supplied at inference" in text
-    assert "These labels have not had independent review" in text
+    assert "Matthew Harris checked all test annotations" in text
     heading = panel.find("h3", string="Inputs and processing by technique")
     table = heading.find_next("table")
     assert len(table.select("tbody tr")) == 6

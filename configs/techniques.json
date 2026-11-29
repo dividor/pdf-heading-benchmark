@@ -1791,7 +1791,7 @@
         "detail": "Keep source lines and page numbers. Record each heading’s level and infer its parent from the preceding heading levels."
       }
     ],
-    "limitation": "Assistant-produced labels lack independent adjudication. V1 selection uses line F1, not v2 group F1. Same-block grouping can split multi-block headings; parent edges are inferred and unscored.",
+    "limitation": "GPT-6 Astra annotations were checked by Matthew Harris; no blind agreement study was recorded. V1 selection uses line F1, not v2 group F1. Same-block grouping can split multi-block headings; parent edges are inferred and unscored.",
     "sources": [
       {
         "label": "Extra Trees implementation",
@@ -1887,7 +1887,7 @@
       {
         "title": "Labels and features",
         "paragraphs": [
-          "A single assistant reviewed source text, layout/page snippets and table-of-contents context and supplied explicit line groups and H levels. The annotation provenance does not record a precise model version used by the annotating assistant, and there was no independent human adjudication. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
+          "ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
           "The 33 measurements of selectable PDF text lines cover font size relative to document body text, font-size rank, bold/italic proportions, RGB color, normalized position/width/height, gaps, adjacent-line style/block indicators, repeated-text count, log character/word counts, uppercase/digit fractions, numeric-prefix depth, number-only lines, dot leaders, sentence endings and a generic multilingual caption-prefix indicator. Body font size is the size accounting for the most characters. These are engineered features, including text-pattern indicators; this is not a rule-free model."
         ]
       },
@@ -1954,7 +1954,7 @@
         "detail": "Do not add table-of-contents context or a model for relationships between headings. Validation group-and-level F1 was 55.3%."
       }
     ],
-    "limitation": "No LLM is needed at inference. Labels are assistant-assisted, not independently human-verified. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.",
+    "limitation": "No LLM is needed at inference. GPT-6 Astra labels were checked by Matthew Harris; training errors may remain. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.",
     "sources": [
       {
         "label": "Extra Trees implementation",
@@ -2058,7 +2058,7 @@
       {
         "title": "Training set and annotation source",
         "paragraphs": [
-          "A single assistant reviewed source text, layout/page snippets and table-of-contents context and supplied explicit line groups and H levels. The annotation provenance does not record a precise model version used by the annotating assistant, and there was no independent human adjudication. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
+          "ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
           "The training split contains 20 WFP reports, 887 heading groups and 7,039 labeled lines. Line classes: body=5,849; H1=238; H2=391; H3=432; H4=128; H5=1; H6=0. Negative examples come from 112 fully reviewed training pages. Unmarked lines on positive-only annotation pages are not automatically negatives. The H5/H6 coverage is a material limitation.",
           "Validation uses reports 103, 538, 176 and 128: 21 reference groups on 20 reviewed pages. The test from the second training experiment uses reports 321, 844, 560 and 394: 38 groups on 32 reviewed pages. Splits are by report, not random lines; report-template families are not held out. Those test pages have now been inspected and are results on previously inspected test documents for subsequent changes."
         ]
@@ -2127,7 +2127,7 @@
         "detail": "Take the highest-scoring class. This variant does not use table-of-contents clues or the predicted relationships between headings."
       }
     ],
-    "limitation": "No LLM is needed at inference. Labels are assistant-assisted, not independently human-verified. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.",
+    "limitation": "No LLM is needed at inference. GPT-6 Astra labels were checked by Matthew Harris; training errors may remain. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.",
     "sources": [
       {
         "label": "Extra Trees implementation",
@@ -2235,7 +2235,7 @@
       {
         "title": "Training set and annotation source",
         "paragraphs": [
-          "A single assistant reviewed source text, layout/page snippets and table-of-contents context and supplied explicit line groups and H levels. The annotation provenance does not record a precise model version used by the annotating assistant, and there was no independent human adjudication. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
+          "ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
           "The training split contains 20 WFP reports, 887 heading groups and 7,039 labeled lines. Line classes: body=5,849; H1=238; H2=391; H3=432; H4=128; H5=1; H6=0. Negative examples come from 112 fully reviewed training pages. Unmarked lines on positive-only annotation pages are not automatically negatives. The H5/H6 coverage is a material limitation.",
           "Validation uses reports 103, 538, 176 and 128: 21 reference groups on 20 reviewed pages. The test from the second training experiment uses reports 321, 844, 560 and 394: 38 groups on 32 reviewed pages. Splits are by report, not random lines; report-template families are not held out. Those test pages have now been inspected and are results on previously inspected test documents for subsequent changes."
         ]
@@ -2305,7 +2305,7 @@
         "detail": "Viterbi combines accepted headings’ level scores and relationship scores, with relationship weight 1. Rejected text remains in the document."
       }
     ],
-    "limitation": "No LLM is needed at inference. Labels are assistant-assisted, not independently human-verified. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.",
+    "limitation": "No LLM is needed at inference. GPT-6 Astra labels were checked by Matthew Harris; training errors may remain. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.",
     "sources": [
       {
         "label": "Model provenance page",
@@ -2454,7 +2454,7 @@
       {
         "title": "Training data and annotation source",
         "paragraphs": [
-          "A single assistant reviewed source text, layout/page snippets and table-of-contents context and supplied explicit line groups and H levels. The annotation provenance does not record a precise model version used by the annotating assistant, and there was no independent human adjudication. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
+          "ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
           "The training split contains 20 WFP reports, 887 heading groups and 7,039 labeled lines. Line classes: body=5,849; H1=238; H2=391; H3=432; H4=128; H5=1; H6=0. Negative examples come from 112 fully reviewed training pages. Unmarked lines on positive-only annotation pages are not automatically negatives. The H5/H6 coverage is a material limitation.",
           "Validation uses reports 103, 538, 176 and 128: 21 reference groups on 20 reviewed pages. The test from the second training experiment uses reports 321, 844, 560 and 394: 38 groups on 32 reviewed pages. Splits are by report, not random lines; report-template families are not held out. Those test pages have now been inspected and are results on previously inspected test documents for subsequent changes."
         ]
@@ -2765,7 +2765,7 @@
       {
         "title": "Previously trained models and their examples",
         "paragraphs": [
-          "A single assistant reviewed source text, layout/page snippets and table-of-contents context and supplied explicit line groups and H levels. The annotation provenance does not record a precise model version used by the annotating assistant, and there was no independent human adjudication. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
+          "ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
           "The training split contains 20 WFP reports, 887 heading groups and 7,039 labeled lines. Line classes: body=5,849; H1=238; H2=391; H3=432; H4=128; H5=1; H6=0. Negative examples come from 112 fully reviewed training pages. Unmarked lines on positive-only annotation pages are not automatically negatives. The H5/H6 coverage is a material limitation.",
           "Validation uses reports 103, 538, 176 and 128: 21 reference groups on 20 reviewed pages. The test from the second training experiment uses reports 321, 844, 560 and 394: 38 groups on 32 reviewed pages. Splits are by report, not random lines; report-template families are not held out. Those test pages have now been inspected and are results on previously inspected test documents for subsequent changes."
         ]
@@ -3083,7 +3083,7 @@
       {
         "title": "Training data and annotation source",
         "paragraphs": [
-          "A single assistant reviewed source text, layout/page snippets and table-of-contents context and supplied explicit line groups and H levels. The annotation provenance does not record a precise model version used by the annotating assistant, and there was no independent human adjudication. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
+          "ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.",
           "The training split contains 20 WFP reports, 887 heading groups and 7,039 labeled lines. Line classes: body=5,849; H1=238; H2=391; H3=432; H4=128; H5=1; H6=0. Negative examples come from 112 fully reviewed training pages. Unmarked lines on positive-only annotation pages are not automatically negatives. The H5/H6 coverage is a material limitation.",
           "Validation uses reports 103, 538, 176 and 128: 21 reference groups on 20 reviewed pages. The test from the second training experiment uses reports 321, 844, 560 and 394: 38 groups on 32 reviewed pages. Splits are by report, not random lines; report-template families are not held out. Those test pages have now been inspected and are results on previously inspected test documents for subsequent changes."
         ]
@@ -4253,7 +4253,7 @@
         ]
       }
     ],
-    "limitation": "This is the documented Apple Silicon pipeline, not the NVIDIA deployment used in published OCR charts. Frozen references are assistant annotations, not independently human-validated. No hierarchy repairs were applied.",
+    "limitation": "This is the documented Apple Silicon pipeline, not the NVIDIA deployment used in published OCR charts. GPT-6 Astra test annotations were checked by Matthew Harris. No hierarchy repairs were applied.",
     "sources": [
       {
         "label": "Official Apple Silicon pipeline guide",
@@ -4399,7 +4399,7 @@
         ]
       }
     ],
-    "limitation": "Original weights and official task recipe, with a newer vLLM runtime and Metal hardware plugin. Published CUDA accuracy and speed have not been reproduced. References are not independently human-validated.",
+    "limitation": "Original weights and official task recipe, with a newer vLLM runtime and Metal hardware plugin. Published CUDA accuracy and speed have not been reproduced. GPT-6 Astra test annotations were checked by Matthew Harris.",
     "sources": [
       {
         "label": "Pinned model card and inference recipe",
@@ -4541,7 +4541,7 @@
         ]
       }
     ],
-    "limitation": "Official Ollama route with Q8 main/draft weights, not the BF16 NVIDIA deployment from the published field chart. The reference labels are not independently human-validated.",
+    "limitation": "Official Ollama route with Q8 main/draft weights, not the BF16 NVIDIA deployment from the published field chart. GPT-6 Astra test annotations were checked by Matthew Harris.",
     "sources": [
       {
         "label": "Official Ollama deployment instructions",

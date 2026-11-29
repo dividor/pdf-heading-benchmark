@@ -81,22 +81,75 @@ Direct Gemini, Claude and GPT calls are separate configurations from managed doc
 
 ## Documents and their sources
 
-Four born-digital WFP evaluation reports: **523 pages**, three English and one Spanish. The table links the official PDFs; the [manifest](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/corpus.json) records download URLs and checksums.
+Documents have separate roles: **training** fits model weights; **validation** selects settings; **test/regression** measures the selected configuration. All splits are by report. The tables link official PDFs and readable reference annotations, including exact pages and heading levels.
 
-We scored **eight selected pages per report**. Page numbers are physical PDF pages, counting from the cover. Pages span front matter, chapters, subsections and annexes; this is not a random sample. The assistant-created reference labels have not been independently reviewed.
+ChatGPT GPT-6 Astra created the annotations; Matthew Harris checked all training and test labels. Previews show expected headings and source-page links, including fully reviewed pages with no headings. They are sampled annotations, not complete document outlines.
 
-The original 2018 resilience report was excluded after document-specific exploratory work. Scanned documents are outside this experiment. None of these PDFs has outline bookmarks; some Qwen configurations do use available author-supplied structure tags.
+Source URLs and checksums: [baseline manifest](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/supervised/corpus.json) · [expanded manifest](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json) · [benchmark manifest](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/corpus.json).
 
-| WFP report / official PDF | Language | PDF pages | Audited PDF pages | Reference headings |
-| --- | --- | --- | --- | --- |
-| [Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/) | English | 172 | 7, 11, 24, 27, 33, 67, 96, 109 | 15 |
-| [Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/) | English | 176 | 8, 10, 26, 27, 36, 61, 87, 98 | 18 |
-| [Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/) | English | 76 | 7, 11, 20, 33, 42, 48, 56, 68 | 21 |
-| [Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/) | Spanish | 99 | 7, 13, 28, 42, 56, 72, 73, 93 | 23 |
+### Main comparison documents — test / regression, never training
+
+Four born-digital WFP evaluation reports: **523 pages**, three English and one Spanish. The league scores **eight selected pages per report**, totaling 77 headings. Page numbers count from the PDF cover. Selection spans front matter, chapters, subsections and annexes and is not random. These reports have been inspected during development, so later comparisons are regression results.
+
+The original 2018 resilience report was excluded after document-specific exploratory work.
+
+| WFP report / official PDF | Language | PDF pages | Audited PDF pages | Reference headings | Expected headings |
+| --- | --- | --- | --- | --- | --- |
+| [Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/) | English | 172 | 7, 11, 24, 27, 33, 67, 96, 109 | 15 | [View annotations](annotations/benchmark-targeting.html) |
+| [Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/) | English | 176 | 8, 10, 26, 27, 36, 61, 87, 98 | 18 | [View annotations](annotations/benchmark-midterm.html) |
+| [Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/) | English | 76 | 7, 11, 20, 33, 42, 48, 56, 68 | 21 | [View annotations](annotations/benchmark-indonesia.html) |
+| [Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/) | Spanish | 99 | 7, 13, 28, 42, 56, 72, 73, 93 | 23 | [View annotations](annotations/benchmark-colombia.html) |
+
+### Training documents — fit model weights
+
+| ID | Report / official PDF | Language | Expected headings and annotated pages |
+| --- | --- | --- | --- |
+| 15 | [Evaluación Final del Programa de País del Programa Mundial de Alimentos de las Naciones Unidas en el Estado Plurinacional de Bolivia – PP 200381 2013 - 2017](https://docs.wfp.org/api/documents/WFP-0000103099/download/) | Spanish | [Expanded: 92 headings](annotations/expanded-15.html) |
+| 33 | [Cote d'Ivoire PRRO 200464: a decentralized evaluation](https://docs.wfp.org/api/documents/WFP-0000063843/download/) | French | [Expanded: 47 headings](annotations/expanded-33.html) |
+| 35 | [Evaluation of the Nutrition Components of the Algeria PRRO 200301](https://docs.wfp.org/api/documents/WFP-0000099834/download/) | English | [Baseline: 5 headings](annotations/baseline-35.html) · [Expanded: 26 headings](annotations/expanded-35.html) |
+| 37 | [Evaluación final de la relevancia del rol y la respuesta del PMA para avanzar en un enfoque de asistencia alimentaria vinculado a los sistemas de protección social en Ecuador](https://docs.wfp.org/api/documents/WFP-0000073498/download/) | Spanish | [Baseline: 9 headings](annotations/baseline-37.html) · [Expanded: 59 headings](annotations/expanded-37.html) |
+| 44 | [Evaluation of the Satellite Index Insurance for Pastoralists in Ethiopia (SIIPE) Programme: Impact Evaluation of the SIIPE Pilot (2017 – 2019)](https://docs.wfp.org/api/documents/WFP-0000107946/download/) | English | [Baseline: 11 headings](annotations/baseline-44.html) · [Expanded: 60 headings](annotations/expanded-44.html) |
+| 79 | [Evaluation of WFP’s General Food Assistance to Syrian Refugees in Jordan from 2015 to mid-2018](https://docs.wfp.org/api/documents/WFP-0000101797/download/) | English | [Baseline: 7 headings](annotations/baseline-79.html) · [Expanded: 53 headings](annotations/expanded-79.html) |
+| 104 | [Final Evaluation of USDA McGovern-Dole-funded International Food for Education and Child Nutrition Program’s Support in Liberia (2013-2016)](https://docs.wfp.org/api/documents/WFP-0000023073/download/) | English | [Baseline: 14 headings](annotations/baseline-104.html) · [Expanded: 71 headings](annotations/expanded-104.html) |
+| 177 | [Emergency Social Safety Nets (ESSN) Mid-term Evaluation in Turkey](https://docs.wfp.org/api/documents/WFP-0000100401/download/) | English | [Baseline: 10 headings](annotations/baseline-177.html) · [Expanded: 43 headings](annotations/expanded-177.html) |
+| 323 | [Targeting Moderate Acute Malnutrition in Humanitarian Situations in Chad](https://www.3ieimpact.org/sites/default/files/2019-01/IE78-MAM-Chad_1.pdf) | English | [Expanded: 51 headings](annotations/expanded-323.html) |
+| 324 | [The Impact of Humanitarian Aid on Food Insecure Populations During Conflict in Mali: An impact evaluation](https://www.3ieimpact.org/sites/default/files/GFR-TW6.1039-food-insecure-population-mali.pdf) | English | [Baseline: 5 headings](annotations/baseline-324.html) · [Expanded: 5 headings](annotations/expanded-324.html) |
+| 334 | [Evaluation of the WFP Corporate Partnership Strategy (2014-2017)](https://docs.wfp.org/api/documents/WFP-0000015489/download/) | English | [Expanded: 24 headings](annotations/expanded-334.html) |
+| 340 | [Djibouti IPSR 200824 : Une évaluation d’opération à mi-parcours du PAM](https://docs.wfp.org/api/documents/72403381cf214e11925fb73b5b1968b9/download/) | French | [Baseline: 7 headings](annotations/baseline-340.html) · [Expanded: 7 headings](annotations/expanded-340.html) |
+| 347 | [Annual Synthesis of Operation Evaluations (2016-2017)](https://docs.wfp.org/api/documents/WFP-0000023485/download/) | English | [Baseline: 21 headings](annotations/baseline-347.html) · [Expanded: 61 headings](annotations/expanded-347.html) |
+| 425 | [Four Evaluations of the Impact of WFP Programmes on Nutrition in Humanitarian Contexts in the Sahel: A Synthesis](https://docs.wfp.org/api/documents/WFP-0000063326/download/) | English | [Baseline: 8 headings](annotations/baseline-425.html) · [Expanded: 32 headings](annotations/expanded-425.html) |
+| 443 | [Evaluation Series on Emergency School Feeding in Lebanon 2015-2019](https://docs.wfp.org/api/documents/WFP-0000127163/download/) | English | [Baseline: 15 headings](annotations/baseline-443.html) · [Expanded: 66 headings](annotations/expanded-443.html) |
+| 448 | [Evaluation of WFP’s support to smallholder farmers and expanded portfolio across the agriculture value chain in Bhutan, 2019-2021](https://docs.wfp.org/api/documents/WFP-0000139663/download/) | English | [Baseline: 8 headings](annotations/baseline-448.html) · [Expanded: 71 headings](annotations/expanded-448.html) |
+| 494 | [Contribution des cantines scolaires aux résultats de l’éducation dans le sud de Madagascar (2015 à 2019) : Une analyse de la contribution](https://docs.wfp.org/api/documents/WFP-0000118909/download/) | French | [Baseline: 4 headings](annotations/baseline-494.html) · [Expanded: 56 headings](annotations/expanded-494.html) |
+| 534 | [Synthesis of evidence and lessons from WFP's policy evaluations (2011 - 2019)](https://docs.wfp.org/api/documents/WFP-0000115570/download) | English | [Baseline: 8 headings](annotations/baseline-534.html) · [Expanded: 22 headings](annotations/expanded-534.html) |
+| 584 | [Synthesis of evidence and lessons on country capacity strengthening from decentralized evaluations](https://docs.wfp.org/api/documents/WFP-0000127565/download/) | English | [Baseline: 9 headings](annotations/baseline-584.html) · [Expanded: 28 headings](annotations/expanded-584.html) |
+| 857 | [Mid-term Evaluation of WFP’s Private Sector Partnerships and Fundraising Strategy 2020-2025](https://docs.wfp.org/api/documents/WFP-0000160228/download/) | English | [Baseline: 13 headings](annotations/baseline-857.html) · [Expanded: 13 headings](annotations/expanded-857.html) |
+
+### Validation documents — select settings
+
+| ID | Report / official PDF | Language | Expected headings and annotated pages |
+| --- | --- | --- | --- |
+| 103 | [Evaluation of WFP Livelihoods and Resilience Activities in Lebanon from 2016 to 2019](https://docs.wfp.org/api/documents/WFP-0000128024/download/) | English | [Baseline: 3 headings](annotations/baseline-103.html) · [Expanded: 3 headings](annotations/expanded-103.html) |
+| 128 | [Evaluación Intermedia del Proyecto BOOST en las zonas de Nueva Segovia, Madriz, Estelí, Matagalpa,  Jinotega y la RACCN en Nicaragua, 2018-2021](https://docs.wfp.org/api/documents/WFP-0000138855/download/) | Spanish | [Baseline: 4 headings](annotations/baseline-128.html) · [Expanded: 4 headings](annotations/expanded-128.html) |
+| 176 | [Evaluation of WFP’s capacity strengthening activities  to develop the  School Meals Programme from 2016 to 2018 in Tunisia](https://docs.wfp.org/api/documents/WFP-0000108206/download/) | French | [Baseline: 5 headings](annotations/baseline-176.html) · [Expanded: 5 headings](annotations/expanded-176.html) |
+| 538 | [Evaluation of School Feeding Modalities Applied in Armenia](https://docs.wfp.org/api/documents/WFP-0000164067/download/) | English | [Baseline: 9 headings](annotations/baseline-538.html) · [Expanded: 9 headings](annotations/expanded-538.html) |
+
+### Additional test documents — now regression sets
+
+| ID | Report / official PDF | Language | Expected headings and annotated pages |
+| --- | --- | --- | --- |
+| 321 | [WFP Malnutrition Interventions in Niger](https://www.3ieimpact.org/sites/default/files/2019-01/IE80-WFP-malnutrition-Niger.pdf) | English | [Expanded: 10 headings](annotations/expanded-321.html) |
+| 394 | [Ecuador: an Evaluation of WFP's Strategic Plan (2017-2021)](https://docs.wfp.org/api/documents/WFP-0000143384/download/) | Spanish | [Expanded: 10 headings](annotations/expanded-394.html) |
+| 560 | [Evaluation of Chad WFP Country Strategic Plan 2019-2023](https://docs.wfp.org/api/documents/WFP-0000146206/download/) | French | [Expanded: 10 headings](annotations/expanded-560.html) |
+| 585 | [Evaluación del plan estratégico para El Salvador (2017-2022)](https://docs.wfp.org/api/documents/WFP-0000136296/download/) | Spanish | [Baseline: 7 headings](annotations/baseline-585.html) |
+| 611 | [Evaluation of Madagascar WFP Country Strategic Plan, 2019-2023](https://docs.wfp.org/api/documents/WFP-0000154968/download/) | French | [Baseline: 7 headings](annotations/baseline-611.html) |
+| 815 | [Guatemala: School-based Programmes Impact Evaluation](https://docs.wfp.org/api/documents/WFP-0000166224/download/) | English | [Baseline: 8 headings](annotations/baseline-815.html) |
+| 844 | [Impact evaluation of Anticipatory Action in Nepal](https://docs.wfp.org/api/documents/WFP-0000165767/download/?_ga=2.213186772.1572714128.1747122969-1660177980.1674680269) | English | [Expanded: 8 headings](annotations/expanded-844.html) |
+| 1037 | [Synthesis on WFP's engagement in UN humanitarian coordination](https://docs.wfp.org/api/documents/WFP-0000173295/download/) | English | [Baseline: 5 headings](annotations/baseline-1037.html) |
 
 ## How the experiment works
 
-1. **Set the reference:** the assistant annotated heading text, physical PDF page and level on eight pages from each of four WFP reports: 32 pages and 77 headings. These labels have not had independent review. [Pages](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/audit_pages.json) · [Reference labels](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/gold.json).
+1. **Set the reference:** ChatGPT GPT-6 Astra annotated heading text, physical PDF page and level on eight pages from each of four WFP reports: 32 pages and 77 headings. Matthew Harris checked all test annotations. [Pages](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/audit_pages.json) · [Reference labels](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/gold.json).
 2. **Run each configuration:** inputs and processing differ as shown below. Reference labels are not supplied at inference. OUR METHOD learns from assistant annotations on separate training reports, with settings selected on validation reports.
 3. **Score the same pages:** retain predictions on the 32 audited pages. Match titles one-to-one on the same page, then accept matches with normalized text similarity of at least 90%. Joint credit requires the correct level too. Unknown levels receive no joint credit. [Scorer](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py).
 4. **Report time and quality separately:** the table identifies measured and estimated times. Timing scope varies: some records cover full pipelines, others a hierarchy stage. Sequential reruns ran large models one at a time. API time includes network and service time. These are configuration comparisons, not identical-input or identical-hardware tests.
@@ -115,6 +168,60 @@ The original 2018 resilience report was excluded after document-specific explora
 We score the output of each stated pipeline, including its built-in rules. We do not apply extra per-report level corrections before scoring. Missing headings, extra headings and wrong levels remain in the results.
 
 [Runnable repository](https://github.com/dividor/pdf-heading-benchmark) · [Reproduction guide](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/reproducibility.md) · [API setup and test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md).
+
+
+### How the annotations were made and checked
+
+ChatGPT GPT-6 Astra inspected rendered pages, extracted text, contents pages and surrounding sections to assign heading text, physical PDF page and H level. Main chapters and individual annexes are H1. Training labels also identify the source lines that form a wrapped heading. Contents entries, captions, running headers and inline bold lead-ins are not body-section headings.
+
+On fully annotated training pages, remaining text lines are non-headings. The expanded dataset also includes additional positive headings on other pages; unmarked text on those pages stays unlabeled. The catalogue’s machine-generated heading columns were not used as reference labels.
+
+Matthew Harris confirmed checking all training and test annotations on November 29, 2026. This review does not establish error-free labels or agreement between independent annotators. [Review record](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/annotation-review.json) · [Documents and annotations](#panel-documents).
+
+### Which models were trained?
+
+We trained classical CPU classifiers for **OUR METHOD**. We did not fine-tune the other local language/OCR models or hosted services.
+
+| Experiment | Training data | Models and selection |
+| --- | --- | --- |
+| Original baseline | 16 reports; 154 heading groups on 112 fully annotated pages. Four separate validation reports contain 21 groups. | Compare logistic regression with a 200-tree Extra Trees classifier using 33 text/layout features. Select Extra Trees by validation exact-level line F1. |
+| Expanded method | 20 reports; 887 heading groups, including additional positive-only labels. Reuse the four validation reports. | Compare line classification, learned line joining, and document-context variants. The contextual pipeline has three 200-tree Extra Trees classifiers: joining (100 features), levels (47), and neighboring-heading relationships (142). Select by validation exact-group-and-level F1. |
+| Confidence-filtered method | Reuse the expanded models and validation reports. No new fitting. | Search 36 decision settings. Select a 0.70 heading-score cutoff by validation joint F0.5 among candidates with at least 95% heading-only precision. |
+| Coverage trial | Refit on the same 20 training reports. | Compare eight tree settings and eight decision settings. No candidate met both 80% joint precision and 80% joint recall on validation; the table records the diagnostic selection. |
+
+The baseline and original expanded trees use maximum depth 16, at least two samples per leaf, 80% of features per split, balanced class weights and seed 42. The coverage trial changes tree settings. The four baseline test reports and four expanded test reports were separate from fitting; both sets have since been inspected and are now regression sets. The main 77-heading benchmark is another separate regression comparison.
+
+[Baseline training](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/supervised/train.py) · [Expanded training](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) · [Confidence selection](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/optimize_precision.py) · [Coverage trial](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/retrain_recall.py) · [Rebuild notebook and instructions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md).
+
+
+## Limitations
+
+### Annotation errors remain possible
+
+ChatGPT GPT-6 Astra created the reference and training annotations. Matthew Harris confirmed checking all training and test annotations. Human review helps, but the full training set may still contain errors. No separate blind annotation pass or agreement measurement was recorded. We score agreement with these labels, not an independently established ground truth.
+
+### This is a small exploratory study
+
+The main comparison covers 77 headings on 32 selected pages from four World Food Programme (WFP) reports. The pages were deliberately chosen, not randomly sampled. These born-digital evaluation reports do not represent scanned documents or the full range of PDF layouts. A larger study should use more test documents, complete-document annotations and new document families.
+
+The four benchmark reports were not used to fit OUR METHOD, but their errors informed later development. Previously inspected test sets are now regression sets. A new untouched test set is needed to assess generalization.
+
+### Tuning was limited
+
+The aim was to identify promising techniques, not optimize every model. Most parsers and OCR models used documented settings or fixed adaptations. OUR METHOD did include engineered text/layout features, comparisons of feature variants, and bounded searches of tree and decision settings. These trials were not an extensive feature-engineering or hyperparameter study across all techniques. Further tuning might improve individual results; that remains to be tested.
+
+### Inputs and timings differ
+
+Some configurations read complete PDFs; others receive sampled page images. Qwen variants can receive additional text, candidates and PDF tags. Local runs used a shared Mac; API times include network and provider processing. Some 32-page times are projections of longer runs. The table compares recorded configurations, not isolated model capability or controlled hardware performance.
+
+
+## Future Work
+
+This was a quick study to identify promising approaches for parsing PDFs and recovering document structure. Potential next steps include:
+
+1. **More test data.** Four documents were used in the scored comparison to keep the study manageable. A more rigorous study should test more documents and better represent different languages and document types.
+2. **Feature and model tuning.** Most methods used documented default settings or fixed configurations, alongside limited tuning of OUR METHOD. A dedicated project could invest in feature engineering, model settings and pipeline refinement. This may improve scores; improvements should be verified on new test documents.
+3. **Other methods.** This comparison is not exhaustive. Other techniques and newer models may perform better and should be tested using the same scoring procedure.
 
 
 ## Heading-level audit
@@ -164,7 +271,7 @@ Equivalently, **F0.5 = C / (C + 0.8 × false positives + 0.2 × false negatives)
 
 The league table ranks all completed configurations by joint F0.5, without a PASS/FAIL gate. Heading-only precision ignores level errors and remains a diagnostic. Historically, OUR METHOD’s confidence filter maximized validation joint F0.5 **among settings with at least 95% heading-only precision**. That selection rule remains unchanged in the [experiment record](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md).
 
-These scores measure agreement with assistant annotations on the sampled pages. They do not establish full-document accuracy, independent human agreement or performance on other document collections.
+These scores measure agreement with GPT-6 Astra annotations checked by Matthew Harris on the sampled test pages. They do not establish full-document accuracy, independent human agreement or performance on other document collections.
 
 
 ## How to read the table
