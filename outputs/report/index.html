@@ -190,15 +190,10 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 }
 </style></head><body><main><h1>Parsing PDF Document Structure</h1>
 <nav aria-label="Report sections" class="report-tabs" hidden="" role="tablist"><button aria-controls="panel-intro" id="tab-intro" role="tab" type="button">Introduction</button><button aria-controls="panel-results" id="tab-results" role="tab" type="button">Results</button><button aria-controls="panel-field" id="tab-field" role="tab" type="button">The OCR field</button><button aria-controls="panel-methods" id="tab-methods" role="tab" type="button">Methods</button><button aria-controls="panel-documents" id="tab-documents" role="tab" type="button">Documents</button><button aria-controls="panel-limitations" id="tab-limitations" role="tab" type="button">Limitations</button><button aria-controls="panel-future" id="tab-future" role="tab" type="button">Future</button></nav><section aria-labelledby="tab-intro" class="report-panel" id="panel-intro"><h2>Introduction</h2>
-<p>Knowing the structure of a document is key to using its content, and section headings play a big role. AI systems that use section context need parsers that preserve headings and their hierarchy. The tests below explore some methods for this.</p>
-<p>This study compares methods for extracting text and heading hierarchies from <a href="https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146">World Food Programme (WFP) evaluation reports</a>. The main scored comparison covers 77 reference headings on 32 selected pages from four reports. Separate reports were used to train and select the small classifiers. The <a href="#panel-documents">Documents tab</a> lists the reports and their annotations.</p>
-<p>The aim was to find repeatable approaches that could work across reports. The techniques include native PDF parsers, local vision models, small trained classifiers and hosted APIs. Performance beyond the evaluated documents remains untested.</p>
-<h3>Why headings matter</h3>
-<p>Headings help explain whether a passage is useful to the person asking a question. “Executive summary → Key findings” and “Acronyms” may both mention WFP. Someone looking for findings probably wants the first section; someone asking what WFP means may want the second.</p>
-<p>The level matters too. Promoting “Key findings” to H1 loses its connection to the summary. Turning an ordinary sentence into a heading creates a misleading boundary. The diagrams below illustrate those errors; they are invented examples, not model outputs.</p>
+<p>This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four <a href="https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146">World Food Programme (WFP) evaluation reports</a>. Results cover 77 reference headings on 32 selected pages.</p>
+<p><em>The diagrams below are invented examples, not model outputs.</em></p>
 <p><img alt="A heading path helps distinguish summary findings from an acronyms entry." src="heading-relevance.png"/></p>
 <p><img alt="Correct and incorrect heading classifications." src="heading-classification.png"/></p>
-<p>This was a quick study to identify promising approaches for parsing PDFs and recovering document structure.</p>
 </section><section aria-labelledby="tab-results" class="report-panel" id="panel-results"><h2>Results at a glance</h2>
 <p><strong>33 local configurations + 3 completed APIs · 4 World Food Programme (WFP) reports · 32 audited pages · 77 reference headings</strong></p>
 <ul>

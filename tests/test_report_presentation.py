@@ -58,12 +58,6 @@ def test_introduction_owns_the_opening_and_both_article_diagrams():
     assert "World Food Programme (WFP) evaluation reports" in intro.get_text()
     assert "I started" not in soup.get_text()
     assert "This benchmark measures extraction" not in soup.get_text()
-    assert (
-        "This was a quick study to identify promising approaches for parsing PDFs "
-        "and recovering document structure."
-    ) in intro.get_text()
-    assert "Why headings matter" in intro.get_text()
-    assert "Executive summary" in intro.get_text()
     assert "invented examples, not model outputs" in intro.get_text()
     images = intro.find_all("img")
     assert [image["src"] for image in images] == ["heading-relevance.png", "heading-classification.png"]
@@ -107,13 +101,16 @@ def test_introduction_scope_matches_the_corpus_and_links_to_wfp():
     assert len(corpus) == 4
     assert sum(len(value) for value in pages.values()) == 32
     assert sum(len(value) for value in gold.values()) == 77
-    assert "77 reference headings on 32 selected pages from four reports" in intro.get_text()
-    assert "Separate reports were used to train and select the small classifiers" in intro.get_text()
+    assert "77 reference headings on 32 selected pages" in intro.get_text()
+    assert "in four World Food Programme" in intro.get_text()
+    methods = read_json(REPO / "configs/report-methods.json")
+    assert len(methods) == 36
+    assert f"compared {len(methods)} configurations" in intro.get_text()
+    assert len(intro.find("p").get_text().split()) < 55
     assert "that particular report" not in intro.get_text()
     assert "The study began" not in intro.get_text()
     link = intro.find("a", string="World Food Programme (WFP) evaluation reports")
     assert link["href"] == "https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146"
-    assert intro.find("a", href="#panel-documents")
     for filename in ("supervised/corpus.json", "structure-v2/corpus.json"):
         training = read_json(REPO / "configs" / filename)
         fitted = {row["sha256"] for row in training if row["split"] in ("train", "validation")}

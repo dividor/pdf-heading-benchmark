@@ -235,10 +235,9 @@ def test_report_intro_and_metrics_link():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     assert soup.h1.get_text() == soup.title.get_text() == "Parsing PDF Document Structure"
     assert soup.find(id="panel-intro").find("p").get_text() == (
-        "Knowing the structure of a document is key to using its content, "
-        "and section headings play a big role. "
-        "AI systems that use section context need parsers that preserve headings "
-        "and their hierarchy. The tests below explore some methods for this."
+        "This study compared 36 configurations of local tools, models and hosted APIs for parsing "
+        "PDF text and heading structure in four World Food Programme (WFP) evaluation reports. "
+        "Results cover 77 reference headings on 32 selected pages."
     )
     link = soup.select_one('#panel-results a[href="#panel-methods"]')
     assert link.get_text() == "methods and scoring"
