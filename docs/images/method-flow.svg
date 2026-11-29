@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img"><title>How the test works</title><desc>Step 1: GPT-6 Astra annotated each heading's text, page and level, giving training headings from 20 other reports and test headings on 32 pages. Step 2: each of 35 setups was fed whole PDFs, page images or eight-page PDFs. Step 3: each setup produced a list of headings with a page and level. Step 4: those were scored against the test headings. Training headings were used only to train Trained Extra Trees. Test headings were never shown to the tools.</desc>
+<rect x="0" y="0" width="1200" height="520" rx="16" fill="#f4f7fb"/>
+<rect x="20" y="20" width="1160" height="150" rx="16" fill="#ffffff" stroke="#d6e0e9"/>
+<text x="44" y="62" font-family="sans-serif" font-size="24" fill="#08755c" font-weight="700" text-anchor="start">1  Annotate</text>
+<text x="210" y="62" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">GPT-6 Astra labeled each heading’s text, page and level</text>
+<rect x="303" y="90" width="300" height="56" rx="16" fill="#e4f3ed" stroke="none"/>
+<text x="453" y="126" font-family="sans-serif" font-size="20" fill="#08755c" font-weight="700" text-anchor="middle">Training: 20 other reports</text>
+<rect x="870" y="90" width="290" height="56" rx="16" fill="#e4f3ed" stroke="none"/>
+<text x="1015" y="126" font-family="sans-serif" font-size="20" fill="#08755c" font-weight="700" text-anchor="middle">Test: 32 pages, 77 headings</text>
+<line x1="453" y1="146" x2="453" y2="156" stroke="#5b7083" stroke-width="3"/>
+<line x1="453" y1="164" x2="453" y2="174" stroke="#5b7083" stroke-width="3"/>
+<line x1="453" y1="182" x2="453" y2="192" stroke="#5b7083" stroke-width="3"/>
+<line x1="453" y1="200" x2="453" y2="210" stroke="#5b7083" stroke-width="3"/>
+<line x1="453" y1="218" x2="453" y2="228" stroke="#5b7083" stroke-width="3"/>
+<line x1="453" y1="236" x2="453" y2="246" stroke="#5b7083" stroke-width="3"/>
+<line x1="453" y1="254" x2="453" y2="264" stroke="#5b7083" stroke-width="3"/>
+<line x1="453" y1="272" x2="453" y2="282" stroke="#5b7083" stroke-width="3"/>
+<path d="M444 282L462 282L453 296z" fill="#5b7083"/>
+<text x="470" y="225" font-family="sans-serif" font-size="19" fill="#5b7083" font-weight="400" text-anchor="start">Used only to train</text>
+<text x="470" y="250" font-family="sans-serif" font-size="19" fill="#5b7083" font-weight="400" text-anchor="start">Trained Extra Trees</text>
+<line x1="1040" y1="146" x2="1040" y2="284" stroke="#5b7083" stroke-width="3"/>
+<path d="M1031 282L1049 282L1040 296z" fill="#5b7083"/>
+<text x="1022" y="225" font-family="sans-serif" font-size="19" fill="#5b7083" font-weight="400" text-anchor="end">Reference answers,</text>
+<text x="1022" y="250" font-family="sans-serif" font-size="19" fill="#5b7083" font-weight="400" text-anchor="end">never shown to the tools</text>
+<rect x="40" y="300" width="240" height="190" rx="16" fill="#ffffff" stroke="#d6e0e9"/>
+<text x="62" y="344" font-family="sans-serif" font-size="24" fill="#08755c" font-weight="700" text-anchor="start">2  Feed in</text>
+<text x="62" y="390" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">Whole PDFs,</text>
+<text x="62" y="420" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">page images or</text>
+<text x="62" y="450" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">eight-page PDFs</text>
+<rect x="333" y="300" width="240" height="190" rx="16" fill="#ffffff" stroke="#d6e0e9"/>
+<text x="355" y="344" font-family="sans-serif" font-size="24" fill="#08755c" font-weight="700" text-anchor="start">35 setups</text>
+<text x="355" y="390" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">Parsers, OCR and</text>
+<text x="355" y="420" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">vision models,</text>
+<text x="355" y="450" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">hosted APIs</text>
+<rect x="626" y="300" width="240" height="190" rx="16" fill="#ffffff" stroke="#d6e0e9"/>
+<text x="648" y="344" font-family="sans-serif" font-size="24" fill="#08755c" font-weight="700" text-anchor="start">3  Produce</text>
+<text x="648" y="390" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">A list of headings,</text>
+<text x="648" y="420" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">each with a page</text>
+<text x="648" y="450" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">and a level</text>
+<rect x="920" y="300" width="240" height="190" rx="16" fill="#ffffff" stroke="#d6e0e9"/>
+<text x="942" y="344" font-family="sans-serif" font-size="24" fill="#08755c" font-weight="700" text-anchor="start">4  Score</text>
+<text x="942" y="390" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">Right page,</text>
+<text x="942" y="420" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">matching text,</text>
+<text x="942" y="450" font-family="sans-serif" font-size="21" fill="#183247" font-weight="400" text-anchor="start">right level</text>
+<line x1="284" y1="395" x2="317" y2="395" stroke="#5b7083" stroke-width="3"/>
+<path d="M315 386L315 404L329 395z" fill="#5b7083"/>
+<line x1="577" y1="395" x2="610" y2="395" stroke="#5b7083" stroke-width="3"/>
+<path d="M608 386L608 404L622 395z" fill="#5b7083"/>
+<line x1="870" y1="395" x2="903" y2="395" stroke="#5b7083" stroke-width="3"/>
+<path d="M901 386L901 404L915 395z" fill="#5b7083"/>
+</svg>

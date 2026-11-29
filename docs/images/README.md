@@ -4,6 +4,7 @@ These original explanatory diagrams use invented text. They are not WFP report q
 
 - `heading-classification.svg` / `.png`: correct section, subsection and body-text labels compared with an incorrect hierarchy.
 - `heading-relevance.svg` / `.png`: why a summary passage and an acronyms entry can have different relevance to a user's question.
+- `method-flow.svg` / `.png`: the four steps of the experiment (annotate, feed in, produce, score), used in the article's Method section. It describes the method and shows no results.
 
 The SVGs are editable source artwork. The PNGs are 1920 pixels wide, cropped below the titles. Titles are normal text headings in the report, README and article. The relevance example uses an ERP (Enterprise Resource Planning) rollout in the question and both passages. Both are covered by this repository's MIT license. Text alternatives and captions accompany the embedded images.
 
@@ -14,7 +15,7 @@ uv run python - <<'PY'
 from pathlib import Path
 import pymupdf
 
-for source in Path('docs/images').glob('heading-*.svg'):
+for source in [*Path('docs/images').glob('heading-*.svg'), Path('docs/images/method-flow.svg')]:
     with pymupdf.open(source) as vector:
         pdf_bytes = vector.convert_to_pdf()
     with pymupdf.open(stream=pdf_bytes, filetype='pdf') as document:
