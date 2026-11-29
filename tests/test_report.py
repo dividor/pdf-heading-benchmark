@@ -237,7 +237,7 @@ def test_report_intro_and_metrics_link():
     assert soup.find(id="panel-intro").find("p").get_text() == (
         "Knowing the structure of a document is key to using its content, "
         "and section headings play a big role. "
-        "Any process parsing PDFs in order to use their content in AI must accurately parse section headings "
+        "AI systems that use section context need parsers that preserve headings "
         "and their hierarchy. The tests below explore some methods for this."
     )
     link = soup.select_one('#panel-results a[href="#panel-methods"]')

@@ -2,7 +2,7 @@
 
 from bs4 import BeautifulSoup
 
-from pdf_heading_benchmark.io import REPO
+from pdf_heading_benchmark.io import REPO, read_json
 
 
 def test_results_notes_follow_table_and_field_controls_are_concise():
@@ -55,7 +55,7 @@ def test_introduction_owns_the_opening_and_both_article_diagrams():
     main = soup.find("main")
     assert main.find("p", recursive=False) is None
     intro = soup.find(id="panel-intro")
-    assert "The study began with a World Food Programme" in intro.get_text()
+    assert "World Food Programme (WFP) evaluation reports" in intro.get_text()
     assert "I started" not in soup.get_text()
     assert "This benchmark measures extraction" not in soup.get_text()
     assert (
@@ -96,3 +96,25 @@ def test_brand_fonts_are_bundled_and_styles_keep_responsive_tabs():
     assert not soup.select('link[href*="fonts.googleapis.com"]')
     assert "repeat(7, minmax(0, 1fr))" in styles
     assert "repeat(2, minmax(0, 1fr))" in styles
+
+
+def test_introduction_scope_matches_the_corpus_and_links_to_wfp():
+    soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
+    intro = soup.find(id="panel-intro")
+    corpus = read_json(REPO / "configs/corpus.json")
+    pages = read_json(REPO / "configs/audit_pages.json")
+    gold = read_json(REPO / "configs/gold.json")
+    assert len(corpus) == 4
+    assert sum(len(value) for value in pages.values()) == 32
+    assert sum(len(value) for value in gold.values()) == 77
+    assert "77 reference headings on 32 selected pages from four reports" in intro.get_text()
+    assert "Separate reports were used to train and select the small classifiers" in intro.get_text()
+    assert "that particular report" not in intro.get_text()
+    assert "The study began" not in intro.get_text()
+    link = intro.find("a", string="World Food Programme (WFP) evaluation reports")
+    assert link["href"] == "https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146"
+    assert intro.find("a", href="#panel-documents")
+    for filename in ("supervised/corpus.json", "structure-v2/corpus.json"):
+        training = read_json(REPO / "configs" / filename)
+        fitted = {row["sha256"] for row in training if row["split"] in ("train", "validation")}
+        assert not fitted.intersection(row["sha256"] for row in corpus)

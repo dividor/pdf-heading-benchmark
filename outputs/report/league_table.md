@@ -2,11 +2,11 @@
 
 ## Introduction
 
-Knowing the structure of a document is key to using its content, and section headings play a big role. Any process parsing PDFs in order to use their content in AI must accurately parse section headings and their hierarchy. The tests below explore some methods for this.
+Knowing the structure of a document is key to using its content, and section headings play a big role. AI systems that use section context need parsers that preserve headings and their hierarchy. The tests below explore some methods for this.
 
-The study began with a World Food Programme (WFP) evaluation report and a simple task: extract its headings accurately, with levels and page numbers. Getting plausible-looking output was easy. Getting the hierarchy right was another matter.
+This study compares methods for extracting text and heading hierarchies from [World Food Programme (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). The main scored comparison covers 77 reference headings on 32 selected pages from four reports. Separate reports were used to train and select the small classifiers. The [Documents tab](#panel-documents) lists the reports and their annotations.
 
-A script corrected for that particular report would not answer the question. The aim was a repeatable method that could work across reports. This experiment covers native PDF parsers, local vision models, small trained classifiers and, now, hosted APIs.
+The aim was to find repeatable approaches that could work across reports. The techniques include native PDF parsers, local vision models, small trained classifiers and hosted APIs. Performance beyond the evaluated documents remains untested.
 
 ### Why headings matter
 
