@@ -74,7 +74,7 @@ Headings help determine whether a block of text is relevant to the user's questi
 
 ### Headings help us find the passages that matter
 
-![A summary passage and an acronyms entry mention ERP, but their heading paths indicate different relevance to a question about the ERP rollout.](../docs/images/heading-relevance.png)
+![For an ERP rollout question, a green check marks the summary with outcomes; a red X marks the glossary entry that only defines ERP.](../docs/images/heading-relevance.png)
 
 *Illustrative example; the sentences are invented, not quotations from the WFP reports.*
 

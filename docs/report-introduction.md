@@ -6,7 +6,7 @@ This study compared 36 configurations of local tools, models and hosted APIs for
 
 ### Headings help us find the passages that matter
 
-![For an ERP rollout question, the summary provides outcomes while the acronyms entry defines ERP.](../../docs/images/heading-relevance.png)
+![For an ERP rollout question, a green check marks the summary with outcomes; a red X marks the glossary entry that only defines ERP.](../../docs/images/heading-relevance.png)
 
 ### Heading labels change the document structure
 

@@ -4,6 +4,10 @@
 <text x="260" y="142" font-family="sans-serif" font-size="27" fill="#ffffff" font-weight="700">User asks: “What did the ERP rollout achieve?”</text>
 <path d="M600 165 V200 H300 V235 M600 200 H900 V235" fill="none" stroke="#7b8fa2" stroke-width="3"/>
 <rect x="45" y="235" width="535" height="290" rx="16" fill="#ffffff" stroke="#d6e0e9"/>
+<g id="summary-check" role="img" aria-label="Green check: relevant to this question">
+<circle cx="540" cy="270" r="23" fill="#e4f3ed"/>
+<path d="M528 270 L537 279 L553 260" fill="none" stroke="#08755c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
 <text x="70" y="280" font-family="sans-serif" font-size="27" fill="#183247" font-weight="700">Summary passage</text>
 <text x="70" y="320" font-family="sans-serif" font-size="21" fill="#526779" font-weight="400">Executive summary &gt; Key findings</text>
 <text x="70" y="375" font-family="sans-serif" font-size="23" fill="#183247" font-weight="400">“The ERP rollout reduced delays</text>
@@ -11,6 +15,10 @@
 <rect x="65" y="445" width="495" height="55" rx="16" fill="#e4f3ed" stroke="none"/>
 <text x="80" y="480" font-family="sans-serif" font-size="22" fill="#08755c" font-weight="700">Stronger candidate for this question</text>
 <rect x="620" y="235" width="535" height="290" rx="16" fill="#ffffff" stroke="#d6e0e9"/>
+<g id="glossary-cross" role="img" aria-label="Red cross: does not answer this question">
+<circle cx="1115" cy="270" r="23" fill="#fdebe8"/>
+<path d="M1105 260 L1125 280 M1125 260 L1105 280" fill="none" stroke="#b42318" stroke-width="5" stroke-linecap="round"/>
+</g>
 <text x="645" y="280" font-family="sans-serif" font-size="27" fill="#183247" font-weight="700">Glossary passage</text>
 <text x="645" y="320" font-family="sans-serif" font-size="21" fill="#526779" font-weight="400">Acronyms</text>
 <text x="645" y="375" font-family="sans-serif" font-size="23" fill="#183247" font-weight="400">“ERP = Enterprise Resource</text>
