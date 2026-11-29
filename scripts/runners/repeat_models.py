@@ -188,6 +188,7 @@ def main():
     args = parser.parse_args()
     root = prepare(args)
     sources = [*RUNNERS.glob("*.py"), REPO / "src/pdf_heading_benchmark/compact_prompt.py"]
+    sources += [REPO / "src/pdf_heading_benchmark/llm_prompt.py"]
     write(
         args.output / "protocol.json",
         dict(

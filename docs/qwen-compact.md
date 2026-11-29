@@ -62,12 +62,12 @@ python scripts/runners/run_qwen_compact.py \
   --input-data "$PDF_BENCHMARK_DATA" \
   --model Qwen3.6-27B-4bit \
   --model-record "$PDF_BENCHMARK_DATA/models/download-Qwen3.6-27B-4bit.json" \
-  --output "$PDF_BENCHMARK_DATA/qwen-compact/27b-run-002"
+  --output "$PDF_BENCHMARK_DATA/qwen-compact/27b-run-003"
 python scripts/runners/run_qwen_compact.py \
   --input-data "$PDF_BENCHMARK_DATA" \
   --model Qwen3.6-35B-A3B-4bit \
   --model-record "$PDF_BENCHMARK_DATA/models/download-Qwen3.6-35B-A3B-4bit.json" \
-  --output "$PDF_BENCHMARK_DATA/qwen-compact/35b-run-001"
+  --output "$PDF_BENCHMARK_DATA/qwen-compact/35b-run-002"
 ```
 
 The runner refuses existing output directories. For the follow-up, run:
@@ -76,7 +76,7 @@ The runner refuses existing output directories. For the follow-up, run:
 python scripts/runners/run_qwen_sparse_memory.py \
   --input-data "$PDF_BENCHMARK_DATA" \
   --model-record "$PDF_BENCHMARK_DATA/models/download-Qwen3.6-35B-A3B-4bit.json" \
-  --output "$PDF_BENCHMARK_DATA/qwen-compact/35b-memory-run-001"
+  --output "$PDF_BENCHMARK_DATA/qwen-compact/35b-memory-run-002"
 ```
 
 Run the models sequentially to avoid GPU/memory contention. To regenerate the published report without any models, use `uv run python scripts/qwen_compact_report.py` followed by `uv run pdf-headings report`. Importing a new run requires explicit `--runs /absolute/path/to/external-data/qwen-compact`; the importer checks inference source checksums before copying compact evidence. Keep fresh run directories and distinct published rows when changing settings.

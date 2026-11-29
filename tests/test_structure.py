@@ -67,6 +67,14 @@ def test_frozen_v2_has_no_prior_test_or_benchmark_documents():
     assert sum(len(r["review_pages"]) for r in records if r["split"] == "test") == 32
 
 
+def test_v2_training_reports_exclude_every_benchmark_test_report():
+    configs = Path(__file__).parents[1] / "configs"
+    benchmark = read_json(configs / "corpus.json")
+    excluded = {record["sha256"] for record in read_json(configs / "structure-v2/excluded.json")}
+    assert {record["sha256"] for record in benchmark} <= excluded
+    validate_records(read_json(configs / "structure-v2/corpus.json"), benchmark)
+
+
 def test_published_fresh_scores_recompute_from_frozen_annotations():
     from pdf_heading_benchmark.structure_data import config_hashes
 

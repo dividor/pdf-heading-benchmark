@@ -52,6 +52,7 @@ def protocol(args, pages):
         ]
         inputs.update({str(p.relative_to(args.input_data)): digest(p) for p in paths})
     sources = [Path(__file__), REPO / "src/pdf_heading_benchmark/compact_prompt.py"]
+    sources += [REPO / "src/pdf_heading_benchmark/llm_prompt.py"]
     sources += [REPO / "scripts/runners/decode_qwen.py", REPO / "configs/audit_pages.json"]
     return dict(
         created_at=datetime.now(UTC).isoformat(),

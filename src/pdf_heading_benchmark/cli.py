@@ -37,7 +37,7 @@ def run_method(method: str, root: Path) -> None:
             "Use docs/official-pipelines.md, or docs/evidencelab-and-ocr.md for EvidenceLab and Docling OCR."
         )
     manifest = read_json(root / "corpus/manifest.json")
-    environment = dict(os.environ, PDF_BENCHMARK_DATA=str(root))
+    environment = dict(os.environ, PDF_BENCHMARK_DATA=str(root), PYTHONPATH=str(REPO / "src"))
     for step in config["steps"]:
         command = runner_command(step)
         arguments = step.get("args", [])

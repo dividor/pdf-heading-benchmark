@@ -290,18 +290,18 @@ python scripts/runners/run_qwen_compact.py \
   --input-data &quot;$PDF_BENCHMARK_DATA&quot; \
   --model Qwen3.6-27B-4bit \
   --model-record &quot;$PDF_BENCHMARK_DATA/models/download-Qwen3.6-27B-4bit.json&quot; \
-  --output &quot;$PDF_BENCHMARK_DATA/qwen-compact/27b-run-002&quot;
+  --output &quot;$PDF_BENCHMARK_DATA/qwen-compact/27b-run-003&quot;
 python scripts/runners/run_qwen_compact.py \
   --input-data &quot;$PDF_BENCHMARK_DATA&quot; \
   --model Qwen3.6-35B-A3B-4bit \
   --model-record &quot;$PDF_BENCHMARK_DATA/models/download-Qwen3.6-35B-A3B-4bit.json&quot; \
-  --output &quot;$PDF_BENCHMARK_DATA/qwen-compact/35b-run-001&quot;
+  --output &quot;$PDF_BENCHMARK_DATA/qwen-compact/35b-run-002&quot;
 </code></pre>
 <p>The runner refuses existing output directories. For the follow-up, run:</p>
 <pre><code class="language-sh">python scripts/runners/run_qwen_sparse_memory.py \
   --input-data &quot;$PDF_BENCHMARK_DATA&quot; \
   --model-record &quot;$PDF_BENCHMARK_DATA/models/download-Qwen3.6-35B-A3B-4bit.json&quot; \
-  --output &quot;$PDF_BENCHMARK_DATA/qwen-compact/35b-memory-run-001&quot;
+  --output &quot;$PDF_BENCHMARK_DATA/qwen-compact/35b-memory-run-002&quot;
 </code></pre>
 <p>Run the models sequentially to avoid GPU/memory contention. To regenerate the published report without any models, use <code>uv run python scripts/qwen_compact_report.py</code> followed by <code>uv run pdf-headings report</code>. Importing a new run requires explicit <code>--runs /absolute/path/to/external-data/qwen-compact</code>; the importer checks inference source checksums before copying compact evidence. Keep fresh run directories and distinct published rows when changing settings.</p>
 </main></body></html>

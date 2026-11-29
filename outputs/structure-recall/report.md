@@ -1,4 +1,4 @@
-# OUR METHOD: retraining for greater coverage
+# Trained Extra Trees: retraining for greater coverage
 
 **Outcome: coverage improved over the confidence-filtered model, but the practical quality problem remains.** On the original 77-heading benchmark, this experiment recovers 66 titles (85.7%), with 50 at the right level (64.9%) and 21 extras. The confidence-filtered model recovered 39 titles, with 34 at the right level and two extras. The older unfiltered context model already had 50 correct heading-level pairs and 23 extras. This is not a breakthrough or a production-ready result.
 

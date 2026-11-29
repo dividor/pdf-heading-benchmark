@@ -250,9 +250,14 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>Fraction of predictions with a matching title, page and level.</td>
 </tr>
 <tr>
-<td>Joint recall</td>
+<td>Correct level (%) / joint recall</td>
 <td>C / G</td>
 <td>Fraction of reference headings recovered with the correct level.</td>
+</tr>
+<tr>
+<td>Incorrect level (%)</td>
+<td>(M − C) / G</td>
+<td>Fraction of reference headings matched by title and page but given a wrong or absent level; M is the number of matched titles.</td>
 </tr>
 <tr>
 <td>Joint F1</td>
@@ -262,10 +267,11 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 </tbody>
 </table>
 <p>Joint false positives are <strong>P − C</strong>; joint false negatives are <strong>G − C</strong>. A matched title with a wrong or unknown level contributes one of each. An unmatched prediction contributes a false positive; an unmatched reference contributes a false negative. Extra duplicates cannot share credit for one reference. A heading on the wrong page cannot match that reference.</p>
-<p>Equivalently, <strong>F0.5 = C / (C + 0.8 × false positives + 0.2 × false negatives)</strong>. This makes the precision preference explicit. <strong>It is not the percentage of reference headings recovered.</strong> OUR METHOD scores <strong>70.5%</strong> from C = 34, P = 41 and G = 77, while its joint recall is <strong>44.2% (34/77)</strong>. It has seven joint false positives: two extra titles and five wrong levels.</p>
+<p>Equivalently, <strong>F0.5 = C / (C + 0.8 × false positives + 0.2 × false negatives)</strong>. This makes the precision preference explicit. <strong>It is not the percentage of reference headings recovered.</strong> Trained Extra Trees scores <strong>70.5%</strong> from C = 34, P = 41 and G = 77, while its joint recall is <strong>44.2% (34/77)</strong>. It has seven joint false positives: two extra titles and five wrong levels.</p>
 <p><strong>Examples:</strong> C = 9, P = 12, G = 10 gives precision <strong>75%</strong>, recall <strong>90%</strong> and F0.5 <strong>77.6%</strong>. The four-heading example in the score details has C = 2, P = 4, G = 4 and scores <strong>50%</strong>. Empty output scores zero. A zero denominator gives zero by the implementation’s convention. <a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/joint_metrics.py">Metric code</a>.</p>
-<p>The league table ranks all completed configurations by joint F0.5, without a PASS/FAIL gate. Heading-only precision ignores level errors and remains a diagnostic. Historically, OUR METHOD’s confidence filter maximized validation joint F0.5 <strong>among settings with at least 95% heading-only precision</strong>. That selection rule remains unchanged in the <a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md">experiment record</a>.</p>
+<p>The league table ranks all completed configurations by joint F0.5, without a PASS/FAIL gate. Heading-only precision ignores level errors and remains a diagnostic. Historically, Trained Extra Trees’s confidence filter maximized validation joint F0.5 <strong>among settings with at least 95% heading-only precision</strong>. That selection rule remains unchanged in the <a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md">experiment record</a>.</p>
 <p>These scores measure agreement with GPT-6 Astra annotations checked by Matthew Harris on the sampled test pages. They do not establish full-document accuracy, independent human agreement or performance on other document collections.</p>
+<p>Recheck all displayed percentages against the saved model predictions with <code>uv run pytest tests/test_metric_audit.py -q</code>. The test replays title matching for every configuration and document, counts correct, wrong-level, missed and extra headings, and checks the generated HTML cells. It does not run model inference or call APIs.</p>
 <h2>Every validation setting</h2>
 <table>
 <thead>
