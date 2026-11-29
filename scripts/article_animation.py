@@ -31,6 +31,8 @@ TYPES = {
     "api": ("API", "#7c3aed", "#ede9fe", "Hosted document parsing service"),
     "llm": ("LLM + context", "#ca8a04", "#fdecc8", "Page image plus text, candidates and PDF tags"),
 }
+# Configurations the author chose not to feature on the card; they stay in the report.
+LEFT_OUT = {"evidencelab"}
 OUTLINE = [(1, "Executive summary"), (2, "Key findings"), (3, "Finding 1"), (1, "Acronyms")]
 EXAMPLES = [
     ("H1 Executive summary", "H1 Executive summary", True),
@@ -65,7 +67,7 @@ def duration(seconds: float) -> str:
 
 
 def short(name: str) -> str:
-    for mark in (" / ", " — ", " (", " 4-bit"):
+    for mark in (" / ", " — ", " (", " 4-bit", " basic"):
         name = name.split(mark)[0]
     return name
 
@@ -75,10 +77,14 @@ def selection() -> list[dict]:
     families = {key: value["family"] for key, value in read_json(REPO / "configs/techniques.json").items()}
     best: dict[str, dict] = {}
     for row in report_rows("league_table.json"):
-        group = kind(families[row["method"]])
+        group = None if row["method"] in LEFT_OUT else kind(families[row["method"]])
         if group and (group not in best or row["joint_f05"] > best[group]["joint_f05"]):
             best[group] = {**row, "kind": group}
-    return sorted(best.values(), key=lambda row: row["joint_f05"])
+    rows = sorted(best.values(), key=lambda row: row["joint_f05"])
+    # The three highest scores are drawn in green; the others keep their type's colour.
+    for place, row in enumerate(reversed(rows)):
+        row["bar"] = GREEN if place < 3 else TYPES[row["kind"]][1]
+    return rows
 
 
 def mix(colour: str, amount: float, base: str = "#ffffff") -> tuple[int, ...]:
@@ -199,12 +205,12 @@ def result_rows(card: Card, rows: list[dict], now: float) -> None:
         card.text((162, y + 20), detail, 10.5, fill=MUTED)
         time = duration(seconds_for_32_pages(row)) if shown > 0 else "—"
         card.text((478, y + 13), time, 12, "Semibold", mix(INK, max(shown, 0.3)), "mm")
-        card.bar((540, y + 5, 704, y + 21), row["joint_f05"], colour, shown)
+        card.bar((540, y + 5, 704, y + 21), row["joint_f05"], row["bar"], shown)
         score = f"{row['joint_f05']:.1%}" if shown > 0.95 else "—"
         card.text((714, y + 13), score, 14, "Bold", INK if shown > 0.95 else FAINT, "lm")
     if now > 4.6 + len(rows) * 1.1:
         y = 350 + (len(rows) - 1) * 62
-        card.box((578, y + 27, 666, y + 45), fill=TYPES[rows[-1]["kind"]][1], radius=9)
+        card.box((578, y + 27, 666, y + 45), fill=rows[-1]["bar"], radius=9)
         card.text((622, y + 36), "Top score", 10.5, "Bold", "white", "mm")
 
 
@@ -213,7 +219,7 @@ def found_and_levelled(card: Card, rows: list[dict], now: float) -> None:
     shown = ease(now, 10.8)
     for index, row in enumerate(rows):
         y = 712 + index * 54
-        colour = TYPES[row["kind"]][1]
+        colour = row["bar"]
         card.text((52, y), short(row["name"]), 11.5, "Semibold")
         for line, (label, count, tone) in enumerate(
             (("found", row["matched"], mix(colour, 0.4)), ("right level", row["correct_level"], colour))
@@ -233,7 +239,7 @@ def time_panel(card: Card, rows: list[dict], now: float) -> None:
         y = 712 + index * 21
         seconds = seconds_for_32_pages(row)
         card.text((424, y + 6), short(row["name"]), 10.5, "Medium", anchor="lm")
-        card.bar((574, y, 700, y + 12), seconds / slowest, TYPES[row["kind"]][1], shown)
+        card.bar((574, y, 700, y + 12), seconds / slowest, row["bar"], shown)
         value = duration(seconds) if shown > 0.95 else "—"
         card.text((708, y + 6), value, 10.5, "Semibold", INK if shown > 0.95 else FAINT, "lm")
     card.text((424, 824), "Local runs used one 48 GB Mac; API time includes the network.", 9.5, fill=MUTED)
