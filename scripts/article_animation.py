@@ -35,8 +35,8 @@ OUTLINE = [(1, "Executive summary"), (2, "Key findings"), (3, "Finding 1"), (1, 
 EXAMPLES = [
     ("H1 Executive summary", "H1 Executive summary", True),
     ("H2 Key findings", "H1 Key findings", False),
+    ("H3 Finding 1", "H3 Finding 1", True),
     ("H1 Acronyms", "missed", False),
-    ("not a heading", "H2 Table 3: Costs", False),
 ]
 
 
@@ -171,9 +171,10 @@ def scoring_example(card: Card, now: float) -> None:
     for index, (reference, tool, good) in enumerate(EXAMPLES):
         shown = ease(now, 2.3 + index * 0.5, 0.4)
         y = 156 + index * 27
-        colour = GREEN if good else RED
-        tint = "#dcfce7" if good else "#fee2e2"
-        for x0, x1, value in ((415, 570, reference), (576, 726, tool)):
+        # The reference is the answer key, so it is always green; only the tool's side can be wrong.
+        cells = ((415, 570, reference, True), (576, 726, tool, good))
+        for x0, x1, value, right in cells:
+            colour, tint = (GREEN, "#dcfce7") if right else (RED, "#fee2e2")
             card.box((x0, y, x1, y + 22), fill=mix(tint, shown), outline=mix(colour, shown, LINE), radius=5)
             card.text(((x0 + x1) / 2, y + 11), value, 10.5, "Medium", mix(INK, 0.35 + 0.65 * shown), "mm")
         if shown > 0.5:
