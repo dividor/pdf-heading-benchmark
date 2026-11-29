@@ -1,12 +1,18 @@
 """Document tables and annotation previews must use the actual frozen labels."""
 
 import hashlib
+import re
 from collections import Counter
 
 from bs4 import BeautifulSoup
 
 from pdf_heading_benchmark.io import REPO, read_json
-from pdf_heading_benchmark.reference_documents import annotation_link, annotation_page, reference_documents
+from pdf_heading_benchmark.reference_documents import (
+    annotation_dialog,
+    annotation_key,
+    annotations_markdown,
+    reference_documents,
+)
 
 
 def test_document_roles_counts_and_no_benchmark_training_overlap():
@@ -25,26 +31,41 @@ def test_document_roles_counts_and_no_benchmark_training_overlap():
     assert sum(len(d["annotations"]) for d in expanded_training) == 887
 
 
-def test_all_annotations_are_readable_and_all_document_links_resolve():
+def test_every_annotation_is_a_dialog_inside_the_report_with_a_link_that_opens_it():
+    report = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     for record in reference_documents():
-        output = REPO / "outputs/report" / annotation_link(record)
-        assert output.read_text() == annotation_page(record)
-        soup = BeautifulSoup(output.read_text(), "html.parser")
-        assert len(soup.select(".outline li")) == len(record["annotations"])
+        key = annotation_key(record)
+        panel = report.find("dialog", id=f"annotation-{key}")
+        expected = BeautifulSoup(annotation_dialog(record), "html.parser").dialog
+        assert panel.get_text() == expected.get_text()
+        assert len(panel.select(".outline li")) == len(record["annotations"])
         for annotation in record["annotations"]:
-            section = soup.find(id=f"page-{annotation['page']}")
+            section = panel.find("section", attrs={"data-page": str(annotation["page"])})
             assert annotation.get("title", annotation.get("text")) in section.get_text()
             assert section.find("a")["href"] == f"{record['url']}#page={annotation['page']}"
         for page in record["review_pages"]:
-            assert "Fully annotated page" in soup.find(id=f"page-{page}").get_text()
-    report = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
-    links = report.select('#panel-documents a[href^="annotations/"]')
-    assert len(links) == 56
-    assert all((REPO / "outputs/report" / link["href"]).exists() for link in links)
+            section = panel.find("section", attrs={"data-page": str(page)})
+            assert "Fully annotated page" in section.get_text()
+        opener = report.select_one(f'#panel-documents a[data-technique="annotation-{key}"]')
+        assert opener["href"] == f"#annotation-{key}"
+    assert len(report.select("dialog.annotation-dialog")) == 56
+    assert not (REPO / "outputs/report/annotations").exists()
 
 
-def test_annotation_html_escapes_source_text_and_labels_partial_pages():
+def test_markdown_report_links_reach_the_annotations_in_one_markdown_file():
+    annotations = (REPO / "outputs/report/annotations.md").read_text()
+    assert annotations == annotations_markdown()
+    links = set(
+        re.findall(r"\(annotations\.md#([a-z0-9-]+)\)", (REPO / "outputs/report/league_table.md").read_text())
+    )
+    assert links == {annotation_key(record) for record in reference_documents()}
+    for key in links:
+        assert f"\n## {key}\n" in annotations
+
+
+def test_annotation_dialog_escapes_source_text_and_labels_partial_pages():
     record = dict(
+        id=1,
         title="<unsafe>",
         dataset="expanded",
         split="train",
@@ -52,11 +73,11 @@ def test_annotation_html_escapes_source_text_and_labels_partial_pages():
         url="https://example.org/doc.pdf",
         annotations=[dict(page=2, level=2, text="<script>")],
     )
-    soup = BeautifulSoup(annotation_page(record), "html.parser")
+    soup = BeautifulSoup(annotation_dialog(record), "html.parser")
     assert soup.find("script") is None
-    assert soup.h1.get_text() == "<unsafe>"
-    assert "No reference headings" in soup.find(id="page-1").get_text()
-    assert "Positive labels only" in soup.find(id="page-2").get_text()
+    assert soup.h2.get_text() == "<unsafe>"
+    assert "No reference headings" in soup.find("section", attrs={"data-page": "1"}).get_text()
+    assert "Positive labels only" in soup.find("section", attrs={"data-page": "2"}).get_text()
 
 
 def test_review_confirmation_preserves_frozen_labels():

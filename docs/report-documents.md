@@ -2,7 +2,7 @@
 
 Documents have separate roles: **training** fits model weights; **validation** selects settings; **test/regression** measures the selected configuration. All splits are by report. The tables link official PDFs and readable reference annotations, including exact pages and heading levels.
 
-ChatGPT GPT-6 Astra created the annotations; Matthew Harris checked all training and test labels. Previews show expected headings and source-page links, including fully reviewed pages with no headings. They are sampled annotations, not complete document outlines.
+ChatGPT GPT-6 Astra created the annotations; the author checked all training and test labels. Previews show expected headings and source-page links, including fully reviewed pages with no headings. They are sampled annotations, not complete document outlines.
 
 Source URLs and checksums: [baseline manifest](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/supervised/corpus.json) · [expanded manifest](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json) · [benchmark manifest](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/corpus.json).
 

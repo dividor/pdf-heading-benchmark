@@ -31,7 +31,7 @@ Regenerate both panels with `uv run python scripts/report_panels.py`. The access
 
 ## OCR field overview
 
-`ocr-field-overview.png` reproduces OpenBMB's recent quality-versus-throughput chart without alteration, under Apache 2.0. It covers fourteen OCR systems. Credit belongs to OpenBMB, not this repository's author. `configs/ocr-field-overview.json` pins the source URL, checksum, provenance and scope. It is an author-reported NVIDIA comparison, not our WFP experiment or Mac timing data. The report copies it into its output folder for local serving; the article uses the same attributed image.
+`ocr-field-overview.png` reproduces OpenBMB's recent quality-versus-throughput chart without alteration, under Apache 2.0. It covers fourteen OCR systems. Credit belongs to OpenBMB, not this repository's author. `configs/ocr-field-overview.json` pins the source URL, checksum, provenance and scope. It is an author-reported NVIDIA comparison, not our WFP experiment or Mac timing data. The report does not use it.
 
 ## Supervised-method review images
 
