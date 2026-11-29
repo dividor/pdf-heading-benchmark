@@ -37,3 +37,14 @@ def test_protocol_distinguishes_pipeline_inputs_and_omits_button_instructions():
     assert "EvidenceLab" in table.get_text()
     assert "Heading refinement" in table.get_text()
     assert "Vision models with document context" in table.get_text()
+
+
+def test_headings_recovered_is_visible_without_a_diagnostic_toggle():
+    soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
+    assert soup.find(id="show-diagnostics") is None
+    assert "show-diagnostics" not in soup.get_text()
+    headers = soup.select(".league-table th")
+    assert headers[7].get_text().startswith("Headings recovered")
+    css = (REPO / "docs/report-tabs.css").read_text()
+    assert ":nth-child(8)" not in css
+    assert "show-diagnostics" not in (REPO / "docs/report-tabs.js").read_text()

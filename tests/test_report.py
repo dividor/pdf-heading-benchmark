@@ -200,7 +200,7 @@ def test_tabs_preserve_deep_links_and_keep_results_first():
     assert results.find(id="our-trained-model")
     assert soup.find(id="published-comparison").find_parent(class_="report-panel")["id"] == "panel-field"
     assert soup.find(id="sequential-gpu-reruns").find_parent(class_="report-panel")["id"] == "panel-results"
-    assert soup.find(id="show-diagnostics")
+    assert soup.find(id="show-diagnostics") is None
     assert "OvisOCR3" in soup.find(id="panel-field").get_text()
     assert not soup.select('.report-panel dialog[id^="technique-"]')
     assert len(soup.select('#panel-field dialog[id^="field-model-"]')) == 39

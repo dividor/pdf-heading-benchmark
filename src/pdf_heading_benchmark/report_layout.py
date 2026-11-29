@@ -46,16 +46,10 @@ def tab_shell(soup):
 
 
 def compact_tables(soup):
-    """Keep diagnostics available without letting them dominate the main table."""
+    """Wrap report tables for horizontal scrolling."""
     table = soup.find("table")
     if table is None:
         raise ValueError("Report has no results table")
-    controls = BeautifulSoup(
-        '<div class="table-controls"><label><input type="checkbox" id="show-diagnostics"> '
-        "Show diagnostic columns (status, heading detection, prose)</label></div>",
-        "html.parser",
-    )
-    table.insert_before(controls)
     for item in soup.find_all("table"):
         wrapper = soup.new_tag("div", attrs={"class": "report-table-scroll", "tabindex": "0"})
         wrapper["role"] = "region"

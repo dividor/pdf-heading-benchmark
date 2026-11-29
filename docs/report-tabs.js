@@ -40,9 +40,6 @@
   });
   document.documentElement.classList.add('report-enhanced');
   document.querySelector('.report-tabs').hidden = false;
-  document.querySelector('#show-diagnostics').addEventListener('change', event => {
-    document.querySelector('.league-table').classList.toggle('show-diagnostics', event.target.checked);
-  });
   window.addEventListener('hashchange', followHash);
   window.addEventListener('popstate', followHash);
   followHash();

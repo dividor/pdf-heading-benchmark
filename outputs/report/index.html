@@ -131,16 +131,14 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 .report-panel .league-table th, .report-panel .league-table td { padding: 10px; min-width: 75px; }
 .report-panel .league-table td:first-child { min-width: 190px; max-width: 260px; font-weight: 600; }
 .report-panel .league-table td:nth-child(6) { min-width: 105px; }
-.report-enhanced .league-table:not(.show-diagnostics) :is(th,td):is(:nth-child(7),:nth-child(8),:nth-child(10)) { display: none; }
-.table-controls { font-size: 14px; margin-top: 16px; }
-.table-controls input { accent-color: #075868; }
+.league-table :is(th,td):is(:nth-child(7),:nth-child(10)) { display: none; }
 #panel-results > ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; }
 #panel-results > ul > li { background: white; border: 1px solid #cbdde4; border-top: 4px solid #087e88; padding: 18px; border-radius: 10px; font-size: 14px; }
 .evidence-section { border: 1px solid #cbdde4; background: white; border-radius: 10px; padding: 18px; margin: 14px 0; }
 .evidence-section > summary { font-size: 18px; font-weight: 650; cursor: pointer; }
 @media (max-width: 800px) { #panel-results > ul { grid-template-columns: 1fr; } }
 @media print {
-  .report-tabs, .table-controls { display: none; }
+  .report-tabs { display: none; }
   .report-panel[hidden] { display: block; }
   .report-table-scroll { overflow: visible; }
 }
@@ -166,7 +164,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 </ul>
 <p>See <a href="#panel-methods">methods and scoring</a> for more details on metrics</p>
 <h2>Results</h2>
-<div class="table-controls"><label><input id="show-diagnostics" type="checkbox"/> Show diagnostic columns (status, heading detection, prose)</label></div><div aria-label="Scrollable data table" class="report-table-scroll" role="region" tabindex="0"><table class="league-table">
+<div aria-label="Scrollable data table" class="report-table-scroll" role="region" tabindex="0"><table class="league-table">
 <thead>
 <tr>
 <th>Configuration <button aria-controls="column-help-0" aria-haspopup="dialog" aria-label="About Configuration" class="info-button" data-technique="column-help-0" title="About Configuration" type="button"><span aria-hidden="true">i</span></button></th>
@@ -2622,9 +2620,6 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
   });
   document.documentElement.classList.add('report-enhanced');
   document.querySelector('.report-tabs').hidden = false;
-  document.querySelector('#show-diagnostics').addEventListener('change', event => {
-    document.querySelector('.league-table').classList.toggle('show-diagnostics', event.target.checked);
-  });
   window.addEventListener('hashchange', followHash);
   window.addEventListener('popstate', followHash);
   followHash();
