@@ -9,7 +9,7 @@ from pdf_heading_benchmark.report_styles import report_styles
 
 KEY = "structure_recall"
 OUT = REPO / "outputs/structure-recall"
-REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
+REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/main/"
 
 
 def publish_row(historical: dict) -> dict:

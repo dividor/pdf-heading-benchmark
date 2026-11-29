@@ -9,7 +9,7 @@ from pdf_heading_benchmark.report import build_report, table
 from pdf_heading_benchmark.report_styles import report_styles
 
 OUT = REPO / "outputs/structure-v2"
-REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
+REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/main/"
 NAMES = {
     "original_v1": "Original model v1",
     "expanded_line": "v2: more annotations",

@@ -14,7 +14,7 @@ from pdf_heading_benchmark.prediction_comparison import (
 from pdf_heading_benchmark.report_help import column_help, info_button
 from pdf_heading_benchmark.run_instructions import instructions, run_html, run_markdown
 
-REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
+REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/main/"
 
 
 def resources(row: dict, method: dict, technique: dict) -> list[dict]:
