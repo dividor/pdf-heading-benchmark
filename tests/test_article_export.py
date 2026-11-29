@@ -89,4 +89,4 @@ def test_report_and_article_use_the_same_error_columns():
         report_values = dict(zip(HEADERS, cells(row, methods[row["method"]]), strict=True))
         article_values = article_cells(row, methods[row["method"]])
         assert report_values["Extra Headings"] == article_values[4]
-        assert report_values["Incorrect level"] == article_values[5]
+        assert report_values["Incorrect level (%)"] == article_values[5]

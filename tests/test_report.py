@@ -145,7 +145,7 @@ def test_league_shows_joint_precision_and_recall_without_detection_gate():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     table = soup.select_one("table.league-table")
     headers = [th.contents[0].strip() for th in table.find_all("th")]
-    assert headers[2:5] == ["Primary score: joint F0.5", "Joint precision", "Joint recall"]
+    assert headers[2:5] == ["Primary score: joint F0.5", "Joint precision", "Correct level (%)"]
     assert "PASS" not in table.get_text() and "FAIL" not in table.get_text()
     rows = {row["method"]: row for row in read_json(REPO / "outputs/report/results.json")}
     for key in ("mineru_basic", "structure_precision"):

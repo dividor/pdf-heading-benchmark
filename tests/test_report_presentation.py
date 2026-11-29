@@ -13,8 +13,11 @@ def test_results_notes_follow_table_and_field_controls_are_concise():
     assert "Select a row" not in results.get_text()
     table_wrapper = results.select_one(".report-table-scroll")
     note = table_wrapper.find_next_sibling("p")
+    assert "77 reference headings" in note.get_text()
+    assert "Missed headings" in note.get_text()
+    note = note.find_next_sibling("p")
     assert note.get_text().startswith("API inputs contain eight selected pages per report")
-    assert note.get_text() == (REPO / "docs/report-table-notes.md").read_text().strip()
+    assert note.get_text() == (REPO / "docs/report-table-notes.md").read_text().strip().split("\n\n")[1]
     markdown = (REPO / "outputs/report/league_table.md").read_text()
     assert markdown.index("| Configuration") < markdown.index(note.get_text())
     field = soup.find(id="panel-field")

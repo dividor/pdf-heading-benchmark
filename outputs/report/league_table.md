@@ -26,44 +26,46 @@ See [methods and scoring](#panel-methods) for more details on metrics
 
 ## Results
 
-| Configuration | Time for 32 pages | Primary score: joint F0.5 | Joint precision | Joint recall | Method / code | Status | Headings recovered | Extra Headings | Incorrect level | Native prose retention | Time per page | API USD / 500 pages |
+| Configuration | Time for 32 pages | Primary score: joint F0.5 | Joint precision | Correct level (%) | Method / code | Status | Headings recovered | Extra Headings | Incorrect level (%) | Native prose retention | Time per page | API USD / 500 pages |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Qwen3.6-27B / MLX 4-bit / sampled visual memory](https://huggingface.co/Qwen/Qwen3.6-27B) | **54 min 2 sec**<br>Measured | **82.7%** | 82.3% (65/79) | 84.4% (65/77) | [Ask Qwen3.6-27B to identify headings using the current page’s image and text, possible headings from the whole document, author-supplied tags and selected earlier page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) | completed | 100.0% (77/77) | 2 | 15.6% | — | **1 min 41 sec**<br>Latest sequential run | Local; not priced |
-| [Qwen3.6-27B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **35 min 33 sec**<br>Measured | **77.1%** | 76.9% (60/78) | 77.9% (60/77) | [Qwen3.6-27B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 1 | 22.1% | — | **1 min 7 sec**<br>Latest sequential run | Local; not priced |
-| [Google Gemini Layout Parser (API)](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) | **3 min 56 sec**<br>Measured | **73.5%** | 73.7% (56/76) | 72.7% (56/77) | [Google Gemini Layout Parser: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 97.4% (75/77) | 1 | 24.7% | 99.0% | **7.4 sec** | $5.00<br>Published rate |
-| [Chandra OCR 2 / MLX](https://huggingface.co/datalab-to/chandra-ocr-2) | **14 min 46 sec**<br>Measured | **72.6%** | 73.6% (53/72) | 68.8% (53/77) | [Chandra OCR 2 reads page images using its authors’ layout-reading prompt and image preparation.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) | completed | 90.9% (70/77) | 2 | 22.1% | 98.7% | **27.7 sec**<br>Latest sequential run | Local; not priced |
-| [Mistral OCR 3 (API)](https://docs.mistral.ai/models/ocr-3-25-12) | **32.4 sec**<br>Measured | **71.6%** | 73.5% (50/68) | 64.9% (50/77) | [Mistral OCR 3: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 87.0% (67/77) | 1 | 22.1% | 99.1% | **1 sec** | $1.00<br>Published rate |
-| <span id="our-trained-model"></span>[**Trained Extra Trees — confidence-filtered (F0.5-selected)**](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md) | **0.714 sec**<br>Estimated from 11.7 sec measured over 523 pages | **70.5%** | 82.9% (34/41) | 44.2% (34/77) | [Three Extra Trees classifiers trained locally for this benchmark on 20 WFP reports: join lines, assign heading levels and compare successive levels. Reuse those models with a validation-selected 0.70 confidence filter.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/optimize_precision.py) | completed | 50.6% (39/77) | 2 | 6.5% | — | **0.022 sec** | Local; not priced |
-| [Qwen3.6-35B-A3B 4-bit — visual memory](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **8 min 19 sec**<br>Measured | **69.0%** | 69.3% (52/75) | 67.5% (52/77) | [Qwen3.6-35B-A3B MLX 4-bit; original prompt, larger current image and up to six previous page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) | completed | 97.4% (75/77) | 0 | 29.9% | — | **15.6 sec**<br>Latest sequential run | Local; not priced |
-| [Qwen3.6-35B-A3B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **5 min 42 sec**<br>Measured | **68.8%** | 68.8% (53/77) | 68.8% (53/77) | [Qwen3.6-35B-A3B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 0 | 31.2% | — | **10.7 sec**<br>Latest sequential run | Local; not priced |
-| [OvisOCR3 — upstream prompt and vLLM Metal](https://huggingface.co/ATH-MaaS/OvisOCR3) | **6 min 58 sec**<br>Measured | **65.0%** | 72.0% (36/50) | 46.8% (36/77) | [OvisOCR3 reads each page with its official Markdown prompt through vLLM Metal. We use the upstream cleanup and preserve the model’s heading levels.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py) | completed | 63.6% (49/77) | 1 | 16.9% | 99.5% | **13.1 sec** | Local; not priced |
-| <span id="our-original-model"></span>[Trained Extra Trees — grouped context (previous selection)](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.768 sec**<br>Estimated from 12.6 sec measured over 523 pages | **58.8%** | 57.5% (50/87) | 64.9% (50/77) | [Use three Extra Trees classifiers to join wrapped titles, recognize headings and levels, and compare the levels of neighboring headings.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 83.1% (64/77) | 23 | 18.2% | — | **0.024 sec** | Local; not priced |
-| [Trained Extra Trees — coverage trial](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-recall/report.md) | **1 sec**<br>Estimated from 16.4 sec measured over 523 pages | **58.8%** | 57.5% (50/87) | 64.9% (50/77) | [Refit Extra Trees on the same 20 training reports; compare 64 validation settings for precision and coverage. No setting met both 80% targets; this is the predeclared diagnostic fallback.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/retrain_recall.py) | completed | 85.7% (66/77) | 21 | 20.8% | — | **0.031 sec** | Local; not priced |
-| [LightOnOCR-3-0.8B / MLX](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) | **6 min 9 sec**<br>Measured | **57.9%** | 57.5% (46/80) | 59.7% (46/77) | [LightOnOCR-3-0.8B reads one page image at a time and returns text with locations on the page.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py) | completed | 93.5% (72/77) | 8 | 33.8% | 99.5% | **11.5 sec**<br>Latest sequential run | Local; not priced |
-| [LightOnOCR-3-4B / MLX grounding](https://huggingface.co/lightonai/LightOnOCR-3-4B) | **17 min 36 sec**<br>Measured | **57.9%** | 57.5% (46/80) | 59.7% (46/77) | [LightOnOCR-3-4B reads page images and returns text with page locations, using the same output convention as the 0.8-billion-parameter model.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) | completed | 93.5% (72/77) | 8 | 33.8% | 99.3% | **33 sec**<br>Latest sequential run | Local; not priced |
-| [Trained Extra Trees — learned grouping](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.732 sec**<br>Estimated from 12 sec measured over 523 pages | **55.8%** | 53.7% (51/95) | 66.2% (51/77) | [Train two Extra Trees classifiers: one decides which neighboring lines belong to the same heading, and one labels the resulting text groups as body text or H1–H5.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 96.1% (74/77) | 21 | 29.9% | — | **0.023 sec** | Local; not priced |
-| [EvidenceLab — Docling + hierarchical post-processing](https://github.com/dividor/evidencelab) | **36.1 sec**<br>Estimated from 9 min 50 sec measured over 523 pages | **51.8%** | 52.9% (37/70) | 48.1% (37/77) | [Parse full PDFs with EvidenceLab’s pinned Docker image, including its hierarchy and final TOC processing.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py) | completed | 81.8% (63/77) | 7 | 33.8% | 96.7% | **1.1 sec** | Local; not priced |
-| [Azure Document Intelligence Layout (API)](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) | **50.9 sec**<br>Measured | **47.3%** | 48.5% (33/68) | 42.9% (33/77) | [Azure Document Intelligence Layout: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 84.4% (65/77) | 3 | 41.6% | 99.9% | **1.6 sec** | $5.00<br>Published rate |
-| [Trained Extra Trees — more annotations](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.567 sec**<br>Estimated from 9.3 sec measured over 523 pages | **44.9%** | 43.2% (41/95) | 53.2% (41/77) | [Test whether more labeled examples improve the original single-classifier design.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 89.6% (69/77) | 26 | 36.4% | — | **0.018 sec** | Local; not priced |
-| [Trained Extra Trees — original line classifier](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py) | **0.473 sec**<br>Estimated from 7.7 sec measured over 523 pages | **44.5%** | 44.3% (35/79) | 45.5% (35/77) | [Train one Extra Trees classifier to decide whether each PDF text line is body text or a heading at a particular level.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/supervised/compare.py) | completed | 76.6% (59/77) | 20 | 31.2% | — | **0.015 sec** | Local; not priced |
-| [MinerU 4.2.3 basic CPU](https://github.com/opendatalab/MinerU) | **41.1 sec**<br>Estimated from 11 min 12 sec measured over 523 pages | **44.4%** | 45.6% (31/68) | 40.3% (31/77) | [MinerU 4.2.3 uses its basic PDF parser on the CPU through ONNX Runtime.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py) | completed | 85.7% (66/77) | 2 | 45.5% | 99.1% | **1.3 sec** | Local; not priced |
-| [Xiaomi-OCR-0 — upstream two-stage pipeline, Metal](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) | **7 min 52 sec**<br>Measured | **42.9%** | 43.7% (31/71) | 40.3% (31/77) | [Xiaomi’s upstream two-stage pipeline detects page regions with PaddleX on CPU, recognizes each crop with original BF16 weights on Metal, and assembles Markdown using its default title profile.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py) | completed | 88.3% (68/77) | 3 | 48.1% | 98.6% | **14.8 sec** | Local; not priced |
-| [Qwen3.5-4B / union candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **41.0%** | 43.9% (25/57) | 32.5% (25/77) | [Ask Qwen3.5-4B to assign levels to possible headings extracted by Docling and PyMuPDF4LLM.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 70.1% (54/77) | 3 | 37.7% | — | Page average unavailable<br>1 min 41 sec for the hierarchy stage | Local; not priced |
-| [Xiaomi-OCR-0 — MLX whole page](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) | **6 min 12 sec**<br>Measured | **39.7%** | 40.3% (29/72) | 37.7% (29/77) | [Xiaomi-OCR-0 reads each complete page through MLX and returns native Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) | completed | 89.6% (69/77) | 3 | 51.9% | 98.8% | **11.6 sec** | Local; not priced |
-| [Qwen3.5-4B / PyMuPDF candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **37.5%** | 40.7% (22/54) | 28.6% (22/77) | [Ask Qwen3.5-4B to assign levels to possible headings extracted by PyMuPDF4LLM.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 70.1% (54/77) | 0 | 41.6% | — | Page average unavailable<br>1 min 29 sec for the hierarchy stage | Local; not priced |
-| [PyMuPDF4LLM 2.1](https://github.com/pymupdf/pymupdf4llm) | **3.2 sec**<br>Estimated from 51.8 sec measured over 523 pages | **37.5%** | 37.8% (28/74) | 36.4% (28/77) | [PyMuPDF4LLM 2.1 turns the PDF’s existing text into Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) | completed | 93.5% (72/77) | 2 | 57.1% | 98.8% | **0.099 sec** | Local; not priced |
-| [Qwen3.5-4B / MinerU candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **33.3%** | 34.3% (23/67) | 29.9% (23/77) | [Ask Qwen3.5-4B to assign levels to possible headings extracted by MinerU’s basic parser.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 85.7% (66/77) | 1 | 55.8% | — | Page average unavailable<br>1 min 16 sec for the hierarchy stage | Local; not priced |
-| [Docling fixed tolerance 0.15](https://github.com/docling-project/docling) | **6.3 sec**<br>Estimated from 1 min 42 sec measured over 523 pages | **30.8%** | 31.4% (22/70) | 28.6% (22/77) | [Use Docling 2.151.1 with a fixed font-style tolerance of 0.15 in its hierarchy step.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) | completed | 88.3% (68/77) | 2 | 59.7% | 98.4% | **0.196 sec** | Local; not priced |
-| [Marker 2.2 no OCR/LLM](https://github.com/datalab-to/marker) | **2.7 sec**<br>Estimated from 44 sec measured over 523 pages | **25.5%** | 25.7% (19/74) | 24.7% (19/77) | [Marker 2.2 parses the complete PDF locally on the CPU.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py) | completed | 84.4% (65/77) | 9 | 59.7% | 98.8% | **0.084 sec** | Local; not priced |
-| [PaddleOCR-VL-1.6 — official Apple Silicon pipeline](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) | **4 min 52 sec**<br>Measured | **24.9%** | 25.4% (18/71) | 23.4% (18/77) | [PaddleOCR 3.7.0 runs its complete v1.6 pipeline: native PaddleX layout on CPU, PaddleOCR-VL-1.6 on Metal, then Paddle’s own Markdown assembly.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_paddle.py) | completed | 88.3% (68/77) | 3 | 64.9% | 98.4% | **9.1 sec** | Local; not priced |
-| [Docling 2.151.1 default](https://github.com/docling-project/docling) | **6.3 sec**<br>Estimated from 1 min 42 sec measured over 523 pages | **22.4%** | 22.9% (16/70) | 20.8% (16/77) | [Use the heading levels returned by Docling 2.151.1 when it first reads the PDF.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) | completed | 88.3% (68/77) | 2 | 67.5% | 98.4% | **0.196 sec** | Local; not priced |
-| [Docling built-in hierarchy](https://github.com/docling-project/docling) | **6.3 sec**<br>Estimated from 1 min 42 sec measured over 523 pages | **22.4%** | 22.9% (16/70) | 20.8% (16/77) | [Use Docling 2.151.1 to find headings, then run its built-in HeadingHierarchyModel to assign their levels.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) | completed | 88.3% (68/77) | 2 | 67.5% | 98.4% | **0.196 sec** | Local; not priced |
-| [MiniCPM-OCR 1.0 — MLX + CPU layout](https://huggingface.co/openbmb/MiniCPM-OCR-1.0) | **7 min 50 sec**<br>Measured | **22.2%** | 22.5% (16/71) | 20.8% (16/77) | [PP-DocLayoutV3 detects regions on CPU; MiniCPM-OCR 1.0 recognizes their content on the Metal GPU; MiniCPM SDK assembles Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) | completed | 88.3% (68/77) | 3 | 67.5% | 98.1% | **14.7 sec** | Local; not priced |
-| [PaddleOCR-VL-1.6 — MLX + CPU layout](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) | **4 min 39 sec**<br>Measured | **22.2%** | 22.5% (16/71) | 20.8% (16/77) | [PP-DocLayoutV3 detects regions on CPU; PaddleOCR-VL-1.6 recognizes their content on the Metal GPU; MiniCPM SDK assembles Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) | completed | 88.3% (68/77) | 3 | 67.5% | 98.4% | **8.7 sec** | Local; not priced |
-| [MiniCPM-OCR 1.0 — official package, Ollama Q8 + DSpark](https://huggingface.co/openbmb/MiniCPM-OCR-1.0) | **7 min 46 sec**<br>Measured | **22.2%** | 22.5% (16/71) | 20.8% (16/77) | [MiniCPM’s official package rotates pages, detects layout, recognizes crops through Ollama with Q8 weights and DSpark, then assembles its native Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_minicpm.py) | completed | 88.3% (68/77) | 3 | 67.5% | 98.1% | **14.6 sec** | Local; not priced |
-| [Docling — full-page RapidOCR + heading hierarchy](https://github.com/docling-project/docling) | **34.5 sec**<br>Estimated from 9 min 23 sec measured over 523 pages | **21.2%** | 21.7% (15/69) | 19.5% (15/77) | [Run full-page RapidOCR in Docling, then its default heading-hierarchy stage.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py) | completed | 87.0% (67/77) | 2 | 67.5% | 86.6% | **1.1 sec** | Local; not priced |
-| [Popo + Docling / experimental MLX 8-bit](https://github.com/opendatalab/MinerU-Popo) | Unavailable | **21.0%** | 21.4% (15/70) | 19.5% (15/77) | [Use MinerU-Popo to assign levels to headings first detected by Docling.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py) | completed | 88.3% (68/77) | 2 | 68.8% | 98.4% | Page average unavailable<br>14 min 57 sec for the hierarchy stage | Local; not priced |
-| [MinerU2.5-Pro-2605-1.2B / direct MLX interface](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B) | **9 min 30 sec**<br>Measured | **0.0%** | 0.0% (0/72) | 0.0% (0/77) | [MinerU2.5-Pro-2605-1.2B reads the layout and text of page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py) | completed | 89.6% (69/77) | 3 | 89.6% | 99.0% | **17.8 sec** | Local; not priced |
+| [Qwen3.6-27B / MLX 4-bit / sampled visual memory](https://huggingface.co/Qwen/Qwen3.6-27B) | **54 min 2 sec**<br>Measured | **82.7%** | 82.3% (65/79) | 84.4% | [Ask Qwen3.6-27B to identify headings using the current page’s image and text, possible headings from the whole document, author-supplied tags and selected earlier page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) | completed | 100.0% (77/77) | 2 | 15.6% | — | **1 min 41 sec**<br>Latest sequential run | Local; not priced |
+| [Qwen3.6-27B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **35 min 33 sec**<br>Measured | **77.1%** | 76.9% (60/78) | 77.9% | [Qwen3.6-27B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 1 | 22.1% | — | **1 min 7 sec**<br>Latest sequential run | Local; not priced |
+| [Google Gemini Layout Parser (API)](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) | **3 min 56 sec**<br>Measured | **73.5%** | 73.7% (56/76) | 72.7% | [Google Gemini Layout Parser: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 97.4% (75/77) | 1 | 24.7% | 99.0% | **7.4 sec** | $5.00<br>Published rate |
+| [Chandra OCR 2 / MLX](https://huggingface.co/datalab-to/chandra-ocr-2) | **14 min 46 sec**<br>Measured | **72.6%** | 73.6% (53/72) | 68.8% | [Chandra OCR 2 reads page images using its authors’ layout-reading prompt and image preparation.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) | completed | 90.9% (70/77) | 2 | 22.1% | 98.7% | **27.7 sec**<br>Latest sequential run | Local; not priced |
+| [Mistral OCR 3 (API)](https://docs.mistral.ai/models/ocr-3-25-12) | **32.4 sec**<br>Measured | **71.6%** | 73.5% (50/68) | 64.9% | [Mistral OCR 3: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 87.0% (67/77) | 1 | 22.1% | 99.1% | **1 sec** | $1.00<br>Published rate |
+| <span id="our-trained-model"></span>[**Trained Extra Trees — confidence-filtered (F0.5-selected)**](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md) | **0.714 sec**<br>Estimated from 11.7 sec measured over 523 pages | **70.5%** | 82.9% (34/41) | 44.2% | [Three Extra Trees classifiers trained locally for this benchmark on 20 WFP reports: join lines, assign heading levels and compare successive levels. Reuse those models with a validation-selected 0.70 confidence filter.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/optimize_precision.py) | completed | 50.6% (39/77) | 2 | 6.5% | — | **0.022 sec** | Local; not priced |
+| [Qwen3.6-35B-A3B 4-bit — visual memory](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **8 min 19 sec**<br>Measured | **69.0%** | 69.3% (52/75) | 67.5% | [Qwen3.6-35B-A3B MLX 4-bit; original prompt, larger current image and up to six previous page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) | completed | 97.4% (75/77) | 0 | 29.9% | — | **15.6 sec**<br>Latest sequential run | Local; not priced |
+| [Qwen3.6-35B-A3B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **5 min 42 sec**<br>Measured | **68.8%** | 68.8% (53/77) | 68.8% | [Qwen3.6-35B-A3B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 0 | 31.2% | — | **10.7 sec**<br>Latest sequential run | Local; not priced |
+| [OvisOCR3 — upstream prompt and vLLM Metal](https://huggingface.co/ATH-MaaS/OvisOCR3) | **6 min 58 sec**<br>Measured | **65.0%** | 72.0% (36/50) | 46.8% | [OvisOCR3 reads each page with its official Markdown prompt through vLLM Metal. We use the upstream cleanup and preserve the model’s heading levels.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py) | completed | 63.6% (49/77) | 1 | 16.9% | 99.5% | **13.1 sec** | Local; not priced |
+| <span id="our-original-model"></span>[Trained Extra Trees — grouped context (previous selection)](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.768 sec**<br>Estimated from 12.6 sec measured over 523 pages | **58.8%** | 57.5% (50/87) | 64.9% | [Use three Extra Trees classifiers to join wrapped titles, recognize headings and levels, and compare the levels of neighboring headings.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 83.1% (64/77) | 23 | 18.2% | — | **0.024 sec** | Local; not priced |
+| [Trained Extra Trees — coverage trial](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-recall/report.md) | **1 sec**<br>Estimated from 16.4 sec measured over 523 pages | **58.8%** | 57.5% (50/87) | 64.9% | [Refit Extra Trees on the same 20 training reports; compare 64 validation settings for precision and coverage. No setting met both 80% targets; this is the predeclared diagnostic fallback.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/retrain_recall.py) | completed | 85.7% (66/77) | 21 | 20.8% | — | **0.031 sec** | Local; not priced |
+| [LightOnOCR-3-0.8B / MLX](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) | **6 min 9 sec**<br>Measured | **57.9%** | 57.5% (46/80) | 59.7% | [LightOnOCR-3-0.8B reads one page image at a time and returns text with locations on the page.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py) | completed | 93.5% (72/77) | 8 | 33.8% | 99.5% | **11.5 sec**<br>Latest sequential run | Local; not priced |
+| [LightOnOCR-3-4B / MLX grounding](https://huggingface.co/lightonai/LightOnOCR-3-4B) | **17 min 36 sec**<br>Measured | **57.9%** | 57.5% (46/80) | 59.7% | [LightOnOCR-3-4B reads page images and returns text with page locations, using the same output convention as the 0.8-billion-parameter model.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) | completed | 93.5% (72/77) | 8 | 33.8% | 99.3% | **33 sec**<br>Latest sequential run | Local; not priced |
+| [Trained Extra Trees — learned grouping](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.732 sec**<br>Estimated from 12 sec measured over 523 pages | **55.8%** | 53.7% (51/95) | 66.2% | [Train two Extra Trees classifiers: one decides which neighboring lines belong to the same heading, and one labels the resulting text groups as body text or H1–H5.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 96.1% (74/77) | 21 | 29.9% | — | **0.023 sec** | Local; not priced |
+| [EvidenceLab — Docling + hierarchical post-processing](https://github.com/dividor/evidencelab) | **36.1 sec**<br>Estimated from 9 min 50 sec measured over 523 pages | **51.8%** | 52.9% (37/70) | 48.1% | [Parse full PDFs with EvidenceLab’s pinned Docker image, including its hierarchy and final TOC processing.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py) | completed | 81.8% (63/77) | 7 | 33.8% | 96.7% | **1.1 sec** | Local; not priced |
+| [Azure Document Intelligence Layout (API)](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) | **50.9 sec**<br>Measured | **47.3%** | 48.5% (33/68) | 42.9% | [Azure Document Intelligence Layout: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 84.4% (65/77) | 3 | 41.6% | 99.9% | **1.6 sec** | $5.00<br>Published rate |
+| [Trained Extra Trees — more annotations](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.567 sec**<br>Estimated from 9.3 sec measured over 523 pages | **44.9%** | 43.2% (41/95) | 53.2% | [Test whether more labeled examples improve the original single-classifier design.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 89.6% (69/77) | 26 | 36.4% | — | **0.018 sec** | Local; not priced |
+| [Trained Extra Trees — original line classifier](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py) | **0.473 sec**<br>Estimated from 7.7 sec measured over 523 pages | **44.5%** | 44.3% (35/79) | 45.5% | [Train one Extra Trees classifier to decide whether each PDF text line is body text or a heading at a particular level.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/supervised/compare.py) | completed | 76.6% (59/77) | 20 | 31.2% | — | **0.015 sec** | Local; not priced |
+| [MinerU 4.2.3 basic CPU](https://github.com/opendatalab/MinerU) | **41.1 sec**<br>Estimated from 11 min 12 sec measured over 523 pages | **44.4%** | 45.6% (31/68) | 40.3% | [MinerU 4.2.3 uses its basic PDF parser on the CPU through ONNX Runtime.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py) | completed | 85.7% (66/77) | 2 | 45.5% | 99.1% | **1.3 sec** | Local; not priced |
+| [Xiaomi-OCR-0 — upstream two-stage pipeline, Metal](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) | **7 min 52 sec**<br>Measured | **42.9%** | 43.7% (31/71) | 40.3% | [Xiaomi’s upstream two-stage pipeline detects page regions with PaddleX on CPU, recognizes each crop with original BF16 weights on Metal, and assembles Markdown using its default title profile.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py) | completed | 88.3% (68/77) | 3 | 48.1% | 98.6% | **14.8 sec** | Local; not priced |
+| [Qwen3.5-4B / union candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **41.0%** | 43.9% (25/57) | 32.5% | [Ask Qwen3.5-4B to assign levels to possible headings extracted by Docling and PyMuPDF4LLM.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 70.1% (54/77) | 3 | 37.7% | — | Page average unavailable<br>1 min 41 sec for the hierarchy stage | Local; not priced |
+| [Xiaomi-OCR-0 — MLX whole page](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) | **6 min 12 sec**<br>Measured | **39.7%** | 40.3% (29/72) | 37.7% | [Xiaomi-OCR-0 reads each complete page through MLX and returns native Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) | completed | 89.6% (69/77) | 3 | 51.9% | 98.8% | **11.6 sec** | Local; not priced |
+| [Qwen3.5-4B / PyMuPDF candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **37.5%** | 40.7% (22/54) | 28.6% | [Ask Qwen3.5-4B to assign levels to possible headings extracted by PyMuPDF4LLM.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 70.1% (54/77) | 0 | 41.6% | — | Page average unavailable<br>1 min 29 sec for the hierarchy stage | Local; not priced |
+| [PyMuPDF4LLM 2.1](https://github.com/pymupdf/pymupdf4llm) | **3.2 sec**<br>Estimated from 51.8 sec measured over 523 pages | **37.5%** | 37.8% (28/74) | 36.4% | [PyMuPDF4LLM 2.1 turns the PDF’s existing text into Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) | completed | 93.5% (72/77) | 2 | 57.1% | 98.8% | **0.099 sec** | Local; not priced |
+| [Qwen3.5-4B / MinerU candidates](https://huggingface.co/Qwen/Qwen3.5-4B) | Unavailable | **33.3%** | 34.3% (23/67) | 29.9% | [Ask Qwen3.5-4B to assign levels to possible headings extracted by MinerU’s basic parser.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) | completed | 85.7% (66/77) | 1 | 55.8% | — | Page average unavailable<br>1 min 16 sec for the hierarchy stage | Local; not priced |
+| [Docling fixed tolerance 0.15](https://github.com/docling-project/docling) | **6.3 sec**<br>Estimated from 1 min 42 sec measured over 523 pages | **30.8%** | 31.4% (22/70) | 28.6% | [Use Docling 2.151.1 with a fixed font-style tolerance of 0.15 in its hierarchy step.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) | completed | 88.3% (68/77) | 2 | 59.7% | 98.4% | **0.196 sec** | Local; not priced |
+| [Marker 2.2 no OCR/LLM](https://github.com/datalab-to/marker) | **2.7 sec**<br>Estimated from 44 sec measured over 523 pages | **25.5%** | 25.7% (19/74) | 24.7% | [Marker 2.2 parses the complete PDF locally on the CPU.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py) | completed | 84.4% (65/77) | 9 | 59.7% | 98.8% | **0.084 sec** | Local; not priced |
+| [PaddleOCR-VL-1.6 — official Apple Silicon pipeline](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) | **4 min 52 sec**<br>Measured | **24.9%** | 25.4% (18/71) | 23.4% | [PaddleOCR 3.7.0 runs its complete v1.6 pipeline: native PaddleX layout on CPU, PaddleOCR-VL-1.6 on Metal, then Paddle’s own Markdown assembly.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_paddle.py) | completed | 88.3% (68/77) | 3 | 64.9% | 98.4% | **9.1 sec** | Local; not priced |
+| [Docling 2.151.1 default](https://github.com/docling-project/docling) | **6.3 sec**<br>Estimated from 1 min 42 sec measured over 523 pages | **22.4%** | 22.9% (16/70) | 20.8% | [Use the heading levels returned by Docling 2.151.1 when it first reads the PDF.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) | completed | 88.3% (68/77) | 2 | 67.5% | 98.4% | **0.196 sec** | Local; not priced |
+| [Docling built-in hierarchy](https://github.com/docling-project/docling) | **6.3 sec**<br>Estimated from 1 min 42 sec measured over 523 pages | **22.4%** | 22.9% (16/70) | 20.8% | [Use Docling 2.151.1 to find headings, then run its built-in HeadingHierarchyModel to assign their levels.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) | completed | 88.3% (68/77) | 2 | 67.5% | 98.4% | **0.196 sec** | Local; not priced |
+| [MiniCPM-OCR 1.0 — MLX + CPU layout](https://huggingface.co/openbmb/MiniCPM-OCR-1.0) | **7 min 50 sec**<br>Measured | **22.2%** | 22.5% (16/71) | 20.8% | [PP-DocLayoutV3 detects regions on CPU; MiniCPM-OCR 1.0 recognizes their content on the Metal GPU; MiniCPM SDK assembles Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) | completed | 88.3% (68/77) | 3 | 67.5% | 98.1% | **14.7 sec** | Local; not priced |
+| [PaddleOCR-VL-1.6 — MLX + CPU layout](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) | **4 min 39 sec**<br>Measured | **22.2%** | 22.5% (16/71) | 20.8% | [PP-DocLayoutV3 detects regions on CPU; PaddleOCR-VL-1.6 recognizes their content on the Metal GPU; MiniCPM SDK assembles Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) | completed | 88.3% (68/77) | 3 | 67.5% | 98.4% | **8.7 sec** | Local; not priced |
+| [MiniCPM-OCR 1.0 — official package, Ollama Q8 + DSpark](https://huggingface.co/openbmb/MiniCPM-OCR-1.0) | **7 min 46 sec**<br>Measured | **22.2%** | 22.5% (16/71) | 20.8% | [MiniCPM’s official package rotates pages, detects layout, recognizes crops through Ollama with Q8 weights and DSpark, then assembles its native Markdown.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_minicpm.py) | completed | 88.3% (68/77) | 3 | 67.5% | 98.1% | **14.6 sec** | Local; not priced |
+| [Docling — full-page RapidOCR + heading hierarchy](https://github.com/docling-project/docling) | **34.5 sec**<br>Estimated from 9 min 23 sec measured over 523 pages | **21.2%** | 21.7% (15/69) | 19.5% | [Run full-page RapidOCR in Docling, then its default heading-hierarchy stage.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py) | completed | 87.0% (67/77) | 2 | 67.5% | 86.6% | **1.1 sec** | Local; not priced |
+| [Popo + Docling / experimental MLX 8-bit](https://github.com/opendatalab/MinerU-Popo) | Unavailable | **21.0%** | 21.4% (15/70) | 19.5% | [Use MinerU-Popo to assign levels to headings first detected by Docling.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py) | completed | 88.3% (68/77) | 2 | 68.8% | 98.4% | Page average unavailable<br>14 min 57 sec for the hierarchy stage | Local; not priced |
+| [MinerU2.5-Pro-2605-1.2B / direct MLX interface](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B) | **9 min 30 sec**<br>Measured | **0.0%** | 0.0% (0/72) | 0.0% | [MinerU2.5-Pro-2605-1.2B reads the layout and text of page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py) | completed | 89.6% (69/77) | 3 | 89.6% | 99.0% | **17.8 sec** | Local; not priced |
+
+Correct level and Incorrect level both use all **77 reference headings** as their denominator. Incorrect level includes matched titles with a wrong or missing level. Missed headings account for the remainder to 100%; Extra Headings is a separate count of unmatched predictions.
 
 API inputs contain eight selected pages per report, with no intervening pages. API timings include network and service time; local runs used an Apple M4 Pro with 48 GB. Costs are published rates, not reconciled invoices.
 
@@ -272,7 +274,8 @@ Let **C** be accepted pairs with the correct level, **P** all predicted headings
 | --- | --- | --- |
 | **Joint F0.5** | **1.25C / (P + 0.25G)** | Primary ranking score; gives more weight to precision than recall. |
 | Joint precision | C / P | Fraction of predictions with a matching title, page and level. |
-| Joint recall | C / G | Fraction of reference headings recovered with the correct level. |
+| Correct level (%) / joint recall | C / G | Fraction of reference headings recovered with the correct level. |
+| Incorrect level (%) | (M − C) / G | Fraction of reference headings matched by title and page but given a wrong or absent level; M is the number of matched titles. |
 | Joint F1 | 2C / (P + G) | Equal emphasis on precision and recall. |
 
 Joint false positives are **P − C**; joint false negatives are **G − C**. A matched title with a wrong or unknown level contributes one of each. An unmatched prediction contributes a false positive; an unmatched reference contributes a false negative. Extra duplicates cannot share credit for one reference. A heading on the wrong page cannot match that reference.
@@ -284,6 +287,8 @@ Equivalently, **F0.5 = C / (C + 0.8 × false positives + 0.2 × false negatives)
 The league table ranks all completed configurations by joint F0.5, without a PASS/FAIL gate. Heading-only precision ignores level errors and remains a diagnostic. Historically, Trained Extra Trees’s confidence filter maximized validation joint F0.5 **among settings with at least 95% heading-only precision**. That selection rule remains unchanged in the [experiment record](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md).
 
 These scores measure agreement with GPT-6 Astra annotations checked by Matthew Harris on the sampled test pages. They do not establish full-document accuracy, independent human agreement or performance on other document collections.
+
+Recheck all displayed percentages against the saved model predictions with `uv run pytest tests/test_metric_audit.py -q`. The test replays title matching for every configuration and document, counts correct, wrong-level, missed and extra headings, and checks the generated HTML cells. It does not run model inference or call APIs.
 
 
 ## How to read the table
@@ -352,152 +357,152 @@ GPU and swap measurements are system-wide; they include other applications and m
 
 ## Results by report
 
-| Runner / configuration | Report | Recovered | Correct heading + level | False headings | Heading-only precision (diagnostic) |
-| --- | --- | --- | --- | --- | --- |
-| run_docling.py / docling_default | targeting | 13/15 | 3/15 | 0 | 100.0% |
-| run_docling.py / docling_default | midterm | 17/18 | 5/18 | 0 | 100.0% |
-| run_docling.py / docling_default | indonesia | 17/21 | 4/21 | 0 | 100.0% |
-| run_docling.py / docling_default | colombia | 21/23 | 4/23 | 2 | 91.3% |
-| run_docling.py / docling_hierarchy | targeting | 13/15 | 0/15 | 0 | 100.0% |
-| run_docling.py / docling_hierarchy | midterm | 17/18 | 1/18 | 0 | 100.0% |
-| run_docling.py / docling_hierarchy | indonesia | 17/21 | 7/21 | 0 | 100.0% |
-| run_docling.py / docling_hierarchy | colombia | 21/23 | 8/23 | 2 | 91.3% |
-| run_docling.py / docling_tuned | targeting | 13/15 | 0/15 | 0 | 100.0% |
-| run_docling.py / docling_tuned | midterm | 17/18 | 6/18 | 0 | 100.0% |
-| run_docling.py / docling_tuned | indonesia | 17/21 | 4/21 | 0 | 100.0% |
-| run_docling.py / docling_tuned | colombia | 21/23 | 12/23 | 2 | 91.3% |
-| run_pymupdf4llm.py / pymupdf4llm | targeting | 14/15 | 3/15 | 0 | 100.0% |
-| run_pymupdf4llm.py / pymupdf4llm | midterm | 18/18 | 0/18 | 0 | 100.0% |
-| run_pymupdf4llm.py / pymupdf4llm | indonesia | 18/21 | 16/21 | 2 | 90.0% |
-| run_pymupdf4llm.py / pymupdf4llm | colombia | 22/23 | 9/23 | 0 | 100.0% |
-| run_marker.py / marker | targeting | 13/15 | 6/15 | 4 | 76.5% |
-| run_marker.py / marker | midterm | 18/18 | 6/18 | 2 | 90.0% |
-| run_marker.py / marker | indonesia | 17/21 | 4/21 | 0 | 100.0% |
-| run_marker.py / marker | colombia | 17/23 | 3/23 | 3 | 85.0% |
-| run_mineru.py / mineru_basic | targeting | 13/15 | 8/15 | 0 | 100.0% |
-| run_mineru.py / mineru_basic | midterm | 18/18 | 9/18 | 1 | 94.7% |
-| run_mineru.py / mineru_basic | indonesia | 17/21 | 7/21 | 1 | 94.4% |
-| run_mineru.py / mineru_basic | colombia | 18/23 | 7/23 | 0 | 100.0% |
-| run_lighton_mlx.py / lighton_mlx | targeting | 13/15 | 8/15 | 2 | 86.7% |
-| run_lighton_mlx.py / lighton_mlx | midterm | 18/18 | 13/18 | 0 | 100.0% |
-| run_lighton_mlx.py / lighton_mlx | indonesia | 19/21 | 13/21 | 2 | 90.5% |
-| run_lighton_mlx.py / lighton_mlx | colombia | 22/23 | 12/23 | 4 | 84.6% |
-| run_popo_mlx.py / popo_docling | targeting | 13/15 | 0/15 | 0 | 100.0% |
-| run_popo_mlx.py / popo_docling | midterm | 17/18 | 5/18 | 0 | 100.0% |
-| run_popo_mlx.py / popo_docling | indonesia | 17/21 | 5/21 | 0 | 100.0% |
-| run_popo_mlx.py / popo_docling | colombia | 21/23 | 5/23 | 2 | 91.3% |
-| run_qwen_ids.py / qwen_ids_union | targeting | 0/15 | 0/15 | 0 | 0.0% |
-| run_qwen_ids.py / qwen_ids_union | midterm | 14/18 | 6/18 | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_union | indonesia | 18/21 | 12/21 | 1 | 94.7% |
-| run_qwen_ids.py / qwen_ids_union | colombia | 22/23 | 7/23 | 2 | 91.7% |
-| run_qwen_ids.py / qwen_ids_mineru_basic | targeting | 13/15 | 2/15 | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_mineru_basic | midterm | 18/18 | 10/18 | 1 | 94.7% |
-| run_qwen_ids.py / qwen_ids_mineru_basic | indonesia | 17/21 | 8/21 | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_mineru_basic | colombia | 18/23 | 3/23 | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_pymupdf4llm | targeting | 14/15 | 4/15 | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_pymupdf4llm | midterm | 0/18 | 0/18 | 0 | 0.0% |
-| run_qwen_ids.py / qwen_ids_pymupdf4llm | indonesia | 18/21 | 6/21 | 0 | 100.0% |
-| run_qwen_ids.py / qwen_ids_pymupdf4llm | colombia | 22/23 | 12/23 | 0 | 100.0% |
-| run_mineru_pro.py / mineru_pro_mlx | targeting | 13/15 | 0/15 | 0 | 100.0% |
-| run_mineru_pro.py / mineru_pro_mlx | midterm | 18/18 | 0/18 | 1 | 94.7% |
-| run_mineru_pro.py / mineru_pro_mlx | indonesia | 19/21 | 0/21 | 0 | 100.0% |
-| run_mineru_pro.py / mineru_pro_mlx | colombia | 19/23 | 0/23 | 2 | 90.5% |
-| run_chandra_batch.py / lighton4b_mlx | targeting | 13/15 | 9/15 | 3 | 81.2% |
-| run_chandra_batch.py / lighton4b_mlx | midterm | 18/18 | 13/18 | 0 | 100.0% |
-| run_chandra_batch.py / lighton4b_mlx | indonesia | 19/21 | 13/21 | 1 | 95.0% |
-| run_chandra_batch.py / lighton4b_mlx | colombia | 22/23 | 11/23 | 4 | 84.6% |
-| run_chandra_batch.py / chandra2_mlx | targeting | 13/15 | 8/15 | 0 | 100.0% |
-| run_chandra_batch.py / chandra2_mlx | midterm | 18/18 | 15/18 | 0 | 100.0% |
-| run_chandra_batch.py / chandra2_mlx | indonesia | 19/21 | 16/21 | 0 | 100.0% |
-| run_chandra_batch.py / chandra2_mlx | colombia | 20/23 | 14/23 | 2 | 90.9% |
-| run_qwen_visual_memory.py / qwen36_visual_memory | targeting | 15/15 | 12/15 | 0 | 100.0% |
-| run_qwen_visual_memory.py / qwen36_visual_memory | midterm | 18/18 | 18/18 | 0 | 100.0% |
-| run_qwen_visual_memory.py / qwen36_visual_memory | indonesia | 21/21 | 19/21 | 0 | 100.0% |
-| run_qwen_visual_memory.py / qwen36_visual_memory | colombia | 23/23 | 16/23 | 2 | 92.0% |
-| compare.py / supervised_extra_trees | targeting | 10/15 | 4/15 | 10 | 50.0% |
-| compare.py / supervised_extra_trees | midterm | 16/18 | 13/18 | 2 | 88.9% |
-| compare.py / supervised_extra_trees | indonesia | 14/21 | 9/21 | 6 | 70.0% |
-| compare.py / supervised_extra_trees | colombia | 19/23 | 9/23 | 2 | 90.5% |
-| run_api_benchmark.py / azure_layout_api | targeting | 14/15 | 7/15 | 1 | 93.3% |
-| run_api_benchmark.py / azure_layout_api | midterm | 18/18 | 8/18 | 1 | 94.7% |
-| run_api_benchmark.py / azure_layout_api | indonesia | 17/21 | 14/21 | 1 | 94.4% |
-| run_api_benchmark.py / azure_layout_api | colombia | 16/23 | 4/23 | 0 | 100.0% |
-| run_api_benchmark.py / google_layout_api | targeting | 14/15 | 12/15 | 0 | 100.0% |
-| run_api_benchmark.py / google_layout_api | midterm | 18/18 | 13/18 | 0 | 100.0% |
-| run_api_benchmark.py / google_layout_api | indonesia | 21/21 | 15/21 | 0 | 100.0% |
-| run_api_benchmark.py / google_layout_api | colombia | 22/23 | 16/23 | 1 | 95.7% |
-| run_api_benchmark.py / mistral_ocr3_api | targeting | 13/15 | 9/15 | 0 | 100.0% |
-| run_api_benchmark.py / mistral_ocr3_api | midterm | 17/18 | 16/18 | 0 | 100.0% |
-| run_api_benchmark.py / mistral_ocr3_api | indonesia | 17/21 | 13/21 | 0 | 100.0% |
-| run_api_benchmark.py / mistral_ocr3_api | colombia | 20/23 | 12/23 | 1 | 95.2% |
-| train.py / structure_expanded_line | targeting | 12/15 | 7/15 | 11 | 52.2% |
-| train.py / structure_expanded_line | midterm | 18/18 | 14/18 | 0 | 100.0% |
-| train.py / structure_expanded_line | indonesia | 18/21 | 10/21 | 13 | 58.1% |
-| train.py / structure_expanded_line | colombia | 21/23 | 10/23 | 2 | 91.3% |
-| train.py / structure_learned_groups | targeting | 15/15 | 12/15 | 7 | 68.2% |
-| train.py / structure_learned_groups | midterm | 16/18 | 14/18 | 1 | 94.1% |
-| train.py / structure_learned_groups | indonesia | 21/21 | 12/21 | 11 | 65.6% |
-| train.py / structure_learned_groups | colombia | 22/23 | 13/23 | 2 | 91.7% |
-| train.py / structure_context_relations | targeting | 15/15 | 9/15 | 10 | 60.0% |
-| train.py / structure_context_relations | midterm | 16/18 | 15/18 | 2 | 88.9% |
-| train.py / structure_context_relations | indonesia | 14/21 | 13/21 | 11 | 56.0% |
-| train.py / structure_context_relations | colombia | 19/23 | 13/23 | 0 | 100.0% |
-| optimize_precision.py / structure_precision | targeting | 7/15 | 6/15 | 1 | 87.5% |
-| optimize_precision.py / structure_precision | midterm | 12/18 | 12/18 | 0 | 100.0% |
-| optimize_precision.py / structure_precision | indonesia | 7/21 | 7/21 | 1 | 87.5% |
-| optimize_precision.py / structure_precision | colombia | 13/23 | 9/23 | 0 | 100.0% |
-| retrain_recall.py / structure_recall | targeting | 15/15 | 10/15 | 10 | 60.0% |
-| retrain_recall.py / structure_recall | midterm | 18/18 | 16/18 | 0 | 100.0% |
-| retrain_recall.py / structure_recall | indonesia | 14/21 | 12/21 | 11 | 56.0% |
-| retrain_recall.py / structure_recall | colombia | 19/23 | 12/23 | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_27b_compact | targeting | 15/15 | 13/15 | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_27b_compact | midterm | 18/18 | 16/18 | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_27b_compact | indonesia | 21/21 | 16/21 | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_27b_compact | colombia | 23/23 | 15/23 | 1 | 95.8% |
-| run_qwen_compact.py / qwen36_35b_compact | targeting | 15/15 | 10/15 | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_35b_compact | midterm | 18/18 | 16/18 | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_35b_compact | indonesia | 21/21 | 12/21 | 0 | 100.0% |
-| run_qwen_compact.py / qwen36_35b_compact | colombia | 23/23 | 15/23 | 0 | 100.0% |
-| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | targeting | 15/15 | 13/15 | 0 | 100.0% |
-| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | midterm | 18/18 | 16/18 | 0 | 100.0% |
-| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | indonesia | 19/21 | 11/21 | 0 | 100.0% |
-| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | colombia | 23/23 | 12/23 | 0 | 100.0% |
-| run_field_candidate.py / minicpm_ocr10 | targeting | 13/15 | 4/15 | 1 | 92.9% |
-| run_field_candidate.py / minicpm_ocr10 | midterm | 18/18 | 5/18 | 1 | 94.7% |
-| run_field_candidate.py / minicpm_ocr10 | indonesia | 17/21 | 3/21 | 1 | 94.4% |
-| run_field_candidate.py / minicpm_ocr10 | colombia | 20/23 | 4/23 | 0 | 100.0% |
-| run_field_candidate.py / xiaomi_ocr0 | targeting | 13/15 | 7/15 | 0 | 100.0% |
-| run_field_candidate.py / xiaomi_ocr0 | midterm | 18/18 | 7/18 | 0 | 100.0% |
-| run_field_candidate.py / xiaomi_ocr0 | indonesia | 17/21 | 7/21 | 1 | 94.4% |
-| run_field_candidate.py / xiaomi_ocr0 | colombia | 21/23 | 8/23 | 2 | 91.3% |
-| run_field_candidate.py / paddleocr_vl16 | targeting | 13/15 | 4/15 | 1 | 92.9% |
-| run_field_candidate.py / paddleocr_vl16 | midterm | 18/18 | 5/18 | 1 | 94.7% |
-| run_field_candidate.py / paddleocr_vl16 | indonesia | 17/21 | 3/21 | 1 | 94.4% |
-| run_field_candidate.py / paddleocr_vl16 | colombia | 20/23 | 4/23 | 0 | 100.0% |
-| run_official_paddle.py / paddleocr_vl16_official | targeting | 13/15 | 4/15 | 1 | 92.9% |
-| run_official_paddle.py / paddleocr_vl16_official | midterm | 18/18 | 5/18 | 1 | 94.7% |
-| run_official_paddle.py / paddleocr_vl16_official | indonesia | 17/21 | 5/21 | 1 | 94.4% |
-| run_official_paddle.py / paddleocr_vl16_official | colombia | 20/23 | 4/23 | 0 | 100.0% |
-| run_ovis_official.py / ovisocr3_official_metal | targeting | 12/15 | 11/15 | 0 | 100.0% |
-| run_ovis_official.py / ovisocr3_official_metal | midterm | 12/18 | 9/18 | 0 | 100.0% |
-| run_ovis_official.py / ovisocr3_official_metal | indonesia | 8/21 | 6/21 | 0 | 100.0% |
-| run_ovis_official.py / ovisocr3_official_metal | colombia | 17/23 | 10/23 | 1 | 94.4% |
-| run_official_minicpm.py / minicpm_ocr10_official_ollama | targeting | 13/15 | 4/15 | 1 | 92.9% |
-| run_official_minicpm.py / minicpm_ocr10_official_ollama | midterm | 18/18 | 5/18 | 1 | 94.7% |
-| run_official_minicpm.py / minicpm_ocr10_official_ollama | indonesia | 17/21 | 3/21 | 1 | 94.4% |
-| run_official_minicpm.py / minicpm_ocr10_official_ollama | colombia | 20/23 | 4/23 | 0 | 100.0% |
-| run_official_xiaomi.py / xiaomi_ocr0_official_metal | targeting | 13/15 | 7/15 | 1 | 92.9% |
-| run_official_xiaomi.py / xiaomi_ocr0_official_metal | midterm | 18/18 | 9/18 | 1 | 94.7% |
-| run_official_xiaomi.py / xiaomi_ocr0_official_metal | indonesia | 17/21 | 6/21 | 1 | 94.4% |
-| run_official_xiaomi.py / xiaomi_ocr0_official_metal | colombia | 20/23 | 9/23 | 0 | 100.0% |
-| benchmark_evidencelab.py / evidencelab | targeting | 11/15 | 7/15 | 2 | 84.6% |
-| benchmark_evidencelab.py / evidencelab | midterm | 18/18 | 5/18 | 0 | 100.0% |
-| benchmark_evidencelab.py / evidencelab | indonesia | 17/21 | 15/21 | 0 | 100.0% |
-| benchmark_evidencelab.py / evidencelab | colombia | 17/23 | 10/23 | 5 | 77.3% |
-| run_docling_ocr.py / docling_ocr | targeting | 13/15 | 1/15 | 0 | 100.0% |
-| run_docling_ocr.py / docling_ocr | midterm | 17/18 | 1/18 | 0 | 100.0% |
-| run_docling_ocr.py / docling_ocr | indonesia | 17/21 | 4/21 | 0 | 100.0% |
-| run_docling_ocr.py / docling_ocr | colombia | 20/23 | 9/23 | 2 | 90.9% |
+| Runner / configuration | Report | Recovered | Correct level (%) | Incorrect level (%) | Extra Headings | Heading-only precision (diagnostic) |
+| --- | --- | --- | --- | --- | --- | --- |
+| run_docling.py / docling_default | targeting | 13/15 | 20.0% | 66.7% | 0 | 100.0% |
+| run_docling.py / docling_default | midterm | 17/18 | 27.8% | 66.7% | 0 | 100.0% |
+| run_docling.py / docling_default | indonesia | 17/21 | 19.0% | 61.9% | 0 | 100.0% |
+| run_docling.py / docling_default | colombia | 21/23 | 17.4% | 73.9% | 2 | 91.3% |
+| run_docling.py / docling_hierarchy | targeting | 13/15 | 0.0% | 86.7% | 0 | 100.0% |
+| run_docling.py / docling_hierarchy | midterm | 17/18 | 5.6% | 88.9% | 0 | 100.0% |
+| run_docling.py / docling_hierarchy | indonesia | 17/21 | 33.3% | 47.6% | 0 | 100.0% |
+| run_docling.py / docling_hierarchy | colombia | 21/23 | 34.8% | 56.5% | 2 | 91.3% |
+| run_docling.py / docling_tuned | targeting | 13/15 | 0.0% | 86.7% | 0 | 100.0% |
+| run_docling.py / docling_tuned | midterm | 17/18 | 33.3% | 61.1% | 0 | 100.0% |
+| run_docling.py / docling_tuned | indonesia | 17/21 | 19.0% | 61.9% | 0 | 100.0% |
+| run_docling.py / docling_tuned | colombia | 21/23 | 52.2% | 39.1% | 2 | 91.3% |
+| run_pymupdf4llm.py / pymupdf4llm | targeting | 14/15 | 20.0% | 73.3% | 0 | 100.0% |
+| run_pymupdf4llm.py / pymupdf4llm | midterm | 18/18 | 0.0% | 100.0% | 0 | 100.0% |
+| run_pymupdf4llm.py / pymupdf4llm | indonesia | 18/21 | 76.2% | 9.5% | 2 | 90.0% |
+| run_pymupdf4llm.py / pymupdf4llm | colombia | 22/23 | 39.1% | 56.5% | 0 | 100.0% |
+| run_marker.py / marker | targeting | 13/15 | 40.0% | 46.7% | 4 | 76.5% |
+| run_marker.py / marker | midterm | 18/18 | 33.3% | 66.7% | 2 | 90.0% |
+| run_marker.py / marker | indonesia | 17/21 | 19.0% | 61.9% | 0 | 100.0% |
+| run_marker.py / marker | colombia | 17/23 | 13.0% | 60.9% | 3 | 85.0% |
+| run_mineru.py / mineru_basic | targeting | 13/15 | 53.3% | 33.3% | 0 | 100.0% |
+| run_mineru.py / mineru_basic | midterm | 18/18 | 50.0% | 50.0% | 1 | 94.7% |
+| run_mineru.py / mineru_basic | indonesia | 17/21 | 33.3% | 47.6% | 1 | 94.4% |
+| run_mineru.py / mineru_basic | colombia | 18/23 | 30.4% | 47.8% | 0 | 100.0% |
+| run_lighton_mlx.py / lighton_mlx | targeting | 13/15 | 53.3% | 33.3% | 2 | 86.7% |
+| run_lighton_mlx.py / lighton_mlx | midterm | 18/18 | 72.2% | 27.8% | 0 | 100.0% |
+| run_lighton_mlx.py / lighton_mlx | indonesia | 19/21 | 61.9% | 28.6% | 2 | 90.5% |
+| run_lighton_mlx.py / lighton_mlx | colombia | 22/23 | 52.2% | 43.5% | 4 | 84.6% |
+| run_popo_mlx.py / popo_docling | targeting | 13/15 | 0.0% | 86.7% | 0 | 100.0% |
+| run_popo_mlx.py / popo_docling | midterm | 17/18 | 27.8% | 66.7% | 0 | 100.0% |
+| run_popo_mlx.py / popo_docling | indonesia | 17/21 | 23.8% | 57.1% | 0 | 100.0% |
+| run_popo_mlx.py / popo_docling | colombia | 21/23 | 21.7% | 69.6% | 2 | 91.3% |
+| run_qwen_ids.py / qwen_ids_union | targeting | 0/15 | 0.0% | 0.0% | 0 | 0.0% |
+| run_qwen_ids.py / qwen_ids_union | midterm | 14/18 | 33.3% | 44.4% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_union | indonesia | 18/21 | 57.1% | 28.6% | 1 | 94.7% |
+| run_qwen_ids.py / qwen_ids_union | colombia | 22/23 | 30.4% | 65.2% | 2 | 91.7% |
+| run_qwen_ids.py / qwen_ids_mineru_basic | targeting | 13/15 | 13.3% | 73.3% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_mineru_basic | midterm | 18/18 | 55.6% | 44.4% | 1 | 94.7% |
+| run_qwen_ids.py / qwen_ids_mineru_basic | indonesia | 17/21 | 38.1% | 42.9% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_mineru_basic | colombia | 18/23 | 13.0% | 65.2% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_pymupdf4llm | targeting | 14/15 | 26.7% | 66.7% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_pymupdf4llm | midterm | 0/18 | 0.0% | 0.0% | 0 | 0.0% |
+| run_qwen_ids.py / qwen_ids_pymupdf4llm | indonesia | 18/21 | 28.6% | 57.1% | 0 | 100.0% |
+| run_qwen_ids.py / qwen_ids_pymupdf4llm | colombia | 22/23 | 52.2% | 43.5% | 0 | 100.0% |
+| run_mineru_pro.py / mineru_pro_mlx | targeting | 13/15 | 0.0% | 86.7% | 0 | 100.0% |
+| run_mineru_pro.py / mineru_pro_mlx | midterm | 18/18 | 0.0% | 100.0% | 1 | 94.7% |
+| run_mineru_pro.py / mineru_pro_mlx | indonesia | 19/21 | 0.0% | 90.5% | 0 | 100.0% |
+| run_mineru_pro.py / mineru_pro_mlx | colombia | 19/23 | 0.0% | 82.6% | 2 | 90.5% |
+| run_chandra_batch.py / lighton4b_mlx | targeting | 13/15 | 60.0% | 26.7% | 3 | 81.2% |
+| run_chandra_batch.py / lighton4b_mlx | midterm | 18/18 | 72.2% | 27.8% | 0 | 100.0% |
+| run_chandra_batch.py / lighton4b_mlx | indonesia | 19/21 | 61.9% | 28.6% | 1 | 95.0% |
+| run_chandra_batch.py / lighton4b_mlx | colombia | 22/23 | 47.8% | 47.8% | 4 | 84.6% |
+| run_chandra_batch.py / chandra2_mlx | targeting | 13/15 | 53.3% | 33.3% | 0 | 100.0% |
+| run_chandra_batch.py / chandra2_mlx | midterm | 18/18 | 83.3% | 16.7% | 0 | 100.0% |
+| run_chandra_batch.py / chandra2_mlx | indonesia | 19/21 | 76.2% | 14.3% | 0 | 100.0% |
+| run_chandra_batch.py / chandra2_mlx | colombia | 20/23 | 60.9% | 26.1% | 2 | 90.9% |
+| run_qwen_visual_memory.py / qwen36_visual_memory | targeting | 15/15 | 80.0% | 20.0% | 0 | 100.0% |
+| run_qwen_visual_memory.py / qwen36_visual_memory | midterm | 18/18 | 100.0% | 0.0% | 0 | 100.0% |
+| run_qwen_visual_memory.py / qwen36_visual_memory | indonesia | 21/21 | 90.5% | 9.5% | 0 | 100.0% |
+| run_qwen_visual_memory.py / qwen36_visual_memory | colombia | 23/23 | 69.6% | 30.4% | 2 | 92.0% |
+| compare.py / supervised_extra_trees | targeting | 10/15 | 26.7% | 40.0% | 10 | 50.0% |
+| compare.py / supervised_extra_trees | midterm | 16/18 | 72.2% | 16.7% | 2 | 88.9% |
+| compare.py / supervised_extra_trees | indonesia | 14/21 | 42.9% | 23.8% | 6 | 70.0% |
+| compare.py / supervised_extra_trees | colombia | 19/23 | 39.1% | 43.5% | 2 | 90.5% |
+| run_api_benchmark.py / azure_layout_api | targeting | 14/15 | 46.7% | 46.7% | 1 | 93.3% |
+| run_api_benchmark.py / azure_layout_api | midterm | 18/18 | 44.4% | 55.6% | 1 | 94.7% |
+| run_api_benchmark.py / azure_layout_api | indonesia | 17/21 | 66.7% | 14.3% | 1 | 94.4% |
+| run_api_benchmark.py / azure_layout_api | colombia | 16/23 | 17.4% | 52.2% | 0 | 100.0% |
+| run_api_benchmark.py / google_layout_api | targeting | 14/15 | 80.0% | 13.3% | 0 | 100.0% |
+| run_api_benchmark.py / google_layout_api | midterm | 18/18 | 72.2% | 27.8% | 0 | 100.0% |
+| run_api_benchmark.py / google_layout_api | indonesia | 21/21 | 71.4% | 28.6% | 0 | 100.0% |
+| run_api_benchmark.py / google_layout_api | colombia | 22/23 | 69.6% | 26.1% | 1 | 95.7% |
+| run_api_benchmark.py / mistral_ocr3_api | targeting | 13/15 | 60.0% | 26.7% | 0 | 100.0% |
+| run_api_benchmark.py / mistral_ocr3_api | midterm | 17/18 | 88.9% | 5.6% | 0 | 100.0% |
+| run_api_benchmark.py / mistral_ocr3_api | indonesia | 17/21 | 61.9% | 19.0% | 0 | 100.0% |
+| run_api_benchmark.py / mistral_ocr3_api | colombia | 20/23 | 52.2% | 34.8% | 1 | 95.2% |
+| train.py / structure_expanded_line | targeting | 12/15 | 46.7% | 33.3% | 11 | 52.2% |
+| train.py / structure_expanded_line | midterm | 18/18 | 77.8% | 22.2% | 0 | 100.0% |
+| train.py / structure_expanded_line | indonesia | 18/21 | 47.6% | 38.1% | 13 | 58.1% |
+| train.py / structure_expanded_line | colombia | 21/23 | 43.5% | 47.8% | 2 | 91.3% |
+| train.py / structure_learned_groups | targeting | 15/15 | 80.0% | 20.0% | 7 | 68.2% |
+| train.py / structure_learned_groups | midterm | 16/18 | 77.8% | 11.1% | 1 | 94.1% |
+| train.py / structure_learned_groups | indonesia | 21/21 | 57.1% | 42.9% | 11 | 65.6% |
+| train.py / structure_learned_groups | colombia | 22/23 | 56.5% | 39.1% | 2 | 91.7% |
+| train.py / structure_context_relations | targeting | 15/15 | 60.0% | 40.0% | 10 | 60.0% |
+| train.py / structure_context_relations | midterm | 16/18 | 83.3% | 5.6% | 2 | 88.9% |
+| train.py / structure_context_relations | indonesia | 14/21 | 61.9% | 4.8% | 11 | 56.0% |
+| train.py / structure_context_relations | colombia | 19/23 | 56.5% | 26.1% | 0 | 100.0% |
+| optimize_precision.py / structure_precision | targeting | 7/15 | 40.0% | 6.7% | 1 | 87.5% |
+| optimize_precision.py / structure_precision | midterm | 12/18 | 66.7% | 0.0% | 0 | 100.0% |
+| optimize_precision.py / structure_precision | indonesia | 7/21 | 33.3% | 0.0% | 1 | 87.5% |
+| optimize_precision.py / structure_precision | colombia | 13/23 | 39.1% | 17.4% | 0 | 100.0% |
+| retrain_recall.py / structure_recall | targeting | 15/15 | 66.7% | 33.3% | 10 | 60.0% |
+| retrain_recall.py / structure_recall | midterm | 18/18 | 88.9% | 11.1% | 0 | 100.0% |
+| retrain_recall.py / structure_recall | indonesia | 14/21 | 57.1% | 9.5% | 11 | 56.0% |
+| retrain_recall.py / structure_recall | colombia | 19/23 | 52.2% | 30.4% | 0 | 100.0% |
+| run_qwen_compact.py / qwen36_27b_compact | targeting | 15/15 | 86.7% | 13.3% | 0 | 100.0% |
+| run_qwen_compact.py / qwen36_27b_compact | midterm | 18/18 | 88.9% | 11.1% | 0 | 100.0% |
+| run_qwen_compact.py / qwen36_27b_compact | indonesia | 21/21 | 76.2% | 23.8% | 0 | 100.0% |
+| run_qwen_compact.py / qwen36_27b_compact | colombia | 23/23 | 65.2% | 34.8% | 1 | 95.8% |
+| run_qwen_compact.py / qwen36_35b_compact | targeting | 15/15 | 66.7% | 33.3% | 0 | 100.0% |
+| run_qwen_compact.py / qwen36_35b_compact | midterm | 18/18 | 88.9% | 11.1% | 0 | 100.0% |
+| run_qwen_compact.py / qwen36_35b_compact | indonesia | 21/21 | 57.1% | 42.9% | 0 | 100.0% |
+| run_qwen_compact.py / qwen36_35b_compact | colombia | 23/23 | 65.2% | 34.8% | 0 | 100.0% |
+| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | targeting | 15/15 | 86.7% | 13.3% | 0 | 100.0% |
+| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | midterm | 18/18 | 88.9% | 11.1% | 0 | 100.0% |
+| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | indonesia | 19/21 | 52.4% | 38.1% | 0 | 100.0% |
+| run_qwen_sparse_memory.py / qwen36_35b_visual_memory | colombia | 23/23 | 52.2% | 47.8% | 0 | 100.0% |
+| run_field_candidate.py / minicpm_ocr10 | targeting | 13/15 | 26.7% | 60.0% | 1 | 92.9% |
+| run_field_candidate.py / minicpm_ocr10 | midterm | 18/18 | 27.8% | 72.2% | 1 | 94.7% |
+| run_field_candidate.py / minicpm_ocr10 | indonesia | 17/21 | 14.3% | 66.7% | 1 | 94.4% |
+| run_field_candidate.py / minicpm_ocr10 | colombia | 20/23 | 17.4% | 69.6% | 0 | 100.0% |
+| run_field_candidate.py / xiaomi_ocr0 | targeting | 13/15 | 46.7% | 40.0% | 0 | 100.0% |
+| run_field_candidate.py / xiaomi_ocr0 | midterm | 18/18 | 38.9% | 61.1% | 0 | 100.0% |
+| run_field_candidate.py / xiaomi_ocr0 | indonesia | 17/21 | 33.3% | 47.6% | 1 | 94.4% |
+| run_field_candidate.py / xiaomi_ocr0 | colombia | 21/23 | 34.8% | 56.5% | 2 | 91.3% |
+| run_field_candidate.py / paddleocr_vl16 | targeting | 13/15 | 26.7% | 60.0% | 1 | 92.9% |
+| run_field_candidate.py / paddleocr_vl16 | midterm | 18/18 | 27.8% | 72.2% | 1 | 94.7% |
+| run_field_candidate.py / paddleocr_vl16 | indonesia | 17/21 | 14.3% | 66.7% | 1 | 94.4% |
+| run_field_candidate.py / paddleocr_vl16 | colombia | 20/23 | 17.4% | 69.6% | 0 | 100.0% |
+| run_official_paddle.py / paddleocr_vl16_official | targeting | 13/15 | 26.7% | 60.0% | 1 | 92.9% |
+| run_official_paddle.py / paddleocr_vl16_official | midterm | 18/18 | 27.8% | 72.2% | 1 | 94.7% |
+| run_official_paddle.py / paddleocr_vl16_official | indonesia | 17/21 | 23.8% | 57.1% | 1 | 94.4% |
+| run_official_paddle.py / paddleocr_vl16_official | colombia | 20/23 | 17.4% | 69.6% | 0 | 100.0% |
+| run_ovis_official.py / ovisocr3_official_metal | targeting | 12/15 | 73.3% | 6.7% | 0 | 100.0% |
+| run_ovis_official.py / ovisocr3_official_metal | midterm | 12/18 | 50.0% | 16.7% | 0 | 100.0% |
+| run_ovis_official.py / ovisocr3_official_metal | indonesia | 8/21 | 28.6% | 9.5% | 0 | 100.0% |
+| run_ovis_official.py / ovisocr3_official_metal | colombia | 17/23 | 43.5% | 30.4% | 1 | 94.4% |
+| run_official_minicpm.py / minicpm_ocr10_official_ollama | targeting | 13/15 | 26.7% | 60.0% | 1 | 92.9% |
+| run_official_minicpm.py / minicpm_ocr10_official_ollama | midterm | 18/18 | 27.8% | 72.2% | 1 | 94.7% |
+| run_official_minicpm.py / minicpm_ocr10_official_ollama | indonesia | 17/21 | 14.3% | 66.7% | 1 | 94.4% |
+| run_official_minicpm.py / minicpm_ocr10_official_ollama | colombia | 20/23 | 17.4% | 69.6% | 0 | 100.0% |
+| run_official_xiaomi.py / xiaomi_ocr0_official_metal | targeting | 13/15 | 46.7% | 40.0% | 1 | 92.9% |
+| run_official_xiaomi.py / xiaomi_ocr0_official_metal | midterm | 18/18 | 50.0% | 50.0% | 1 | 94.7% |
+| run_official_xiaomi.py / xiaomi_ocr0_official_metal | indonesia | 17/21 | 28.6% | 52.4% | 1 | 94.4% |
+| run_official_xiaomi.py / xiaomi_ocr0_official_metal | colombia | 20/23 | 39.1% | 47.8% | 0 | 100.0% |
+| benchmark_evidencelab.py / evidencelab | targeting | 11/15 | 46.7% | 26.7% | 2 | 84.6% |
+| benchmark_evidencelab.py / evidencelab | midterm | 18/18 | 27.8% | 72.2% | 0 | 100.0% |
+| benchmark_evidencelab.py / evidencelab | indonesia | 17/21 | 71.4% | 9.5% | 0 | 100.0% |
+| benchmark_evidencelab.py / evidencelab | colombia | 17/23 | 43.5% | 30.4% | 5 | 77.3% |
+| run_docling_ocr.py / docling_ocr | targeting | 13/15 | 6.7% | 80.0% | 0 | 100.0% |
+| run_docling_ocr.py / docling_ocr | midterm | 17/18 | 5.6% | 88.9% | 0 | 100.0% |
+| run_docling_ocr.py / docling_ocr | indonesia | 17/21 | 19.0% | 61.9% | 0 | 100.0% |
+| run_docling_ocr.py / docling_ocr | colombia | 20/23 | 39.1% | 47.8% | 2 | 90.9% |
 
 ## Configuration details
 

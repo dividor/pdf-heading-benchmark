@@ -61,9 +61,9 @@ COLUMN_DESCRIPTIONS = {
         "Whether the benchmark run completed. A blocked API run has no quality score or measured timing.",
         ("Completed does not mean that the configuration is accurate or supplies every required output."),
     ],
-    "Joint recall": [
+    "Correct level (%)": [
         (
-            "The count and percentage of all 77 reference headings recovered on the correct page with "
+            "The percentage of all 77 reference headings recovered on the correct page with "
             "the exact H level: C / G. This is joint recall, not the primary score."
         ),
         (
@@ -83,12 +83,13 @@ COLUMN_DESCRIPTIONS = {
             "character-perfect transcription test."
         ),
     ],
-    "Incorrect level": [
+    "Incorrect level (%)": [
         "The percentage of reference headings matched on the correct page but assigned a wrong or "
         "missing level: (M minus C) / G. The denominator is all 77 reference headings, just as for "
         "joint recall, rather than only the headings found.",
         "Extra Headings is a separate count of unmatched predictions. A missed reference heading "
-        "is not an incorrect-level prediction. Lower is better.",
+        "is not an incorrect-level prediction. Correct and incorrect level percentages therefore "
+        "sum to the percentage of headings recovered, not necessarily 100%. Lower is better.",
     ],
     "Extra Headings": [
         (

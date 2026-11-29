@@ -16,9 +16,13 @@ def test_published_metrics_reproduce_from_saved_predictions(method):
     records = read_json(REPO / "outputs/report/results.json")
     record = next(row for row in records if row["method"] == method)
     totals = dict.fromkeys(("gold", "predicted", "matched", "correct_level"), 0)
+    wrong = missing = extra = 0
     details = read_json(REPO / "outputs/report/details.json")
     for document, truth in references.items():
         result = evaluate(truth, predictions[document], pages[document])
+        wrong += sum(pair["reference"]["level"] != pair["prediction"]["level"] for pair in result["matches"])
+        missing += len(result["missing"])
+        extra += len(result["extras"])
         detail = next(r for r in details if r["method"] == method and r["document"] == document)
         for key in totals:
             assert result[key] == detail[key]
@@ -29,7 +33,11 @@ def test_published_metrics_reproduce_from_saved_predictions(method):
     cells = soup.select(".league-table tbody tr")[records.index(record)].find_all("td")
     assert cells[2].get_text(strip=True) == f"{record['joint_f05']:.1%}"
     assert cells[3].get_text(strip=True).startswith(f"{record['joint_precision']:.1%}")
-    assert cells[4].get_text(strip=True).startswith(f"{record['joint_recall']:.1%}")
+    assert cells[4].get_text(strip=True) == f"{totals['correct_level'] / totals['gold']:.1%}"
+    assert cells[9].get_text(strip=True) == f"{wrong / totals['gold']:.1%}"
+    assert cells[8].get_text(strip=True) == str(extra)
+    assert totals["correct_level"] + wrong + missing == totals["gold"]
+    assert totals["matched"] + extra == totals["predicted"]
 
 
 def test_four_heading_example_uses_the_real_matching_and_metric():

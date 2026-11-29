@@ -220,12 +220,12 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <th>Time for 32 pages <button aria-controls="column-help-1" aria-haspopup="dialog" aria-label="About Time for 32 pages" class="info-button" data-technique="column-help-1" title="About Time for 32 pages" type="button"><span aria-hidden="true">i</span></button></th>
 <th>Primary score: joint F0.5 <button aria-controls="column-help-2" aria-haspopup="dialog" aria-label="About Primary score: joint F0.5" class="info-button" data-technique="column-help-2" title="About Primary score: joint F0.5" type="button"><span aria-hidden="true">i</span></button></th>
 <th>Joint precision <button aria-controls="column-help-3" aria-haspopup="dialog" aria-label="About Joint precision" class="info-button" data-technique="column-help-3" title="About Joint precision" type="button"><span aria-hidden="true">i</span></button></th>
-<th>Joint recall <button aria-controls="column-help-4" aria-haspopup="dialog" aria-label="About Joint recall" class="info-button" data-technique="column-help-4" title="About Joint recall" type="button"><span aria-hidden="true">i</span></button></th>
+<th>Correct level (%) <button aria-controls="column-help-4" aria-haspopup="dialog" aria-label="About Correct level (%)" class="info-button" data-technique="column-help-4" title="About Correct level (%)" type="button"><span aria-hidden="true">i</span></button></th>
 <th>Method / code <button aria-controls="column-help-5" aria-haspopup="dialog" aria-label="About Method / code" class="info-button" data-technique="column-help-5" title="About Method / code" type="button"><span aria-hidden="true">i</span></button></th>
 <th>Status <button aria-controls="column-help-6" aria-haspopup="dialog" aria-label="About Status" class="info-button" data-technique="column-help-6" title="About Status" type="button"><span aria-hidden="true">i</span></button></th>
 <th>Headings recovered <button aria-controls="column-help-7" aria-haspopup="dialog" aria-label="About Headings recovered" class="info-button" data-technique="column-help-7" title="About Headings recovered" type="button"><span aria-hidden="true">i</span></button></th>
 <th>Extra Headings <button aria-controls="column-help-8" aria-haspopup="dialog" aria-label="About Extra Headings" class="info-button" data-technique="column-help-8" title="About Extra Headings" type="button"><span aria-hidden="true">i</span></button></th>
-<th>Incorrect level <button aria-controls="column-help-9" aria-haspopup="dialog" aria-label="About Incorrect level" class="info-button" data-technique="column-help-9" title="About Incorrect level" type="button"><span aria-hidden="true">i</span></button></th>
+<th>Incorrect level (%) <button aria-controls="column-help-9" aria-haspopup="dialog" aria-label="About Incorrect level (%)" class="info-button" data-technique="column-help-9" title="About Incorrect level (%)" type="button"><span aria-hidden="true">i</span></button></th>
 <th>Native prose retention <button aria-controls="column-help-10" aria-haspopup="dialog" aria-label="About Native prose retention" class="info-button" data-technique="column-help-10" title="About Native prose retention" type="button"><span aria-hidden="true">i</span></button></th>
 <th>Time per page <button aria-controls="column-help-11" aria-haspopup="dialog" aria-label="About Time per page" class="info-button" data-technique="column-help-11" title="About Time per page" type="button"><span aria-hidden="true">i</span></button></th>
 <th>API USD / 500 pages <button aria-controls="column-help-12" aria-haspopup="dialog" aria-label="About API USD / 500 pages" class="info-button" data-technique="column-help-12" title="About API USD / 500 pages" type="button"><span aria-hidden="true">i</span></button></th>
@@ -237,7 +237,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>54 min 2 sec</strong><br/>Measured</td>
 <td><strong>82.7%</strong></td>
 <td>82.3% (65/79)</td>
-<td>84.4% (65/77)</td>
+<td>84.4%</td>
 <td><a aria-controls="technique-qwen36_visual_memory" aria-haspopup="dialog" aria-label="Method and predictions: Qwen3.6-27B / MLX 4-bit / sampled visual memory" data-technique="technique-qwen36_visual_memory" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>100.0% (77/77)</td>
@@ -252,7 +252,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>35 min 33 sec</strong><br/>Measured</td>
 <td><strong>77.1%</strong></td>
 <td>76.9% (60/78)</td>
-<td>77.9% (60/77)</td>
+<td>77.9%</td>
 <td><a aria-controls="technique-qwen36_27b_compact" aria-haspopup="dialog" aria-label="Method and predictions: Qwen3.6-27B 4-bit — single image" data-technique="technique-qwen36_27b_compact" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>100.0% (77/77)</td>
@@ -267,7 +267,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>3 min 56 sec</strong><br/>Measured</td>
 <td><strong>73.5%</strong></td>
 <td>73.7% (56/76)</td>
-<td>72.7% (56/77)</td>
+<td>72.7%</td>
 <td><a aria-controls="technique-google_layout_api" aria-haspopup="dialog" aria-label="Method and predictions: Google Gemini Layout Parser (API)" data-technique="technique-google_layout_api" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>97.4% (75/77)</td>
@@ -282,7 +282,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>14 min 46 sec</strong><br/>Measured</td>
 <td><strong>72.6%</strong></td>
 <td>73.6% (53/72)</td>
-<td>68.8% (53/77)</td>
+<td>68.8%</td>
 <td><a aria-controls="technique-chandra2_mlx" aria-haspopup="dialog" aria-label="Method and predictions: Chandra OCR 2 / MLX" data-technique="technique-chandra2_mlx" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>90.9% (70/77)</td>
@@ -297,7 +297,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>32.4 sec</strong><br/>Measured</td>
 <td><strong>71.6%</strong></td>
 <td>73.5% (50/68)</td>
-<td>64.9% (50/77)</td>
+<td>64.9%</td>
 <td><a aria-controls="technique-mistral_ocr3_api" aria-haspopup="dialog" aria-label="Method and predictions: Mistral OCR 3 (API)" data-technique="technique-mistral_ocr3_api" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>87.0% (67/77)</td>
@@ -312,7 +312,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>0.714 sec</strong><br/>Estimated from 11.7 sec measured over 523 pages</td>
 <td><strong>70.5%</strong></td>
 <td>82.9% (34/41)</td>
-<td>44.2% (34/77)</td>
+<td>44.2%</td>
 <td><a aria-controls="technique-structure_precision" aria-haspopup="dialog" aria-label="Method and predictions: Trained Extra Trees — confidence-filtered (F0.5-selected)" data-technique="technique-structure_precision" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/optimize_precision.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>50.6% (39/77)</td>
@@ -327,7 +327,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>8 min 19 sec</strong><br/>Measured</td>
 <td><strong>69.0%</strong></td>
 <td>69.3% (52/75)</td>
-<td>67.5% (52/77)</td>
+<td>67.5%</td>
 <td><a aria-controls="technique-qwen36_35b_visual_memory" aria-haspopup="dialog" aria-label="Method and predictions: Qwen3.6-35B-A3B 4-bit — visual memory" data-technique="technique-qwen36_35b_visual_memory" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>97.4% (75/77)</td>
@@ -342,7 +342,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>5 min 42 sec</strong><br/>Measured</td>
 <td><strong>68.8%</strong></td>
 <td>68.8% (53/77)</td>
-<td>68.8% (53/77)</td>
+<td>68.8%</td>
 <td><a aria-controls="technique-qwen36_35b_compact" aria-haspopup="dialog" aria-label="Method and predictions: Qwen3.6-35B-A3B 4-bit — single image" data-technique="technique-qwen36_35b_compact" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>100.0% (77/77)</td>
@@ -357,7 +357,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>6 min 58 sec</strong><br/>Measured</td>
 <td><strong>65.0%</strong></td>
 <td>72.0% (36/50)</td>
-<td>46.8% (36/77)</td>
+<td>46.8%</td>
 <td><a aria-controls="technique-ovisocr3_official_metal" aria-haspopup="dialog" aria-label="Method and predictions: OvisOCR3 — upstream prompt and vLLM Metal" data-technique="technique-ovisocr3_official_metal" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>63.6% (49/77)</td>
@@ -372,7 +372,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>0.768 sec</strong><br/>Estimated from 12.6 sec measured over 523 pages</td>
 <td><strong>58.8%</strong></td>
 <td>57.5% (50/87)</td>
-<td>64.9% (50/77)</td>
+<td>64.9%</td>
 <td><a aria-controls="technique-structure_context_relations" aria-haspopup="dialog" aria-label="Method and predictions: Trained Extra Trees — grouped context (previous selection)" data-technique="technique-structure_context_relations" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>83.1% (64/77)</td>
@@ -387,7 +387,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>1 sec</strong><br/>Estimated from 16.4 sec measured over 523 pages</td>
 <td><strong>58.8%</strong></td>
 <td>57.5% (50/87)</td>
-<td>64.9% (50/77)</td>
+<td>64.9%</td>
 <td><a aria-controls="technique-structure_recall" aria-haspopup="dialog" aria-label="Method and predictions: Trained Extra Trees — coverage trial" data-technique="technique-structure_recall" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/retrain_recall.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>85.7% (66/77)</td>
@@ -402,7 +402,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>6 min 9 sec</strong><br/>Measured</td>
 <td><strong>57.9%</strong></td>
 <td>57.5% (46/80)</td>
-<td>59.7% (46/77)</td>
+<td>59.7%</td>
 <td><a aria-controls="technique-lighton_mlx" aria-haspopup="dialog" aria-label="Method and predictions: LightOnOCR-3-0.8B / MLX" data-technique="technique-lighton_mlx" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>93.5% (72/77)</td>
@@ -417,7 +417,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>17 min 36 sec</strong><br/>Measured</td>
 <td><strong>57.9%</strong></td>
 <td>57.5% (46/80)</td>
-<td>59.7% (46/77)</td>
+<td>59.7%</td>
 <td><a aria-controls="technique-lighton4b_mlx" aria-haspopup="dialog" aria-label="Method and predictions: LightOnOCR-3-4B / MLX grounding" data-technique="technique-lighton4b_mlx" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>93.5% (72/77)</td>
@@ -432,7 +432,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>0.732 sec</strong><br/>Estimated from 12 sec measured over 523 pages</td>
 <td><strong>55.8%</strong></td>
 <td>53.7% (51/95)</td>
-<td>66.2% (51/77)</td>
+<td>66.2%</td>
 <td><a aria-controls="technique-structure_learned_groups" aria-haspopup="dialog" aria-label="Method and predictions: Trained Extra Trees — learned grouping" data-technique="technique-structure_learned_groups" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>96.1% (74/77)</td>
@@ -447,7 +447,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>36.1 sec</strong><br/>Estimated from 9 min 50 sec measured over 523 pages</td>
 <td><strong>51.8%</strong></td>
 <td>52.9% (37/70)</td>
-<td>48.1% (37/77)</td>
+<td>48.1%</td>
 <td><a aria-controls="technique-evidencelab" aria-haspopup="dialog" aria-label="Method and predictions: EvidenceLab — Docling + hierarchical post-processing" data-technique="technique-evidencelab" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_evidencelab.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>81.8% (63/77)</td>
@@ -462,7 +462,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>50.9 sec</strong><br/>Measured</td>
 <td><strong>47.3%</strong></td>
 <td>48.5% (33/68)</td>
-<td>42.9% (33/77)</td>
+<td>42.9%</td>
 <td><a aria-controls="technique-azure_layout_api" aria-haspopup="dialog" aria-label="Method and predictions: Azure Document Intelligence Layout (API)" data-technique="technique-azure_layout_api" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>84.4% (65/77)</td>
@@ -477,7 +477,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>0.567 sec</strong><br/>Estimated from 9.3 sec measured over 523 pages</td>
 <td><strong>44.9%</strong></td>
 <td>43.2% (41/95)</td>
-<td>53.2% (41/77)</td>
+<td>53.2%</td>
 <td><a aria-controls="technique-structure_expanded_line" aria-haspopup="dialog" aria-label="Method and predictions: Trained Extra Trees — more annotations" data-technique="technique-structure_expanded_line" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>89.6% (69/77)</td>
@@ -492,7 +492,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>0.473 sec</strong><br/>Estimated from 7.7 sec measured over 523 pages</td>
 <td><strong>44.5%</strong></td>
 <td>44.3% (35/79)</td>
-<td>45.5% (35/77)</td>
+<td>45.5%</td>
 <td><a aria-controls="technique-supervised_extra_trees" aria-haspopup="dialog" aria-label="Method and predictions: Trained Extra Trees — original line classifier" data-technique="technique-supervised_extra_trees" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/supervised/compare.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>76.6% (59/77)</td>
@@ -507,7 +507,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>41.1 sec</strong><br/>Estimated from 11 min 12 sec measured over 523 pages</td>
 <td><strong>44.4%</strong></td>
 <td>45.6% (31/68)</td>
-<td>40.3% (31/77)</td>
+<td>40.3%</td>
 <td><a aria-controls="technique-mineru_basic" aria-haspopup="dialog" aria-label="Method and predictions: MinerU 4.2.3 basic CPU" data-technique="technique-mineru_basic" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>85.7% (66/77)</td>
@@ -522,7 +522,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>7 min 52 sec</strong><br/>Measured</td>
 <td><strong>42.9%</strong></td>
 <td>43.7% (31/71)</td>
-<td>40.3% (31/77)</td>
+<td>40.3%</td>
 <td><a aria-controls="technique-xiaomi_ocr0_official_metal" aria-haspopup="dialog" aria-label="Method and predictions: Xiaomi-OCR-0 — upstream two-stage pipeline, Metal" data-technique="technique-xiaomi_ocr0_official_metal" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>88.3% (68/77)</td>
@@ -537,7 +537,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>Unavailable</td>
 <td><strong>41.0%</strong></td>
 <td>43.9% (25/57)</td>
-<td>32.5% (25/77)</td>
+<td>32.5%</td>
 <td><a aria-controls="technique-qwen_ids_union" aria-haspopup="dialog" aria-label="Method and predictions: Qwen3.5-4B / union candidates" data-technique="technique-qwen_ids_union" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>70.1% (54/77)</td>
@@ -552,7 +552,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>6 min 12 sec</strong><br/>Measured</td>
 <td><strong>39.7%</strong></td>
 <td>40.3% (29/72)</td>
-<td>37.7% (29/77)</td>
+<td>37.7%</td>
 <td><a aria-controls="technique-xiaomi_ocr0" aria-haspopup="dialog" aria-label="Method and predictions: Xiaomi-OCR-0 — MLX whole page" data-technique="technique-xiaomi_ocr0" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>89.6% (69/77)</td>
@@ -567,7 +567,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>Unavailable</td>
 <td><strong>37.5%</strong></td>
 <td>40.7% (22/54)</td>
-<td>28.6% (22/77)</td>
+<td>28.6%</td>
 <td><a aria-controls="technique-qwen_ids_pymupdf4llm" aria-haspopup="dialog" aria-label="Method and predictions: Qwen3.5-4B / PyMuPDF candidates" data-technique="technique-qwen_ids_pymupdf4llm" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>70.1% (54/77)</td>
@@ -582,7 +582,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>3.2 sec</strong><br/>Estimated from 51.8 sec measured over 523 pages</td>
 <td><strong>37.5%</strong></td>
 <td>37.8% (28/74)</td>
-<td>36.4% (28/77)</td>
+<td>36.4%</td>
 <td><a aria-controls="technique-pymupdf4llm" aria-haspopup="dialog" aria-label="Method and predictions: PyMuPDF4LLM 2.1" data-technique="technique-pymupdf4llm" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>93.5% (72/77)</td>
@@ -597,7 +597,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>Unavailable</td>
 <td><strong>33.3%</strong></td>
 <td>34.3% (23/67)</td>
-<td>29.9% (23/77)</td>
+<td>29.9%</td>
 <td><a aria-controls="technique-qwen_ids_mineru_basic" aria-haspopup="dialog" aria-label="Method and predictions: Qwen3.5-4B / MinerU candidates" data-technique="technique-qwen_ids_mineru_basic" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>85.7% (66/77)</td>
@@ -612,7 +612,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>6.3 sec</strong><br/>Estimated from 1 min 42 sec measured over 523 pages</td>
 <td><strong>30.8%</strong></td>
 <td>31.4% (22/70)</td>
-<td>28.6% (22/77)</td>
+<td>28.6%</td>
 <td><a aria-controls="technique-docling_tuned" aria-haspopup="dialog" aria-label="Method and predictions: Docling fixed tolerance 0.15" data-technique="technique-docling_tuned" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>88.3% (68/77)</td>
@@ -627,7 +627,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>2.7 sec</strong><br/>Estimated from 44 sec measured over 523 pages</td>
 <td><strong>25.5%</strong></td>
 <td>25.7% (19/74)</td>
-<td>24.7% (19/77)</td>
+<td>24.7%</td>
 <td><a aria-controls="technique-marker" aria-haspopup="dialog" aria-label="Method and predictions: Marker 2.2 no OCR/LLM" data-technique="technique-marker" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>84.4% (65/77)</td>
@@ -642,7 +642,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>4 min 52 sec</strong><br/>Measured</td>
 <td><strong>24.9%</strong></td>
 <td>25.4% (18/71)</td>
-<td>23.4% (18/77)</td>
+<td>23.4%</td>
 <td><a aria-controls="technique-paddleocr_vl16_official" aria-haspopup="dialog" aria-label="Method and predictions: PaddleOCR-VL-1.6 — official Apple Silicon pipeline" data-technique="technique-paddleocr_vl16_official" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_paddle.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>88.3% (68/77)</td>
@@ -657,7 +657,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>6.3 sec</strong><br/>Estimated from 1 min 42 sec measured over 523 pages</td>
 <td><strong>22.4%</strong></td>
 <td>22.9% (16/70)</td>
-<td>20.8% (16/77)</td>
+<td>20.8%</td>
 <td><a aria-controls="technique-docling_default" aria-haspopup="dialog" aria-label="Method and predictions: Docling 2.151.1 default" data-technique="technique-docling_default" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>88.3% (68/77)</td>
@@ -672,7 +672,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>6.3 sec</strong><br/>Estimated from 1 min 42 sec measured over 523 pages</td>
 <td><strong>22.4%</strong></td>
 <td>22.9% (16/70)</td>
-<td>20.8% (16/77)</td>
+<td>20.8%</td>
 <td><a aria-controls="technique-docling_hierarchy" aria-haspopup="dialog" aria-label="Method and predictions: Docling built-in hierarchy" data-technique="technique-docling_hierarchy" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>88.3% (68/77)</td>
@@ -687,7 +687,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>7 min 50 sec</strong><br/>Measured</td>
 <td><strong>22.2%</strong></td>
 <td>22.5% (16/71)</td>
-<td>20.8% (16/77)</td>
+<td>20.8%</td>
 <td><a aria-controls="technique-minicpm_ocr10" aria-haspopup="dialog" aria-label="Method and predictions: MiniCPM-OCR 1.0 — MLX + CPU layout" data-technique="technique-minicpm_ocr10" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>88.3% (68/77)</td>
@@ -702,7 +702,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>4 min 39 sec</strong><br/>Measured</td>
 <td><strong>22.2%</strong></td>
 <td>22.5% (16/71)</td>
-<td>20.8% (16/77)</td>
+<td>20.8%</td>
 <td><a aria-controls="technique-paddleocr_vl16" aria-haspopup="dialog" aria-label="Method and predictions: PaddleOCR-VL-1.6 — MLX + CPU layout" data-technique="technique-paddleocr_vl16" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>88.3% (68/77)</td>
@@ -717,7 +717,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>7 min 46 sec</strong><br/>Measured</td>
 <td><strong>22.2%</strong></td>
 <td>22.5% (16/71)</td>
-<td>20.8% (16/77)</td>
+<td>20.8%</td>
 <td><a aria-controls="technique-minicpm_ocr10_official_ollama" aria-haspopup="dialog" aria-label="Method and predictions: MiniCPM-OCR 1.0 — official package, Ollama Q8 + DSpark" data-technique="technique-minicpm_ocr10_official_ollama" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_minicpm.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>88.3% (68/77)</td>
@@ -732,7 +732,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>34.5 sec</strong><br/>Estimated from 9 min 23 sec measured over 523 pages</td>
 <td><strong>21.2%</strong></td>
 <td>21.7% (15/69)</td>
-<td>19.5% (15/77)</td>
+<td>19.5%</td>
 <td><a aria-controls="technique-docling_ocr" aria-haspopup="dialog" aria-label="Method and predictions: Docling — full-page RapidOCR + heading hierarchy" data-technique="technique-docling_ocr" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>87.0% (67/77)</td>
@@ -747,7 +747,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>Unavailable</td>
 <td><strong>21.0%</strong></td>
 <td>21.4% (15/70)</td>
-<td>19.5% (15/77)</td>
+<td>19.5%</td>
 <td><a aria-controls="technique-popo_docling" aria-haspopup="dialog" aria-label="Method and predictions: Popo + Docling / experimental MLX 8-bit" data-technique="technique-popo_docling" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>88.3% (68/77)</td>
@@ -762,7 +762,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td><strong>9 min 30 sec</strong><br/>Measured</td>
 <td><strong>0.0%</strong></td>
 <td>0.0% (0/72)</td>
-<td>0.0% (0/77)</td>
+<td>0.0%</td>
 <td><a aria-controls="technique-mineru_pro_mlx" aria-haspopup="dialog" aria-label="Method and predictions: MinerU2.5-Pro-2605-1.2B / direct MLX interface" data-technique="technique-mineru_pro_mlx" href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py" title="Open technique diagram and source links">Method &amp; predictions</a></td>
 <td>completed</td>
 <td>89.6% (69/77)</td>
@@ -774,6 +774,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 </tr>
 </tbody>
 </table></div>
+<p>Correct level and Incorrect level both use all <strong>77 reference headings</strong> as their denominator. Incorrect level includes matched titles with a wrong or missing level. Missed headings account for the remainder to 100%; Extra Headings is a separate count of unmatched predictions.</p>
 <p>API inputs contain eight selected pages per report, with no intervening pages. API timings include network and service time; local runs used an Apple M4 Pro with 48 GB. Costs are published rates, not reconciled invoices.</p>
 <details class="evidence-section"><summary>Heading-level audit</summary>
 <p>A recognized title can still have the wrong depth. The first three counts below add to the 77 references; extra predictions are counted separately. Open a method's details in Results to inspect every prediction beside its reference.</p>
@@ -1064,8 +1065,9 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <th>Runner / configuration</th>
 <th>Report</th>
 <th>Recovered</th>
-<th>Correct heading + level</th>
-<th>False headings</th>
+<th>Correct level (%)</th>
+<th>Incorrect level (%)</th>
+<th>Extra Headings</th>
 <th>Heading-only precision (diagnostic)</th>
 </tr>
 </thead>
@@ -1074,7 +1076,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_default</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>3/15</td>
+<td>20.0%</td>
+<td>66.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1082,7 +1085,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_default</td>
 <td>midterm</td>
 <td>17/18</td>
-<td>5/18</td>
+<td>27.8%</td>
+<td>66.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1090,7 +1094,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_default</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>4/21</td>
+<td>19.0%</td>
+<td>61.9%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1098,7 +1103,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_default</td>
 <td>colombia</td>
 <td>21/23</td>
-<td>4/23</td>
+<td>17.4%</td>
+<td>73.9%</td>
 <td>2</td>
 <td>91.3%</td>
 </tr>
@@ -1106,7 +1112,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_hierarchy</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>0/15</td>
+<td>0.0%</td>
+<td>86.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1114,7 +1121,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_hierarchy</td>
 <td>midterm</td>
 <td>17/18</td>
-<td>1/18</td>
+<td>5.6%</td>
+<td>88.9%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1122,7 +1130,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_hierarchy</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>7/21</td>
+<td>33.3%</td>
+<td>47.6%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1130,7 +1139,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_hierarchy</td>
 <td>colombia</td>
 <td>21/23</td>
-<td>8/23</td>
+<td>34.8%</td>
+<td>56.5%</td>
 <td>2</td>
 <td>91.3%</td>
 </tr>
@@ -1138,7 +1148,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_tuned</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>0/15</td>
+<td>0.0%</td>
+<td>86.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1146,7 +1157,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_tuned</td>
 <td>midterm</td>
 <td>17/18</td>
-<td>6/18</td>
+<td>33.3%</td>
+<td>61.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1154,7 +1166,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_tuned</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>4/21</td>
+<td>19.0%</td>
+<td>61.9%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1162,7 +1175,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling.py / docling_tuned</td>
 <td>colombia</td>
 <td>21/23</td>
-<td>12/23</td>
+<td>52.2%</td>
+<td>39.1%</td>
 <td>2</td>
 <td>91.3%</td>
 </tr>
@@ -1170,7 +1184,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_pymupdf4llm.py / pymupdf4llm</td>
 <td>targeting</td>
 <td>14/15</td>
-<td>3/15</td>
+<td>20.0%</td>
+<td>73.3%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1178,7 +1193,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_pymupdf4llm.py / pymupdf4llm</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>0/18</td>
+<td>0.0%</td>
+<td>100.0%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1186,7 +1202,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_pymupdf4llm.py / pymupdf4llm</td>
 <td>indonesia</td>
 <td>18/21</td>
-<td>16/21</td>
+<td>76.2%</td>
+<td>9.5%</td>
 <td>2</td>
 <td>90.0%</td>
 </tr>
@@ -1194,7 +1211,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_pymupdf4llm.py / pymupdf4llm</td>
 <td>colombia</td>
 <td>22/23</td>
-<td>9/23</td>
+<td>39.1%</td>
+<td>56.5%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1202,7 +1220,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_marker.py / marker</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>6/15</td>
+<td>40.0%</td>
+<td>46.7%</td>
 <td>4</td>
 <td>76.5%</td>
 </tr>
@@ -1210,7 +1229,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_marker.py / marker</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>6/18</td>
+<td>33.3%</td>
+<td>66.7%</td>
 <td>2</td>
 <td>90.0%</td>
 </tr>
@@ -1218,7 +1238,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_marker.py / marker</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>4/21</td>
+<td>19.0%</td>
+<td>61.9%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1226,7 +1247,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_marker.py / marker</td>
 <td>colombia</td>
 <td>17/23</td>
-<td>3/23</td>
+<td>13.0%</td>
+<td>60.9%</td>
 <td>3</td>
 <td>85.0%</td>
 </tr>
@@ -1234,7 +1256,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_mineru.py / mineru_basic</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>8/15</td>
+<td>53.3%</td>
+<td>33.3%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1242,7 +1265,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_mineru.py / mineru_basic</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>9/18</td>
+<td>50.0%</td>
+<td>50.0%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -1250,7 +1274,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_mineru.py / mineru_basic</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>7/21</td>
+<td>33.3%</td>
+<td>47.6%</td>
 <td>1</td>
 <td>94.4%</td>
 </tr>
@@ -1258,7 +1283,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_mineru.py / mineru_basic</td>
 <td>colombia</td>
 <td>18/23</td>
-<td>7/23</td>
+<td>30.4%</td>
+<td>47.8%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1266,7 +1292,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_lighton_mlx.py / lighton_mlx</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>8/15</td>
+<td>53.3%</td>
+<td>33.3%</td>
 <td>2</td>
 <td>86.7%</td>
 </tr>
@@ -1274,7 +1301,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_lighton_mlx.py / lighton_mlx</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>13/18</td>
+<td>72.2%</td>
+<td>27.8%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1282,7 +1310,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_lighton_mlx.py / lighton_mlx</td>
 <td>indonesia</td>
 <td>19/21</td>
-<td>13/21</td>
+<td>61.9%</td>
+<td>28.6%</td>
 <td>2</td>
 <td>90.5%</td>
 </tr>
@@ -1290,7 +1319,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_lighton_mlx.py / lighton_mlx</td>
 <td>colombia</td>
 <td>22/23</td>
-<td>12/23</td>
+<td>52.2%</td>
+<td>43.5%</td>
 <td>4</td>
 <td>84.6%</td>
 </tr>
@@ -1298,7 +1328,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_popo_mlx.py / popo_docling</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>0/15</td>
+<td>0.0%</td>
+<td>86.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1306,7 +1337,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_popo_mlx.py / popo_docling</td>
 <td>midterm</td>
 <td>17/18</td>
-<td>5/18</td>
+<td>27.8%</td>
+<td>66.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1314,7 +1346,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_popo_mlx.py / popo_docling</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>5/21</td>
+<td>23.8%</td>
+<td>57.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1322,7 +1355,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_popo_mlx.py / popo_docling</td>
 <td>colombia</td>
 <td>21/23</td>
-<td>5/23</td>
+<td>21.7%</td>
+<td>69.6%</td>
 <td>2</td>
 <td>91.3%</td>
 </tr>
@@ -1330,7 +1364,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_union</td>
 <td>targeting</td>
 <td>0/15</td>
-<td>0/15</td>
+<td>0.0%</td>
+<td>0.0%</td>
 <td>0</td>
 <td>0.0%</td>
 </tr>
@@ -1338,7 +1373,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_union</td>
 <td>midterm</td>
 <td>14/18</td>
-<td>6/18</td>
+<td>33.3%</td>
+<td>44.4%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1346,7 +1382,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_union</td>
 <td>indonesia</td>
 <td>18/21</td>
-<td>12/21</td>
+<td>57.1%</td>
+<td>28.6%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -1354,7 +1391,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_union</td>
 <td>colombia</td>
 <td>22/23</td>
-<td>7/23</td>
+<td>30.4%</td>
+<td>65.2%</td>
 <td>2</td>
 <td>91.7%</td>
 </tr>
@@ -1362,7 +1400,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_mineru_basic</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>2/15</td>
+<td>13.3%</td>
+<td>73.3%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1370,7 +1409,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_mineru_basic</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>10/18</td>
+<td>55.6%</td>
+<td>44.4%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -1378,7 +1418,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_mineru_basic</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>8/21</td>
+<td>38.1%</td>
+<td>42.9%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1386,7 +1427,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_mineru_basic</td>
 <td>colombia</td>
 <td>18/23</td>
-<td>3/23</td>
+<td>13.0%</td>
+<td>65.2%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1394,7 +1436,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_pymupdf4llm</td>
 <td>targeting</td>
 <td>14/15</td>
-<td>4/15</td>
+<td>26.7%</td>
+<td>66.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1402,7 +1445,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_pymupdf4llm</td>
 <td>midterm</td>
 <td>0/18</td>
-<td>0/18</td>
+<td>0.0%</td>
+<td>0.0%</td>
 <td>0</td>
 <td>0.0%</td>
 </tr>
@@ -1410,7 +1454,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_pymupdf4llm</td>
 <td>indonesia</td>
 <td>18/21</td>
-<td>6/21</td>
+<td>28.6%</td>
+<td>57.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1418,7 +1463,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_ids.py / qwen_ids_pymupdf4llm</td>
 <td>colombia</td>
 <td>22/23</td>
-<td>12/23</td>
+<td>52.2%</td>
+<td>43.5%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1426,7 +1472,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_mineru_pro.py / mineru_pro_mlx</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>0/15</td>
+<td>0.0%</td>
+<td>86.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1434,7 +1481,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_mineru_pro.py / mineru_pro_mlx</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>0/18</td>
+<td>0.0%</td>
+<td>100.0%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -1442,7 +1490,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_mineru_pro.py / mineru_pro_mlx</td>
 <td>indonesia</td>
 <td>19/21</td>
-<td>0/21</td>
+<td>0.0%</td>
+<td>90.5%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1450,7 +1499,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_mineru_pro.py / mineru_pro_mlx</td>
 <td>colombia</td>
 <td>19/23</td>
-<td>0/23</td>
+<td>0.0%</td>
+<td>82.6%</td>
 <td>2</td>
 <td>90.5%</td>
 </tr>
@@ -1458,7 +1508,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_chandra_batch.py / lighton4b_mlx</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>9/15</td>
+<td>60.0%</td>
+<td>26.7%</td>
 <td>3</td>
 <td>81.2%</td>
 </tr>
@@ -1466,7 +1517,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_chandra_batch.py / lighton4b_mlx</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>13/18</td>
+<td>72.2%</td>
+<td>27.8%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1474,7 +1526,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_chandra_batch.py / lighton4b_mlx</td>
 <td>indonesia</td>
 <td>19/21</td>
-<td>13/21</td>
+<td>61.9%</td>
+<td>28.6%</td>
 <td>1</td>
 <td>95.0%</td>
 </tr>
@@ -1482,7 +1535,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_chandra_batch.py / lighton4b_mlx</td>
 <td>colombia</td>
 <td>22/23</td>
-<td>11/23</td>
+<td>47.8%</td>
+<td>47.8%</td>
 <td>4</td>
 <td>84.6%</td>
 </tr>
@@ -1490,7 +1544,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_chandra_batch.py / chandra2_mlx</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>8/15</td>
+<td>53.3%</td>
+<td>33.3%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1498,7 +1553,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_chandra_batch.py / chandra2_mlx</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>15/18</td>
+<td>83.3%</td>
+<td>16.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1506,7 +1562,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_chandra_batch.py / chandra2_mlx</td>
 <td>indonesia</td>
 <td>19/21</td>
-<td>16/21</td>
+<td>76.2%</td>
+<td>14.3%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1514,7 +1571,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_chandra_batch.py / chandra2_mlx</td>
 <td>colombia</td>
 <td>20/23</td>
-<td>14/23</td>
+<td>60.9%</td>
+<td>26.1%</td>
 <td>2</td>
 <td>90.9%</td>
 </tr>
@@ -1522,7 +1580,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_visual_memory.py / qwen36_visual_memory</td>
 <td>targeting</td>
 <td>15/15</td>
-<td>12/15</td>
+<td>80.0%</td>
+<td>20.0%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1530,7 +1589,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_visual_memory.py / qwen36_visual_memory</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>18/18</td>
+<td>100.0%</td>
+<td>0.0%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1538,7 +1598,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_visual_memory.py / qwen36_visual_memory</td>
 <td>indonesia</td>
 <td>21/21</td>
-<td>19/21</td>
+<td>90.5%</td>
+<td>9.5%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1546,7 +1607,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_visual_memory.py / qwen36_visual_memory</td>
 <td>colombia</td>
 <td>23/23</td>
-<td>16/23</td>
+<td>69.6%</td>
+<td>30.4%</td>
 <td>2</td>
 <td>92.0%</td>
 </tr>
@@ -1554,7 +1616,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>compare.py / supervised_extra_trees</td>
 <td>targeting</td>
 <td>10/15</td>
-<td>4/15</td>
+<td>26.7%</td>
+<td>40.0%</td>
 <td>10</td>
 <td>50.0%</td>
 </tr>
@@ -1562,7 +1625,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>compare.py / supervised_extra_trees</td>
 <td>midterm</td>
 <td>16/18</td>
-<td>13/18</td>
+<td>72.2%</td>
+<td>16.7%</td>
 <td>2</td>
 <td>88.9%</td>
 </tr>
@@ -1570,7 +1634,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>compare.py / supervised_extra_trees</td>
 <td>indonesia</td>
 <td>14/21</td>
-<td>9/21</td>
+<td>42.9%</td>
+<td>23.8%</td>
 <td>6</td>
 <td>70.0%</td>
 </tr>
@@ -1578,7 +1643,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>compare.py / supervised_extra_trees</td>
 <td>colombia</td>
 <td>19/23</td>
-<td>9/23</td>
+<td>39.1%</td>
+<td>43.5%</td>
 <td>2</td>
 <td>90.5%</td>
 </tr>
@@ -1586,7 +1652,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / azure_layout_api</td>
 <td>targeting</td>
 <td>14/15</td>
-<td>7/15</td>
+<td>46.7%</td>
+<td>46.7%</td>
 <td>1</td>
 <td>93.3%</td>
 </tr>
@@ -1594,7 +1661,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / azure_layout_api</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>8/18</td>
+<td>44.4%</td>
+<td>55.6%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -1602,7 +1670,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / azure_layout_api</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>14/21</td>
+<td>66.7%</td>
+<td>14.3%</td>
 <td>1</td>
 <td>94.4%</td>
 </tr>
@@ -1610,7 +1679,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / azure_layout_api</td>
 <td>colombia</td>
 <td>16/23</td>
-<td>4/23</td>
+<td>17.4%</td>
+<td>52.2%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1618,7 +1688,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / google_layout_api</td>
 <td>targeting</td>
 <td>14/15</td>
-<td>12/15</td>
+<td>80.0%</td>
+<td>13.3%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1626,7 +1697,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / google_layout_api</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>13/18</td>
+<td>72.2%</td>
+<td>27.8%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1634,7 +1706,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / google_layout_api</td>
 <td>indonesia</td>
 <td>21/21</td>
-<td>15/21</td>
+<td>71.4%</td>
+<td>28.6%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1642,7 +1715,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / google_layout_api</td>
 <td>colombia</td>
 <td>22/23</td>
-<td>16/23</td>
+<td>69.6%</td>
+<td>26.1%</td>
 <td>1</td>
 <td>95.7%</td>
 </tr>
@@ -1650,7 +1724,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / mistral_ocr3_api</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>9/15</td>
+<td>60.0%</td>
+<td>26.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1658,7 +1733,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / mistral_ocr3_api</td>
 <td>midterm</td>
 <td>17/18</td>
-<td>16/18</td>
+<td>88.9%</td>
+<td>5.6%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1666,7 +1742,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / mistral_ocr3_api</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>13/21</td>
+<td>61.9%</td>
+<td>19.0%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1674,7 +1751,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_api_benchmark.py / mistral_ocr3_api</td>
 <td>colombia</td>
 <td>20/23</td>
-<td>12/23</td>
+<td>52.2%</td>
+<td>34.8%</td>
 <td>1</td>
 <td>95.2%</td>
 </tr>
@@ -1682,7 +1760,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_expanded_line</td>
 <td>targeting</td>
 <td>12/15</td>
-<td>7/15</td>
+<td>46.7%</td>
+<td>33.3%</td>
 <td>11</td>
 <td>52.2%</td>
 </tr>
@@ -1690,7 +1769,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_expanded_line</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>14/18</td>
+<td>77.8%</td>
+<td>22.2%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1698,7 +1778,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_expanded_line</td>
 <td>indonesia</td>
 <td>18/21</td>
-<td>10/21</td>
+<td>47.6%</td>
+<td>38.1%</td>
 <td>13</td>
 <td>58.1%</td>
 </tr>
@@ -1706,7 +1787,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_expanded_line</td>
 <td>colombia</td>
 <td>21/23</td>
-<td>10/23</td>
+<td>43.5%</td>
+<td>47.8%</td>
 <td>2</td>
 <td>91.3%</td>
 </tr>
@@ -1714,7 +1796,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_learned_groups</td>
 <td>targeting</td>
 <td>15/15</td>
-<td>12/15</td>
+<td>80.0%</td>
+<td>20.0%</td>
 <td>7</td>
 <td>68.2%</td>
 </tr>
@@ -1722,7 +1805,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_learned_groups</td>
 <td>midterm</td>
 <td>16/18</td>
-<td>14/18</td>
+<td>77.8%</td>
+<td>11.1%</td>
 <td>1</td>
 <td>94.1%</td>
 </tr>
@@ -1730,7 +1814,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_learned_groups</td>
 <td>indonesia</td>
 <td>21/21</td>
-<td>12/21</td>
+<td>57.1%</td>
+<td>42.9%</td>
 <td>11</td>
 <td>65.6%</td>
 </tr>
@@ -1738,7 +1823,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_learned_groups</td>
 <td>colombia</td>
 <td>22/23</td>
-<td>13/23</td>
+<td>56.5%</td>
+<td>39.1%</td>
 <td>2</td>
 <td>91.7%</td>
 </tr>
@@ -1746,7 +1832,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_context_relations</td>
 <td>targeting</td>
 <td>15/15</td>
-<td>9/15</td>
+<td>60.0%</td>
+<td>40.0%</td>
 <td>10</td>
 <td>60.0%</td>
 </tr>
@@ -1754,7 +1841,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_context_relations</td>
 <td>midterm</td>
 <td>16/18</td>
-<td>15/18</td>
+<td>83.3%</td>
+<td>5.6%</td>
 <td>2</td>
 <td>88.9%</td>
 </tr>
@@ -1762,7 +1850,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_context_relations</td>
 <td>indonesia</td>
 <td>14/21</td>
-<td>13/21</td>
+<td>61.9%</td>
+<td>4.8%</td>
 <td>11</td>
 <td>56.0%</td>
 </tr>
@@ -1770,7 +1859,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>train.py / structure_context_relations</td>
 <td>colombia</td>
 <td>19/23</td>
-<td>13/23</td>
+<td>56.5%</td>
+<td>26.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1778,7 +1868,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>optimize_precision.py / structure_precision</td>
 <td>targeting</td>
 <td>7/15</td>
-<td>6/15</td>
+<td>40.0%</td>
+<td>6.7%</td>
 <td>1</td>
 <td>87.5%</td>
 </tr>
@@ -1786,7 +1877,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>optimize_precision.py / structure_precision</td>
 <td>midterm</td>
 <td>12/18</td>
-<td>12/18</td>
+<td>66.7%</td>
+<td>0.0%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1794,7 +1886,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>optimize_precision.py / structure_precision</td>
 <td>indonesia</td>
 <td>7/21</td>
-<td>7/21</td>
+<td>33.3%</td>
+<td>0.0%</td>
 <td>1</td>
 <td>87.5%</td>
 </tr>
@@ -1802,7 +1895,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>optimize_precision.py / structure_precision</td>
 <td>colombia</td>
 <td>13/23</td>
-<td>9/23</td>
+<td>39.1%</td>
+<td>17.4%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1810,7 +1904,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>retrain_recall.py / structure_recall</td>
 <td>targeting</td>
 <td>15/15</td>
-<td>10/15</td>
+<td>66.7%</td>
+<td>33.3%</td>
 <td>10</td>
 <td>60.0%</td>
 </tr>
@@ -1818,7 +1913,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>retrain_recall.py / structure_recall</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>16/18</td>
+<td>88.9%</td>
+<td>11.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1826,7 +1922,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>retrain_recall.py / structure_recall</td>
 <td>indonesia</td>
 <td>14/21</td>
-<td>12/21</td>
+<td>57.1%</td>
+<td>9.5%</td>
 <td>11</td>
 <td>56.0%</td>
 </tr>
@@ -1834,7 +1931,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>retrain_recall.py / structure_recall</td>
 <td>colombia</td>
 <td>19/23</td>
-<td>12/23</td>
+<td>52.2%</td>
+<td>30.4%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1842,7 +1940,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_compact.py / qwen36_27b_compact</td>
 <td>targeting</td>
 <td>15/15</td>
-<td>13/15</td>
+<td>86.7%</td>
+<td>13.3%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1850,7 +1949,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_compact.py / qwen36_27b_compact</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>16/18</td>
+<td>88.9%</td>
+<td>11.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1858,7 +1958,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_compact.py / qwen36_27b_compact</td>
 <td>indonesia</td>
 <td>21/21</td>
-<td>16/21</td>
+<td>76.2%</td>
+<td>23.8%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1866,7 +1967,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_compact.py / qwen36_27b_compact</td>
 <td>colombia</td>
 <td>23/23</td>
-<td>15/23</td>
+<td>65.2%</td>
+<td>34.8%</td>
 <td>1</td>
 <td>95.8%</td>
 </tr>
@@ -1874,7 +1976,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_compact.py / qwen36_35b_compact</td>
 <td>targeting</td>
 <td>15/15</td>
-<td>10/15</td>
+<td>66.7%</td>
+<td>33.3%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1882,7 +1985,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_compact.py / qwen36_35b_compact</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>16/18</td>
+<td>88.9%</td>
+<td>11.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1890,7 +1994,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_compact.py / qwen36_35b_compact</td>
 <td>indonesia</td>
 <td>21/21</td>
-<td>12/21</td>
+<td>57.1%</td>
+<td>42.9%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1898,7 +2003,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_compact.py / qwen36_35b_compact</td>
 <td>colombia</td>
 <td>23/23</td>
-<td>15/23</td>
+<td>65.2%</td>
+<td>34.8%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1906,7 +2012,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_sparse_memory.py / qwen36_35b_visual_memory</td>
 <td>targeting</td>
 <td>15/15</td>
-<td>13/15</td>
+<td>86.7%</td>
+<td>13.3%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1914,7 +2021,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_sparse_memory.py / qwen36_35b_visual_memory</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>16/18</td>
+<td>88.9%</td>
+<td>11.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1922,7 +2030,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_sparse_memory.py / qwen36_35b_visual_memory</td>
 <td>indonesia</td>
 <td>19/21</td>
-<td>11/21</td>
+<td>52.4%</td>
+<td>38.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1930,7 +2039,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_qwen_sparse_memory.py / qwen36_35b_visual_memory</td>
 <td>colombia</td>
 <td>23/23</td>
-<td>12/23</td>
+<td>52.2%</td>
+<td>47.8%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1938,7 +2048,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / minicpm_ocr10</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>4/15</td>
+<td>26.7%</td>
+<td>60.0%</td>
 <td>1</td>
 <td>92.9%</td>
 </tr>
@@ -1946,7 +2057,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / minicpm_ocr10</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>5/18</td>
+<td>27.8%</td>
+<td>72.2%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -1954,7 +2066,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / minicpm_ocr10</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>3/21</td>
+<td>14.3%</td>
+<td>66.7%</td>
 <td>1</td>
 <td>94.4%</td>
 </tr>
@@ -1962,7 +2075,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / minicpm_ocr10</td>
 <td>colombia</td>
 <td>20/23</td>
-<td>4/23</td>
+<td>17.4%</td>
+<td>69.6%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1970,7 +2084,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / xiaomi_ocr0</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>7/15</td>
+<td>46.7%</td>
+<td>40.0%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1978,7 +2093,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / xiaomi_ocr0</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>7/18</td>
+<td>38.9%</td>
+<td>61.1%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -1986,7 +2102,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / xiaomi_ocr0</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>7/21</td>
+<td>33.3%</td>
+<td>47.6%</td>
 <td>1</td>
 <td>94.4%</td>
 </tr>
@@ -1994,7 +2111,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / xiaomi_ocr0</td>
 <td>colombia</td>
 <td>21/23</td>
-<td>8/23</td>
+<td>34.8%</td>
+<td>56.5%</td>
 <td>2</td>
 <td>91.3%</td>
 </tr>
@@ -2002,7 +2120,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / paddleocr_vl16</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>4/15</td>
+<td>26.7%</td>
+<td>60.0%</td>
 <td>1</td>
 <td>92.9%</td>
 </tr>
@@ -2010,7 +2129,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / paddleocr_vl16</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>5/18</td>
+<td>27.8%</td>
+<td>72.2%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -2018,7 +2138,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / paddleocr_vl16</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>3/21</td>
+<td>14.3%</td>
+<td>66.7%</td>
 <td>1</td>
 <td>94.4%</td>
 </tr>
@@ -2026,7 +2147,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_field_candidate.py / paddleocr_vl16</td>
 <td>colombia</td>
 <td>20/23</td>
-<td>4/23</td>
+<td>17.4%</td>
+<td>69.6%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2034,7 +2156,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_paddle.py / paddleocr_vl16_official</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>4/15</td>
+<td>26.7%</td>
+<td>60.0%</td>
 <td>1</td>
 <td>92.9%</td>
 </tr>
@@ -2042,7 +2165,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_paddle.py / paddleocr_vl16_official</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>5/18</td>
+<td>27.8%</td>
+<td>72.2%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -2050,7 +2174,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_paddle.py / paddleocr_vl16_official</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>5/21</td>
+<td>23.8%</td>
+<td>57.1%</td>
 <td>1</td>
 <td>94.4%</td>
 </tr>
@@ -2058,7 +2183,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_paddle.py / paddleocr_vl16_official</td>
 <td>colombia</td>
 <td>20/23</td>
-<td>4/23</td>
+<td>17.4%</td>
+<td>69.6%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2066,7 +2192,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_ovis_official.py / ovisocr3_official_metal</td>
 <td>targeting</td>
 <td>12/15</td>
-<td>11/15</td>
+<td>73.3%</td>
+<td>6.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2074,7 +2201,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_ovis_official.py / ovisocr3_official_metal</td>
 <td>midterm</td>
 <td>12/18</td>
-<td>9/18</td>
+<td>50.0%</td>
+<td>16.7%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2082,7 +2210,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_ovis_official.py / ovisocr3_official_metal</td>
 <td>indonesia</td>
 <td>8/21</td>
-<td>6/21</td>
+<td>28.6%</td>
+<td>9.5%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2090,7 +2219,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_ovis_official.py / ovisocr3_official_metal</td>
 <td>colombia</td>
 <td>17/23</td>
-<td>10/23</td>
+<td>43.5%</td>
+<td>30.4%</td>
 <td>1</td>
 <td>94.4%</td>
 </tr>
@@ -2098,7 +2228,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_minicpm.py / minicpm_ocr10_official_ollama</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>4/15</td>
+<td>26.7%</td>
+<td>60.0%</td>
 <td>1</td>
 <td>92.9%</td>
 </tr>
@@ -2106,7 +2237,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_minicpm.py / minicpm_ocr10_official_ollama</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>5/18</td>
+<td>27.8%</td>
+<td>72.2%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -2114,7 +2246,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_minicpm.py / minicpm_ocr10_official_ollama</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>3/21</td>
+<td>14.3%</td>
+<td>66.7%</td>
 <td>1</td>
 <td>94.4%</td>
 </tr>
@@ -2122,7 +2255,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_minicpm.py / minicpm_ocr10_official_ollama</td>
 <td>colombia</td>
 <td>20/23</td>
-<td>4/23</td>
+<td>17.4%</td>
+<td>69.6%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2130,7 +2264,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_xiaomi.py / xiaomi_ocr0_official_metal</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>7/15</td>
+<td>46.7%</td>
+<td>40.0%</td>
 <td>1</td>
 <td>92.9%</td>
 </tr>
@@ -2138,7 +2273,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_xiaomi.py / xiaomi_ocr0_official_metal</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>9/18</td>
+<td>50.0%</td>
+<td>50.0%</td>
 <td>1</td>
 <td>94.7%</td>
 </tr>
@@ -2146,7 +2282,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_xiaomi.py / xiaomi_ocr0_official_metal</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>6/21</td>
+<td>28.6%</td>
+<td>52.4%</td>
 <td>1</td>
 <td>94.4%</td>
 </tr>
@@ -2154,7 +2291,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_official_xiaomi.py / xiaomi_ocr0_official_metal</td>
 <td>colombia</td>
 <td>20/23</td>
-<td>9/23</td>
+<td>39.1%</td>
+<td>47.8%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2162,7 +2300,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>benchmark_evidencelab.py / evidencelab</td>
 <td>targeting</td>
 <td>11/15</td>
-<td>7/15</td>
+<td>46.7%</td>
+<td>26.7%</td>
 <td>2</td>
 <td>84.6%</td>
 </tr>
@@ -2170,7 +2309,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>benchmark_evidencelab.py / evidencelab</td>
 <td>midterm</td>
 <td>18/18</td>
-<td>5/18</td>
+<td>27.8%</td>
+<td>72.2%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2178,7 +2318,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>benchmark_evidencelab.py / evidencelab</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>15/21</td>
+<td>71.4%</td>
+<td>9.5%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2186,7 +2327,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>benchmark_evidencelab.py / evidencelab</td>
 <td>colombia</td>
 <td>17/23</td>
-<td>10/23</td>
+<td>43.5%</td>
+<td>30.4%</td>
 <td>5</td>
 <td>77.3%</td>
 </tr>
@@ -2194,7 +2336,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling_ocr.py / docling_ocr</td>
 <td>targeting</td>
 <td>13/15</td>
-<td>1/15</td>
+<td>6.7%</td>
+<td>80.0%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2202,7 +2345,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling_ocr.py / docling_ocr</td>
 <td>midterm</td>
 <td>17/18</td>
-<td>1/18</td>
+<td>5.6%</td>
+<td>88.9%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2210,7 +2354,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling_ocr.py / docling_ocr</td>
 <td>indonesia</td>
 <td>17/21</td>
-<td>4/21</td>
+<td>19.0%</td>
+<td>61.9%</td>
 <td>0</td>
 <td>100.0%</td>
 </tr>
@@ -2218,7 +2363,8 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>run_docling_ocr.py / docling_ocr</td>
 <td>colombia</td>
 <td>20/23</td>
-<td>9/23</td>
+<td>39.1%</td>
+<td>47.8%</td>
 <td>2</td>
 <td>90.9%</td>
 </tr>
@@ -2347,9 +2493,14 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <td>Fraction of predictions with a matching title, page and level.</td>
 </tr>
 <tr>
-<td>Joint recall</td>
+<td>Correct level (%) / joint recall</td>
 <td>C / G</td>
 <td>Fraction of reference headings recovered with the correct level.</td>
+</tr>
+<tr>
+<td>Incorrect level (%)</td>
+<td>(M − C) / G</td>
+<td>Fraction of reference headings matched by title and page but given a wrong or absent level; M is the number of matched titles.</td>
 </tr>
 <tr>
 <td>Joint F1</td>
@@ -2363,6 +2514,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <p><strong>Examples:</strong> C = 9, P = 12, G = 10 gives precision <strong>75%</strong>, recall <strong>90%</strong> and F0.5 <strong>77.6%</strong>. The four-heading example in the score details has C = 2, P = 4, G = 4 and scores <strong>50%</strong>. Empty output scores zero. A zero denominator gives zero by the implementation’s convention. <a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/joint_metrics.py">Metric code</a>.</p>
 <p>The league table ranks all completed configurations by joint F0.5, without a PASS/FAIL gate. Heading-only precision ignores level errors and remains a diagnostic. Historically, Trained Extra Trees’s confidence filter maximized validation joint F0.5 <strong>among settings with at least 95% heading-only precision</strong>. That selection rule remains unchanged in the <a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md">experiment record</a>.</p>
 <p>These scores measure agreement with GPT-6 Astra annotations checked by Matthew Harris on the sampled test pages. They do not establish full-document accuracy, independent human agreement or performance on other document collections.</p>
+<p>Recheck all displayed percentages against the saved model predictions with <code>uv run pytest tests/test_metric_audit.py -q</code>. The test replays title matching for every configuration and document, counts correct, wrong-level, missed and extra headings, and checks the generated HTML cells. It does not run model inference or call APIs.</p>
 <details class="evidence-section"><summary>Model names and technical terms</summary><section class="method-terms"><h3>Models and terms explained</h3><dl><dt><a href="https://huggingface.co/Qwen/Qwen3.6-27B" rel="noopener noreferrer" target="_blank">Qwen3.6-27B</a></dt><dd>A pretrained model used here to read page images together with text context; 27B identifies its model size.</dd><dt><a href="https://github.com/ml-explore/mlx" rel="noopener noreferrer" target="_blank">MLX</a></dt><dd>Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.</dd><dt><a href="https://github.com/ml-explore/mlx-lm" rel="noopener noreferrer" target="_blank">4-bit / 8-bit weights</a></dt><dd>Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.</dd><dt><a href="https://github.com/ml-explore/mlx-lm" rel="noopener noreferrer" target="_blank">4-bit</a></dt><dd>Quantized model weights use reduced numerical precision to lower memory requirements. This does not specify heading depth or guarantee a speedup.</dd><dt><a href="https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk" rel="noopener noreferrer" target="_blank">Google Gemini Layout Parser</a></dt><dd>A hosted service that reads submitted documents and returns text with structural labels.</dd><dt><a href="https://huggingface.co/datalab-to/chandra-ocr-2" rel="noopener noreferrer" target="_blank">Chandra OCR 2</a></dt><dd>A document image-reading model that produces structured text; this benchmark reads HTML heading tags from its output.</dd><dt><a href="https://ml-explore.github.io/mlx/build/html/python/data_types.html" rel="noopener noreferrer" target="_blank">bf16</a></dt><dd>A 16-bit floating-point number format used for model weights and calculations. It is a numerical format, not a particular model or training technique.</dd><dt><a href="https://docs.mistral.ai/models/ocr-3-25-12" rel="noopener noreferrer" target="_blank">Mistral OCR 3</a></dt><dd>A hosted service that reads submitted documents and returns text with structural labels.</dd><dt><a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html" rel="noopener noreferrer" target="_blank">Extra Trees</a></dt><dd>A classifier that averages predictions from many randomized decision trees. A tree makes a sequence of decisions about input measurements. This benchmark uses scikit-learn’s ExtraTreesClassifier, with 200 trees per component.</dd><dt><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py" rel="noopener noreferrer" target="_blank">Features</a></dt><dd>The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.</dd><dt><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json" rel="noopener noreferrer" target="_blank">Validation reports</a></dt><dd>Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.</dd><dt><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py" rel="noopener noreferrer" target="_blank">Viterbi decoding</a></dt><dd>An algorithm for choosing the highest-scoring sequence of heading levels. Here it combines each heading’s own scores with scores for the relationship to the preceding heading. It does not train or add another model.</dd><dt><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/model-provenance.md" rel="noopener noreferrer" target="_blank">model provenance page</a></dt><dd>Complete training lineage, report list, model identities and reproduction command.</dd><dt><a href="https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-v2/evidence/selection.json" rel="noopener noreferrer" target="_blank">training run record</a></dt><dd>Original structure-v2 training output: counts, versions, selection and saved model hashes.</dd><dt><a href="https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/scripts/structure/train.py" rel="noopener noreferrer" target="_blank">training program</a></dt><dd>Code that constructs training examples and fits the five comparison classifiers.</dd><dt><a href="https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/corpus.json" rel="noopener noreferrer" target="_blank">training data manifest</a></dt><dd>Exact source reports, PDF hashes, report splits and annotation coverage.</dd><dt><a href="https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/annotations.json" rel="noopener noreferrer" target="_blank">Materialized training annotations</a></dt><dd>Explicit heading line groups and levels reviewed by the assistant.</dd><dt><a href="https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-precision/evidence/protocol.json" rel="noopener noreferrer" target="_blank">later filter protocol</a></dt><dd>Records the same model hashes before the subsequent confidence-filter search.</dd><dt><a href="https://huggingface.co/Qwen/Qwen3.6-35B-A3B" rel="noopener noreferrer" target="_blank">Qwen3.6-35B-A3B</a></dt><dd>A pretrained sparse vision-language model; only a subset of its expert parameters is active per token, although all weights are stored.</dd><dt><a href="https://huggingface.co/ATH-MaaS/OvisOCR3" rel="noopener noreferrer" target="_blank">OvisOCR3</a></dt><dd>A compact visual language model from ATH-MaaS for document parsing and other OCR tasks. This row uses its Markdown task.</dd><dt><a href="https://github.com/vllm-project/vllm-metal" rel="noopener noreferrer" target="_blank">vLLM Metal</a></dt><dd>A community-maintained vLLM hardware plugin that runs supported models on Apple GPUs through MLX. It uses different kernels from NVIDIA Triton.</dd><dt><a href="https://huggingface.co/ATH-MaaS/OvisOCR3" rel="noopener noreferrer" target="_blank">BF16</a></dt><dd>A 16-bit floating-point weight format. These are the original published weights, not a smaller quantized conversion.</dd><dt><a href="https://huggingface.co/lightonai/LightOnOCR-3-0.8B" rel="noopener noreferrer" target="_blank">LightOnOCR-3-0.8B</a></dt><dd>A document image-reading model with approximately 0.8 billion parameters. Its output includes text and page regions.</dd><dt><a href="https://huggingface.co/lightonai/LightOnOCR-3-0.8B" rel="noopener noreferrer" target="_blank">Grounding</a></dt><dd>Returning text together with the page regions it refers to. In these OCR runs, the response locates title blocks; a location alone does not establish a heading’s level.</dd><dt><a href="https://huggingface.co/lightonai/LightOnOCR-3-4B" rel="noopener noreferrer" target="_blank">LightOnOCR-3-4B</a></dt><dd>The four-billion-parameter document image-reading model used in this run.</dd><dt><a href="https://github.com/docling-project/docling" rel="noopener noreferrer" target="_blank">Docling</a></dt><dd>PDF conversion software used here to detect text, layout and headings.</dd><dt><a href="https://github.com/dividor/evidencelab" rel="noopener noreferrer" target="_blank">EvidenceLab</a></dt><dd>An evaluation-document application whose parsing pipeline adds hierarchy and contents-list processing to Docling.</dd><dt><a href="https://github.com/krrome/docling-hierarchical-pdf" rel="noopener noreferrer" target="_blank">docling-hierarchical-pdf</a></dt><dd>The post-processor used by EvidenceLab to infer hierarchy from PDF metadata or heading layout and font measurements.</dd><dt><a href="https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout" rel="noopener noreferrer" target="_blank">Azure Document Intelligence Layout</a></dt><dd>A hosted service that reads submitted documents and returns text with structural labels.</dd><dt><a href="https://github.com/opendatalab/MinerU" rel="noopener noreferrer" target="_blank">MinerU</a></dt><dd>Document parsing software; this row uses its basic CPU parser, not the separate Pro image model.</dd><dt><a href="https://onnxruntime.ai/docs/" rel="noopener noreferrer" target="_blank">ONNX Runtime</a></dt><dd>Software that executes a model saved in the ONNX format. The basic MinerU run uses it on the CPU.</dd><dt><a href="https://huggingface.co/PaddlePaddle/PP-DocLayoutV3" rel="noopener noreferrer" target="_blank">PP-DocLayoutV3</a></dt><dd>Paddle’s model for locating and classifying page regions, such as a title, paragraph, table or formula.</dd><dt><a href="https://huggingface.co/xiaomi-research/Xiaomi-OCR-0" rel="noopener noreferrer" target="_blank">BF16</a></dt><dd>A 16-bit floating-point format for model weights. This run uses the original weights rather than a quantized conversion.</dd><dt><a href="https://huggingface.co/Qwen/Qwen3.5-4B" rel="noopener noreferrer" target="_blank">Qwen3.5-4B</a></dt><dd>A pretrained language model with approximately four billion parameters. Here it reads lists of possible headings and assigns levels.</dd><dt><a href="https://huggingface.co/xiaomi-research/Xiaomi-OCR-0" rel="noopener noreferrer" target="_blank">Xiaomi-OCR-0</a></dt><dd>The upstream 0.8B-parameter visual recognition model, loaded from its pinned Hugging Face revision.</dd><dt><a href="https://github.com/pymupdf/pymupdf4llm" rel="noopener noreferrer" target="_blank">PyMuPDF4LLM</a></dt><dd>A library that converts PDF text and layout into Markdown, including heading markers.</dd><dt><a href="https://github.com/datalab-to/marker" rel="noopener noreferrer" target="_blank">Marker</a></dt><dd>Document conversion software. This run uses its local models on the CPU and reads heading tags from the output.</dd><dt><a href="https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6" rel="noopener noreferrer" target="_blank">PaddleOCR-VL-1.6</a></dt><dd>The upstream 0.9B-parameter visual recognition model, loaded from its pinned Hugging Face revision.</dd><dt><a href="https://huggingface.co/PaddlePaddle/PP-DocLayoutV3_safetensors" rel="noopener noreferrer" target="_blank">PP-DocLayoutV3</a></dt><dd>A document-layout detector that labels regions such as titles, text, tables and figures. Its block labels and the Markdown assembler help determine the emitted hierarchy.</dd><dt><a href="https://github.com/PaddlePaddle/PaddleX" rel="noopener noreferrer" target="_blank">PaddleX</a></dt><dd>Paddle’s pipeline framework. This run uses its native layout detector and Markdown assembly, not MiniCPM’s replacements.</dd><dt><a href="https://huggingface.co/openbmb/MiniCPM-OCR-1.0" rel="noopener noreferrer" target="_blank">MiniCPM-OCR 1.0</a></dt><dd>The upstream 1.3B-parameter visual recognition model, loaded from its pinned Hugging Face revision.</dd><dt><a href="https://github.com/OpenBMB/MiniCPM-OCR" rel="noopener noreferrer" target="_blank">MiniCPM-OCR</a></dt><dd>OpenBMB’s document-recognition model and official parsing package. The package also performs layout detection and Markdown assembly.</dd><dt><a href="https://huggingface.co/openbmb/MiniCPM-OCR-1.0-DSpark" rel="noopener noreferrer" target="_blank">DSpark</a></dt><dd>A smaller draft model proposes several tokens at once; the main model checks them. Accepted draft tokens can reduce the number of main-model decoding steps.</dd><dt><a href="https://github.com/ollama/ollama" rel="noopener noreferrer" target="_blank">Ollama</a></dt><dd>The local model server used by this official deployment. This run executes its model layers on Metal.</dd><dt><a href="https://huggingface.co/openbmb/MiniCPM-OCR-1.0-gguf" rel="noopener noreferrer" target="_blank">Q8_0</a></dt><dd>An 8-bit GGUF weight format. It is a quantized model file, so this row is distinct from the earlier BF16 configuration.</dd><dt><a href="https://github.com/RapidAI/RapidOCR" rel="noopener noreferrer" target="_blank">RapidOCR</a></dt><dd>An OCR package that detects text in images and recognizes the characters.</dd><dt><a href="https://huggingface.co/docling-project/docling-layout-heron" rel="noopener noreferrer" target="_blank">Heron</a></dt><dd>Docling’s layout model, which identifies regions such as text, headings and tables.</dd><dt><a href="https://github.com/opendatalab/MinerU-Popo" rel="noopener noreferrer" target="_blank">MinerU-Popo</a></dt><dd>A model and supporting code for assigning levels to document titles. This benchmark uses an experimental MLX adaptation.</dd><dt><a href="https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B" rel="noopener noreferrer" target="_blank">MinerU2.5-Pro-2605-1.2B</a></dt><dd>The 1.2-billion-parameter document image model tested through its direct two-step interface. It supplied title blocks but no levels in this run.</dd></dl></section></details></section><section aria-labelledby="tab-documents" class="report-panel" id="panel-documents"><h2>Documents and their sources</h2>
 <p>Documents have separate roles: <strong>training</strong> fits model weights; <strong>validation</strong> selects settings; <strong>test/regression</strong> measures the selected configuration. All splits are by report. The tables link official PDFs and readable reference annotations, including exact pages and heading levels.</p>
 <p>ChatGPT GPT-6 Astra created the annotations; Matthew Harris checked all training and test labels. Previews show expected headings and source-page links, including fully reviewed pages with no headings. They are sampled annotations, not complete document outlines.</p>
@@ -2750,7 +2902,7 @@ H1  School attendance
 <p>The wrong level earns no credit. The extra heading increases P, and the missing
     heading remains part of G. Four correct predictions with nothing extra score 100%.</p>
 </section>
-</div></dialog><dialog aria-labelledby="title-column-help-3" class="technique-dialog column-dialog" id="column-help-3"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-3" tabindex="-1">Joint precision</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The fraction of all emitted headings with the correct title, PDF page and exact H level: C / P. A wrong level, an absent level or an extra heading counts against precision.</p><p>For MinerU basic, 31 of 68 predictions have the correct heading and level: 45.6%. Matching 66 genuine titles is insufficient because 35 have the wrong level.</p><p>The count beside the percentage is correct heading-level pairs / all predictions. No predictions gives zero precision by this benchmark's convention.</p></div></dialog><dialog aria-labelledby="title-column-help-4" class="technique-dialog column-dialog" id="column-help-4"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-4" tabindex="-1">Joint recall</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The count and percentage of all 77 reference headings recovered on the correct page with the exact H level: C / G. This is joint recall, not the primary score.</p><p>Missing headings and wrong levels reduce this percentage. Extra predictions do not reduce it directly, which is why joint F0.5 is used for ranking. An absent level earns no joint credit.</p></div></dialog><dialog aria-labelledby="title-column-help-5" class="technique-dialog column-dialog" id="column-help-5"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-5" tabindex="-1">Method / code</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>A summary of the actual execution path: inputs, model or parser, settings and processing scope. Select the method link to open its detailed diagram and code/source links.</p><p>The same model can produce different results with different inputs or settings. These results describe the recorded configurations, not every possible use of the underlying package.</p></div></dialog><dialog aria-labelledby="title-column-help-6" class="technique-dialog column-dialog" id="column-help-6"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-6" tabindex="-1">Status</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>Whether the benchmark run completed. A blocked API run has no quality score or measured timing.</p><p>Completed does not mean that the configuration is accurate or supplies every required output.</p></div></dialog><dialog aria-labelledby="title-column-help-7" class="technique-dialog column-dialog" id="column-help-7"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-7" tabindex="-1">Headings recovered</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The count and percentage of all 77 reference titles matched on the correct PDF page, regardless of level: M / G.</p><p>Matching normalizes title text, uses one-to-one assignment and requires at least 90% title similarity on the same page. It tolerates small text differences; it is not a character-perfect transcription test.</p></div></dialog><dialog aria-labelledby="title-column-help-8" class="technique-dialog column-dialog" id="column-help-8"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-8" tabindex="-1">Extra Headings</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>Predictions on audited pages that do not match a reference heading title on that page: P minus M. Lower is better.</p><p>A genuine heading with the wrong level is not included in this extra-heading count, but it does count as an error in joint F0.5. Counts cover the 32 audit pages, not every page parsed.</p></div></dialog><dialog aria-labelledby="title-column-help-9" class="technique-dialog column-dialog" id="column-help-9"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-9" tabindex="-1">Incorrect level</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The percentage of reference headings matched on the correct page but assigned a wrong or missing level: (M minus C) / G. The denominator is all 77 reference headings, just as for joint recall, rather than only the headings found.</p><p>Extra Headings is a separate count of unmatched predictions. A missed reference heading is not an incorrect-level prediction. Lower is better.</p></div></dialog><dialog aria-labelledby="title-column-help-10" class="technique-dialog column-dialog" id="column-help-10"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-10" tabindex="-1">Native prose retention</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The fraction of five-word sequences from longer native PDF text blocks retained in extracted text on the audit pages. Higher means more of this reference prose survived extraction.</p><p>This is a limited proxy, not a measure of reading order, table accuracy, semantic accuracy or downstream search quality. A dash means unavailable or not evaluated, not zero.</p></div></dialog><dialog aria-labelledby="title-column-help-11" class="technique-dialog column-dialog" id="column-help-11"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-11" tabindex="-1">Time per page</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>Local runs used an Apple M4 Pro Mac mini with 48 GB unified memory. Treat timings as rough comparisons: other applications shared the CPU, GPU and memory, so system load can affect processing time. More powerful hosts may run local models faster; we have not measured that speedup. API timings reflect the remote service and network, not inference on the Mac.</p><p>Entries marked Latest sequential run use the newest completed sequential measurement whose heading titles, pages and levels exactly reproduce the original predictions. The comparison below retains the earlier measurements. Other entries retain their historical timing.</p><p>Total processing time divided by the number of pages actually processed. Durations use hours, minutes and seconds, with decimals for short runs. This is average throughput, not individual-page latency. Hierarchy-only runs without a recorded page denominator show an unavailable average and retain their total time; no denominator is invented.</p><p>Qwen and Popo hierarchy times exclude upstream extraction. Exact inclusions and exclusions are described in each method's details.</p><p>API rows measure client-observed cloud requests, including upload, processing and polling. They do not measure Mac inference. Local hardware and electricity were not priced.</p></div></dialog><dialog aria-labelledby="title-column-help-12" class="technique-dialog column-dialog" id="column-help-12"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-12" tabindex="-1">API USD / 500 pages</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>Provider's published per-page rate multiplied by 500. This is a normalized price, not a 500-page run.</p><p>The API experiments submit 32 pages each. These amounts are not reconciled invoices and exclude taxes, account credits and unrelated cloud charges. Local hardware and electricity were not priced.</p></div></dialog><dialog aria-labelledby="title-qwen36_visual_memory" class="technique-dialog" id="technique-qwen36_visual_memory"><div class="technique-shell"><header class="technique-header"><div><p class="technique-family">Vision + document context · local MLX</p><h2 id="title-qwen36_visual_memory" tabindex="-1">Qwen3.6-27B / MLX 4-bit / sampled visual memory</h2></div><button aria-label="Close technique diagram" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p class="technique-description"><a href="https://huggingface.co/Qwen/Qwen3.6-27B" rel="noopener noreferrer" target="_blank" title="A pretrained model used here to read page images together with text context; 27B identifies its model size.">Qwen3.6-27B</a> uses <a href="https://github.com/ml-explore/mlx-lm" rel="noopener noreferrer" target="_blank" title="Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.">4-bit</a> <a href="https://github.com/ml-explore/mlx" rel="noopener noreferrer" target="_blank" title="Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.">MLX</a> weights. Each call receives the current page, up to six earlier sampled images, native text, candidate titles and author PDF tags.</p><figure class="technique-flow"><figcaption>This configuration, step by step</figcaption><ol><li><span aria-hidden="true" class="step-number">01</span><strong>Collect document-wide clues</strong><p>Supply possible titles and page numbers from PyMuPDF4LLM, plus any author-supplied heading tags. Omit the parser’s predicted levels.</p></li><li><span aria-hidden="true" class="step-number">02</span><strong>Show the current and earlier pages</strong><p>Use the current page at up to 1792 pixels and at most six earlier sampled-page images at up to 1280 pixels. This is what “visual memory” means here.</p></li><li><span aria-hidden="true" class="step-number">03</span><strong>Generate heading decisions locally</strong><p>Run <a href="https://huggingface.co/Qwen/Qwen3.6-27B" rel="noopener noreferrer" target="_blank" title="A pretrained model used here to read page images together with text context; 27B identifies its model size.">Qwen3.6-27B</a> with <a href="https://github.com/ml-explore/mlx-lm" rel="noopener noreferrer" target="_blank" title="Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.">4-bit</a> weights through <a href="https://github.com/ml-explore/mlx" rel="noopener noreferrer" target="_blank" title="Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.">MLX</a>. Include the current page’s text; disable thinking; use temperature=0 and max_tokens=4096.</p></li><li><span aria-hidden="true" class="step-number">04</span><strong>Carry selected images forward</strong><p>Read the predicted headings and keep the latest sampled page for each H1–H6 level as context for later pages. Unseen intervening pages are not included.</p></li></ol></figure><details class="technique-details"><summary>Exact run settings</summary><table><tbody><tr><th scope="row">Model</th><td>mlx-community/Qwen3.6-27B-4bit; revision c000ac2c2057</td></tr><tr><th scope="row">Page ordering</th><td>Audit targets processed in ascending order within each report; memory resets between reports</td></tr><tr><th scope="row">Rendering</th><td>PyMuPDF Matrix(2,2), nominal 144 dpi; target thumbnail ≤1792; memory thumbnails ≤1280 pixels</td></tr><tr><th scope="row">Memory</th><td>Latest predicted heading page at each of H1–H6; deduplicate pages, sort; at most six earlier sampled images</td></tr><tr><th scope="row">Generation</th><td>enable_thinking=False; temperature=0; max_tokens=4096; seed=42</td></tr><tr><th scope="row">Timeout</th><td>Soft 600-second limit, checked between streamed chunks</td></tr></tbody></table></details><details class="prediction-comparison"><summary>Predictions versus reference</summary><p class="comparison-counts">65 correct · 12 wrong/absent level · 0 missed · 2 extra</p><p>Choose a report to inspect every scored heading. Page numbers count from the PDF cover.</p><details class="comparison-document"><summary>Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance<span>12 correct · 3 wrong/absent level · 0 missed · 0 extra</span></summary><p><a href="https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/" rel="noopener noreferrer" target="_blank">Source PDF</a> · One-based physical PDF pages.</p><div class="comparison-scroll"><table><caption>Every reference heading and prediction on the audit pages; ordered by page.</caption><thead><tr><th scope="col">Page</th><th scope="col">Reference heading and level</th><th scope="col">Predicted heading and level</th><th scope="col">Result</th></tr></thead><tbody><tr class="comparison-wrong"><td>11</td><td>H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative.</td><td>H2 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative.</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>11</td><td>H4 — Appropriateness</td><td>H3 — Appropriateness</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>24</td><td>H1 — 1 Introduction</td><td>H1 — 1 Introduction</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>24</td><td>H2 — 1.1 Evaluation features</td><td>H2 — 1.1 Evaluation features</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H1 — 2 Evaluation findings</td><td>H1 — 2 Evaluation findings</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization?</td><td>H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation</td><td>H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process</td><td>H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>67</td><td>H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied</td><td>H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>96</td><td>H1 — 3 Conclusions and recommendations</td><td>H1 — 3 Conclusions and recommendations</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>96</td><td>H2 — 3.1 Conclusions</td><td>H2 — 3.1 Conclusions</td><td>Correct heading + level</td></tr><tr class="comparison-wrong"><td>96</td><td>H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.</td><td>H2 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>109</td><td>H2 — Objectives and users of the evaluation</td><td>H2 — Objectives and users of the evaluation</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>109</td><td>H2 — Evaluation questions</td><td>H2 — Evaluation questions</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>109</td><td>H2 — Methodology and ethical considerations</td><td>H2 — Methodology and ethical considerations</td><td>Correct heading + level</td></tr></tbody></table></div></details><details class="comparison-document"><summary>Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025<span>18 correct · 0 wrong/absent level · 0 missed · 0 extra</span></summary><p><a href="https://docs.wfp.org/api/documents/WFP-0000162023/download/" rel="noopener noreferrer" target="_blank">Source PDF</a> · One-based physical PDF pages.</p><div class="comparison-scroll"><table><caption>Every reference heading and prediction on the audit pages; ordered by page.</caption><thead><tr><th scope="col">Page</th><th scope="col">Reference heading and level</th><th scope="col">Predicted heading and level</th><th scope="col">Result</th></tr></thead><tbody><tr class="comparison-correct"><td>8</td><td>H1 — Executive summary</td><td>H1 — Executive summary</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>8</td><td>H2 — INTRODUCTION</td><td>H2 — INTRODUCTION</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>8</td><td>H3 — What was evaluated?</td><td>H3 — What was evaluated?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>8</td><td>H3 — Why was the evaluation conducted and in which context?</td><td>H3 — Why was the evaluation conducted and in which context?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>10</td><td>H2 — FINDINGS</td><td>H2 — FINDINGS</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>10</td><td>H3 — Relevance and strategic focus of the design of the strategic plan</td><td>H3 — Relevance and strategic focus of the design of the strategic plan</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>26</td><td>H1 — 1. Introduction</td><td>H1 — 1. Introduction</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>26</td><td>H2 — 1.1 EVALUATION FEATURES</td><td>H2 — 1.1 EVALUATION FEATURES</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>27</td><td>H2 — 1.2 CONTEXT</td><td>H2 — 1.2 CONTEXT</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>27</td><td>H3 — Global economic, climate, conflict and inequality trends</td><td>H3 — Global economic, climate, conflict and inequality trends</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>36</td><td>H1 — 2. Evaluation findings</td><td>H1 — 2. Evaluation findings</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>36</td><td>H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN</td><td>H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>36</td><td>H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes?</td><td>H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>61</td><td>H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding?</td><td>H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>87</td><td>H1 — 3. Conclusions and recommendations</td><td>H1 — 3. Conclusions and recommendations</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>87</td><td>H2 — 2.3 3.1 CONCLUSIONS</td><td>H2 — 3.1 CONCLUSIONS</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>98</td><td>H1 — Annex III. Methodology</td><td>H1 — Annex III. Methodology</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>98</td><td>H2 — Overall approach</td><td>H2 — Overall approach</td><td>Correct heading + level</td></tr></tbody></table></div></details><details class="comparison-document"><summary>Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I<span>19 correct · 2 wrong/absent level · 0 missed · 0 extra</span></summary><p><a href="https://docs.wfp.org/api/documents/WFP-0000168942/download/" rel="noopener noreferrer" target="_blank">Source PDF</a> · One-based physical PDF pages.</p><div class="comparison-scroll"><table><caption>Every reference heading and prediction on the audit pages; ordered by page.</caption><thead><tr><th scope="col">Page</th><th scope="col">Reference heading and level</th><th scope="col">Predicted heading and level</th><th scope="col">Result</th></tr></thead><tbody><tr class="comparison-correct"><td>7</td><td>H1 — Executive summary</td><td>H1 — Executive summary</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H2 — Introduction</td><td>H2 — Introduction</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H3 — Evaluation features</td><td>H3 — Evaluation features</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H3 — Context</td><td>H3 — Context</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>11</td><td>H2 — Evaluation key insights and conclusions</td><td>H2 — Evaluation key insights and conclusions</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>11</td><td>H3 — Insight 1. CSP architecture</td><td>H3 — Insight 1. CSP architecture</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>11</td><td>H3 — Insight 2. Country capacity strengthening</td><td>H3 — Insight 2. Country capacity strengthening</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H1 — Introduction</td><td>H1 — Introduction</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H2 — 1.1. Evaluation features</td><td>H2 — 1.1. Evaluation features</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H2 — 1.2. Context</td><td>H2 — 1.2. Context</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H3 — Geography, Demography, and Government</td><td>H3 — Geography, Demography, and Government</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H3 — National policies and Sustainable Development Goals (SDG)</td><td>H3 — National policies and Sustainable Development Goals (SDG)</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H1 — Evaluation findings</td><td>H1 — Evaluation findings</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?</td><td>H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government?</td><td>H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs?</td><td>H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs?</td><td>Correct heading + level</td></tr><tr class="comparison-wrong"><td>42</td><td>H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes</td><td>H3 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>48</td><td>H5 — SO1: Evidence and Data</td><td>H3 — SO1: Evidence and Data</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>56</td><td>H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective?</td><td>H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>68</td><td>H1 — Conclusions and recommendations</td><td>H1 — Conclusions and recommendations</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>68</td><td>H2 — 3.1. Conclusions</td><td>H2 — 3.1. Conclusions</td><td>Correct heading + level</td></tr></tbody></table></div></details><details class="comparison-document"><summary>Evaluación del Plan estratégico para Colombia 2021–2024<span>16 correct · 7 wrong/absent level · 0 missed · 2 extra</span></summary><p><a href="https://docs.wfp.org/api/documents/WFP-0000157262/download/" rel="noopener noreferrer" target="_blank">Source PDF</a> · One-based physical PDF pages.</p><div class="comparison-scroll"><table><caption>Every reference heading and prediction on the audit pages; ordered by page.</caption><thead><tr><th scope="col">Page</th><th scope="col">Reference heading and level</th><th scope="col">Predicted heading and level</th><th scope="col">Result</th></tr></thead><tbody><tr class="comparison-correct"><td>7</td><td>H1 — Resumen ejecutivo</td><td>H1 — Resumen ejecutivo</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H2 — Introducción</td><td>H2 — Introducción</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H3 — Características de la evaluación</td><td>H3 — Características de la evaluación</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H3 — Contexto</td><td>H3 — Contexto</td><td>Correct heading + level</td></tr><tr class="comparison-wrong"><td>13</td><td>H2 — Hallazgos derivados de la evaluación</td><td>H1 — Hallazgos derivados de la evaluación</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>13</td><td>H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?</td><td>H2 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>13</td><td>H4 — Pertinencia con respecto a las necesidades</td><td>H3 — Pertinencia con respecto a las necesidades</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>13</td><td>H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?</td><td>H2 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>28</td><td>H1 — 1. Introducción</td><td>H1 — 1. Introducción</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>28</td><td>H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN</td><td>H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>28</td><td>H2 — 1.2. CONTEXTO</td><td>H2 — 1.2. CONTEXTO</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>28</td><td>H3 — Contexto general</td><td>H3 — Contexto general</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>42</td><td>H1 — 2. Resultados de la evaluación</td><td>H1 — 2. Resultados de la evaluación</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>42</td><td>H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?</td><td>H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>42</td><td>H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad?</td><td>H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad?</td><td>Correct heading + level</td></tr><tr class="comparison-extra"><td>42</td><td>—</td><td>H4 — Resumen</td><td>Extra prediction</td></tr><tr class="comparison-wrong"><td>56</td><td>H4 — Dimensión 2: Entorno político</td><td>H3 — Dimensión 2: Entorno político</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>56</td><td>H5 — Productos</td><td>H4 — Productos</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>56</td><td>H5 — Resultados</td><td>H4 — Resultados</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>72</td><td>H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?</td><td>H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>72</td><td>H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto?</td><td>H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>72</td><td>H4 — Productos y logros</td><td>H4 — Productos y logros</td><td>Correct heading + level</td></tr><tr class="comparison-extra"><td>72</td><td>—</td><td>H4 — Resumen</td><td>Extra prediction</td></tr><tr class="comparison-correct"><td>93</td><td>H1 — 3. Conclusiones y recomendaciones</td><td>H1 — 3. Conclusiones y recomendaciones</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>93</td><td>H2 — 3.1. CONCLUSIONES</td><td>H2 — 3.1. CONCLUSIONES</td><td>Correct heading + level</td></tr></tbody></table></div></details></details><aside class="technique-limit"><strong>Interpretation</strong><p>The model saw sampled page images, not every page image. Generation overhead is substantial; measured results apply to this prompt and memory configuration.</p></aside><details class="technique-resources"><summary>Code, model and source records</summary><nav aria-label="Technique resources" class="technique-links"><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py" rel="noopener noreferrer" target="_blank">Benchmark code <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/Qwen/Qwen3.6-27B" rel="noopener noreferrer" target="_blank">Base model / Hugging Face <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/mlx-community/Qwen3.6-27B-4bit" rel="noopener noreferrer" target="_blank">Tested 4-bit model / HF <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py" rel="noopener noreferrer" target="_blank">Structured reply decoder <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json" rel="noopener noreferrer" target="_blank">Model revision <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py" rel="noopener noreferrer" target="_blank">Main-table scoring implementation <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-speed-options.md" rel="noopener noreferrer" target="_blank">Qwen quantization and speed options <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md" rel="noopener noreferrer" target="_blank">Measured single-image speed trials <span aria-hidden="true">↗</span></a></nav></details><details class="technique-run"><summary>Run this configuration</summary><p>Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.</p><pre><code>cd /absolute/path/to/pdf-heading-benchmark
+</div></dialog><dialog aria-labelledby="title-column-help-3" class="technique-dialog column-dialog" id="column-help-3"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-3" tabindex="-1">Joint precision</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The fraction of all emitted headings with the correct title, PDF page and exact H level: C / P. A wrong level, an absent level or an extra heading counts against precision.</p><p>For MinerU basic, 31 of 68 predictions have the correct heading and level: 45.6%. Matching 66 genuine titles is insufficient because 35 have the wrong level.</p><p>The count beside the percentage is correct heading-level pairs / all predictions. No predictions gives zero precision by this benchmark's convention.</p></div></dialog><dialog aria-labelledby="title-column-help-4" class="technique-dialog column-dialog" id="column-help-4"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-4" tabindex="-1">Correct level (%)</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The percentage of all 77 reference headings recovered on the correct page with the exact H level: C / G. This is joint recall, not the primary score.</p><p>Missing headings and wrong levels reduce this percentage. Extra predictions do not reduce it directly, which is why joint F0.5 is used for ranking. An absent level earns no joint credit.</p></div></dialog><dialog aria-labelledby="title-column-help-5" class="technique-dialog column-dialog" id="column-help-5"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-5" tabindex="-1">Method / code</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>A summary of the actual execution path: inputs, model or parser, settings and processing scope. Select the method link to open its detailed diagram and code/source links.</p><p>The same model can produce different results with different inputs or settings. These results describe the recorded configurations, not every possible use of the underlying package.</p></div></dialog><dialog aria-labelledby="title-column-help-6" class="technique-dialog column-dialog" id="column-help-6"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-6" tabindex="-1">Status</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>Whether the benchmark run completed. A blocked API run has no quality score or measured timing.</p><p>Completed does not mean that the configuration is accurate or supplies every required output.</p></div></dialog><dialog aria-labelledby="title-column-help-7" class="technique-dialog column-dialog" id="column-help-7"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-7" tabindex="-1">Headings recovered</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The count and percentage of all 77 reference titles matched on the correct PDF page, regardless of level: M / G.</p><p>Matching normalizes title text, uses one-to-one assignment and requires at least 90% title similarity on the same page. It tolerates small text differences; it is not a character-perfect transcription test.</p></div></dialog><dialog aria-labelledby="title-column-help-8" class="technique-dialog column-dialog" id="column-help-8"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-8" tabindex="-1">Extra Headings</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>Predictions on audited pages that do not match a reference heading title on that page: P minus M. Lower is better.</p><p>A genuine heading with the wrong level is not included in this extra-heading count, but it does count as an error in joint F0.5. Counts cover the 32 audit pages, not every page parsed.</p></div></dialog><dialog aria-labelledby="title-column-help-9" class="technique-dialog column-dialog" id="column-help-9"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-9" tabindex="-1">Incorrect level (%)</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The percentage of reference headings matched on the correct page but assigned a wrong or missing level: (M minus C) / G. The denominator is all 77 reference headings, just as for joint recall, rather than only the headings found.</p><p>Extra Headings is a separate count of unmatched predictions. A missed reference heading is not an incorrect-level prediction. Correct and incorrect level percentages therefore sum to the percentage of headings recovered, not necessarily 100%. Lower is better.</p></div></dialog><dialog aria-labelledby="title-column-help-10" class="technique-dialog column-dialog" id="column-help-10"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-10" tabindex="-1">Native prose retention</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>The fraction of five-word sequences from longer native PDF text blocks retained in extracted text on the audit pages. Higher means more of this reference prose survived extraction.</p><p>This is a limited proxy, not a measure of reading order, table accuracy, semantic accuracy or downstream search quality. A dash means unavailable or not evaluated, not zero.</p></div></dialog><dialog aria-labelledby="title-column-help-11" class="technique-dialog column-dialog" id="column-help-11"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-11" tabindex="-1">Time per page</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>Local runs used an Apple M4 Pro Mac mini with 48 GB unified memory. Treat timings as rough comparisons: other applications shared the CPU, GPU and memory, so system load can affect processing time. More powerful hosts may run local models faster; we have not measured that speedup. API timings reflect the remote service and network, not inference on the Mac.</p><p>Entries marked Latest sequential run use the newest completed sequential measurement whose heading titles, pages and levels exactly reproduce the original predictions. The comparison below retains the earlier measurements. Other entries retain their historical timing.</p><p>Total processing time divided by the number of pages actually processed. Durations use hours, minutes and seconds, with decimals for short runs. This is average throughput, not individual-page latency. Hierarchy-only runs without a recorded page denominator show an unavailable average and retain their total time; no denominator is invented.</p><p>Qwen and Popo hierarchy times exclude upstream extraction. Exact inclusions and exclusions are described in each method's details.</p><p>API rows measure client-observed cloud requests, including upload, processing and polling. They do not measure Mac inference. Local hardware and electricity were not priced.</p></div></dialog><dialog aria-labelledby="title-column-help-12" class="technique-dialog column-dialog" id="column-help-12"><div class="technique-shell"><header class="technique-header"><h2 id="title-column-help-12" tabindex="-1">API USD / 500 pages</h2><button aria-label="Close column description" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p>Provider's published per-page rate multiplied by 500. This is a normalized price, not a 500-page run.</p><p>The API experiments submit 32 pages each. These amounts are not reconciled invoices and exclude taxes, account credits and unrelated cloud charges. Local hardware and electricity were not priced.</p></div></dialog><dialog aria-labelledby="title-qwen36_visual_memory" class="technique-dialog" id="technique-qwen36_visual_memory"><div class="technique-shell"><header class="technique-header"><div><p class="technique-family">Vision + document context · local MLX</p><h2 id="title-qwen36_visual_memory" tabindex="-1">Qwen3.6-27B / MLX 4-bit / sampled visual memory</h2></div><button aria-label="Close technique diagram" class="technique-close" type="button">Close <span aria-hidden="true">×</span></button></header><p class="technique-description"><a href="https://huggingface.co/Qwen/Qwen3.6-27B" rel="noopener noreferrer" target="_blank" title="A pretrained model used here to read page images together with text context; 27B identifies its model size.">Qwen3.6-27B</a> uses <a href="https://github.com/ml-explore/mlx-lm" rel="noopener noreferrer" target="_blank" title="Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.">4-bit</a> <a href="https://github.com/ml-explore/mlx" rel="noopener noreferrer" target="_blank" title="Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.">MLX</a> weights. Each call receives the current page, up to six earlier sampled images, native text, candidate titles and author PDF tags.</p><figure class="technique-flow"><figcaption>This configuration, step by step</figcaption><ol><li><span aria-hidden="true" class="step-number">01</span><strong>Collect document-wide clues</strong><p>Supply possible titles and page numbers from PyMuPDF4LLM, plus any author-supplied heading tags. Omit the parser’s predicted levels.</p></li><li><span aria-hidden="true" class="step-number">02</span><strong>Show the current and earlier pages</strong><p>Use the current page at up to 1792 pixels and at most six earlier sampled-page images at up to 1280 pixels. This is what “visual memory” means here.</p></li><li><span aria-hidden="true" class="step-number">03</span><strong>Generate heading decisions locally</strong><p>Run <a href="https://huggingface.co/Qwen/Qwen3.6-27B" rel="noopener noreferrer" target="_blank" title="A pretrained model used here to read page images together with text context; 27B identifies its model size.">Qwen3.6-27B</a> with <a href="https://github.com/ml-explore/mlx-lm" rel="noopener noreferrer" target="_blank" title="Reduced-precision representations of a model’s learned numbers, used to lower memory requirements. The number describes storage precision, not heading depth or model accuracy.">4-bit</a> weights through <a href="https://github.com/ml-explore/mlx" rel="noopener noreferrer" target="_blank" title="Apple’s machine-learning framework used here to run models locally on Apple Silicon. It is the execution software, not the heading model.">MLX</a>. Include the current page’s text; disable thinking; use temperature=0 and max_tokens=4096.</p></li><li><span aria-hidden="true" class="step-number">04</span><strong>Carry selected images forward</strong><p>Read the predicted headings and keep the latest sampled page for each H1–H6 level as context for later pages. Unseen intervening pages are not included.</p></li></ol></figure><details class="technique-details"><summary>Exact run settings</summary><table><tbody><tr><th scope="row">Model</th><td>mlx-community/Qwen3.6-27B-4bit; revision c000ac2c2057</td></tr><tr><th scope="row">Page ordering</th><td>Audit targets processed in ascending order within each report; memory resets between reports</td></tr><tr><th scope="row">Rendering</th><td>PyMuPDF Matrix(2,2), nominal 144 dpi; target thumbnail ≤1792; memory thumbnails ≤1280 pixels</td></tr><tr><th scope="row">Memory</th><td>Latest predicted heading page at each of H1–H6; deduplicate pages, sort; at most six earlier sampled images</td></tr><tr><th scope="row">Generation</th><td>enable_thinking=False; temperature=0; max_tokens=4096; seed=42</td></tr><tr><th scope="row">Timeout</th><td>Soft 600-second limit, checked between streamed chunks</td></tr></tbody></table></details><details class="prediction-comparison"><summary>Predictions versus reference</summary><p class="comparison-counts">65 correct · 12 wrong/absent level · 0 missed · 2 extra</p><p>Choose a report to inspect every scored heading. Page numbers count from the PDF cover.</p><details class="comparison-document"><summary>Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance<span>12 correct · 3 wrong/absent level · 0 missed · 0 extra</span></summary><p><a href="https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/" rel="noopener noreferrer" target="_blank">Source PDF</a> · One-based physical PDF pages.</p><div class="comparison-scroll"><table><caption>Every reference heading and prediction on the audit pages; ordered by page.</caption><thead><tr><th scope="col">Page</th><th scope="col">Reference heading and level</th><th scope="col">Predicted heading and level</th><th scope="col">Result</th></tr></thead><tbody><tr class="comparison-wrong"><td>11</td><td>H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative.</td><td>H2 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative.</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>11</td><td>H4 — Appropriateness</td><td>H3 — Appropriateness</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>24</td><td>H1 — 1 Introduction</td><td>H1 — 1 Introduction</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>24</td><td>H2 — 1.1 Evaluation features</td><td>H2 — 1.1 Evaluation features</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H1 — 2 Evaluation findings</td><td>H1 — 2 Evaluation findings</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization?</td><td>H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation</td><td>H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process</td><td>H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>67</td><td>H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied</td><td>H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>96</td><td>H1 — 3 Conclusions and recommendations</td><td>H1 — 3 Conclusions and recommendations</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>96</td><td>H2 — 3.1 Conclusions</td><td>H2 — 3.1 Conclusions</td><td>Correct heading + level</td></tr><tr class="comparison-wrong"><td>96</td><td>H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.</td><td>H2 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>109</td><td>H2 — Objectives and users of the evaluation</td><td>H2 — Objectives and users of the evaluation</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>109</td><td>H2 — Evaluation questions</td><td>H2 — Evaluation questions</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>109</td><td>H2 — Methodology and ethical considerations</td><td>H2 — Methodology and ethical considerations</td><td>Correct heading + level</td></tr></tbody></table></div></details><details class="comparison-document"><summary>Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025<span>18 correct · 0 wrong/absent level · 0 missed · 0 extra</span></summary><p><a href="https://docs.wfp.org/api/documents/WFP-0000162023/download/" rel="noopener noreferrer" target="_blank">Source PDF</a> · One-based physical PDF pages.</p><div class="comparison-scroll"><table><caption>Every reference heading and prediction on the audit pages; ordered by page.</caption><thead><tr><th scope="col">Page</th><th scope="col">Reference heading and level</th><th scope="col">Predicted heading and level</th><th scope="col">Result</th></tr></thead><tbody><tr class="comparison-correct"><td>8</td><td>H1 — Executive summary</td><td>H1 — Executive summary</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>8</td><td>H2 — INTRODUCTION</td><td>H2 — INTRODUCTION</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>8</td><td>H3 — What was evaluated?</td><td>H3 — What was evaluated?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>8</td><td>H3 — Why was the evaluation conducted and in which context?</td><td>H3 — Why was the evaluation conducted and in which context?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>10</td><td>H2 — FINDINGS</td><td>H2 — FINDINGS</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>10</td><td>H3 — Relevance and strategic focus of the design of the strategic plan</td><td>H3 — Relevance and strategic focus of the design of the strategic plan</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>26</td><td>H1 — 1. Introduction</td><td>H1 — 1. Introduction</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>26</td><td>H2 — 1.1 EVALUATION FEATURES</td><td>H2 — 1.1 EVALUATION FEATURES</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>27</td><td>H2 — 1.2 CONTEXT</td><td>H2 — 1.2 CONTEXT</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>27</td><td>H3 — Global economic, climate, conflict and inequality trends</td><td>H3 — Global economic, climate, conflict and inequality trends</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>36</td><td>H1 — 2. Evaluation findings</td><td>H1 — 2. Evaluation findings</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>36</td><td>H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN</td><td>H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>36</td><td>H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes?</td><td>H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>61</td><td>H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding?</td><td>H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>87</td><td>H1 — 3. Conclusions and recommendations</td><td>H1 — 3. Conclusions and recommendations</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>87</td><td>H2 — 2.3 3.1 CONCLUSIONS</td><td>H2 — 3.1 CONCLUSIONS</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>98</td><td>H1 — Annex III. Methodology</td><td>H1 — Annex III. Methodology</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>98</td><td>H2 — Overall approach</td><td>H2 — Overall approach</td><td>Correct heading + level</td></tr></tbody></table></div></details><details class="comparison-document"><summary>Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I<span>19 correct · 2 wrong/absent level · 0 missed · 0 extra</span></summary><p><a href="https://docs.wfp.org/api/documents/WFP-0000168942/download/" rel="noopener noreferrer" target="_blank">Source PDF</a> · One-based physical PDF pages.</p><div class="comparison-scroll"><table><caption>Every reference heading and prediction on the audit pages; ordered by page.</caption><thead><tr><th scope="col">Page</th><th scope="col">Reference heading and level</th><th scope="col">Predicted heading and level</th><th scope="col">Result</th></tr></thead><tbody><tr class="comparison-correct"><td>7</td><td>H1 — Executive summary</td><td>H1 — Executive summary</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H2 — Introduction</td><td>H2 — Introduction</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H3 — Evaluation features</td><td>H3 — Evaluation features</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H3 — Context</td><td>H3 — Context</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>11</td><td>H2 — Evaluation key insights and conclusions</td><td>H2 — Evaluation key insights and conclusions</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>11</td><td>H3 — Insight 1. CSP architecture</td><td>H3 — Insight 1. CSP architecture</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>11</td><td>H3 — Insight 2. Country capacity strengthening</td><td>H3 — Insight 2. Country capacity strengthening</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H1 — Introduction</td><td>H1 — Introduction</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H2 — 1.1. Evaluation features</td><td>H2 — 1.1. Evaluation features</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H2 — 1.2. Context</td><td>H2 — 1.2. Context</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H3 — Geography, Demography, and Government</td><td>H3 — Geography, Demography, and Government</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>20</td><td>H3 — National policies and Sustainable Development Goals (SDG)</td><td>H3 — National policies and Sustainable Development Goals (SDG)</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H1 — Evaluation findings</td><td>H1 — Evaluation findings</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?</td><td>H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government?</td><td>H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>33</td><td>H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs?</td><td>H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs?</td><td>Correct heading + level</td></tr><tr class="comparison-wrong"><td>42</td><td>H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes</td><td>H3 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>48</td><td>H5 — SO1: Evidence and Data</td><td>H3 — SO1: Evidence and Data</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>56</td><td>H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective?</td><td>H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>68</td><td>H1 — Conclusions and recommendations</td><td>H1 — Conclusions and recommendations</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>68</td><td>H2 — 3.1. Conclusions</td><td>H2 — 3.1. Conclusions</td><td>Correct heading + level</td></tr></tbody></table></div></details><details class="comparison-document"><summary>Evaluación del Plan estratégico para Colombia 2021–2024<span>16 correct · 7 wrong/absent level · 0 missed · 2 extra</span></summary><p><a href="https://docs.wfp.org/api/documents/WFP-0000157262/download/" rel="noopener noreferrer" target="_blank">Source PDF</a> · One-based physical PDF pages.</p><div class="comparison-scroll"><table><caption>Every reference heading and prediction on the audit pages; ordered by page.</caption><thead><tr><th scope="col">Page</th><th scope="col">Reference heading and level</th><th scope="col">Predicted heading and level</th><th scope="col">Result</th></tr></thead><tbody><tr class="comparison-correct"><td>7</td><td>H1 — Resumen ejecutivo</td><td>H1 — Resumen ejecutivo</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H2 — Introducción</td><td>H2 — Introducción</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H3 — Características de la evaluación</td><td>H3 — Características de la evaluación</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>7</td><td>H3 — Contexto</td><td>H3 — Contexto</td><td>Correct heading + level</td></tr><tr class="comparison-wrong"><td>13</td><td>H2 — Hallazgos derivados de la evaluación</td><td>H1 — Hallazgos derivados de la evaluación</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>13</td><td>H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?</td><td>H2 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables?</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>13</td><td>H4 — Pertinencia con respecto a las necesidades</td><td>H3 — Pertinencia con respecto a las necesidades</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>13</td><td>H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?</td><td>H2 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia?</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>28</td><td>H1 — 1. Introducción</td><td>H1 — 1. Introducción</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>28</td><td>H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN</td><td>H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>28</td><td>H2 — 1.2. CONTEXTO</td><td>H2 — 1.2. CONTEXTO</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>28</td><td>H3 — Contexto general</td><td>H3 — Contexto general</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>42</td><td>H1 — 2. Resultados de la evaluación</td><td>H1 — 2. Resultados de la evaluación</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>42</td><td>H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?</td><td>H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>42</td><td>H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad?</td><td>H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad?</td><td>Correct heading + level</td></tr><tr class="comparison-extra"><td>42</td><td>—</td><td>H4 — Resumen</td><td>Extra prediction</td></tr><tr class="comparison-wrong"><td>56</td><td>H4 — Dimensión 2: Entorno político</td><td>H3 — Dimensión 2: Entorno político</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>56</td><td>H5 — Productos</td><td>H4 — Productos</td><td>Wrong or absent level</td></tr><tr class="comparison-wrong"><td>56</td><td>H5 — Resultados</td><td>H4 — Resultados</td><td>Wrong or absent level</td></tr><tr class="comparison-correct"><td>72</td><td>H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?</td><td>H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>72</td><td>H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto?</td><td>H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto?</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>72</td><td>H4 — Productos y logros</td><td>H4 — Productos y logros</td><td>Correct heading + level</td></tr><tr class="comparison-extra"><td>72</td><td>—</td><td>H4 — Resumen</td><td>Extra prediction</td></tr><tr class="comparison-correct"><td>93</td><td>H1 — 3. Conclusiones y recomendaciones</td><td>H1 — 3. Conclusiones y recomendaciones</td><td>Correct heading + level</td></tr><tr class="comparison-correct"><td>93</td><td>H2 — 3.1. CONCLUSIONES</td><td>H2 — 3.1. CONCLUSIONES</td><td>Correct heading + level</td></tr></tbody></table></div></details></details><aside class="technique-limit"><strong>Interpretation</strong><p>The model saw sampled page images, not every page image. Generation overhead is substantial; measured results apply to this prompt and memory configuration.</p></aside><details class="technique-resources"><summary>Code, model and source records</summary><nav aria-label="Technique resources" class="technique-links"><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py" rel="noopener noreferrer" target="_blank">Benchmark code <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/Qwen/Qwen3.6-27B" rel="noopener noreferrer" target="_blank">Base model / Hugging Face <span aria-hidden="true">↗</span></a><a href="https://huggingface.co/mlx-community/Qwen3.6-27B-4bit" rel="noopener noreferrer" target="_blank">Tested 4-bit model / HF <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py" rel="noopener noreferrer" target="_blank">Structured reply decoder <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json" rel="noopener noreferrer" target="_blank">Model revision <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py" rel="noopener noreferrer" target="_blank">Main-table scoring implementation <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-speed-options.md" rel="noopener noreferrer" target="_blank">Qwen quantization and speed options <span aria-hidden="true">↗</span></a><a href="https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md" rel="noopener noreferrer" target="_blank">Measured single-image speed trials <span aria-hidden="true">↗</span></a></nav></details><details class="technique-run"><summary>Run this configuration</summary><p>Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.</p><pre><code>cd /absolute/path/to/pdf-heading-benchmark
 uv sync --locked
 export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
 uv run pdf-headings download</code></pre><p><strong>Before running:</strong> Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.</p><pre><code>uv run pdf-headings run qwen36_visual_memory

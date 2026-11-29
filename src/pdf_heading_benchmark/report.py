@@ -26,12 +26,12 @@ HEADERS = [
     "Time for 32 pages",
     "Primary score: joint F0.5",
     "Joint precision",
-    "Joint recall",
+    "Correct level (%)",
     "Method / code",
     "Status",
     "Headings recovered",
     "Extra Headings",
-    "Incorrect level",
+    "Incorrect level (%)",
     "Native prose retention",
     "Time per page",
     "API USD / 500 pages",
@@ -77,7 +77,6 @@ def cells(row, method):
     recovered = percent(row["heading_recall"])
     if completed:
         precision += f" ({row['correct_level']}/{row['predicted']})"
-        recall += f" ({row['correct_level']}/{row['gold']})"
         recovered += f" ({row['matched']}/{row['gold']})"
     configuration = f"[{row['name']}]({row['source_url']})"
     if row["method"] == "structure_context_relations":
@@ -171,7 +170,8 @@ def build_report():
             methods[r["method"]]["code"].split("/")[-1] + " / " + r["method"],
             r["document"],
             f"{r['matched']}/{r['gold']}",
-            f"{r['correct_level']}/{r['gold']}",
+            percent(r["correct_level"] / r["gold"]),
+            percent((r["matched"] - r["correct_level"]) / r["gold"]),
             r["predicted"] - r["matched"],
             percent(r["matched"] / r["predicted"] if r["predicted"] else 0),
         ]
@@ -197,8 +197,9 @@ def build_report():
             "Runner / configuration",
             "Report",
             "Recovered",
-            "Correct heading + level",
-            "False headings",
+            "Correct level (%)",
+            "Incorrect level (%)",
+            "Extra Headings",
             "Heading-only precision (diagnostic)",
         ],
         per_report,
