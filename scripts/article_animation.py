@@ -20,7 +20,7 @@ FONTS = {
     "Bold": "open-sans-latin-700-normal",
     "Title": "poppins-latin-600-normal",
 }
-SIZE, SCALE, FPS, SECONDS = (800, 960), 2, 15, 16
+SIZE, SCALE, FPS, SECONDS = (800, 936), 2, 15, 16
 INK, MUTED, FAINT, LINE, TRACK = "#111827", "#6b7280", "#c4c9d2", "#dfe3ea", "#eef0f4"
 BLUE, GREEN, RED = "#2563eb", "#16a34a", "#dc2626"
 # Type of configuration: (pill text, colour, pill background, one-line description).
@@ -254,11 +254,6 @@ def takeaway(card: Card, rows: list[dict], now: float) -> None:
     )
     for index, sentence in enumerate((first, second)):
         card.text((54, 866 + index * 21), sentence, 12.5, "Semibold", mix(INK, 0.3 + 0.7 * lit))
-    note = (
-        "Joint F0.5 counts a heading only with the right text, page and level. "
-        "Article, report and code: link in the comments."
-    )
-    card.text((400, 936), note, 10, fill=MUTED, anchor="ma")
 
 
 def frame(now: float, rows: list[dict], total: int) -> Image.Image:
