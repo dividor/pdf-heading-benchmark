@@ -4,6 +4,14 @@ from html import escape
 
 from pdf_heading_benchmark.io import REPO
 
+TIMING_CONTEXT = (
+    "Local runs used an Apple M4 Pro Mac mini with 48 GB unified memory. "
+    "Treat timings as rough comparisons: other applications shared the CPU, GPU and memory, "
+    "so system load can affect processing time. More powerful hosts may run local models faster; "
+    "we have not measured that speedup. API timings reflect the remote service and network, "
+    "not inference on the Mac."
+)
+
 COLUMN_DESCRIPTIONS = {
     "API USD / 500 pages": [
         "Provider's published per-page rate multiplied by 500. "
@@ -99,6 +107,7 @@ COLUMN_DESCRIPTIONS = {
         ),
     ],
     "Time per page": [
+        TIMING_CONTEXT,
         (
             "Entries marked Latest sequential run use the newest completed sequential measurement whose "
             "heading titles, "
@@ -113,8 +122,7 @@ COLUMN_DESCRIPTIONS = {
             "show an unavailable average and retain their total time; no denominator is invented."
         ),
         (
-            "Local timings were recorded on a shared 48 GB Apple M4 Pro and are not a controlled speed "
-            "benchmark. Qwen and Popo hierarchy times exclude upstream extraction. Exact inclusions "
+            "Qwen and Popo hierarchy times exclude upstream extraction. Exact inclusions "
             "and exclusions are described in each method's details."
         ),
         (
@@ -123,6 +131,7 @@ COLUMN_DESCRIPTIONS = {
         ),
     ],
     "Time for 32 pages": [
+        TIMING_CONTEXT,
         "Measured means the recorded processing time for the 32 audit pages.",
         (
             "Estimated means the recorded average time per page multiplied by 32. These methods "

@@ -27,3 +27,15 @@ def test_score_modal_contains_the_document_example_and_correct_calculation():
         f"Joint F0.5 = (1.25 \N{MULTIPLICATION SIGN} 2) / (4 + 0.25 \N{MULTIPLICATION SIGN} 4) = {score:.0%}."
     )
     assert len(soup.select(".score-example")) == 1
+
+
+def test_both_time_modals_describe_verified_hardware_and_timing_limits():
+    soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
+    for title in ("Time per page", "Time for 32 pages"):
+        button = soup.find("button", attrs={"aria-label": "About " + title})
+        text = soup.find(id=button["aria-controls"]).get_text()
+        assert "Apple M4 Pro Mac mini with 48 GB unified memory" in text
+        assert "system load can affect processing time" in text
+        assert "More powerful hosts may run local models faster" in text
+        assert "we have not measured that speedup" in text
+        assert "remote service and network" in text
