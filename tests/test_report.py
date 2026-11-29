@@ -227,3 +227,19 @@ def test_dialogs_prioritize_specific_steps_and_keep_long_records_closed():
         soup.find("summary", string="Heading-level audit").find_parent(class_="report-panel")["id"]
         == "panel-evidence"
     )
+
+
+def test_report_intro_and_metrics_link():
+    soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
+    assert soup.h1.get_text() == soup.title.get_text() == "Parsing PDF Document Structure"
+    assert soup.h1.find_next_sibling("p").get_text() == (
+        "Knowing the structure of a document is key to using its content, "
+        "and section headings play a big role. "
+        "Any process parsing PDFs in order to use their content in AI must accurately parse section headings "
+        "and their hierarchy. The tests below explore some methods for this."
+    )
+    link = soup.select_one('#panel-results a[href="#panel-methods"]')
+    assert link.get_text() == "methods and scoring"
+    assert link.parent.get_text() == "See methods and scoring for more details on metrics"
+    assert "Score = correct title, page and level." not in soup.find(id="panel-results").get_text()
+    assert soup.find(id="panel-methods") is not None

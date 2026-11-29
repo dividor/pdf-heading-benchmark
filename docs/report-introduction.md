@@ -1,10 +1,10 @@
-# Can AI recover document headings?
+# Parsing PDF Document Structure
 
-Headings tell a search system what a passage is for: an executive summary may answer a user’s question; an acronyms list may not. We tested local tools and hosted APIs on World Food Programme (WFP) evaluation reports to see whether they preserve both headings and their hierarchy.
+Knowing the structure of a document is key to using its content, and section headings play a big role. Any process parsing PDFs in order to use their content in AI must accurately parse section headings and their hierarchy. The tests below explore some methods for this.
 
 ## Results at a glance
 
-**33 local configurations + 3 completed APIs · 4 WFP reports · 32 audited pages · 77 reference headings**
+**33 local configurations + 3 completed APIs · 4 World Food Programme (WFP) reports · 32 audited pages · 77 reference headings**
 
 - **Highest score:** Qwen3.6-27B with visual memory gets **65/77** heading-level pairs right; **54 min 2 sec** for 32 pages. It receives extra PDF text, tags and document context.
 - **Image-only alternative:** Chandra OCR 2 gets **53/77** right in **14 min 46 sec**. OvisOCR3 gets **36/77** right in **6 min 58 sec**.
@@ -12,7 +12,7 @@ Headings tell a search system what a passage is for: an executive summary may an
 
 - **Hosted APIs:** Google scores **73.5%** in **3 min 56 sec**; Mistral OCR 3 scores **71.6%** in **32.4 sec**; Azure scores **47.3%** in **50.9 sec**. Mistral gets **50/77** heading-level pairs right, with one extra heading. Published-rate charges for 32 pages: Google/Azure **$0.32** each; Mistral **$0.064**.
 
-**Score = correct title, page and level.** F0.5 favors precision; recall shows what is missing. References are assistant annotations without independent review.
+See [methods and scoring](#panel-methods) for more details on metrics
 
 ## Full configuration results
 

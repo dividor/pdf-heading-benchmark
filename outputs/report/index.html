@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PDF heading benchmark: local models and API services</title><style>body { font: 16px/1.55 system-ui, sans-serif; margin: 0; color: #183247; background: #f5f8fb; }
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parsing PDF Document Structure</title><style>body { font: 16px/1.55 system-ui, sans-serif; margin: 0; color: #183247; background: #f5f8fb; }
 main { padding: 32px; max-width: 1800px; margin: auto; overflow-x: auto; }
 p { max-width: 1100px; }
 a { color: #08659a; }
@@ -116,7 +116,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 .technique-run code { background: transparent; padding: 0; }
 .technique-run .run-links { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-left: 20px; }
 /* Tabbed report: short overview, readable tables, evidence on demand. */
-.report-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0; border-bottom: 1px solid #b8ccd9; padding-bottom: 12px; }
+.report-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); grid-auto-rows: 1fr; max-width: 1000px; gap: 8px; margin: 24px 0; border-bottom: 1px solid #b8ccd9; padding-bottom: 12px; }
 .report-tabs[hidden], .report-panel[hidden] { display: none; }
 .report-tabs button { font: 650 15px system-ui, sans-serif; padding: 12px 18px; border: 1px solid #b8ccd9; border-radius: 9px; background: white; color: #183247; cursor: pointer; }
 .report-tabs button[aria-selected="true"] { color: white; background: #075868; border-color: #075868; }
@@ -146,10 +146,10 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 }
 .report-panel .league-table :is(th,td):nth-child(11) { min-width: 120px; }
 .report-panel .league-table :is(th,td):nth-child(2) { min-width: 150px; }
-</style></head><body><main><h1>Can AI recover document headings?</h1>
-<p>Headings tell a search system what a passage is for: an executive summary may answer a user’s question; an acronyms list may not. We tested local tools and hosted APIs on World Food Programme (WFP) evaluation reports to see whether they preserve both headings and their hierarchy.</p>
+</style></head><body><main><h1>Parsing PDF Document Structure</h1>
+<p>Knowing the structure of a document is key to using its content, and section headings play a big role. Any process parsing PDFs in order to use their content in AI must accurately parse section headings and their hierarchy. The tests below explore some methods for this.</p>
 <nav aria-label="Report sections" class="report-tabs" hidden="" role="tablist"><button aria-controls="panel-results" id="tab-results" role="tab" type="button">Results</button><button aria-controls="panel-field" id="tab-field" role="tab" type="button">The OCR field</button><button aria-controls="panel-methods" id="tab-methods" role="tab" type="button">Methods &amp; scoring</button><button aria-controls="panel-documents" id="tab-documents" role="tab" type="button">Documents</button><button aria-controls="panel-evidence" id="tab-evidence" role="tab" type="button">Timing &amp; evidence</button></nav><section aria-labelledby="tab-results" class="report-panel" id="panel-results"><h2>Results at a glance</h2>
-<p><strong>33 local configurations + 3 completed APIs · 4 WFP reports · 32 audited pages · 77 reference headings</strong></p>
+<p><strong>33 local configurations + 3 completed APIs · 4 World Food Programme (WFP) reports · 32 audited pages · 77 reference headings</strong></p>
 <ul>
 <li>
 <p><strong>Highest score:</strong> Qwen3.6-27B with visual memory gets <strong>65/77</strong> heading-level pairs right; <strong>54 min 2 sec</strong> for 32 pages. It receives extra PDF text, tags and document context.</p>
@@ -164,7 +164,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <p><strong>Hosted APIs:</strong> Google scores <strong>73.5%</strong> in <strong>3 min 56 sec</strong>; Mistral OCR 3 scores <strong>71.6%</strong> in <strong>32.4 sec</strong>; Azure scores <strong>47.3%</strong> in <strong>50.9 sec</strong>. Mistral gets <strong>50/77</strong> heading-level pairs right, with one extra heading. Published-rate charges for 32 pages: Google/Azure <strong>$0.32</strong> each; Mistral <strong>$0.064</strong>.</p>
 </li>
 </ul>
-<p><strong>Score = correct title, page and level.</strong> F0.5 favors precision; recall shows what is missing. References are assistant annotations without independent review.</p>
+<p>See <a href="#panel-methods">methods and scoring</a> for more details on metrics</p>
 <h2>Full configuration results</h2>
 <p>Select a row’s <strong>i</strong> for its exact model, steps, settings and predictions. <strong>Estimated</strong> times scale longer runs to 32 pages.</p>
 <p>API inputs contain eight selected pages per report, with no intervening pages. API timings include network and service time; local runs used an Apple M4 Pro with 48 GB. Costs are published rates, not reconciled invoices.</p>

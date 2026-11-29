@@ -207,7 +207,7 @@ def build_report():
     html = (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        "<title>PDF heading benchmark: local models and API services</title><style>" + css + "</style></head>"
+        "<title>Parsing PDF Document Structure</title><style>" + css + "</style></head>"
         "<body><main>" + rendered + "</main></body></html>\n"
     )
     (output / "index.html").write_text(html)
