@@ -38,7 +38,7 @@ Regenerate both panels with `uv run python scripts/report_panels.py`. The access
 
 ## Article summary animation
 
-`uv run python scripts/article_animation.py` draws the article's animated summary card and a still PNG into the ignored `blog/` folder. It shows the best-scoring configuration of each type, with scores, times and counts read from the committed league table, so it must be re-rendered after results change. It uses the bundled report fonts and needs no models or network.
+`uv run python scripts/article_animation.py` draws the article's animated summary card and a still PNG into the ignored `blog/` folder. It shows the best-scoring configuration of each type, with scores, times and counts read from the committed league table, so it must be re-rendered after results change. It uses the bundled report fonts and needs no models or network. `summary-animation.gif` here is a committed copy, so the article can link to it; replace it after re-rendering.
 
 ## Article tables
 
