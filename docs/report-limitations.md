@@ -2,7 +2,7 @@
 
 ### Annotation errors remain possible
 
-ChatGPT GPT-6 Astra created the reference and training annotations. Matthew Harris confirmed checking all training and test annotations. Human review helps, but the full training set may still contain errors. No separate blind annotation pass or agreement measurement was recorded. We score agreement with these labels, not an independently established ground truth.
+ChatGPT GPT-6 Astra created the reference and training annotations. The author confirmed checking all training and test annotations. Human review helps, but the full training set may still contain errors. No separate blind annotation pass or agreement measurement was recorded. We score agreement with these labels, not an independently established ground truth.
 
 ### This is a small exploratory study
 

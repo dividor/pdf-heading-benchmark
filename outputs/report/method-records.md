@@ -525,7 +525,7 @@ The model provenance page lists all reports, the exact reproduction command and 
 
 **Training data and annotation source**
 
-ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
+ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. The author confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
 
 The training split contains 20 WFP reports, 887 heading groups and 7,039 labeled lines. Line classes: body=5,849; H1=238; H2=391; H3=432; H4=128; H5=1; H6=0. Negative examples come from 112 fully reviewed training pages. Unmarked lines on positive-only annotation pages are not automatically negatives. The H5/H6 coverage is a material limitation.
 
@@ -853,7 +853,7 @@ The model emitted 50 headings and 36 had both the correct title and level. Its o
 
 On Indonesia PDF page 7, the raw response begins with Executive summary, Introduction and Evaluation features as plain text, without Markdown heading markers. On targeting page 33, it transcribes 2 Evaluation findings as plain text while marking its subsections H2, H3 and H4. These are heading-classification misses even though the title text was recognized. We do not promote these lines using our reference labels.
 
-Original weights and official task recipe, with a newer vLLM runtime and Metal hardware plugin. Published CUDA accuracy and speed have not been reproduced. GPT-6 Astra test annotations were checked by Matthew Harris.
+Original weights and official task recipe, with a newer vLLM runtime and Metal hardware plugin. Published CUDA accuracy and speed have not been reproduced. GPT-6 Astra test annotations were checked by the author.
 
 
 <details><summary>Run this configuration</summary>
@@ -961,7 +961,7 @@ The model provenance page lists all reports, the exact reproduction command and 
 
 **Training data and annotation source**
 
-ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
+ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. The author confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
 
 The training split contains 20 WFP reports, 887 heading groups and 7,039 labeled lines. Line classes: body=5,849; H1=238; H2=391; H3=432; H4=128; H5=1; H6=0. Negative examples come from 112 fully reviewed training pages. Unmarked lines on positive-only annotation pages are not automatically negatives. The H5/H6 coverage is a material limitation.
 
@@ -995,7 +995,7 @@ Models are exported as data-only JSON arrays. Exported predict_proba is checked 
 
 The main comparison parses all four historical PDFs (523 pages) on an Apple M4 Pro with 48 GB memory, but scores only 77 headings on 32 audited pages. Its fuzzy title matching plus exact level is different from the supervised exact group-and-level F1. Main-table scores are historical diagnostics, not the fresh supervised split. Timing covers extraction, feature construction and prediction; model-file loading occurs before the parser timer.
 
-No LLM is needed at inference. GPT-6 Astra labels were checked by Matthew Harris; training errors may remain. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.
+No LLM is needed at inference. GPT-6 Astra labels were checked by the author; training errors may remain. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.
 
 
 <details><summary>Run this configuration</summary>
@@ -1350,7 +1350,7 @@ Two 200-tree Extra Trees classifiers learn line joining and heading levels. This
 
 **Training set and annotation source**
 
-ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
+ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. The author confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
 
 The training split contains 20 WFP reports, 887 heading groups and 7,039 labeled lines. Line classes: body=5,849; H1=238; H2=391; H3=432; H4=128; H5=1; H6=0. Negative examples come from 112 fully reviewed training pages. Unmarked lines on positive-only annotation pages are not automatically negatives. The H5/H6 coverage is a material limitation.
 
@@ -1374,7 +1374,7 @@ Models are exported as data-only JSON arrays. Exported predict_proba is checked 
 
 The main comparison parses all four historical PDFs (523 pages) on an Apple M4 Pro with 48 GB memory, but scores only 77 headings on 32 audited pages. Its fuzzy title matching plus exact level is different from the supervised exact group-and-level F1. Main-table scores are historical diagnostics, not the fresh supervised split. Timing covers extraction, feature construction and prediction; model-file loading occurs before the parser timer.
 
-No LLM is needed at inference. GPT-6 Astra labels were checked by Matthew Harris; training errors may remain. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.
+No LLM is needed at inference. GPT-6 Astra labels were checked by the author; training errors may remain. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.
 
 
 <details><summary>Run this configuration</summary>
@@ -1540,7 +1540,7 @@ The line-only Extra Trees classifier is retrained on 20 reports and 887 heading 
 
 **Training set and annotation source**
 
-ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
+ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. The author confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
 
 The training split contains 20 WFP reports, 887 heading groups and 7,039 labeled lines. Line classes: body=5,849; H1=238; H2=391; H3=432; H4=128; H5=1; H6=0. Negative examples come from 112 fully reviewed training pages. Unmarked lines on positive-only annotation pages are not automatically negatives. The H5/H6 coverage is a material limitation.
 
@@ -1562,7 +1562,7 @@ Models are exported as data-only JSON arrays. Exported predict_proba is checked 
 
 The main comparison parses all four historical PDFs (523 pages) on an Apple M4 Pro with 48 GB memory, but scores only 77 headings on 32 audited pages. Its fuzzy title matching plus exact level is different from the supervised exact group-and-level F1. Main-table scores are historical diagnostics, not the fresh supervised split. Timing covers extraction, feature construction and prediction; model-file loading occurs before the parser timer.
 
-No LLM is needed at inference. GPT-6 Astra labels were checked by Matthew Harris; training errors may remain. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.
+No LLM is needed at inference. GPT-6 Astra labels were checked by the author; training errors may remain. Parent links are inferred, not evaluated. v2 main-table scores are historical diagnostics; the separate 38-heading pilot has a different metric.
 
 
 <details><summary>Run this configuration</summary>
@@ -1648,7 +1648,7 @@ Trained Extra Trees v1 uses one 200-tree Extra Trees classifier trained on 16 WF
 
 **Labels and features**
 
-ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. Matthew Harris confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
+ChatGPT GPT-6 Astra reviewed source text, page images and contents context to supply line groups and H levels. The author confirmed checking all training and test annotations on November 29, 2026. The original run manifests did not pin the annotator version; the subsequent owner confirmation is recorded in configs/annotation-review.json. These labels are reviewable training targets, not demonstrated 100%-accurate reference labels. This trains classical classifiers from labels; it does not fine-tune an LLM or transfer neural weights.
 
 The 33 measurements of selectable PDF text lines cover font size relative to document body text, font-size rank, bold/italic proportions, RGB color, normalized position/width/height, gaps, adjacent-line style/block indicators, repeated-text count, log character/word counts, uppercase/digit fractions, numeric-prefix depth, number-only lines, dot leaders, sentence endings and a generic multilingual caption-prefix indicator. Body font size is the size accounting for the most characters. These are engineered features, including text-pattern indicators; this is not a rule-free model.
 
@@ -1666,7 +1666,7 @@ Models are exported as data-only JSON arrays. Exported predict_proba is checked 
 
 The main comparison parses all four historical PDFs (523 pages) on an Apple M4 Pro with 48 GB memory, but scores only 77 headings on 32 audited pages. Its fuzzy title matching plus exact level is different from the supervised exact group-and-level F1. Main-table scores are historical diagnostics, not the fresh supervised split. Timing covers extraction, feature construction and prediction; model-file loading occurs before the parser timer.
 
-GPT-6 Astra annotations were checked by Matthew Harris; no blind agreement study was recorded. V1 selection uses line F1, not v2 group F1. Same-block grouping can split multi-block headings; parent edges are inferred and unscored.
+GPT-6 Astra annotations were checked by the author; no blind agreement study was recorded. V1 selection uses line F1, not v2 group F1. Same-block grouping can split multi-block headings; parent edges are inferred and unscored.
 
 
 <details><summary>Run this configuration</summary>
@@ -2548,7 +2548,7 @@ The earlier adaptation used a Transformers layout detector and MiniCPM’s Markd
 
 Correct title-and-level matches rose from 16 to 18. There are still 50 matched titles with wrong levels, 9 missing reference headings and 3 extra predictions. This run does not establish general document-hierarchy accuracy.
 
-This is the documented Apple Silicon pipeline, not the NVIDIA deployment used in published OCR charts. GPT-6 Astra test annotations were checked by Matthew Harris. No hierarchy repairs were applied.
+This is the documented Apple Silicon pipeline, not the NVIDIA deployment used in published OCR charts. GPT-6 Astra test annotations were checked by the author. No hierarchy repairs were applied.
 
 
 <details><summary>Run this configuration</summary>
@@ -2993,7 +2993,7 @@ Running the full official package on its documented Mac deployment did not impro
 
 The package queues crops across the sample. Our measured time is for all 32 pages; the table’s per-page time is that total divided by 32, not a claim that each individual page completed in 14.56 seconds.
 
-Official Ollama route with Q8 main/draft weights, not the BF16 NVIDIA deployment from the published field chart. GPT-6 Astra test annotations were checked by Matthew Harris.
+Official Ollama route with Q8 main/draft weights, not the BF16 NVIDIA deployment from the published field chart. GPT-6 Astra test annotations were checked by the author.
 
 
 <details><summary>Run this configuration</summary>

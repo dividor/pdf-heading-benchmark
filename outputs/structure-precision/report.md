@@ -56,7 +56,7 @@ Equivalently, **F0.5 = C / (C + 0.8 × false positives + 0.2 × false negatives)
 
 The league table ranks all completed configurations by joint F0.5, without a PASS/FAIL gate. Heading-only precision ignores level errors and remains a diagnostic. Historically, Trained Extra Trees’s confidence filter maximized validation joint F0.5 **among settings with at least 95% heading-only precision**. That selection rule remains unchanged in the [experiment record](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-precision/report.md).
 
-These scores measure agreement with GPT-6 Astra annotations checked by Matthew Harris on the sampled test pages. They do not establish full-document accuracy, independent human agreement or performance on other document collections.
+These scores measure agreement with GPT-6 Astra annotations checked by the author on the sampled test pages. They do not establish full-document accuracy, independent human agreement or performance on other document collections.
 
 Recheck all displayed percentages against the saved model predictions with `uv run pytest tests/test_metric_audit.py -q`. The test replays title matching for every configuration and document, counts correct, wrong-level, missed and extra headings, and checks the generated HTML cells. It does not run model inference or call APIs.
 

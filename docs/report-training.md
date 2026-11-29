@@ -4,7 +4,7 @@ ChatGPT GPT-6 Astra inspected rendered pages, extracted text, contents pages and
 
 On fully annotated training pages, remaining text lines are non-headings. The expanded dataset also includes additional positive headings on other pages; unmarked text on those pages stays unlabeled. The catalogue’s machine-generated heading columns were not used as reference labels.
 
-Matthew Harris confirmed checking all training and test annotations on November 29, 2026. This review does not establish error-free labels or agreement between independent annotators. [Review record](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/annotation-review.json) · [Documents and annotations](#panel-documents).
+The author confirmed checking all training and test annotations on November 29, 2026. This review does not establish error-free labels or agreement between independent annotators. [Review record](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/annotation-review.json) · [Documents and annotations](#panel-documents).
 
 ### Which models were trained?
 

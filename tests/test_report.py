@@ -59,7 +59,7 @@ def test_32_page_times_stay_with_their_configuration_before_the_score():
 def test_every_configuration_has_an_accessible_diagram_and_markdown_sources():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     configs = read_json(REPO / "configs/report-methods.json")
-    assert len(soup.select("a[data-technique]")) == len(configs)
+    assert len(soup.select('a[data-technique^="technique-"]')) == len(configs)
     assert len(soup.select('dialog[id^="technique-"]')) == len(configs)
     identifiers = [element["id"] for element in soup.select("[id]")]
     assert len(identifiers) == len(set(identifiers))

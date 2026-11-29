@@ -17,7 +17,7 @@ The benchmark uses four public **World Food Program (WFP)** evaluation reports: 
 | Run a parser on the benchmark or your own PDF | [Parser commands](docs/run-parsers.md) |
 | Configure and test Mistral, Azure or Google without exposing keys | [API setup, access checks and capped 32-page runs](docs/api-services.md) |
 | Check which fresh runs reproduced the table | [Validation record](docs/validation.md) |
-| Inspect settings, predictions and method diagrams | Open `outputs/report/index.html` after cloning |
+| Inspect settings, predictions and method diagrams | Open `outputs/report/index.html` after cloning. It is one self-contained file |
 
 ## Recalculate the published scores
 

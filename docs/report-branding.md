@@ -9,6 +9,6 @@ The four Latin WOFF2 font files are vendored from Fontsource 5.3.0:
 - [Poppins archive](https://registry.npmjs.org/@fontsource/poppins/-/poppins-5.3.0.tgz): `package/files/poppins-latin-600-normal.woff2`.
 - [Open Sans archive](https://registry.npmjs.org/@fontsource/open-sans/-/open-sans-5.3.0.tgz): `package/files/open-sans-latin-{400,600,700}-normal.woff2`.
 
-Each archive's `package/LICENSE` is retained under `docs/fonts`. Both use the SIL Open Font License. Report generation copies these assets and licenses into `outputs/report/fonts`; viewing the report does not request remote fonts. Keep the whole `outputs/report` directory together when hosting or sharing it, including the existing diagrams and annotation pages.
+Each archive's `package/LICENSE` is retained under `docs/fonts`. Both use the SIL Open Font License. The main report embeds the fonts in `outputs/report/index.html`, with a comment pointing to these license texts, so that one file can be hosted or shared on its own. It also embeds its diagrams and annotation previews. The smaller experiment reports still copy the fonts and licenses into a `fonts` folder beside them; keep that folder with those reports. No report requests remote fonts.
 
 Rebuild with `uv run pdf-headings report`. Run `uv run pytest -q` and `npm test`, then check Introduction, Results, a method dialog and the OCR field at desktop and phone widths.

@@ -49,9 +49,7 @@ def test_field_explorer_has_one_chart_all_apis_and_accessible_selection():
     for name in ("LlamaParse", "Azure", "Mistral OCR", "Reducto"):
         assert panel.select_one(f'.field-point[data-name="{name}"]') is not None
     assert "It does not test heading levels" in panel.get_text()
-    assert (REPO / "outputs/report/ocr-text-layout.png").read_bytes() == (
-        REPO / "docs/images/ocr-text-layout.png"
-    ).read_bytes()
+    assert not list((REPO / "outputs/report").glob("*.png"))
 
 
 def test_layout_threshold_excludes_missing_and_exactly_seventy():

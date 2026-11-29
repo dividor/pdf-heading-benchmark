@@ -5,9 +5,13 @@ from markdown_it import MarkdownIt
 from pdf_heading_benchmark.field_explorer import enhance_field
 from pdf_heading_benchmark.io import REPO, read_json, write_json
 from pdf_heading_benchmark.joint_metrics import scored_counts
-from pdf_heading_benchmark.reference_documents import training_document_tables, write_annotation_pages
+from pdf_heading_benchmark.reference_documents import (
+    annotations_markdown,
+    embed_annotations,
+    training_document_tables,
+)
 from pdf_heading_benchmark.report_layout import tabbed_report
-from pdf_heading_benchmark.report_styles import report_styles
+from pdf_heading_benchmark.report_styles import data_uri, embedded_styles
 from pdf_heading_benchmark.techniques import enhance_html, markdown_appendix, method_records
 from pdf_heading_benchmark.timing_format import readable_time
 from pdf_heading_benchmark.timing_updates import latest_timings
@@ -119,7 +123,7 @@ def corpus_table():
             r["pages"],
             ", ".join(str(page) for page in audit[r["id"]]),
             len(gold[r["id"]]),
-            f"[View annotations](annotations/benchmark-{r['id']}.html)",
+            f"[View annotations](annotations.md#benchmark-{r['id']})",
         ]
         for r in corpus
     ]
@@ -207,7 +211,7 @@ def build_report():
     markdown += "\n"
     output = REPO / "outputs/report"
     output.mkdir(exist_ok=True)
-    write_annotation_pages(output)
+    (output / "annotations.md").write_text(annotations_markdown())
     write_json(output / "results.json", report_rows("league_table.json"))
     summary_keys = ("method", "document", "gold", "matched", "correct_level", "predicted")
     write_json(output / "details.json", [{key: row[key] for key in summary_keys} for row in details])
@@ -215,16 +219,20 @@ def build_report():
     (output / "league_table.md").write_text(markdown + markdown_appendix(rows, methods))
     (output / "method-records.md").write_text(method_records(rows, methods))
     rendered = MarkdownIt("commonmark").enable("table").render(markdown)
-    for diagram in ("ocr-text-layout.png", "heading-relevance.png", "heading-classification.png"):
-        (output / diagram).write_bytes((REPO / "docs/images" / diagram).read_bytes())
-        rendered = rendered.replace(f"../../docs/images/{diagram}", diagram)
+    # The field chart image is a placeholder that the interactive chart replaces.
+    rendered = rendered.replace("../../docs/images/ocr-text-layout.png", "ocr-text-layout.png")
+    for diagram in ("heading-relevance.png", "heading-classification.png"):
+        rendered = rendered.replace(
+            f"../../docs/images/{diagram}", data_uri(REPO / "docs/images" / diagram, "image/png")
+        )
     rendered = rendered.replace(
         "<h2>Published comparison</h2>", '<h2 id="published-comparison">Published comparison</h2>'
     )
-    rendered = enhance_html(tabbed_report(rendered), rows, methods)
+    rendered = enhance_html(embed_annotations(tabbed_report(rendered)), rows, methods)
     rendered = enhance_field(rendered, read_json(REPO / "configs/field-overview.json"))
-    css = report_styles(output)
+    css = embedded_styles()
     css += (REPO / "docs/report-tabs.css").read_text()
+    css += (REPO / "docs/reference-annotations.css").read_text()
     html = (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'

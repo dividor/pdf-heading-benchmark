@@ -1,10 +1,8 @@
-body { margin: 0; background: #f5f8fb; color: #183247; font: 16px/1.6 system-ui, sans-serif; }
-main { max-width: 980px; padding: 24px; margin: auto; }
-h1 { line-height: 1.25; font-size: 28px; }
-a { color: #08659a; text-underline-offset: 3px; }
-section { padding: 16px 20px; margin: 18px 0; border: 1px solid #cbdde4; border-radius: 10px; background: white; }
-h2 { font-size: 20px; margin: 0; }
-.outline { list-style: none; padding: 0; }
-.outline li { padding: 8px 0; border-bottom: 1px solid #e5eff7; overflow-wrap: anywhere; }
-.outline strong { color: #075868; margin-right: 8px; }
-@media (max-width: 600px) { main { padding: 16px; } section { padding: 12px; } }
+/* Reference annotations shown in a dialog inside the report. */
+.annotation-page { padding: 14px 18px; margin: 14px 0; border: 1px solid var(--border); border-radius: 8px; background: white; }
+.annotation-page h3 { font-size: 18px; margin: 0; }
+.annotation-page p { margin: 6px 0; }
+.annotation-dialog .outline { list-style: none; padding: 0; margin: 8px 0 0; }
+.annotation-dialog .outline li { padding: 8px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.annotation-dialog .outline strong { color: var(--accent, #075868); margin-right: 8px; }
+@media (max-width: 600px) { .annotation-page { padding: 10px 12px; } }
