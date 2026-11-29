@@ -71,12 +71,13 @@ def test_limitations_follow_documents_and_training_is_described():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     tabs = soup.select('[role="tab"]')
     assert [tab.get_text() for tab in tabs] == [
+        "Introduction",
         "Results",
         "The OCR field",
-        "Methods & scoring",
+        "Methods",
         "Documents",
         "Limitations",
-        "Future Work",
+        "Future",
     ]
     methods = soup.find(id="panel-methods").get_text()
     assert "Which models were trained?" in methods

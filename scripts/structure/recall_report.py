@@ -5,6 +5,7 @@ from precision_report import aggregate
 
 from pdf_heading_benchmark.io import REPO, read_json, write_json
 from pdf_heading_benchmark.report import table
+from pdf_heading_benchmark.report_styles import report_styles
 
 KEY = "structure_recall"
 OUT = REPO / "outputs/structure-recall"
@@ -80,7 +81,7 @@ def main() -> None:
     markdown = (REPO / "docs/structure-recall.md").read_text().replace("__RESULTS__", results)
     (OUT / "report.md").write_text(markdown)
     rendered = MarkdownIt("commonmark").enable("table").render(markdown)
-    css = (REPO / "docs/report.css").read_text()
+    css = report_styles(OUT)
     (OUT / "index.html").write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'

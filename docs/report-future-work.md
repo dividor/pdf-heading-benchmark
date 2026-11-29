@@ -1,4 +1,4 @@
-## Future Work
+## Future
 
 This was a quick study to identify promising approaches for parsing PDFs and recovering document structure. Potential next steps include:
 

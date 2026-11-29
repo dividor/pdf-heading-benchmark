@@ -5,9 +5,11 @@ from markdown_it import MarkdownIt
 from pdf_heading_benchmark.io import REPO, read_json, write_json
 from pdf_heading_benchmark.joint_metrics import scored_counts
 from pdf_heading_benchmark.report import table
+from pdf_heading_benchmark.report_styles import report_styles
 
 OUT = REPO / "outputs/structure-precision"
 REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
+
 KEY = "structure_precision"
 
 
@@ -109,7 +111,7 @@ def main() -> None:
     markdown = markdown.replace("__RESULTS__", results).replace("__GRID__", grid)
     markdown = markdown.replace("__METRIC__", (REPO / "docs/joint-metric.md").read_text())
     (OUT / "report.md").write_text(markdown)
-    css = (REPO / "docs/report.css").read_text()
+    css = report_styles(OUT)
     html = MarkdownIt("commonmark").enable("table").render(markdown)
     (OUT / "index.html").write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'

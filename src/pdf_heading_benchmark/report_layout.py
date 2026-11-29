@@ -5,20 +5,22 @@ from bs4 import BeautifulSoup, Tag
 from pdf_heading_benchmark.io import REPO
 
 TABS = (
+    ("intro", "Introduction"),
     ("results", "Results"),
     ("field", "The OCR field"),
-    ("methods", "Methods & scoring"),
+    ("methods", "Methods"),
     ("documents", "Documents"),
     ("limitations", "Limitations"),
-    ("future", "Future Work"),
+    ("future", "Future"),
 )
 SECTIONS = {
+    "Introduction": "intro",
     "Results at a glance": "results",
     "Results": "results",
     "Published comparison": "field",
     "Documents and their sources": "documents",
     "Limitations": "limitations",
-    "Future Work": "future",
+    "Future": "future",
     "How the experiment works": "methods",
     "Heading-level audit": "results",
     "Primary metric: heading-and-level F0.5": "methods",

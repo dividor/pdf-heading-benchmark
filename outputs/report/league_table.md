@@ -1,6 +1,24 @@
 # Parsing PDF Document Structure
 
+## Introduction
+
 Knowing the structure of a document is key to using its content, and section headings play a big role. Any process parsing PDFs in order to use their content in AI must accurately parse section headings and their hierarchy. The tests below explore some methods for this.
+
+I started with a World Food Programme (WFP) evaluation report and a fairly simple request: extract its headings accurately, with levels and page numbers. Getting plausible-looking output was easy. Getting the hierarchy right was another matter.
+
+A script corrected for that particular report would not answer the question. The aim was a repeatable method that could work across reports. This experiment covers native PDF parsers, local vision models, small trained classifiers and, now, hosted APIs.
+
+### Why headings matter
+
+Headings help explain whether a passage is useful to the person asking a question. “Executive summary → Key findings” and “Acronyms” may both mention WFP. Someone looking for findings probably wants the first section; someone asking what WFP means may want the second.
+
+The level matters too. Promoting “Key findings” to H1 loses its connection to the summary. Turning an ordinary sentence into a heading creates a misleading boundary. The diagrams below illustrate those errors; they are invented examples, not model outputs.
+
+![A heading path helps distinguish summary findings from an acronyms entry.](../../docs/images/heading-relevance.png)
+
+![Correct and incorrect heading classifications.](../../docs/images/heading-classification.png)
+
+This benchmark measures extraction. It does not measure an improvement in search results or answer quality.
 
 ## Results at a glance
 
@@ -215,7 +233,7 @@ The aim was to identify promising techniques, not optimize every model. Most par
 Some configurations read complete PDFs; others receive sampled page images. Qwen variants can receive additional text, candidates and PDF tags. Local runs used a shared Mac; API times include network and provider processing. Some 32-page times are projections of longer runs. The table compares recorded configurations, not isolated model capability or controlled hardware performance.
 
 
-## Future Work
+## Future
 
 This was a quick study to identify promising approaches for parsing PDFs and recovering document structure. Potential next steps include:
 

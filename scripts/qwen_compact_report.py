@@ -14,6 +14,7 @@ from pdf_heading_benchmark.evaluation import evaluate
 from pdf_heading_benchmark.io import REPO, read_json, write_json
 from pdf_heading_benchmark.joint_metrics import scored_counts
 from pdf_heading_benchmark.report import table
+from pdf_heading_benchmark.report_styles import report_styles
 
 OUT = REPO / "outputs/qwen-compact"
 REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
@@ -200,7 +201,7 @@ def main() -> None:
     markdown = markdown.replace("__TELEMETRY__", telemetry_table())
     (OUT / "report.md").write_text(markdown)
     body = MarkdownIt("commonmark").enable("table").render(markdown)
-    css = (REPO / "docs/report.css").read_text()
+    css = report_styles(OUT)
     (OUT / "index.html").write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'

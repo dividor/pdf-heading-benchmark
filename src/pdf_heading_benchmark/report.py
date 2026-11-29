@@ -7,6 +7,7 @@ from pdf_heading_benchmark.io import REPO, read_json, write_json
 from pdf_heading_benchmark.joint_metrics import scored_counts
 from pdf_heading_benchmark.reference_documents import training_document_tables, write_annotation_pages
 from pdf_heading_benchmark.report_layout import tabbed_report
+from pdf_heading_benchmark.report_styles import report_styles
 from pdf_heading_benchmark.techniques import enhance_html, markdown_appendix, method_records
 from pdf_heading_benchmark.timing_format import readable_time
 from pdf_heading_benchmark.timing_updates import latest_timings
@@ -209,7 +210,7 @@ def build_report():
     (output / "league_table.md").write_text(markdown + markdown_appendix(rows, methods))
     (output / "method-records.md").write_text(method_records(rows, methods))
     rendered = MarkdownIt("commonmark").enable("table").render(markdown)
-    for diagram in ("ocr-text-layout.png",):
+    for diagram in ("ocr-text-layout.png", "heading-relevance.png", "heading-classification.png"):
         (output / diagram).write_bytes((REPO / "docs/images" / diagram).read_bytes())
         rendered = rendered.replace(f"../../docs/images/{diagram}", diagram)
     rendered = rendered.replace(
@@ -217,7 +218,7 @@ def build_report():
     )
     rendered = enhance_html(tabbed_report(rendered), rows, methods)
     rendered = enhance_field(rendered, read_json(REPO / "configs/field-overview.json"))
-    css = (REPO / "docs/report.css").read_text()
+    css = report_styles(output)
     css += (REPO / "docs/report-tabs.css").read_text()
     html = (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'

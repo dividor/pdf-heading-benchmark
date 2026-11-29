@@ -181,16 +181,17 @@ def test_32_page_time_distinguishes_measurements_from_projections():
     assert time_for_32_pages(dict(measured_seconds=None, processed_pages=32)) == "Unavailable"
 
 
-def test_tabs_preserve_deep_links_and_keep_results_first():
+def test_tabs_preserve_deep_links_and_keep_introduction_first():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     tabs = soup.select('.report-tabs [role="tab"]')
     assert [tab.get_text() for tab in tabs] == [
+        "Introduction",
         "Results",
         "The OCR field",
-        "Methods & scoring",
+        "Methods",
         "Documents",
         "Limitations",
-        "Future Work",
+        "Future",
     ]
     for tab in tabs:
         panel = soup.find(id=tab["aria-controls"])
@@ -233,7 +234,7 @@ def test_dialogs_prioritize_specific_steps_and_keep_long_records_closed():
 def test_report_intro_and_metrics_link():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     assert soup.h1.get_text() == soup.title.get_text() == "Parsing PDF Document Structure"
-    assert soup.h1.find_next_sibling("p").get_text() == (
+    assert soup.find(id="panel-intro").find("p").get_text() == (
         "Knowing the structure of a document is key to using its content, "
         "and section headings play a big role. "
         "Any process parsing PDFs in order to use their content in AI must accurately parse section headings "
