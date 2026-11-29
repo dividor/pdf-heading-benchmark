@@ -88,23 +88,23 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_visual_memory.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_visual_memory.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_visual_memory.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_visual_memory.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Structured reply decoder](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Qwen quantization and speed options](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-speed-options.md) · [Measured single-image speed trials](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_visual_memory.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/llm_prompt.py) · [Structured reply decoder](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/decode_qwen.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py) · [Qwen quantization and speed options](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/qwen-speed-options.md) · [Measured single-image speed trials](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/qwen-compact/report.md)
 
 
 ## google-layout-api
@@ -171,20 +171,20 @@ uv run pdf-headings report
 
 **Output folder:** $RUN/<document-id>/ contains input.pdf, response.json, text.md, pages.json and record.json. Importing writes compact predictions and provenance into this checkout; report generation updates HTML and Markdown.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md#run-the-32-page-paid-experiment)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/api_evidence.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: hosted_clients.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
-- [Execution step: api_report.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/api_report.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/api-services.md#run-the-32-page-paid-experiment)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/hosted_clients.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/api_evidence.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Execution step: hosted_clients.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/hosted_clients.py)
+- [Execution step: api_report.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/api_report.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/google_layout_api.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/api-runs/google_layout_api.json)
 
 
 ## chandra2-mlx
@@ -258,21 +258,21 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_chandra.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_chandra_batch.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_batch.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/decode_chandra.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: run_chandra_batch.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_batch.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) · [Model / Hugging Face](https://huggingface.co/datalab-to/chandra-ocr-2) · [Project / GitHub](https://github.com/datalab-to/chandra) · [Author-code download pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_batch.py) · [Model / Hugging Face](https://huggingface.co/datalab-to/chandra-ocr-2) · [Project / GitHub](https://github.com/datalab-to/chandra) · [Author-code download pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## qwen36-27b-compact
@@ -356,23 +356,23 @@ uv run pdf-headings report
 
 **Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/qwen-compact.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_compact.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/qwen_compact_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/benchmark_qwen_compact.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_27b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit/blob/c000ac2c2057d94be3fa931000c31723aac53282/config.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-27B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/llm_prompt.py) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/qwen-compact/evidence/qwen36_27b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-27B-4bit/blob/c000ac2c2057d94be3fa931000c31723aac53282/config.json)
 
 
 ## mistral-ocr3-api
@@ -440,20 +440,20 @@ uv run pdf-headings report
 
 **Output folder:** $RUN/<document-id>/ contains input.pdf, response.json, text.md, pages.json and record.json. Importing writes compact predictions and provenance into this checkout; report generation updates HTML and Markdown.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md#run-the-32-page-paid-experiment)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/api_evidence.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: hosted_clients.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
-- [Execution step: api_report.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/api_report.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/api-services.md#run-the-32-page-paid-experiment)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/hosted_clients.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/api_evidence.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Execution step: hosted_clients.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/hosted_clients.py)
+- [Execution step: api_report.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/api_report.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.mistral.ai/models/ocr-3-25-12) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/mistral_ocr3_api.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://docs.mistral.ai/models/ocr-3-25-12) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/api-runs/mistral_ocr3_api.json)
 
 
 ## structure-precision
@@ -483,10 +483,10 @@ Trained Extra Trees reuses three locally trained Extra Trees classifiers. A vali
 **Models and terms explained**
 
 - [Extra Trees](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html): A classifier that averages predictions from many randomized decision trees. A tree makes a sequence of decisions about input measurements. This benchmark uses scikit-learn’s ExtraTreesClassifier, with 200 trees per component.
-- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
-- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
-- [Viterbi decoding](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py): An algorithm for choosing the highest-scoring sequence of heading levels. Here it combines each heading’s own scores with scores for the relationship to the preceding heading. It does not train or add another model.
-- [model provenance page](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/model-provenance.md): Complete training lineage, report list, model identities and reproduction command.
+- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
+- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
+- [Viterbi decoding](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_inference.py): An algorithm for choosing the highest-scoring sequence of heading levels. Here it combines each heading’s own scores with scores for the relationship to the preceding heading. It does not train or add another model.
+- [model provenance page](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/model-provenance.md): Complete training lineage, report list, model identities and reproduction command.
 - [training run record](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-v2/evidence/selection.json): Original structure-v2 training output: counts, versions, selection and saved model hashes.
 - [training program](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/scripts/structure/train.py): Code that constructs training examples and fits the five comparison classifiers.
 - [training data manifest](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/corpus.json): Exact source reports, PDF hashes, report splits and annotation coverage.
@@ -586,20 +586,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md#equivalent-terminal-steps)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/precision_inference.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_precision.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_precision.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_precision.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/rebuild-heading-model.md#equivalent-terminal-steps)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/precision_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_precision.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_precision.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_precision.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/optimize_precision.py) · [Model provenance page](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/model-provenance.md) · [Training run record](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-v2/evidence/selection.json) · [Training program](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/scripts/structure/train.py) · [Training data manifest](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/corpus.json) · [Materialized training annotations](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/annotations.json) · [Later filter protocol](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-precision/evidence/protocol.json) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Exact estimator constructor and JSON export](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py) · [Native line features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_features.py) · [Group/context/pair features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py) · [Training components and variant selection](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) · [PDF sources and report splits](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json) · [Reviewable heading annotations](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/annotations.json) · [Inference, grouping and Viterbi](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Precision filter and sequence inference](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/precision_inference.py) · [Joint metric implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/joint_metrics.py) · [All validation results](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/evidence/selection.json) · [Experiment, trade-offs and reproduction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md) · [Run on a new PDF](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_precision.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/structure/optimize_precision.py) · [Model provenance page](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/model-provenance.md) · [Training run record](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-v2/evidence/selection.json) · [Training program](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/scripts/structure/train.py) · [Training data manifest](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/corpus.json) · [Materialized training annotations](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/annotations.json) · [Later filter protocol](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-precision/evidence/protocol.json) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Exact estimator constructor and JSON export](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_models.py) · [Native line features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_features.py) · [Group/context/pair features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py) · [Training components and variant selection](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/structure/train.py) · [PDF sources and report splits](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json) · [Reviewable heading annotations](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/annotations.json) · [Inference, grouping and Viterbi](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py) · [Precision filter and sequence inference](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/precision_inference.py) · [Joint metric implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/joint_metrics.py) · [All validation results](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-precision/evidence/selection.json) · [Experiment, trade-offs and reproduction](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-precision/report.md) · [Run on a new PDF](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_precision.py)
 
 
 ## qwen36-35b-visual-memory
@@ -682,23 +682,23 @@ uv run pdf-headings report
 
 **Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/qwen-compact.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_sparse_memory.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/qwen_compact_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/benchmark_qwen_compact.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json) · [Unchanged original instruction and generation function](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_visual_memory.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_sparse_memory.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/llm_prompt.py) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json) · [Unchanged original instruction and generation function](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_visual_memory.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/qwen-compact/evidence/qwen36_35b_visual_memory.json)
 
 
 ## qwen36-35b-compact
@@ -782,23 +782,23 @@ uv run pdf-headings report
 
 **Output folder:** $PDF_BENCHMARK_DATA/qwen-compact/<model-and-timestamp>/ contains raw page records and predictions. The import command updates compact evidence and the report in this checkout.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/qwen-compact.md#reproduce)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/decode_qwen.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/qwen_compact_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/extract_tag_context.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_qwen_compact.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/qwen-compact.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_compact.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/decode_qwen.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/qwen_compact_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: extract_tag_context.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/extract_tag_context.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: benchmark_qwen_compact.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/benchmark_qwen_compact.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/evidence/qwen36_35b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_compact.py) · [Official base model](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) · [Tested MLX 4-bit weights](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/llm_prompt.py) · [Exact prompt](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/compact_prompt.py) · [Protocol, predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/qwen-compact/evidence/qwen36_35b_compact.json) · [Experiment and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/qwen-compact/report.md) · [Pinned architecture and quantization configuration](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit/blob/38740b847e4cb78f352aba30aa41c76e08e6eb46/config.json)
 
 
 ## ovisocr3-official-metal
@@ -879,19 +879,19 @@ uv run pdf-headings report
 
 **Output folder:** $RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md#ovisocr3)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/official_pipelines_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: prepare_official_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_official_models.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/official-pipelines.md#ovisocr3)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_ovis_official.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_ovis_official.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/official_pipelines_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Execution step: prepare_official_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_official_models.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py) · [Pinned model card and inference recipe](https://huggingface.co/ATH-MaaS/OvisOCR3/blob/5b252386ba615bd464a5a26597560eaba87dae5c/README.md) · [OvisOCR3 paper](https://arxiv.org/abs/2610.33066) · [Cleanup implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/ovis_output.py) · [Runtime pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/ovis-metal.txt) · [Measured run and predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/official-pipelines/ovisocr3_official_metal.json) · [Raw examples of missing heading markers](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/ovis-heading-examples.json) · [Configuration source / evidence](https://huggingface.co/ATH-MaaS/OvisOCR3)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_ovis_official.py) · [Pinned model card and inference recipe](https://huggingface.co/ATH-MaaS/OvisOCR3/blob/5b252386ba615bd464a5a26597560eaba87dae5c/README.md) · [OvisOCR3 paper](https://arxiv.org/abs/2610.33066) · [Cleanup implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/ovis_output.py) · [Runtime pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/ovis-metal.txt) · [Measured run and predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/official-pipelines/ovisocr3_official_metal.json) · [Raw examples of missing heading markers](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/ovis-heading-examples.json) · [Configuration source / evidence](https://huggingface.co/ATH-MaaS/OvisOCR3)
 
 
 ## structure-context-relations
@@ -921,10 +921,10 @@ Three 200-tree Extra Trees classifiers learn line joining, heading levels and re
 **Models and terms explained**
 
 - [Extra Trees](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html): A classifier that averages predictions from many randomized decision trees. A tree makes a sequence of decisions about input measurements. This benchmark uses scikit-learn’s ExtraTreesClassifier, with 200 trees per component.
-- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
-- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
-- [Viterbi decoding](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py): An algorithm for choosing the highest-scoring sequence of heading levels. Here it combines each heading’s own scores with scores for the relationship to the preceding heading. It does not train or add another model.
-- [model provenance page](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/model-provenance.md): Complete training lineage, report list, model identities and reproduction command.
+- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
+- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
+- [Viterbi decoding](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_inference.py): An algorithm for choosing the highest-scoring sequence of heading levels. Here it combines each heading’s own scores with scores for the relationship to the preceding heading. It does not train or add another model.
+- [model provenance page](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/model-provenance.md): Complete training lineage, report list, model identities and reproduction command.
 - [training run record](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-v2/evidence/selection.json): Original structure-v2 training output: counts, versions, selection and saved model hashes.
 - [training program](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/scripts/structure/train.py): Code that constructs training examples and fits the five comparison classifiers.
 - [training data manifest](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/corpus.json): Exact source reports, PDF hashes, report splits and annotation coverage.
@@ -1019,20 +1019,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md#equivalent-terminal-steps)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_structure.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/rebuild-heading-model.md#equivalent-terminal-steps)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_structure.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_structure.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_structure.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) · [Model provenance page](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/model-provenance.md) · [Training run record](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-v2/evidence/selection.json) · [Training program](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/scripts/structure/train.py) · [Training data manifest](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/corpus.json) · [Materialized training annotations](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/annotations.json) · [Later filter protocol](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-precision/evidence/protocol.json) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Exact estimator constructor and JSON export](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py) · [Native line features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_features.py) · [Group/context/pair features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py) · [Recorded validation scores and training settings](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/evidence/selection.json) · [PDF sources and report splits](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json) · [Reviewable heading annotations](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/annotations.json) · [Inference, grouping and Viterbi](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Configuration source / evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/structure/train.py) · [Model provenance page](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/model-provenance.md) · [Training run record](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-v2/evidence/selection.json) · [Training program](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/scripts/structure/train.py) · [Training data manifest](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/corpus.json) · [Materialized training annotations](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/configs/structure-v2/annotations.json) · [Later filter protocol](https://github.com/dividor/pdf-heading-benchmark/blob/87e044a/outputs/structure-precision/evidence/protocol.json) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Exact estimator constructor and JSON export](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_models.py) · [Native line features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_features.py) · [Group/context/pair features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py) · [Recorded validation scores and training settings](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-v2/evidence/selection.json) · [PDF sources and report splits](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json) · [Reviewable heading annotations](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/annotations.json) · [Inference, grouping and Viterbi](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py) · [Configuration source / evidence](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-v2/report.md)
 
 
 ## structure-recall
@@ -1062,8 +1062,8 @@ Extra Trees are retrained with eight tree settings and eight decision settings. 
 **Models and terms explained**
 
 - [Extra Trees](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html): A classifier that averages predictions from many randomized decision trees. A tree makes a sequence of decisions about input measurements. This benchmark uses scikit-learn’s ExtraTreesClassifier, with 200 trees per component.
-- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
-- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
+- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
+- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
 
 **Parameters used in this run**
 
@@ -1111,20 +1111,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/structure-recall.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/precision_inference.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_recall.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_recall.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_recall.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/structure-recall.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/precision_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_recall.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_recall.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_recall.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/retrain_recall.py) · [Full trial and reproduction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-recall/report.md) · [Predeclared protocol](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-recall/evidence/protocol.json) · [All validation scores and model hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-recall/evidence/selection.json) · [Fitting code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/recall_training.py) · [Original training labels and source reports](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/model-provenance.md) · [Run on a new PDF](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_recall.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/structure/retrain_recall.py) · [Full trial and reproduction](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-recall/report.md) · [Predeclared protocol](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-recall/evidence/protocol.json) · [All validation scores and model hashes](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-recall/evidence/selection.json) · [Fitting code](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/recall_training.py) · [Original training labels and source reports](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/model-provenance.md) · [Run on a new PDF](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_recall.py)
 
 
 ## lighton-mlx
@@ -1198,20 +1198,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/parse_lighton.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_lighton_mlx.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_lighton_mlx.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/parse_lighton.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_lighton_mlx.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_lighton_mlx.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py) · [Model / Hugging Face](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) · [Project / GitHub](https://github.com/lightonai/LightOnOCR) · [Earlier LightOnOCR research paper](https://arxiv.org/abs/2601.14251) · [MLX package pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/mlx.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_lighton_mlx.py) · [Model / Hugging Face](https://huggingface.co/lightonai/LightOnOCR-3-0.8B) · [Project / GitHub](https://github.com/lightonai/LightOnOCR) · [Earlier LightOnOCR research paper](https://arxiv.org/abs/2601.14251) · [MLX package pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/mlx.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## lighton4b-mlx
@@ -1286,21 +1286,21 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/parse_lighton.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_chandra_batch.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_batch.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/parse_lighton.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: run_chandra_batch.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_batch.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) · [Model / Hugging Face](https://huggingface.co/lightonai/LightOnOCR-3-4B) · [Project / GitHub](https://github.com/lightonai/LightOnOCR) · [Earlier LightOnOCR research paper](https://arxiv.org/abs/2601.14251) · [Grounded title decoder](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_lighton_mlx.py) · [Checkpoint revisions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_batch.py) · [Model / Hugging Face](https://huggingface.co/lightonai/LightOnOCR-3-4B) · [Project / GitHub](https://github.com/lightonai/LightOnOCR) · [Earlier LightOnOCR research paper](https://arxiv.org/abs/2601.14251) · [Grounded title decoder](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_lighton_mlx.py) · [Checkpoint revisions](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## structure-learned-groups
@@ -1330,8 +1330,8 @@ Two 200-tree Extra Trees classifiers learn line joining and heading levels. This
 **Models and terms explained**
 
 - [Extra Trees](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html): A classifier that averages predictions from many randomized decision trees. A tree makes a sequence of decisions about input measurements. This benchmark uses scikit-learn’s ExtraTreesClassifier, with 200 trees per component.
-- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
-- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
+- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
+- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
 
 **Parameters used in this run**
 
@@ -1398,20 +1398,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md#equivalent-terminal-steps)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_structure.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/rebuild-heading-model.md#equivalent-terminal-steps)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_structure.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_structure.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_structure.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Exact estimator constructor and JSON export](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py) · [Native line features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_features.py) · [Group/context/pair features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py) · [Recorded validation scores and training settings](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/evidence/selection.json) · [PDF sources and report splits](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json) · [Reviewable heading annotations](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/annotations.json) · [Inference, grouping and Viterbi](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Configuration source / evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/structure/train.py) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Exact estimator constructor and JSON export](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_models.py) · [Native line features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_features.py) · [Group/context/pair features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py) · [Recorded validation scores and training settings](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-v2/evidence/selection.json) · [PDF sources and report splits](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json) · [Reviewable heading annotations](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/annotations.json) · [Inference, grouping and Viterbi](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py) · [Configuration source / evidence](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-v2/report.md)
 
 
 ## azure-layout-api
@@ -1478,20 +1478,20 @@ uv run pdf-headings report
 
 **Output folder:** $RUN/<document-id>/ contains input.pdf, response.json, text.md, pages.json and record.json. Importing writes compact predictions and provenance into this checkout; report generation updates HTML and Markdown.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md#run-the-32-page-paid-experiment)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/api_evidence.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: hosted_clients.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/hosted_clients.py)
-- [Execution step: api_report.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/api_report.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/api-services.md#run-the-32-page-paid-experiment)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/hosted_clients.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/api_evidence.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Execution step: hosted_clients.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/hosted_clients.py)
+- [Execution step: api_report.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/api_report.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/api-runs/azure_layout_api.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py) · [Official model / service documentation](https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/layout) · [Setup and reproducible test commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/api-services.md) · [Saved predictions, usage and run hashes](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/api-runs/azure_layout_api.json)
 
 
 ## structure-expanded-line
@@ -1521,8 +1521,8 @@ The line-only Extra Trees classifier is retrained on 20 reports and 887 heading 
 **Models and terms explained**
 
 - [Extra Trees](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html): A classifier that averages predictions from many randomized decision trees. A tree makes a sequence of decisions about input measurements. This benchmark uses scikit-learn’s ExtraTreesClassifier, with 200 trees per component.
-- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
-- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
+- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
+- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
 
 **Parameters used in this run**
 
@@ -1586,20 +1586,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md#equivalent-terminal-steps)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_structure.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_structure.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/rebuild-heading-model.md#equivalent-terminal-steps)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_structure.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_structure.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_structure.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Exact estimator constructor and JSON export](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py) · [Native line features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_features.py) · [Group/context/pair features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py) · [Recorded validation scores and training settings](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/evidence/selection.json) · [PDF sources and report splits](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json) · [Reviewable heading annotations](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/annotations.json) · [Inference, grouping and Viterbi](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py) · [Configuration source / evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/structure/train.py) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Exact estimator constructor and JSON export](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_models.py) · [Native line features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_features.py) · [Group/context/pair features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py) · [Recorded validation scores and training settings](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-v2/evidence/selection.json) · [PDF sources and report splits](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json) · [Reviewable heading annotations](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/annotations.json) · [Inference, grouping and Viterbi](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py) · [Configuration source / evidence](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/structure-v2/report.md)
 
 
 ## supervised-extra-trees
@@ -1629,8 +1629,8 @@ Trained Extra Trees v1 uses one 200-tree Extra Trees classifier trained on 16 WF
 **Models and terms explained**
 
 - [Extra Trees](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html): A classifier that averages predictions from many randomized decision trees. A tree makes a sequence of decisions about input measurements. This benchmark uses scikit-learn’s ExtraTreesClassifier, with 200 trees per component.
-- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
-- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
+- [Features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/structure_features.py): The numeric measurements supplied to a classifier—for example font size, boldness, line spacing or whether a title occurs in the table of contents. They are calculated from the PDF, not supplied reference answers.
+- [Validation reports](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json): Reports kept separate from model fitting and used to choose between designs or decision settings. The later inspected test reports are now regression checks: they can expose a failure but no longer provide a fresh independent evaluation.
 
 **Parameters used in this run**
 
@@ -1690,20 +1690,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/supervised-experiment.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_inference.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_supervised.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_supervised.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_supervised.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/supervised-experiment.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_inference.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_supervised.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_supervised.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_supervised.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/supervised/compare.py) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Estimator definitions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_models.py) · [Line features](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_features.py) · [V1 training and selection](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/supervised/train.py) · [V1 validation evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/supervised/evidence/selection.json) · [V1 corpus and source URLs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/supervised/corpus.json) · [Grouping and parent inference](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/supervised_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/supervised/compare.py) · [Extra Trees implementation](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.ExtraTreesClassifier.html) · [Extra Trees algorithm paper (2006)](https://doi.org/10.1007/s10994-006-6226-1) · [Estimator definitions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_models.py) · [Line features](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_features.py) · [V1 training and selection](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/supervised/train.py) · [V1 validation evidence](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/supervised/evidence/selection.json) · [V1 corpus and source URLs](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/supervised/corpus.json) · [Grouping and parent inference](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/supervised_inference.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## mineru-basic
@@ -1773,20 +1773,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py) · [Project / GitHub](https://github.com/opendatalab/MinerU) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/mineru.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru.py) · [Project / GitHub](https://github.com/opendatalab/MinerU) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/mineru.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## xiaomi-ocr0-official-metal
@@ -1870,19 +1870,19 @@ uv run pdf-headings report
 
 **Output folder:** $RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md#xiaomi)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/official_pipelines_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: prepare_field_candidates.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_field_candidates.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/official-pipelines.md#xiaomi)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_official_xiaomi.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_official_xiaomi.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/official_pipelines_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Execution step: prepare_field_candidates.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_field_candidates.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_xiaomi.py) · [Model / Hugging Face](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) · [Official evaluation instructions](https://github.com/SeerRay-Lab/Xiaomi-OCR-0/blob/4abc240285b69a2965cf64762101ddb4ab35f32d/evaluation_pipeline/README.md) · [Official heading formatter](https://github.com/SeerRay-Lab/Xiaomi-OCR-0/blob/4abc240285b69a2965cf64762101ddb4ab35f32d/postprocess/markdown_merge.py#L301) · [Measured evidence and predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/official-pipelines/xiaomi_ocr0_official_metal.json) · [Reproduction and runtime differences](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md) · [Metal runtime](https://github.com/vllm-project/vllm-metal/tree/v0.34.0)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_official_xiaomi.py) · [Model / Hugging Face](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) · [Official evaluation instructions](https://github.com/SeerRay-Lab/Xiaomi-OCR-0/blob/4abc240285b69a2965cf64762101ddb4ab35f32d/evaluation_pipeline/README.md) · [Official heading formatter](https://github.com/SeerRay-Lab/Xiaomi-OCR-0/blob/4abc240285b69a2965cf64762101ddb4ab35f32d/postprocess/markdown_merge.py#L301) · [Measured evidence and predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/official-pipelines/xiaomi_ocr0_official_metal.json) · [Reproduction and runtime differences](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/official-pipelines.md) · [Metal runtime](https://github.com/vllm-project/vllm-metal/tree/v0.34.0)
 
 
 ## xiaomi-ocr0
@@ -1957,20 +1957,20 @@ uv run pdf-headings report
 
 **Output folder:** $PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md#reproduce)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/field_candidates_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_field_candidate.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_field_candidate.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/field_candidates_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/benchmark_field_candidate.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) · [Official model and model card](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) · [Upstream implementation and documentation](https://github.com/xiaomi-research/Xiaomi-OCR-0) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/field-candidates/xiaomi_ocr0.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_field_candidate.py) · [Official model and model card](https://huggingface.co/xiaomi-research/Xiaomi-OCR-0) · [Upstream implementation and documentation](https://github.com/xiaomi-research/Xiaomi-OCR-0) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/field-candidates/xiaomi_ocr0.json)
 
 
 ## pymupdf4llm
@@ -2038,20 +2038,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) · [Project / GitHub](https://github.com/pymupdf/pymupdf4llm) · [Documentation](https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/pymupdf.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py) · [Project / GitHub](https://github.com/pymupdf/pymupdf4llm) · [Documentation](https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/pymupdf.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## docling-tuned
@@ -2122,20 +2122,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) · [Project / GitHub](https://github.com/docling-project/docling) · [Docling technical report (2024)](https://arxiv.org/abs/2408.09869) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/docling.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py) · [Project / GitHub](https://github.com/docling-project/docling) · [Docling technical report (2024)](https://arxiv.org/abs/2408.09869) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/docling.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## qwen-ids-mineru-basic
@@ -2214,22 +2214,22 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_mineru.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## qwen-ids-union
@@ -2308,24 +2308,24 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: build_union.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: build_union.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/build_union.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate union and order preservation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/build_union.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/models.json) · [Candidate union and order preservation](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/build_union.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## qwen-ids-pymupdf4llm
@@ -2404,22 +2404,22 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_pymupdf4llm.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: run_qwen_ids.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_pymupdf4llm.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_ids.py) · [Base model / Hugging Face](https://huggingface.co/Qwen/Qwen3.5-4B) · [Tested 4-bit model / HF](https://huggingface.co/mlx-community/Qwen3.5-4B-MLX-4bit) · [Shared neutral instruction](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/llm_prompt.py) · [Model revision pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/models.json) · [Candidate parser](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## marker
@@ -2488,20 +2488,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_marker.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_marker.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_marker.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_marker.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_marker.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_marker.py) · [Project / GitHub](https://github.com/datalab-to/marker) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/marker.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_marker.py) · [Project / GitHub](https://github.com/datalab-to/marker) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/marker.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## paddleocr-vl16-official
@@ -2574,19 +2574,19 @@ uv run pdf-headings report
 
 **Output folder:** $RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md#paddle)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_paddle.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_paddle.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/official_pipelines_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: prepare_field_candidates.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_field_candidates.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/official-pipelines.md#paddle)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_official_paddle.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_official_paddle.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/official_pipelines_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Execution step: prepare_field_candidates.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_field_candidates.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_paddle.py) · [Official Apple Silicon pipeline guide](https://www.paddleocr.ai/latest/en/version3.x/pipeline_usage/PaddleOCR-VL-Apple-Silicon.html) · [Model weights and model card](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) · [Dependency pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/paddle-official.txt) · [Measured run evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/official-pipelines/paddleocr_vl16_official.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_official_paddle.py) · [Official Apple Silicon pipeline guide](https://www.paddleocr.ai/latest/en/version3.x/pipeline_usage/PaddleOCR-VL-Apple-Silicon.html) · [Model weights and model card](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) · [Dependency pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/paddle-official.txt) · [Measured run evidence](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/official-pipelines/paddleocr_vl16_official.json)
 
 
 ## docling-default
@@ -2657,20 +2657,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) · [Project / GitHub](https://github.com/docling-project/docling) · [Docling technical report (2024)](https://arxiv.org/abs/2408.09869) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/docling.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py) · [Project / GitHub](https://github.com/docling-project/docling) · [Docling technical report (2024)](https://arxiv.org/abs/2408.09869) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/docling.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## docling-hierarchy
@@ -2741,20 +2741,20 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py) · [Project / GitHub](https://github.com/docling-project/docling) · [Docling technical report (2024)](https://arxiv.org/abs/2408.09869) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/docling.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py) · [Project / GitHub](https://github.com/docling-project/docling) · [Docling technical report (2024)](https://arxiv.org/abs/2408.09869) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/docling.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## minicpm-ocr10
@@ -2834,20 +2834,20 @@ uv run pdf-headings report
 
 **Output folder:** $PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md#reproduce)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/field_candidates_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_field_candidate.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_field_candidate.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/field_candidates_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/benchmark_field_candidate.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) · [Official model and model card](https://huggingface.co/openbmb/MiniCPM-OCR-1.0) · [Upstream implementation and documentation](https://github.com/OpenBMB/MiniCPM-OCR) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/field-candidates/minicpm_ocr10.json)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_field_candidate.py) · [Official model and model card](https://huggingface.co/openbmb/MiniCPM-OCR-1.0) · [Upstream implementation and documentation](https://github.com/OpenBMB/MiniCPM-OCR) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/field-candidates/minicpm_ocr10.json)
 
 
 ## paddleocr-vl16
@@ -2927,20 +2927,20 @@ uv run pdf-headings report
 
 **Output folder:** $PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md#reproduce)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/field_candidates_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/benchmark_field_candidate.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_field_candidate.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/field_candidates_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/benchmark_field_candidate.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_field_candidate.py) · [Official model and model card](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) · [Upstream implementation and documentation](https://github.com/PaddlePaddle/PaddleOCR) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/field-candidates/paddleocr_vl16.json) · [PaddleOCR-VL-1.6 paper](https://arxiv.org/abs/2606.03264)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_field_candidate.py) · [Official model and model card](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) · [Upstream implementation and documentation](https://github.com/PaddlePaddle/PaddleOCR) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/field-candidates/paddleocr_vl16.json) · [PaddleOCR-VL-1.6 paper](https://arxiv.org/abs/2606.03264)
 
 
 ## minicpm-ocr10-official-ollama
@@ -3019,19 +3019,19 @@ uv run pdf-headings report
 
 **Output folder:** $RUN contains page Markdown, heading predictions and execution records. Importing updates compact evidence and the report in this checkout.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/official-pipelines.md#minicpm)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_minicpm.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_minicpm.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/field_output.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/official_pipelines_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: prepare_official_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_official_models.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/official-pipelines.md#minicpm)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_official_minicpm.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_official_minicpm.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/official_pipelines_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Execution step: prepare_official_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_official_models.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_official_minicpm.py) · [Official Ollama deployment instructions](https://github.com/OpenBMB/MiniCPM-OCR/blob/main/docs/ollama_deploy.md) · [Official main model and projector](https://huggingface.co/openbmb/MiniCPM-OCR-1.0-gguf) · [Official DSpark draft](https://huggingface.co/openbmb/MiniCPM-OCR-1.0-DSpark-gguf) · [Pinned files and hashes](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/official-pipelines.json) · [Measured evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/official-pipelines/minicpm_ocr10_official_ollama.json) · [Configuration source / evidence](https://huggingface.co/openbmb/MiniCPM-OCR-1.0)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_official_minicpm.py) · [Official Ollama deployment instructions](https://github.com/OpenBMB/MiniCPM-OCR/blob/main/docs/ollama_deploy.md) · [Official main model and projector](https://huggingface.co/openbmb/MiniCPM-OCR-1.0-gguf) · [Official DSpark draft](https://huggingface.co/openbmb/MiniCPM-OCR-1.0-DSpark-gguf) · [Pinned files and hashes](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/official-pipelines.json) · [Measured evidence](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/official-pipelines/minicpm_ocr10_official_ollama.json) · [Configuration source / evidence](https://huggingface.co/openbmb/MiniCPM-OCR-1.0)
 
 
 ## docling-ocr
@@ -3109,19 +3109,19 @@ uv run pdf-headings report
 
 **Output folder:** $RUN contains native Docling outputs, heading predictions and model records. The importer updates compact evidence and the report in this checkout.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/evidencelab-and-ocr.md#docling-with-forced-full-page-ocr)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/pipeline_report.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Execution step: prepare_docling_ocr_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_docling_ocr_models.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/evidencelab-and-ocr.md#docling-with-forced-full-page-ocr)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling_ocr.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling_ocr.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling_ocr.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/pipeline_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Execution step: prepare_docling_ocr_models.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_docling_ocr_models.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling_ocr.py) · [Reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/evidencelab-and-ocr.md) · [Importer and output checks](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/pipeline_evidence.py) · [Docling model catalog](https://docling-project.github.io/docling/usage/model_catalog/) · [RapidOCR](https://github.com/RapidAI/RapidOCR) · [Docling technical report](https://arxiv.org/abs/2408.09869) · [Environment pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/docling-ocr.txt) · [Saved evidence](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/pipeline-runs/docling_ocr.json) · [Configuration source / evidence](https://github.com/docling-project/docling)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling_ocr.py) · [Reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/evidencelab-and-ocr.md) · [Importer and output checks](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/pipeline_evidence.py) · [Docling model catalog](https://docling-project.github.io/docling/usage/model_catalog/) · [RapidOCR](https://github.com/RapidAI/RapidOCR) · [Docling technical report](https://arxiv.org/abs/2408.09869) · [Environment pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/docling-ocr.txt) · [Saved evidence](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/pipeline-runs/docling_ocr.json) · [Configuration source / evidence](https://github.com/docling-project/docling)
 
 
 ## popo-docling
@@ -3197,22 +3197,22 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_docling.py)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_popo_mlx.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_popo_mlx.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_popo_mlx.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: run_docling.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_docling.py)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: run_popo_mlx.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_popo_mlx.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_popo_mlx.py) · [Project / GitHub](https://github.com/opendatalab/MinerU-Popo) · [Model / Hugging Face](https://huggingface.co/DreamEternal/MinerU-Popo) · [MinerU-Popo paper](https://arxiv.org/abs/2605.24973) · [Quantization and author-code preparation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_popo_mlx.py) · [Project / GitHub](https://github.com/opendatalab/MinerU-Popo) · [Model / Hugging Face](https://huggingface.co/DreamEternal/MinerU-Popo) · [MinerU-Popo paper](https://arxiv.org/abs/2605.24973) · [Quantization and author-code preparation](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/models.json) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
 ## mineru-pro-mlx
@@ -3284,18 +3284,18 @@ uv run pdf-headings score
 
 **Output folder:** $PDF_BENCHMARK_DATA/results/<document-id>/ contains predictions and parser output. The scorer writes results/scores.json. Output formats depend on the parser.
 
-- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/README.md#recalculate-the-published-scores)
-- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/run-parsers.md)
-- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/cli.py)
-- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/corpus.py)
-- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py)
-- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py)
-- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
-- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/validation.md)
-- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/methods.json)
-- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/prepare_model.py)
-- [Execution step: run_mineru_pro.py](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py)
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/run-parsers.md)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru_pro.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru_pro.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: prepare_model.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/prepare_model.py)
+- [Execution step: run_mineru_pro.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru_pro.py)
 
 </details>
 
-[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_mineru_pro.py) · [Model / Hugging Face](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B) · [Project / GitHub](https://github.com/opendatalab/MinerU) · [Research paper linked by model card](https://arxiv.org/abs/2604.04771) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/models.json) · [Library pins](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/environments/mlx.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/src/pdf_heading_benchmark/evaluation.py)
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_mineru_pro.py) · [Model / Hugging Face](https://huggingface.co/opendatalab/MinerU2.5-Pro-2605-1.2B) · [Project / GitHub](https://github.com/opendatalab/MinerU) · [Research paper linked by model card](https://arxiv.org/abs/2604.04771) · [Model revision](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/models.json) · [Library pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/mlx.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)

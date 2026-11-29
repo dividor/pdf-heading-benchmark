@@ -4,7 +4,7 @@ ChatGPT GPT-6 Astra inspected rendered pages, extracted text, contents pages and
 
 On fully annotated training pages, remaining text lines are non-headings. The expanded dataset also includes additional positive headings on other pages; unmarked text on those pages stays unlabeled. The catalogue’s machine-generated heading columns were not used as reference labels.
 
-Matthew Harris confirmed checking all training and test annotations on November 29, 2026. This review does not establish error-free labels or agreement between independent annotators. [Review record](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/annotation-review.json) · [Documents and annotations](#panel-documents).
+Matthew Harris confirmed checking all training and test annotations on November 29, 2026. This review does not establish error-free labels or agreement between independent annotators. [Review record](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/annotation-review.json) · [Documents and annotations](#panel-documents).
 
 ### Which models were trained?
 
@@ -19,4 +19,4 @@ We trained classical CPU classifiers for **Trained Extra Trees**. We did not fin
 
 The baseline and original expanded trees use maximum depth 16, at least two samples per leaf, 80% of features per split, balanced class weights and seed 42. The coverage trial changes tree settings. The four baseline test reports and four expanded test reports were separate from fitting; both sets have since been inspected and are now regression sets. The main 77-heading benchmark is another separate regression comparison.
 
-[Baseline training](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/supervised/train.py) · [Expanded training](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) · [Confidence selection](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/optimize_precision.py) · [Coverage trial](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/retrain_recall.py) · [Rebuild notebook and instructions](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/rebuild-heading-model.md).
+[Baseline training](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/supervised/train.py) · [Expanded training](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/structure/train.py) · [Confidence selection](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/structure/optimize_precision.py) · [Coverage trial](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/structure/retrain_recall.py) · [Rebuild notebook and instructions](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/rebuild-heading-model.md).

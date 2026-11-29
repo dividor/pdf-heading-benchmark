@@ -4,7 +4,7 @@ from html import escape
 
 from pdf_heading_benchmark.io import REPO, read_json
 
-REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
+REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/main/"
 SETUP = """cd /absolute/path/to/pdf-heading-benchmark
 uv sync --locked
 export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"

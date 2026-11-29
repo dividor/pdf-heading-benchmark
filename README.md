@@ -24,14 +24,14 @@ The benchmark uses four public **World Food Program (WFP)** evaluation reports: 
 Requires Git and [uv](https://docs.astral.sh/uv/). The repository selects Python 3.12.
 
 ```bash
-git clone --branch codex/full-method-verification https://github.com/dividor/pdf-heading-benchmark.git
+git clone https://github.com/dividor/pdf-heading-benchmark.git
 cd pdf-heading-benchmark
 uv sync --locked
 uv run pdf-headings score --historical
 uv run pdf-headings report
 ```
 
-The validation work is currently on this feature branch, in [PR #12](https://github.com/dividor/pdf-heading-benchmark/pull/12). These commands score committed predictions and regenerate the report offline; they do not rerun model inference. GitHub shows the HTML source, so download or clone it to open the interactive report.
+These commands score committed predictions and regenerate the report offline; they do not rerun model inference. GitHub shows the HTML source, so download or clone it to open the interactive report.
 
 ## Train the Extra Trees models from scratch
 

@@ -4,7 +4,7 @@ Documents have separate roles: **training** fits model weights; **validation** s
 
 ChatGPT GPT-6 Astra created the annotations; Matthew Harris checked all training and test labels. Previews show expected headings and source-page links, including fully reviewed pages with no headings. They are sampled annotations, not complete document outlines.
 
-Source URLs and checksums: [baseline manifest](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/supervised/corpus.json) · [expanded manifest](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/structure-v2/corpus.json) · [benchmark manifest](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/configs/corpus.json).
+Source URLs and checksums: [baseline manifest](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/supervised/corpus.json) · [expanded manifest](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/structure-v2/corpus.json) · [benchmark manifest](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/corpus.json).
 
 ### Main comparison documents — test / regression, never training
 

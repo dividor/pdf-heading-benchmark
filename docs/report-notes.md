@@ -6,6 +6,6 @@
 - **Prose retention:** the share of five-word sequences retained from native PDF blocks with at least 50 words. This does not measure reading order, table accuracy or meaning.
 - **API cost:** the USD/500-page column normalizes published rates. Azure and Google each processed 32 pages at a published-rate charge of $0.32; invoices have not been reconciled. Mistral also processed 32 pages, at a published-rate charge of $0.064.
 - **Local cost:** hardware, electricity, setup and review were not priced. Local execution is not zero-cost. Model licenses are separate from the repository’s MIT license.
-- **Reproduction:** frozen labels and predictions reproduce scores without downloading models. Full raw responses remain external. [Commands and limits](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/reproducibility.md) · [Licenses](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/THIRD_PARTY_NOTICES.md).
+- **Reproduction:** frozen labels and predictions reproduce scores without downloading models. Full raw responses remain external. [Commands and limits](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/reproducibility.md) · [Licenses](https://github.com/dividor/pdf-heading-benchmark/blob/main/THIRD_PARTY_NOTICES.md).
 
 Configuration-specific exceptions and training records are linked from each method’s details.

@@ -7,7 +7,7 @@ from pdf_heading_benchmark.report import build_report, table
 from pdf_heading_benchmark.report_styles import report_styles
 
 OUT = REPO / "outputs/structure-calibration"
-REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/"
+REMOTE = "https://github.com/dividor/pdf-heading-benchmark/blob/main/"
 
 KEY = "structure_calibrated"
 

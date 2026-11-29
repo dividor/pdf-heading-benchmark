@@ -10,10 +10,11 @@ from pdf_heading_benchmark.io import REPO
 
 def test_report_repository_links_use_the_documented_checkout_and_existing_paths():
     prefix = "https://github.com/dividor/pdf-heading-benchmark/"
-    branch = "codex/full-method-verification/"
+    branch = "main/"
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     urls = {a["href"] for a in soup.select("a[href]") if a["href"].startswith(prefix)}
     assert len(urls) > 30
+    assert not [url for url in urls if "/codex/" in url]
     for url in urls:
         suffix = url.removeprefix(prefix)
         if suffix.startswith(("blob/", "tree/")):
@@ -27,4 +28,6 @@ def test_report_repository_links_use_the_documented_checkout_and_existing_paths(
             assert (REPO / path).exists(), url
     for link in soup.select("table.league-table tbody tr td:nth-child(6) a"):
         assert link["href"].startswith(prefix + "blob/" + branch)
-    assert f"git clone --branch {branch.rstrip('/')} " in (REPO / "README.md").read_text()
+    readme = (REPO / "README.md").read_text()
+    assert "git clone https://github.com/dividor/pdf-heading-benchmark.git" in readme
+    assert "git clone --branch" not in readme
