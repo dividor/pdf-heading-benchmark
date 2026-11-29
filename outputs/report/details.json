@@ -448,38 +448,6 @@
     "predicted": 22
   },
   {
-    "method": "qwen36_visual_memory",
-    "document": "targeting",
-    "gold": 15,
-    "matched": 15,
-    "correct_level": 12,
-    "predicted": 15
-  },
-  {
-    "method": "qwen36_visual_memory",
-    "document": "midterm",
-    "gold": 18,
-    "matched": 18,
-    "correct_level": 18,
-    "predicted": 18
-  },
-  {
-    "method": "qwen36_visual_memory",
-    "document": "indonesia",
-    "gold": 21,
-    "matched": 21,
-    "correct_level": 19,
-    "predicted": 21
-  },
-  {
-    "method": "qwen36_visual_memory",
-    "document": "colombia",
-    "gold": 23,
-    "matched": 23,
-    "correct_level": 16,
-    "predicted": 25
-  },
-  {
     "method": "supervised_extra_trees",
     "document": "targeting",
     "gold": 15,
@@ -766,6 +734,38 @@
     "matched": 19,
     "correct_level": 12,
     "predicted": 19
+  },
+  {
+    "method": "qwen36_visual_memory",
+    "document": "targeting",
+    "gold": 15,
+    "matched": 14,
+    "correct_level": 12,
+    "predicted": 15
+  },
+  {
+    "method": "qwen36_visual_memory",
+    "document": "midterm",
+    "gold": 18,
+    "matched": 18,
+    "correct_level": 18,
+    "predicted": 18
+  },
+  {
+    "method": "qwen36_visual_memory",
+    "document": "indonesia",
+    "gold": 21,
+    "matched": 21,
+    "correct_level": 18,
+    "predicted": 26
+  },
+  {
+    "method": "qwen36_visual_memory",
+    "document": "colombia",
+    "gold": 23,
+    "matched": 23,
+    "correct_level": 16,
+    "predicted": 25
   },
   {
     "method": "qwen36_27b_compact",

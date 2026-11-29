@@ -6,25 +6,23 @@
     "status": "completed",
     "documents_scored": 4,
     "gold": 77,
-    "predicted": 79,
-    "matched": 77,
-    "correct_level": 65,
-    "heading_recall": 1.0,
-    "correct_heading_and_level": 0.8441558441558441,
-    "false_headings": 2,
+    "predicted": 84,
+    "matched": 76,
+    "correct_level": 64,
+    "joint_precision": 0.7619047619047619,
+    "joint_recall": 0.8311688311688312,
+    "joint_f1": 0.7950310559006211,
+    "joint_f05": 0.774818401937046,
+    "heading_precision": 0.9047619047619048,
+    "precision_gate_pass": false,
+    "joint_false_positives": 20,
+    "joint_false_negatives": 13,
+    "heading_recall": 0.987012987012987,
+    "correct_heading_and_level": 0.8311688311688312,
+    "false_headings": 8,
     "native_prose_retention": null,
-    "measured_seconds": 3242.430809418016,
-    "processed_pages": 32,
-    "joint_precision": 0.8227848101265823,
-    "joint_recall": 0.8441558441558441,
-    "joint_f1": 0.8333333333333334,
-    "joint_f05": 0.8269720101781171,
-    "heading_precision": 0.9746835443037974,
-    "precision_gate_pass": true,
-    "joint_false_positives": 14,
-    "joint_false_negatives": 12,
-    "timing_source": "sequential rerun",
-    "timing_evidence": "outputs/sequential-repeat/evidence/qwen36_visual_memory.json"
+    "measured_seconds": 3121.5884883761173,
+    "processed_pages": 32
   },
   {
     "method": "qwen36_27b_compact",
@@ -48,10 +46,8 @@
     "correct_heading_and_level": 0.7792207792207793,
     "false_headings": 1,
     "native_prose_retention": null,
-    "measured_seconds": 2133.3368385819995,
-    "processed_pages": 32,
-    "timing_source": "sequential rerun",
-    "timing_evidence": "outputs/sequential-repeat/evidence/qwen36_27b_compact.json"
+    "measured_seconds": 2038.4850725830256,
+    "processed_pages": 32
   },
   {
     "method": "google_layout_api",
@@ -183,10 +179,8 @@
     "correct_heading_and_level": 0.6753246753246753,
     "false_headings": 0,
     "native_prose_retention": null,
-    "measured_seconds": 498.570692038993,
-    "processed_pages": 32,
-    "timing_source": "sequential rerun",
-    "timing_evidence": "outputs/sequential-repeat/evidence/qwen36_35b_visual_memory.json"
+    "measured_seconds": 520.1909225799609,
+    "processed_pages": 32
   },
   {
     "method": "qwen36_35b_compact",
@@ -210,10 +204,8 @@
     "correct_heading_and_level": 0.6883116883116883,
     "false_headings": 0,
     "native_prose_retention": null,
-    "measured_seconds": 342.4386877940051,
-    "processed_pages": 32,
-    "timing_source": "sequential rerun",
-    "timing_evidence": "outputs/sequential-repeat/evidence/qwen36_35b_compact.json"
+    "measured_seconds": 312.71508591897873,
+    "processed_pages": 32
   },
   {
     "method": "ovisocr3_official_metal",

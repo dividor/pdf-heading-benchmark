@@ -4,7 +4,7 @@ We tested whether removing earlier page images could make Qwen practical without
 
 | Configuration | Joint F0.5 | Joint precision | Correct heading + level | Titles found | False headings | Generation / 32 pages |
 | --- | --- | --- | --- | --- | --- | --- |
-| Qwen3.6-27B / MLX 4-bit / sampled visual memory | 82.7% | 82.3% | 65/77 (84.4%) | 77/77 | 2 | 61.8 min |
+| Qwen3.6-27B / MLX 4-bit / sampled visual memory | 77.5% | 76.2% | 64/77 (83.1%) | 76/77 | 8 | 52.0 min |
 | Qwen3.6-27B 4-bit — single image | 77.1% | 76.9% | 60/77 (77.9%) | 77/77 | 1 | 34.0 min |
 | Qwen3.6-35B-A3B 4-bit — single image | 68.8% | 68.8% | 53/77 (68.8%) | 77/77 | 0 | 5.2 min |
 | Qwen3.6-35B-A3B 4-bit — visual memory | 69.0% | 69.3% | 52/77 (67.5%) | 75/77 | 0 | 8.7 min |

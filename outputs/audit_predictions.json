@@ -12,6 +12,11 @@
         "level": 3
       },
       {
+        "page": 11,
+        "title": "TABLE 1: OVERVIEW OF TARGETING AND PRIORITIZATION APPROACHES USED",
+        "level": 3
+      },
+      {
         "page": 24,
         "title": "1 Introduction",
         "level": 1
@@ -54,11 +59,6 @@
       {
         "page": 96,
         "title": "3.1 Conclusions",
-        "level": 2
-      },
-      {
-        "page": 96,
-        "title": "Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts.",
         "level": 2
       },
       {
@@ -155,7 +155,7 @@
       },
       {
         "page": 87,
-        "title": "3.1 CONCLUSIONS",
+        "title": "2.3 3.1 CONCLUSIONS",
         "level": 2
       },
       {
@@ -251,19 +251,44 @@
         "level": 3
       },
       {
+        "page": 33,
+        "title": "Table 9: Strategic Review Gaps and CSP Interventions",
+        "level": 3
+      },
+      {
         "page": 42,
         "title": "EQ2.1a: CSP Output Achievements and Contributions to Outcomes",
         "level": 3
       },
       {
+        "page": 42,
+        "title": "Table 15: Output Indicators Annual Achievements Against Targets",
+        "level": 4
+      },
+      {
+        "page": 42,
+        "title": "SO1: Provide policy engagement, technical assistance and advocacy for government and other partners to enhance attention to, and the use of, food security and nutrition evidence",
+        "level": 4
+      },
+      {
+        "page": 42,
+        "title": "SO2: By 2025 the Government, other partners and communities have enhanced capacity to mitigate the impact of disaster and climate change on food security and nutrition.",
+        "level": 4
+      },
+      {
+        "page": 42,
+        "title": "SO3: By 2025, populations at risk of multiple forms of malnutrition benefit from increased national capacity to design and implement programmes that enhance access to and promote positive behaviours on healthy diets and prevent stunting and other nutritional deficiencies.",
+        "level": 4
+      },
+      {
         "page": 48,
         "title": "SO1: Evidence and Data",
-        "level": 3
+        "level": 2
       },
       {
         "page": 56,
         "title": "EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective?",
-        "level": 3
+        "level": 2
       },
       {
         "page": 68,
@@ -355,7 +380,7 @@
       {
         "page": 42,
         "title": "Resumen",
-        "level": 4
+        "level": 3
       },
       {
         "page": 56,
@@ -365,12 +390,12 @@
       {
         "page": 56,
         "title": "Productos",
-        "level": 4
+        "level": 3
       },
       {
         "page": 56,
         "title": "Resultados",
-        "level": 4
+        "level": 3
       },
       {
         "page": 72,

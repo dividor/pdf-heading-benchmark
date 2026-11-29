@@ -28,14 +28,14 @@ See [methods and scoring](#panel-methods) for more details on metrics
 
 | Configuration | Time for 32 pages | Primary score: joint F0.5 | Joint precision | Correct level (%) | Method / code | Status | Headings recovered | Extra Headings | Incorrect level (%) | Native prose retention | Time per page | API USD / 500 pages |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Qwen3.6-27B / MLX 4-bit / sampled visual memory](https://huggingface.co/Qwen/Qwen3.6-27B) | **54 min 2 sec**<br>Measured | **82.7%** | 82.3% (65/79) | 84.4% | [Ask Qwen3.6-27B to identify headings using the current page’s image and text, possible headings from the whole document, author-supplied tags and selected earlier page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) | completed | 100.0% (77/77) | 2 | 15.6% | — | **1 min 41 sec**<br>Latest sequential run | Local; not priced |
-| [Qwen3.6-27B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **35 min 33 sec**<br>Measured | **77.1%** | 76.9% (60/78) | 77.9% | [Qwen3.6-27B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 1 | 22.1% | — | **1 min 7 sec**<br>Latest sequential run | Local; not priced |
+| [Qwen3.6-27B / MLX 4-bit / sampled visual memory](https://huggingface.co/Qwen/Qwen3.6-27B) | **52 min 2 sec**<br>Measured | **77.5%** | 76.2% (64/84) | 83.1% | [Ask Qwen3.6-27B to identify headings using the current page’s image and text, possible headings from the whole document, author-supplied tags and selected earlier page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_visual_memory.py) | completed | 98.7% (76/77) | 8 | 15.6% | — | **1 min 38 sec** | Local; not priced |
+| [Qwen3.6-27B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **33 min 58 sec**<br>Measured | **77.1%** | 76.9% (60/78) | 77.9% | [Qwen3.6-27B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 1 | 22.1% | — | **1 min 4 sec** | Local; not priced |
 | [Google Gemini Layout Parser (API)](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) | **3 min 56 sec**<br>Measured | **73.5%** | 73.7% (56/76) | 72.7% | [Google Gemini Layout Parser: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 97.4% (75/77) | 1 | 24.7% | 99.0% | **7.4 sec** | $5.00<br>Published rate |
 | [Chandra OCR 2 / MLX](https://huggingface.co/datalab-to/chandra-ocr-2) | **14 min 46 sec**<br>Measured | **72.6%** | 73.6% (53/72) | 68.8% | [Chandra OCR 2 reads page images using its authors’ layout-reading prompt and image preparation.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_chandra_batch.py) | completed | 90.9% (70/77) | 2 | 22.1% | 98.7% | **27.7 sec**<br>Latest sequential run | Local; not priced |
 | [Mistral OCR 3 (API)](https://docs.mistral.ai/models/ocr-3-25-12) | **32.4 sec**<br>Measured | **71.6%** | 73.5% (50/68) | 64.9% | [Mistral OCR 3: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_api_benchmark.py) | completed | 87.0% (67/77) | 1 | 22.1% | 99.1% | **1 sec** | $1.00<br>Published rate |
 | <span id="our-trained-model"></span>[**Trained Extra Trees — confidence-filtered (F0.5-selected)**](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-precision/report.md) | **0.714 sec**<br>Estimated from 11.7 sec measured over 523 pages | **70.5%** | 82.9% (34/41) | 44.2% | [Three Extra Trees classifiers trained locally for this benchmark on 20 WFP reports: join lines, assign heading levels and compare successive levels. Reuse those models with a validation-selected 0.70 confidence filter.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/optimize_precision.py) | completed | 50.6% (39/77) | 2 | 6.5% | — | **0.022 sec** | Local; not priced |
-| [Qwen3.6-35B-A3B 4-bit — visual memory](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **8 min 19 sec**<br>Measured | **69.0%** | 69.3% (52/75) | 67.5% | [Qwen3.6-35B-A3B MLX 4-bit; original prompt, larger current image and up to six previous page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) | completed | 97.4% (75/77) | 0 | 29.9% | — | **15.6 sec**<br>Latest sequential run | Local; not priced |
-| [Qwen3.6-35B-A3B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **5 min 42 sec**<br>Measured | **68.8%** | 68.8% (53/77) | 68.8% | [Qwen3.6-35B-A3B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 0 | 31.2% | — | **10.7 sec**<br>Latest sequential run | Local; not priced |
+| [Qwen3.6-35B-A3B 4-bit — visual memory](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **8 min 40 sec**<br>Measured | **69.0%** | 69.3% (52/75) | 67.5% | [Qwen3.6-35B-A3B MLX 4-bit; original prompt, larger current image and up to six previous page images.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_sparse_memory.py) | completed | 97.4% (75/77) | 0 | 29.9% | — | **16.3 sec** | Local; not priced |
+| [Qwen3.6-35B-A3B 4-bit — single image](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/qwen-compact/report.md) | **5 min 13 sec**<br>Measured | **68.8%** | 68.8% (53/77) | 68.8% | [Qwen3.6-35B-A3B MLX 4-bit; one 1280-pixel image and text-only heading memory.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_qwen_compact.py) | completed | 100.0% (77/77) | 0 | 31.2% | — | **9.8 sec** | Local; not priced |
 | [OvisOCR3 — upstream prompt and vLLM Metal](https://huggingface.co/ATH-MaaS/OvisOCR3) | **6 min 58 sec**<br>Measured | **65.0%** | 72.0% (36/50) | 46.8% | [OvisOCR3 reads each page with its official Markdown prompt through vLLM Metal. We use the upstream cleanup and preserve the model’s heading levels.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/runners/run_ovis_official.py) | completed | 63.6% (49/77) | 1 | 16.9% | 99.5% | **13.1 sec** | Local; not priced |
 | <span id="our-original-model"></span>[Trained Extra Trees — grouped context (previous selection)](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-v2/report.md) | **0.768 sec**<br>Estimated from 12.6 sec measured over 523 pages | **58.8%** | 57.5% (50/87) | 64.9% | [Use three Extra Trees classifiers to join wrapped titles, recognize headings and levels, and compare the levels of neighboring headings.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/train.py) | completed | 83.1% (64/77) | 23 | 18.2% | — | **0.024 sec** | Local; not priced |
 | [Trained Extra Trees — coverage trial](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/outputs/structure-recall/report.md) | **1 sec**<br>Estimated from 16.4 sec measured over 523 pages | **58.8%** | 57.5% (50/87) | 64.9% | [Refit Extra Trees on the same 20 training reports; compare 64 validation settings for precision and coverage. No setting met both 80% targets; this is the predeclared diagnostic fallback.](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/scripts/structure/retrain_recall.py) | completed | 85.7% (66/77) | 21 | 20.8% | — | **0.031 sec** | Local; not priced |
@@ -312,9 +312,11 @@ Configuration-specific exceptions and training records are linked from each meth
 
 ## Sequential GPU reruns
 
-Seven selected MLX configurations were rerun one at a time on the same four PDFs, 32 audit pages and 77 reference headings. Every rerun reproduced the original heading titles, pages and levels exactly, with no parse errors, timeouts or token-limit truncations. The main table now uses these new timings, marked “Latest sequential run”; this comparison preserves the original measurements.
+Three OCR configurations were rerun one at a time on the same four PDFs, 32 audit pages and 77 reference headings: Chandra OCR 2 and the two LightOnOCR models. Every rerun reproduced the original heading titles, pages and levels exactly, with no parse errors, timeouts or token-limit truncations. The main table uses these new timings, marked “Latest sequential run”; this comparison preserves the original measurements.
 
-Chandra and the two LightOn runs took **14–31% less processing time**. Qwen results were mixed: visual-memory 27B improved **12.5%**, while single-image 27B took **4.7% longer**. Median system GPU utilization ranged from **92% to 100%**, with the Metal GPU independently verified inside each inference process. These observations confirm GPU execution; they do not establish optimal kernel efficiency or isolate the effect of background load.
+The same queue also reran four Qwen configurations. Those reruns used the earlier Qwen prompts, which stated the reference labelling conventions and [were withdrawn](https://github.com/dividor/pdf-heading-benchmark/blob/codex/full-method-verification/docs/reproducibility.md#one-instruction-for-every-instructed-language-model). Their evidence was removed when the Qwen rows were rerun with the shared instruction, so this comparison covers three of the seven queued configurations.
+
+Chandra and the two LightOn runs took **14–31% less processing time**. Median system GPU utilization ranged from **92% to 99%**, with the Metal GPU independently verified inside each inference process. These observations confirm GPU execution; they do not establish optimal kernel efficiency or isolate the effect of background load.
 
 <details>
 <summary>How these reruns were measured: protocol, settings and hardware</summary>
@@ -323,7 +325,7 @@ Chandra and the two LightOn runs took **14–31% less processing time**. Qwen re
 
 **Timing:** all rates below use seconds per page. Earlier and rerun processing rates use the original runners' measurement boundaries, excluding model loading and upstream candidate extraction. Whole-process rates include interpreter imports, model loading, image preparation, generation and output writes; they still exclude previously prepared candidate extraction and downloads. OCR batch time is divided by the number of pages, so it measures average throughput rather than single-page latency. Smaller values are faster. This is one repeat per configuration, not a statistical estimate of typical performance.
 
-**Settings:** Qwen models retain their pinned MLX 4-bit weights, greedy decoding, seed 42, non-thinking prompts and 4,096-token limit. Single-image runs use a 1,280-pixel image; visual-memory runs use a 1,792-pixel current image plus up to six earlier 1,280-pixel images. Chandra retains batch four and a 12,384-token limit. LightOn 4B uses batch two throughout and a 12,384-token limit; its historical run mixed five single-page checkpoints (12,288-token limit) with batching, so that comparison includes a batching and token-limit change. LightOn 0.8B remains one image at a time with an 8,192-token limit. No headings or levels are repaired after generation.
+**Settings:** Chandra retains batch four and a 12,384-token limit. LightOn 4B uses batch two throughout and a 12,384-token limit; its historical run mixed five single-page checkpoints (12,288-token limit) with batching, so that comparison includes a batching and token-limit change. LightOn 0.8B remains one image at a time with an 8,192-token limit. No headings or levels are repaired after generation.
 
 **Hardware and limits:** this Mac has an Apple M4 Pro with a 20-core GPU and 48 GiB unified memory. GPU inference is active, but other applications still share memory and GPU resources. In the initial rerun, loading the sparse Qwen model increased total system swap usage from approximately 15 GB to 20 GB. The reruns therefore must not be described as measurements on an idle or memory-pressure-free machine. Swap-counter differences below show actual activity during each run, rather than treating existing swap allocation as proof of ongoing paging. PDF rendering, tokenization and JSON handling also use the CPU. [MLX's unified-memory and device documentation](https://ml-explore.github.io/mlx/build/html/usage/unified_memory.html) explains how CPU and GPU execution share memory; the recorded device selection and telemetry establish what happened in these runs.
 
@@ -332,29 +334,21 @@ Chandra and the two LightOn runs took **14–31% less processing time**. Qwen re
 </details>
 
 
-**Completed: 7/7 configurations.**
+**Completed: 3/7 configurations.**
 
 | Repeated configuration | Original time per page | Original time for 32 pages | Latest time per page | Latest time for 32 pages | Including startup, per page | Correct heading + level | Joint F0.5: earlier → rerun | Rerun extras | Errors | Timeouts |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Qwen3.6-35B-A3B 4-bit — single image | 9.8 sec | 5 min 13 sec | 10.7 sec | 5 min 42 sec | 11.6 sec | 53/77 → 53/77 | 68.8% → 68.8% | 0 | 0 | 0 |
-| Qwen3.6-35B-A3B 4-bit — visual memory | 16.3 sec | 8 min 40 sec | 15.6 sec | 8 min 19 sec | 16.5 sec | 52/77 → 52/77 | 69.0% → 69.0% | 0 | 0 | 0 |
 | Chandra OCR 2 / MLX | 32.3 sec | 17 min 12 sec | 27.7 sec | 14 min 46 sec | 28.2 sec | 53/77 → 53/77 | 72.6% → 72.6% | 2 | 0 | 0 |
 | LightOnOCR-3-4B / MLX grounding | 44.1 sec | 23 min 33 sec | 33 sec | 17 min 36 sec | 33.5 sec | 46/77 → 46/77 | 57.9% → 57.9% | 8 | 0 | 0 |
 | LightOnOCR-3-0.8B / MLX | 16.6 sec | 8 min 51 sec | 11.5 sec | 6 min 9 sec | 11.8 sec | 46/77 → 46/77 | 57.9% → 57.9% | 8 | 0 | 0 |
-| Qwen3.6-27B 4-bit — single image | 1 min 4 sec | 33 min 58 sec | 1 min 7 sec | 35 min 33 sec | 1 min 7 sec | 60/77 → 60/77 | 77.1% → 77.1% | 1 | 0 | 0 |
-| Qwen3.6-27B / MLX 4-bit / sampled visual memory | 1 min 56 sec | 1 hr 1 min 47 sec | 1 min 41 sec | 54 min 2 sec | 1 min 42 sec | 65/77 → 65/77 | 82.7% → 82.7% | 2 | 0 | 0 |
 
 ### GPU and memory observations
 
 | Repeated configuration | Samples | Median GPU % | Maximum GPU % | Swap read GB | Swap written GB |
 | --- | --- | --- | --- | --- | --- |
-| Qwen3.6-35B-A3B 4-bit — single image | 38 | 99.0 | 100 | 0.492 | 4.719 |
-| Qwen3.6-35B-A3B 4-bit — visual memory | 53 | 99 | 100 | 0.098 | 0.029 |
 | Chandra OCR 2 / MLX | 90 | 99.0 | 100 | 0.099 | 0.000 |
 | LightOnOCR-3-4B / MLX grounding | 107 | 99 | 100 | 0.143 | 0.000 |
 | LightOnOCR-3-0.8B / MLX | 38 | 92.0 | 100 | 0.201 | 0.000 |
-| Qwen3.6-27B 4-bit — single image | 215 | 100 | 100 | 0.537 | 0.238 |
-| Qwen3.6-27B / MLX 4-bit / sampled visual memory | 326 | 100.0 | 100 | 0.758 | 1.513 |
 
 GPU and swap measurements are system-wide; they include other applications and model loading. A high GPU percentage confirms activity but does not prove optimal inference or identify a bottleneck.
 
@@ -419,10 +413,6 @@ GPU and swap measurements are system-wide; they include other applications and m
 | run_chandra_batch.py / chandra2_mlx | midterm | 18/18 | 83.3% | 16.7% | 0 | 100.0% |
 | run_chandra_batch.py / chandra2_mlx | indonesia | 19/21 | 76.2% | 14.3% | 0 | 100.0% |
 | run_chandra_batch.py / chandra2_mlx | colombia | 20/23 | 60.9% | 26.1% | 2 | 90.9% |
-| run_qwen_visual_memory.py / qwen36_visual_memory | targeting | 15/15 | 80.0% | 20.0% | 0 | 100.0% |
-| run_qwen_visual_memory.py / qwen36_visual_memory | midterm | 18/18 | 100.0% | 0.0% | 0 | 100.0% |
-| run_qwen_visual_memory.py / qwen36_visual_memory | indonesia | 21/21 | 90.5% | 9.5% | 0 | 100.0% |
-| run_qwen_visual_memory.py / qwen36_visual_memory | colombia | 23/23 | 69.6% | 30.4% | 2 | 92.0% |
 | compare.py / supervised_extra_trees | targeting | 10/15 | 26.7% | 40.0% | 10 | 50.0% |
 | compare.py / supervised_extra_trees | midterm | 16/18 | 72.2% | 16.7% | 2 | 88.9% |
 | compare.py / supervised_extra_trees | indonesia | 14/21 | 42.9% | 23.8% | 6 | 70.0% |
@@ -459,6 +449,10 @@ GPU and swap measurements are system-wide; they include other applications and m
 | retrain_recall.py / structure_recall | midterm | 18/18 | 88.9% | 11.1% | 0 | 100.0% |
 | retrain_recall.py / structure_recall | indonesia | 14/21 | 57.1% | 9.5% | 11 | 56.0% |
 | retrain_recall.py / structure_recall | colombia | 19/23 | 52.2% | 30.4% | 0 | 100.0% |
+| run_qwen_visual_memory.py / qwen36_visual_memory | targeting | 14/15 | 80.0% | 13.3% | 1 | 93.3% |
+| run_qwen_visual_memory.py / qwen36_visual_memory | midterm | 18/18 | 100.0% | 0.0% | 0 | 100.0% |
+| run_qwen_visual_memory.py / qwen36_visual_memory | indonesia | 21/21 | 85.7% | 14.3% | 5 | 80.8% |
+| run_qwen_visual_memory.py / qwen36_visual_memory | colombia | 23/23 | 69.6% | 30.4% | 2 | 92.0% |
 | run_qwen_compact.py / qwen36_27b_compact | targeting | 15/15 | 86.7% | 13.3% | 0 | 100.0% |
 | run_qwen_compact.py / qwen36_27b_compact | midterm | 18/18 | 88.9% | 11.1% | 0 | 100.0% |
 | run_qwen_compact.py / qwen36_27b_compact | indonesia | 21/21 | 76.2% | 23.8% | 0 | 100.0% |
@@ -540,19 +534,20 @@ Qwen3.6-27B uses 4-bit MLX weights. Each call receives the current page, up to s
 
 **Predicted headings versus reference (all scored pages)**
 
-65 correct · 12 wrong/absent level · 0 missed · 2 extra
+64 correct · 12 wrong/absent level · 1 missed · 8 extra
 
 Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
 
 
 **[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
 
-12 correct · 3 wrong/absent level · 0 missed · 0 extra
+12 correct · 2 wrong/absent level · 1 missed · 1 extra
 
 | Page | Reference heading and level | Predicted heading and level | Result |
 | --- | --- | --- | --- |
 | 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | H2 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | Wrong or absent level |
 | 11 | H4 — Appropriateness | H3 — Appropriateness | Wrong or absent level |
+| 11 | — | H3 — TABLE 1: OVERVIEW OF TARGETING AND PRIORITIZATION APPROACHES USED | Extra prediction |
 | 24 | H1 — 1 Introduction | H1 — 1 Introduction | Correct heading + level |
 | 24 | H2 — 1.1 Evaluation features | H2 — 1.1 Evaluation features | Correct heading + level |
 | 33 | H1 — 2 Evaluation findings | H1 — 2 Evaluation findings | Correct heading + level |
@@ -562,7 +557,7 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Correct heading + level |
 | 96 | H1 — 3 Conclusions and recommendations | H1 — 3 Conclusions and recommendations | Correct heading + level |
 | 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
-| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | H2 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | Wrong or absent level |
+| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | — | Missed heading |
 | 109 | H2 — Objectives and users of the evaluation | H2 — Objectives and users of the evaluation | Correct heading + level |
 | 109 | H2 — Evaluation questions | H2 — Evaluation questions | Correct heading + level |
 | 109 | H2 — Methodology and ethical considerations | H2 — Methodology and ethical considerations | Correct heading + level |
@@ -588,13 +583,13 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Correct heading + level |
 | 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | Correct heading + level |
 | 87 | H1 — 3. Conclusions and recommendations | H1 — 3. Conclusions and recommendations | Correct heading + level |
-| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 3.1 CONCLUSIONS | Correct heading + level |
+| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 2.3 3.1 CONCLUSIONS | Correct heading + level |
 | 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
 | 98 | H2 — Overall approach | H2 — Overall approach | Correct heading + level |
 
 **[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
 
-19 correct · 2 wrong/absent level · 0 missed · 0 extra
+18 correct · 3 wrong/absent level · 0 missed · 5 extra
 
 | Page | Reference heading and level | Predicted heading and level | Result |
 | --- | --- | --- | --- |
@@ -614,9 +609,14 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | Correct heading + level |
 | 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | Correct heading + level |
 | 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | Correct heading + level |
+| 33 | — | H3 — Table 9: Strategic Review Gaps and CSP Interventions | Extra prediction |
 | 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H3 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Wrong or absent level |
-| 48 | H5 — SO1: Evidence and Data | H3 — SO1: Evidence and Data | Wrong or absent level |
-| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | Correct heading + level |
+| 42 | — | H4 — Table 15: Output Indicators Annual Achievements Against Targets | Extra prediction |
+| 42 | — | H4 — SO1: Provide policy engagement, technical assistance and advocacy for government and other partners to enhance attention to, and the use of, food security and nutrition evidence | Extra prediction |
+| 42 | — | H4 — SO2: By 2025 the Government, other partners and communities have enhanced capacity to mitigate the impact of disaster and climate change on food security and nutrition. | Extra prediction |
+| 42 | — | H4 — SO3: By 2025, populations at risk of multiple forms of malnutrition benefit from increased national capacity to design and implement programmes that enhance access to and promote positive behaviours on healthy diets and prevent stunting and other nutritional deficiencies. | Extra prediction |
+| 48 | H5 — SO1: Evidence and Data | H2 — SO1: Evidence and Data | Wrong or absent level |
+| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | H2 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | Wrong or absent level |
 | 68 | H1 — Conclusions and recommendations | H1 — Conclusions and recommendations | Correct heading + level |
 | 68 | H2 — 3.1. Conclusions | H2 — 3.1. Conclusions | Correct heading + level |
 
@@ -641,10 +641,10 @@ Frozen assistant references; not independently human-verified. Same scorer as th
 | 42 | H1 — 2. Resultados de la evaluación | H1 — 2. Resultados de la evaluación | Correct heading + level |
 | 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | Correct heading + level |
 | 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | Correct heading + level |
-| 42 | — | H4 — Resumen | Extra prediction |
+| 42 | — | H3 — Resumen | Extra prediction |
 | 56 | H4 — Dimensión 2: Entorno político | H3 — Dimensión 2: Entorno político | Wrong or absent level |
-| 56 | H5 — Productos | H4 — Productos | Wrong or absent level |
-| 56 | H5 — Resultados | H4 — Resultados | Wrong or absent level |
+| 56 | H5 — Productos | H3 — Productos | Wrong or absent level |
+| 56 | H5 — Resultados | H3 — Resultados | Wrong or absent level |
 | 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | Correct heading + level |
 | 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | Correct heading + level |
 | 72 | H4 — Productos y logros | H4 — Productos y logros | Correct heading + level |
