@@ -236,7 +236,7 @@ def test_report_intro_and_metrics_link():
     assert soup.h1.get_text() == soup.title.get_text() == "Parsing PDF Document Structure"
     assert soup.find(id="panel-intro").find("p").get_text() == (
         "This study compared 36 configurations of local tools, models and hosted APIs for parsing "
-        "PDF text and heading structure in four World Food Programme (WFP) evaluation reports. "
+        "PDF text and heading structure in four World Food Program (WFP) evaluation reports. "
         "Results cover 77 reference headings on 32 selected pages."
     )
     link = soup.select_one('#panel-results a[href="#panel-methods"]')

@@ -190,13 +190,13 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 }
 </style></head><body><main><h1>Parsing PDF Document Structure</h1>
 <nav aria-label="Report sections" class="report-tabs" hidden="" role="tablist"><button aria-controls="panel-intro" id="tab-intro" role="tab" type="button">Introduction</button><button aria-controls="panel-results" id="tab-results" role="tab" type="button">Results</button><button aria-controls="panel-field" id="tab-field" role="tab" type="button">The OCR field</button><button aria-controls="panel-methods" id="tab-methods" role="tab" type="button">Methods</button><button aria-controls="panel-documents" id="tab-documents" role="tab" type="button">Documents</button><button aria-controls="panel-limitations" id="tab-limitations" role="tab" type="button">Limitations</button><button aria-controls="panel-future" id="tab-future" role="tab" type="button">Future</button></nav><section aria-labelledby="tab-intro" class="report-panel" id="panel-intro"><h2>Introduction</h2>
-<p>This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four <a href="https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146">World Food Programme (WFP) evaluation reports</a>. Results cover 77 reference headings on 32 selected pages.</p>
+<p>This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four <a href="https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146">World Food Program (WFP) evaluation reports</a>. Results cover 77 reference headings on 32 selected pages.</p>
 <h3>Headings help us find the passages that matter</h3>
 <p><img alt="For an ERP rollout question, a green check marks the summary with outcomes; a red X marks the glossary entry that only defines ERP." src="heading-relevance.png"/></p>
 <h3>Heading labels change the document structure</h3>
 <p><img alt="Correct and incorrect heading classifications." src="heading-classification.png"/></p>
 </section><section aria-labelledby="tab-results" class="report-panel" id="panel-results"><h2>Results at a glance</h2>
-<p><strong>33 local configurations + 3 completed APIs · 4 World Food Programme (WFP) reports · 32 audited pages · 77 reference headings</strong></p>
+<p><strong>33 local configurations + 3 completed APIs · 4 World Food Program (WFP) reports · 32 audited pages · 77 reference headings</strong></p>
 <ul>
 <li>
 <p><strong>Highest score:</strong> Qwen3.6-27B with visual memory gets <strong>65/77</strong> heading-level pairs right; <strong>54 min 2 sec</strong> for 32 pages. It receives extra PDF text, tags and document context.</p>
@@ -2803,7 +2803,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <h3>Annotation errors remain possible</h3>
 <p>ChatGPT GPT-6 Astra created the reference and training annotations. Matthew Harris confirmed checking all training and test annotations. Human review helps, but the full training set may still contain errors. No separate blind annotation pass or agreement measurement was recorded. We score agreement with these labels, not an independently established ground truth.</p>
 <h3>This is a small exploratory study</h3>
-<p>The main comparison covers 77 headings on 32 selected pages from four World Food Programme (WFP) reports. The pages were deliberately chosen, not randomly sampled. These born-digital evaluation reports do not represent scanned documents or the full range of PDF layouts. A larger study should use more test documents, complete-document annotations and new document families.</p>
+<p>The main comparison covers 77 headings on 32 selected pages from four World Food Program (WFP) reports. The pages were deliberately chosen, not randomly sampled. These born-digital evaluation reports do not represent scanned documents or the full range of PDF layouts. A larger study should use more test documents, complete-document annotations and new document families.</p>
 <p>The four benchmark reports were not used to fit Trained Extra Trees, but their errors informed later development. Previously inspected test sets are now regression sets. A new untouched test set is needed to assess generalization.</p>
 <h3>Tuning was limited</h3>
 <p>The aim was to identify promising techniques, not optimize every model. Most parsers and OCR models used documented settings or fixed adaptations. Trained Extra Trees did include engineered text/layout features, comparisons of feature variants, and bounded searches of tree and decision settings. These trials were not an extensive feature-engineering or hyperparameter study across all techniques. Further tuning might improve individual results; that remains to be tested.</p>
@@ -2822,7 +2822,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 <p><strong>Other methods.</strong> This comparison is not exhaustive. Other techniques and newer models may perform better and should be tested using the same scoring procedure.</p>
 </li>
 <li>
-<p><strong>Different document types.</strong> This study focused on World Food Programme (WFP) evaluation reports. Test other organizations and document families, including research papers, policy documents, manuals and scanned PDFs, to learn whether the results generalize beyond these reports.</p>
+<p><strong>Different document types.</strong> This study focused on World Food Program (WFP) evaluation reports. Test other organizations and document families, including research papers, policy documents, manuals and scanned PDFs, to learn whether the results generalize beyond these reports.</p>
 </li>
 </ol>
 </section><script>// Progressive enhancement: all content remains readable without JavaScript.

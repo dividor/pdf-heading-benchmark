@@ -114,5 +114,5 @@ def test_future_work_has_four_actions_without_guaranteeing_improvement():
 def test_future_work_explicitly_extends_beyond_wfp_evaluations():
     soup = BeautifulSoup((REPO / "outputs/report/index.html").read_text(), "html.parser")
     future = soup.find(id="panel-future").get_text()
-    assert "focused on World Food Programme (WFP) evaluation reports" in future
+    assert "focused on World Food Program (WFP) evaluation reports" in future
     assert "research papers, policy documents, manuals and scanned PDFs" in future

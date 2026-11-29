@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four [World Food Programme (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). Results cover 77 reference headings on 32 selected pages.
+This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four [World Food Program (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). Results cover 77 reference headings on 32 selected pages.
 
 ### Headings help us find the passages that matter
 
@@ -14,7 +14,7 @@ This study compared 36 configurations of local tools, models and hosted APIs for
 
 ## Results at a glance
 
-**33 local configurations + 3 completed APIs · 4 World Food Programme (WFP) reports · 32 audited pages · 77 reference headings**
+**33 local configurations + 3 completed APIs · 4 World Food Program (WFP) reports · 32 audited pages · 77 reference headings**
 
 - **Highest score:** Qwen3.6-27B with visual memory gets **65/77** heading-level pairs right; **54 min 2 sec** for 32 pages. It receives extra PDF text, tags and document context.
 - **Image-only alternative:** Chandra OCR 2 gets **53/77** right in **14 min 46 sec**. OvisOCR3 gets **36/77** right in **6 min 58 sec**.

@@ -2,7 +2,7 @@
 
 How well do PDF parsers recover **heading text, page numbers and hierarchy levels** from long evaluation reports?
 
-This repository packages a small experiment on four public World Food Programme reports. It includes runnable extraction methods, frozen annotations and predictions, and a reproducible on-premises league table of 34 completed local configurations with scores, processing times and links to the exact method code.
+This repository packages a small experiment on four public World Food Program reports. It includes runnable extraction methods, frozen annotations and predictions, and a reproducible on-premises league table of 34 completed local configurations with scores, processing times and links to the exact method code.
 
 **Start here to train and use our model:** [fresh-checkout instructions](../docs/rebuild-heading-model.md) and [executable notebook](../notebooks/rebuild_heading_model.ipynb). These rebuild **Trained Extra Trees — confidence-filtered v2** (the combined method), including public downloads, training, validation selection and prediction. They require no private archive or original model files. Other model configurations have separate runners; this rebuild does not verify those installations.
 

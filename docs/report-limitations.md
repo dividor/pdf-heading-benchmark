@@ -6,7 +6,7 @@ ChatGPT GPT-6 Astra created the reference and training annotations. Matthew Harr
 
 ### This is a small exploratory study
 
-The main comparison covers 77 headings on 32 selected pages from four World Food Programme (WFP) reports. The pages were deliberately chosen, not randomly sampled. These born-digital evaluation reports do not represent scanned documents or the full range of PDF layouts. A larger study should use more test documents, complete-document annotations and new document families.
+The main comparison covers 77 headings on 32 selected pages from four World Food Program (WFP) reports. The pages were deliberately chosen, not randomly sampled. These born-digital evaluation reports do not represent scanned documents or the full range of PDF layouts. A larger study should use more test documents, complete-document annotations and new document families.
 
 The four benchmark reports were not used to fit Trained Extra Trees, but their errors informed later development. Previously inspected test sets are now regression sets. A new untouched test set is needed to assess generalization.
 

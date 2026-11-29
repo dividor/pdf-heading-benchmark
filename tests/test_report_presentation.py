@@ -58,7 +58,7 @@ def test_introduction_owns_the_opening_and_both_article_diagrams():
     main = soup.find("main")
     assert main.find("p", recursive=False) is None
     intro = soup.find(id="panel-intro")
-    assert "World Food Programme (WFP) evaluation reports" in intro.get_text()
+    assert "World Food Program (WFP) evaluation reports" in intro.get_text()
     assert "I started" not in soup.get_text()
     assert "This benchmark measures extraction" not in soup.get_text()
     assert "invented examples, not model outputs" not in intro.get_text()
@@ -105,14 +105,14 @@ def test_introduction_scope_matches_the_corpus_and_links_to_wfp():
     assert sum(len(value) for value in pages.values()) == 32
     assert sum(len(value) for value in gold.values()) == 77
     assert "77 reference headings on 32 selected pages" in intro.get_text()
-    assert "in four World Food Programme" in intro.get_text()
+    assert "in four World Food Program" in intro.get_text()
     methods = read_json(REPO / "configs/report-methods.json")
     assert len(methods) == 36
     assert f"compared {len(methods)} configurations" in intro.get_text()
     assert len(intro.find("p").get_text().split()) < 55
     assert "that particular report" not in intro.get_text()
     assert "The study began" not in intro.get_text()
-    link = intro.find("a", string="World Food Programme (WFP) evaluation reports")
+    link = intro.find("a", string="World Food Program (WFP) evaluation reports")
     assert link["href"] == "https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146"
     for filename in ("supervised/corpus.json", "structure-v2/corpus.json"):
         training = read_json(REPO / "configs" / filename)

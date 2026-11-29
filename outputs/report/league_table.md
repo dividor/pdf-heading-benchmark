@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four [World Food Programme (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). Results cover 77 reference headings on 32 selected pages.
+This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four [World Food Program (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). Results cover 77 reference headings on 32 selected pages.
 
 ### Headings help us find the passages that matter
 
@@ -14,7 +14,7 @@ This study compared 36 configurations of local tools, models and hosted APIs for
 
 ## Results at a glance
 
-**33 local configurations + 3 completed APIs · 4 World Food Programme (WFP) reports · 32 audited pages · 77 reference headings**
+**33 local configurations + 3 completed APIs · 4 World Food Program (WFP) reports · 32 audited pages · 77 reference headings**
 
 - **Highest score:** Qwen3.6-27B with visual memory gets **65/77** heading-level pairs right; **54 min 2 sec** for 32 pages. It receives extra PDF text, tags and document context.
 - **Image-only alternative:** Chandra OCR 2 gets **53/77** right in **14 min 46 sec**. OvisOCR3 gets **36/77** right in **6 min 58 sec**.
@@ -214,7 +214,7 @@ ChatGPT GPT-6 Astra created the reference and training annotations. Matthew Harr
 
 ### This is a small exploratory study
 
-The main comparison covers 77 headings on 32 selected pages from four World Food Programme (WFP) reports. The pages were deliberately chosen, not randomly sampled. These born-digital evaluation reports do not represent scanned documents or the full range of PDF layouts. A larger study should use more test documents, complete-document annotations and new document families.
+The main comparison covers 77 headings on 32 selected pages from four World Food Program (WFP) reports. The pages were deliberately chosen, not randomly sampled. These born-digital evaluation reports do not represent scanned documents or the full range of PDF layouts. A larger study should use more test documents, complete-document annotations and new document families.
 
 The four benchmark reports were not used to fit Trained Extra Trees, but their errors informed later development. Previously inspected test sets are now regression sets. A new untouched test set is needed to assess generalization.
 
@@ -235,7 +235,7 @@ This was a quick study to identify promising approaches for parsing PDFs and rec
 2. **Feature and model tuning.** Most methods used documented default settings or fixed configurations, alongside limited tuning of Trained Extra Trees. A dedicated project could invest in feature engineering, model settings and pipeline refinement. This may improve scores; improvements should be verified on new test documents.
 3. **Other methods.** This comparison is not exhaustive. Other techniques and newer models may perform better and should be tested using the same scoring procedure.
 
-4. **Different document types.** This study focused on World Food Programme (WFP) evaluation reports. Test other organizations and document families, including research papers, policy documents, manuals and scanned PDFs, to learn whether the results generalize beyond these reports.
+4. **Different document types.** This study focused on World Food Program (WFP) evaluation reports. Test other organizations and document families, including research papers, policy documents, manuals and scanned PDFs, to learn whether the results generalize beyond these reports.
 
 
 ## Heading-level audit
