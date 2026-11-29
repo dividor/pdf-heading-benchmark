@@ -191,14 +191,14 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
 </style></head><body><main><h1>Parsing PDF Document Structure</h1>
 <nav aria-label="Report sections" class="report-tabs" hidden="" role="tablist"><button aria-controls="panel-intro" id="tab-intro" role="tab" type="button">Introduction</button><button aria-controls="panel-results" id="tab-results" role="tab" type="button">Results</button><button aria-controls="panel-field" id="tab-field" role="tab" type="button">The OCR field</button><button aria-controls="panel-methods" id="tab-methods" role="tab" type="button">Methods</button><button aria-controls="panel-documents" id="tab-documents" role="tab" type="button">Documents</button><button aria-controls="panel-limitations" id="tab-limitations" role="tab" type="button">Limitations</button><button aria-controls="panel-future" id="tab-future" role="tab" type="button">Future</button></nav><section aria-labelledby="tab-intro" class="report-panel" id="panel-intro"><h2>Introduction</h2>
 <p>Knowing the structure of a document is key to using its content, and section headings play a big role. Any process parsing PDFs in order to use their content in AI must accurately parse section headings and their hierarchy. The tests below explore some methods for this.</p>
-<p>I started with a World Food Programme (WFP) evaluation report and a fairly simple request: extract its headings accurately, with levels and page numbers. Getting plausible-looking output was easy. Getting the hierarchy right was another matter.</p>
+<p>The study began with a World Food Programme (WFP) evaluation report and a simple task: extract its headings accurately, with levels and page numbers. Getting plausible-looking output was easy. Getting the hierarchy right was another matter.</p>
 <p>A script corrected for that particular report would not answer the question. The aim was a repeatable method that could work across reports. This experiment covers native PDF parsers, local vision models, small trained classifiers and, now, hosted APIs.</p>
 <h3>Why headings matter</h3>
 <p>Headings help explain whether a passage is useful to the person asking a question. “Executive summary → Key findings” and “Acronyms” may both mention WFP. Someone looking for findings probably wants the first section; someone asking what WFP means may want the second.</p>
 <p>The level matters too. Promoting “Key findings” to H1 loses its connection to the summary. Turning an ordinary sentence into a heading creates a misleading boundary. The diagrams below illustrate those errors; they are invented examples, not model outputs.</p>
 <p><img alt="A heading path helps distinguish summary findings from an acronyms entry." src="heading-relevance.png"/></p>
 <p><img alt="Correct and incorrect heading classifications." src="heading-classification.png"/></p>
-<p>This benchmark measures extraction. It does not measure an improvement in search results or answer quality.</p>
+<p>This was a quick study to identify promising approaches for parsing PDFs and recovering document structure.</p>
 </section><section aria-labelledby="tab-results" class="report-panel" id="panel-results"><h2>Results at a glance</h2>
 <p><strong>33 local configurations + 3 completed APIs · 4 World Food Programme (WFP) reports · 32 audited pages · 77 reference headings</strong></p>
 <ul>
@@ -2647,7 +2647,7 @@ body:has(.technique-dialog[open]) { overflow: hidden; }
   function followHash() {
     const target = document.getElementById(location.hash.slice(1));
     const panel = target?.closest('.report-panel');
-    if (!panel) { activate(panels[0]); return; }
+    if (!panel) { activate(document.getElementById('panel-intro')); return; }
     activate(panel);
     let ancestor = target;
     while (ancestor && ancestor !== panel) {

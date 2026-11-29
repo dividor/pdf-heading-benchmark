@@ -14,7 +14,7 @@
   function followHash() {
     const target = document.getElementById(location.hash.slice(1));
     const panel = target?.closest('.report-panel');
-    if (!panel) { activate(panels[0]); return; }
+    if (!panel) { activate(document.getElementById('panel-intro')); return; }
     activate(panel);
     let ancestor = target;
     while (ancestor && ancestor !== panel) {

@@ -4,7 +4,7 @@
 
 Knowing the structure of a document is key to using its content, and section headings play a big role. Any process parsing PDFs in order to use their content in AI must accurately parse section headings and their hierarchy. The tests below explore some methods for this.
 
-I started with a World Food Programme (WFP) evaluation report and a fairly simple request: extract its headings accurately, with levels and page numbers. Getting plausible-looking output was easy. Getting the hierarchy right was another matter.
+The study began with a World Food Programme (WFP) evaluation report and a simple task: extract its headings accurately, with levels and page numbers. Getting plausible-looking output was easy. Getting the hierarchy right was another matter.
 
 A script corrected for that particular report would not answer the question. The aim was a repeatable method that could work across reports. This experiment covers native PDF parsers, local vision models, small trained classifiers and, now, hosted APIs.
 
@@ -18,7 +18,7 @@ The level matters too. Promoting “Key findings” to H1 loses its connection t
 
 ![Correct and incorrect heading classifications.](../../docs/images/heading-classification.png)
 
-This benchmark measures extraction. It does not measure an improvement in search results or answer quality.
+This was a quick study to identify promising approaches for parsing PDFs and recovering document structure.
 
 ## Results at a glance
 

@@ -55,7 +55,13 @@ def test_introduction_owns_the_opening_and_both_article_diagrams():
     main = soup.find("main")
     assert main.find("p", recursive=False) is None
     intro = soup.find(id="panel-intro")
-    assert "I started with a World Food Programme" in intro.get_text()
+    assert "The study began with a World Food Programme" in intro.get_text()
+    assert "I started" not in soup.get_text()
+    assert "This benchmark measures extraction" not in soup.get_text()
+    assert (
+        "This was a quick study to identify promising approaches for parsing PDFs "
+        "and recovering document structure."
+    ) in intro.get_text()
     assert "Why headings matter" in intro.get_text()
     assert "Executive summary" in intro.get_text()
     assert "invented examples, not model outputs" in intro.get_text()
