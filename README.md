@@ -4,7 +4,7 @@ Code and evidence for a blog experiment: how well do local PDF parsers and hoste
 
 The benchmark uses four public **World Food Program (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report includes 32 local configurations, completed Azure, Google and Mistral OCR 3 API trials. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
 
-[Results and methods](outputs/report/league_table.md) · [Interactive HTML](outputs/report/index.html) · [References for every model and tool](outputs/references.md) · [Validation status](docs/validation.md) · [Source PDFs and checksums](configs/corpus.json)
+[Interactive report](https://www.astrobagel.com/apps/parsing-pdf-document-structure) · [Results and methods](outputs/report/league_table.md) · [Report file](outputs/report/index.html) · [References for every model and tool](outputs/references.md) · [Validation status](docs/validation.md) · [Source PDFs and checksums](configs/corpus.json)
 
 **Main finding:** larger models recovered more correct heading levels, but their processing times can limit practical use. Our small trained CPU method is fast, yet its best precision-focused configuration recovered only 34 of 77 headings at the correct level. Read the complete results before choosing a parser.
 
@@ -17,7 +17,7 @@ The benchmark uses four public **World Food Program (WFP)** evaluation reports: 
 | Run a parser on the benchmark or your own PDF | [Parser commands](docs/run-parsers.md) |
 | Configure and test Mistral, Azure or Google without exposing keys | [API setup, access checks and capped 32-page runs](docs/api-services.md) |
 | Check which fresh runs reproduced the table | [Validation record](docs/validation.md) |
-| Inspect settings, predictions and method diagrams | Open `outputs/report/index.html` after cloning. It is one self-contained file |
+| Inspect settings, predictions and method diagrams | Open the [interactive report](https://www.astrobagel.com/apps/parsing-pdf-document-structure), or `outputs/report/index.html` after cloning. It is one self-contained file |
 
 ## Recalculate the published scores
 
@@ -31,7 +31,7 @@ uv run pdf-headings score --historical
 uv run pdf-headings report
 ```
 
-These commands score committed predictions and regenerate the report offline; they do not rerun model inference. GitHub shows the HTML source, so download or clone it to open the interactive report.
+These commands score committed predictions and regenerate the report offline; they do not rerun model inference. GitHub shows the HTML source of the report file, so view the [interactive report online](https://www.astrobagel.com/apps/parsing-pdf-document-structure), or download or clone the file to open it.
 
 ## Train the Extra Trees models from scratch
 
