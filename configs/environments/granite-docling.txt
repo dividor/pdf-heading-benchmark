@@ -1,0 +1,9 @@
+# Granite Docling V2 through MLX; its model card requires mlx-vlm 0.8.1 or later.
+mlx==0.32.5
+mlx-vlm==0.8.1
+transformers==5.23.0
+docling-core==2.109.0
+huggingface-hub==2.4.0
+pillow==13.0.0
+pymupdf==2.1
+markdown-it-py==4.0.0

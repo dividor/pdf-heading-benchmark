@@ -22,6 +22,8 @@ Run one candidate at a time on an Apple M4 Pro with 48 GB unified memory. Recogn
 
 **PaddleOCR-VL-1.6:** use the same pinned layout detector and MiniCPM SDK assembly, replacing region recognition with Paddle's original BF16 model through MLX. Use Paddle task prompts: `OCR:`, `Table Recognition:`, `Formula Recognition:`, `Chart Recognition:` and `Seal Recognition:`. This is an explicitly documented portable adaptation, **not** the full official PaddleOCR CUDA pipeline. Its hierarchy logic comes from the assembly component.
 
+**Granite Docling V2 2B** (added December 3, 2026): run the model card's default whole-page `<doclang>` prompt with original BF16 weights through MLX. Render pages at 144 DPI, as the card recommends, not 200 DPI. The model writes DocLang, IBM's markup for page elements. docling-core converts DocLang to Markdown, so a heading the model marks as level 2 becomes a level-2 Markdown heading. It has its own [runner](../scripts/runners/run_granite_docling.py) and [environment](../configs/environments/granite-docling.txt), because the model needs mlx-vlm 0.8.1. It uses a 16,384-token page limit and no speculative decoding. This is **not** IBM's Docling pipeline, which had no released preset for this model when we ran it.
+
 All trials use temperature 0, seed 42 and thinking disabled. Xiaomi has a 16,384-token page limit; regional trials use SDK class budgets (titles 512, text 4096, tables 8192, display formulas 2048, charts 4096, seals 256). A soft 600-second timeout is checked between streamed chunks for each recognition request. Timeouts and token caps are retained in the evidence. No weights are fine-tuned. A cover page outside the audit set is used only to verify runtime compatibility.
 
 The Markdown parser reads actual heading tokens, including setext headings. It does not turn bold paragraphs or code comments into headings. Native prose retention is the fraction of five-word sequences recovered from native PDF paragraphs of at least 50 words, pooled across pages; it does not measure tables or reading order.
@@ -45,6 +47,14 @@ python scripts/runners/run_field_candidate.py minicpm_ocr10 \
   --input-data /path/to/data --downloads /path/to/trial \
   --output /path/to/trial/minicpm_ocr10
 # After it exits, repeat for xiaomi_ocr0, then paddleocr_vl16.
+```
+
+Granite Docling V2 uses its own runner and environment, with the same arguments:
+
+```bash
+python scripts/runners/run_granite_docling.py granite_docling_v2 \
+  --input-data /path/to/data --downloads /path/to/trial \
+  --output /path/to/trial/granite_docling_v2
 ```
 
 The external data folder contains `corpus/targeting.pdf`, `midterm.pdf`, `indonesia.pdf` and `colombia.pdf`. `--smoke` processes only the targeting report cover and cannot be imported as a score. Complete runs save raw page text and region responses, predictions, timing, exact model revisions, source/PDF checksums and runtime versions. Large files stay outside Git.

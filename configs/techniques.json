@@ -4225,6 +4225,139 @@
     ],
     "training": []
   },
+  "granite_docling_v2": {
+    "family": "Whole-page vision-language OCR",
+    "summary": "Granite Docling V2 2B reads whole-page images through MLX and writes DocLang, IBM’s markup for page elements. Its own heading levels are scored unchanged.",
+    "stages": [
+      {
+        "title": "Render the fixed WFP sample",
+        "detail": "Render all 32 audit pages at 144 DPI, the resolution the model card recommends. Supply pixels only: no native PDF text, tags, reference headings or earlier-page memory."
+      },
+      {
+        "title": "Read the entire page with Granite Docling V2",
+        "detail": "Send the model card’s default <doclang> prompt with each page image. The 2.2B model runs through MLX on Metal and returns every page element with its type, position and content."
+      },
+      {
+        "title": "Keep the model’s own hierarchy",
+        "detail": "Greedy decoding, temperature 0, seed 42, maximum 16,384 output tokens per page. docling-core converts DocLang to Markdown, so a heading the model marks as level 2 becomes a level-2 Markdown heading. Do not infer headings from other elements or adjust levels."
+      }
+    ],
+    "parameters": [
+      [
+        "Model",
+        "ibm-granite/granite-docling-v2-2b; revision 1a542535d21bf6cc423f9b0fa96e94641b65217a"
+      ],
+      [
+        "Model size / weights",
+        "2.2B parameters; original BF16 weights, no weight quantization or fine-tuning"
+      ],
+      [
+        "Runtime",
+        "MLX 0.32.5; mlx-vlm 0.8.1; Transformers 5.23.0; docling-core 2.109.0; Apple M4 Pro, 48 GB unified memory"
+      ],
+      [
+        "Input",
+        "32 fixed physical PDF pages; PyMuPDF render at 144 DPI; pixels only"
+      ],
+      [
+        "Decoding",
+        "temperature=0; seed=42; no speculative decoding"
+      ],
+      [
+        "Concurrency",
+        "One model and one page at a time; Metal kernels internally parallel"
+      ],
+      [
+        "Limits",
+        "Soft 600-second timeout per page, checked between streamed chunks"
+      ],
+      [
+        "Timing",
+        "Includes rendering, recognition and DocLang-to-Markdown conversion; model loading recorded separately"
+      ],
+      [
+        "Output budget",
+        "16,384 tokens per whole page"
+      ],
+      [
+        "Prompt",
+        "<doclang>, the model card’s default whole-page prompt; recorded in runner"
+      ]
+    ],
+    "sections": [
+      {
+        "title": "What was trained, and by whom",
+        "paragraphs": [
+          "We use the published Granite Docling V2 2B weights at the pinned revision. We do not train, fine-tune or select checkpoints on these four WFP reports. The model card documents the upstream training by the Docling team at IBM; our contribution here is the evaluation runner."
+        ]
+      },
+      {
+        "title": "What this row establishes",
+        "paragraphs": [
+          "The model found 68 of the 77 reference headings and added only 2 extra, but it marked 68 of its 70 headings as level 2. The reference headings span levels 1 to 5, so most levels do not match.",
+          "Broad OCR benchmark quality does not establish correct heading depth. This row scores the headings the model actually emits, without document-specific corrections. Native prose retention measures overlapping five-word sequences from PDF paragraphs of at least 50 words; it does not measure table accuracy or reading order."
+        ]
+      }
+    ],
+    "limitation": "This is one page at a time through MLX with the default prompt. It is not IBM’s Docling pipeline, which had no released preset for this model when we ran it.",
+    "sources": [
+      {
+        "label": "Official model and model card",
+        "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+      },
+      {
+        "label": "Technical report",
+        "url": "https://arxiv.org/abs/2611.37727"
+      },
+      {
+        "label": "DocLang-to-Markdown converter (docling-core)",
+        "url": "https://github.com/docling-project/docling-core"
+      },
+      {
+        "label": "Exact local runner and prompt",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_granite_docling.py"
+      },
+      {
+        "label": "Download pins",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/field-candidates.json"
+      },
+      {
+        "label": "Protocol and reproduction commands",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md"
+      },
+      {
+        "label": "Measured predictions and page telemetry",
+        "url": "https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/field-candidates/granite_docling_v2.json"
+      }
+    ],
+    "terms": [
+      {
+        "name": "Granite Docling V2 2B",
+        "description": "IBM’s 2.2B-parameter page-to-DocLang model, loaded from its pinned Hugging Face revision.",
+        "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b",
+        "aliases": [
+          "Granite Docling V2"
+        ]
+      },
+      {
+        "name": "DocLang",
+        "description": "An XML vocabulary for documents: each element carries its type, its position on the page and its content.",
+        "url": "https://doclang.ai/",
+        "aliases": [
+          "DocLang"
+        ]
+      },
+      {
+        "name": "MLX",
+        "description": "Apple’s machine-learning framework; recognition uses Metal GPU kernels. Layout detection, where present, runs separately on CPU.",
+        "url": "https://github.com/ml-explore/mlx",
+        "aliases": [
+          "MLX"
+        ]
+      }
+    ],
+    "training": []
+  },
   "paddleocr_vl16_official": {
     "family": "Official PaddleOCR Apple Silicon pipeline",
     "summary": "PaddleOCR 3.7.0 runs the complete v1.6 pipeline: native PaddleX layout on CPU, PaddleOCR-VL-1.6 on Metal, then Paddle’s Markdown assembler.",

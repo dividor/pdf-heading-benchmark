@@ -24,6 +24,12 @@
       "run": "run-002",
       "status": "completed",
       "pages": 32
+    },
+    {
+      "candidate": "granite_docling_v2",
+      "run": "20261203T183446Z",
+      "status": "completed",
+      "pages": 32
     }
   ],
   "smoke_tests": "Each candidate is checked on targeting physical page 1, outside the audit set, before its main run. Smoke outputs are excluded."

@@ -34,6 +34,7 @@ Status recorded on November 28, 2026. This checks that a new checkout can reprod
 | `minicpm_ocr10` | Not yet rerun |
 | `xiaomi_ocr0` | Not yet rerun |
 | `paddleocr_vl16` | Not yet rerun |
+| `granite_docling_v2` | First run on December 3, 2026; not yet rerun |
 | `paddleocr_vl16_official` | Not yet rerun |
 | `ovisocr3_official_metal` | Not yet rerun |
 | `minicpm_ocr10_official_ollama` | Not yet rerun |

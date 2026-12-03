@@ -626,6 +626,25 @@
       "scripts/runners/benchmark_field_candidate.py"
     ]
   },
+  "granite_docling_v2": {
+    "guide": "docs/field-candidates.md#reproduce",
+    "prerequisites": "Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.",
+    "commands": [
+      "uv run pdf-headings run granite_docling_v2",
+      "# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).",
+      "export RUNS=\"/absolute/path/to/field-trials/timestamp\"",
+      "uv run python scripts/field_candidates_report.py --runs \"$RUNS\" --data \"$PDF_BENCHMARK_DATA\" --candidate granite_docling_v2",
+      "uv run pdf-headings report"
+    ],
+    "outputs": "$PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.",
+    "driver": "src/pdf_heading_benchmark/cli.py",
+    "input": "scripts/runners/run_granite_docling.py",
+    "decoder": "src/pdf_heading_benchmark/field_output.py",
+    "scorer": "scripts/field_candidates_report.py",
+    "steps": [
+      "scripts/runners/benchmark_field_candidate.py"
+    ]
+  },
   "minicpm_ocr10_official_ollama": {
     "guide": "docs/official-pipelines.md#minicpm",
     "prerequisites": "Apple Silicon required. Follow the guide to install the dedicated minicpm environment and download model/layout files first. Register the pinned Q8 model, projector and DSpark model with Ollama on 127.0.0.1:18499 using the guide. Set LAYOUT to the native PP-DocLayoutV3 folder.",

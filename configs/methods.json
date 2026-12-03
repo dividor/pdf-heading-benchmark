@@ -595,6 +595,21 @@
       }
     ]
   },
+  "granite_docling_v2": {
+    "description": "Granite Docling V2 2B reads each complete page through MLX and returns DocLang; docling-core converts it to Markdown.",
+    "code": "scripts/runners/run_granite_docling.py",
+    "code_url": "https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_granite_docling.py",
+    "steps": [
+      {
+        "script": "scripts/runners/benchmark_field_candidate.py",
+        "environment": "granite-docling",
+        "args": [
+          "granite_docling_v2"
+        ],
+        "per_document": false
+      }
+    ]
+  },
   "paddleocr_vl16_official": {
     "description": "PaddleOCR 3.7.0 runs its complete v1.6 pipeline: native PaddleX layout on CPU, PaddleOCR-VL-1.6 on Metal, then Paddle’s own Markdown assembly.",
     "code": "scripts/runners/run_official_paddle.py",

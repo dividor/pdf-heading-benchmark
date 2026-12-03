@@ -6,7 +6,7 @@
 
 Code and evidence for [a blog experiment](https://www.astrobagel.com/articles/extracting-document-structure-from-pdfs-a-quick-review-of-the-field/): how well do local PDF parsers and hosted APIs recover heading text **and its correct level**?
 
-The benchmark uses four public **World Food Program (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report includes 32 local configurations, completed Azure, Google and Mistral OCR 3 API trials. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
+The benchmark uses four public **World Food Program (WFP)** evaluation reports: 523 pages, with 77 annotated headings on 32 selected pages. The report includes 33 local configurations, completed Azure, Google and Mistral OCR 3 API trials. Its primary score, **joint F0.5**, rewards correct heading–level pairs and penalizes extra headings and wrong levels. These are assistant-reviewed labels on a small, deliberately selected sample, not a general accuracy benchmark.
 
 [Interactive report](https://www.astrobagel.com/apps/parsing-pdf-document-structure) · [Results and methods](outputs/report/league_table.md) · [Report file](outputs/report/index.html) · [References for every model and tool](outputs/references.md) · [Validation status](docs/validation.md) · [Source PDFs and checksums](configs/corpus.json)
 

@@ -7,7 +7,7 @@ from markdown_it import MarkdownIt
 from pdf_heading_benchmark.report import REMOTE, percent, table, time_for_32_pages
 
 TABLE_CAPTION = (
-    "All 35 configurations, scored on 32 pages with 77 reference headings. "
+    "All 36 configurations, scored on 32 pages with 77 reference headings. "
     "F0.5 is the joint title, page and level score. Correct + level is the percentage of "
     "reference headings recovered at the correct level. Incorrect level is the percentage "
     "matched but assigned a wrong or missing level; both percentages use all 77 references. "

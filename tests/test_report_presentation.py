@@ -109,7 +109,7 @@ def test_introduction_scope_matches_the_corpus_and_links_to_wfp():
     assert "77 reference headings on 32 selected pages" in intro.get_text()
     assert "in four World Food Program" in intro.get_text()
     methods = read_json(REPO / "configs/report-methods.json")
-    assert len(methods) == 35
+    assert len(methods) == 36
     assert f"compared {len(methods)} configurations" in intro.get_text()
     assert len(intro.find("p").get_text().split()) < 55
     assert "that particular report" not in intro.get_text()

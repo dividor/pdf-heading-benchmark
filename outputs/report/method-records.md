@@ -2054,6 +2054,95 @@ uv run pdf-headings score
 [Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_pymupdf4llm.py) · [Project / GitHub](https://github.com/pymupdf/pymupdf4llm) · [Documentation](https://pymupdf.readthedocs.io/en/latest/pymupdf4llm/) · [Pinned environment](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/environments/pymupdf.txt) · [Main-table scoring implementation](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/evaluation.py)
 
 
+## granite-docling-v2
+
+**Granite Docling V2 2B — MLX whole page**
+
+Granite Docling V2 2B reads whole-page images through MLX and writes DocLang, IBM’s markup for page elements. Its own heading levels are scored unchanged.
+
+
+**Inference:** Render the fixed WFP sample → Read the entire page with Granite Docling V2 → Keep the model’s own hierarchy
+
+- **Render the fixed WFP sample:** Render all 32 audit pages at 144 DPI, the resolution the model card recommends. Supply pixels only: no native PDF text, tags, reference headings or earlier-page memory.
+- **Read the entire page with Granite Docling V2:** Send the model card’s default <doclang> prompt with each page image. The 2.2B model runs through MLX on Metal and returns every page element with its type, position and content.
+- **Keep the model’s own hierarchy:** Greedy decoding, temperature 0, seed 42, maximum 16,384 output tokens per page. docling-core converts DocLang to Markdown, so a heading the model marks as level 2 becomes a level-2 Markdown heading. Do not infer headings from other elements or adjust levels.
+
+
+
+**Models and terms explained**
+
+- [Granite Docling V2 2B](https://huggingface.co/ibm-granite/granite-docling-v2-2b): IBM’s 2.2B-parameter page-to-DocLang model, loaded from its pinned Hugging Face revision.
+- [DocLang](https://doclang.ai/): An XML vocabulary for documents: each element carries its type, its position on the page and its content.
+- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework; recognition uses Metal GPU kernels. Layout detection, where present, runs separately on CPU.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model | ibm-granite/granite-docling-v2-2b; revision 1a542535d21bf6cc423f9b0fa96e94641b65217a |
+| Model size / weights | 2.2B parameters; original BF16 weights, no weight quantization or fine-tuning |
+| Runtime | MLX 0.32.5; mlx-vlm 0.8.1; Transformers 5.23.0; docling-core 2.109.0; Apple M4 Pro, 48 GB unified memory |
+| Input | 32 fixed physical PDF pages; PyMuPDF render at 144 DPI; pixels only |
+| Decoding | temperature=0; seed=42; no speculative decoding |
+| Concurrency | One model and one page at a time; Metal kernels internally parallel |
+| Limits | Soft 600-second timeout per page, checked between streamed chunks |
+| Timing | Includes rendering, recognition and DocLang-to-Markdown conversion; model loading recorded separately |
+| Output budget | 16,384 tokens per whole page |
+| Prompt | &lt;doclang&gt;, the model card’s default whole-page prompt; recorded in runner |
+
+**What was trained, and by whom**
+
+We use the published Granite Docling V2 2B weights at the pinned revision. We do not train, fine-tune or select checkpoints on these four WFP reports. The model card documents the upstream training by the Docling team at IBM; our contribution here is the evaluation runner.
+
+
+**What this row establishes**
+
+The model found 68 of the 77 reference headings and added only 2 extra, but it marked 68 of its 70 headings as level 2. The reference headings span levels 1 to 5, so most levels do not match.
+
+Broad OCR benchmark quality does not establish correct heading depth. This row scores the headings the model actually emits, without document-specific corrections. Native prose retention measures overlapping five-word sequences from PDF paragraphs of at least 50 words; it does not measure table accuracy or reading order.
+
+This is one page at a time through MLX with the default prompt. It is not IBM’s Docling pipeline, which had no released preset for this model when we ran it.
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run granite_docling_v2
+# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).
+export RUNS="/absolute/path/to/field-trials/timestamp"
+uv run python scripts/field_candidates_report.py --runs "$RUNS" --data "$PDF_BENCHMARK_DATA" --candidate granite_docling_v2
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_granite_docling.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/field_output.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/field_candidates_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/benchmark_field_candidate.py)
+
+</details>
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_granite_docling.py) · [Official model and model card](https://huggingface.co/ibm-granite/granite-docling-v2-2b) · [Technical report](https://arxiv.org/abs/2611.37727) · [DocLang-to-Markdown converter (docling-core)](https://github.com/docling-project/docling-core) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/field-candidates/granite_docling_v2.json)
+
+
 ## docling-tuned
 
 **Docling fixed tolerance 0.15**

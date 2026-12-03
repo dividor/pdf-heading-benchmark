@@ -1,6 +1,6 @@
 # References for every tested configuration
 
-Model cards, papers, upstream projects and provider documentation for the 35 configurations in the results table, in alphabetical order. Links to this repository's own code, settings and saved predictions are in the [method records](report/method-records.md).
+Model cards, papers, upstream projects and provider documentation for the 36 configurations in the results table, in alphabetical order. Links to this repository's own code, settings and saved predictions are in the [method records](report/method-records.md).
 
 ## Azure Document Intelligence Layout (API)
 
@@ -35,6 +35,12 @@ Model cards, papers, upstream projects and provider documentation for the 35 con
 ## Google Gemini Layout Parser (API)
 
 - [Official model / service documentation](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk)
+
+## Granite Docling V2 2B — MLX whole page
+
+- [Official model and model card](https://huggingface.co/ibm-granite/granite-docling-v2-2b)
+- [Technical report](https://arxiv.org/abs/2611.37727)
+- [DocLang-to-Markdown converter (docling-core)](https://github.com/docling-project/docling-core)
 
 ## LightOnOCR-3-0.8B / MLX
 
