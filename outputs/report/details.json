@@ -992,6 +992,38 @@
     "predicted": 22
   },
   {
+    "method": "chandra2_docling",
+    "document": "targeting",
+    "gold": 15,
+    "matched": 13,
+    "correct_level": 11,
+    "predicted": 13
+  },
+  {
+    "method": "chandra2_docling",
+    "document": "midterm",
+    "gold": 18,
+    "matched": 18,
+    "correct_level": 15,
+    "predicted": 18
+  },
+  {
+    "method": "chandra2_docling",
+    "document": "indonesia",
+    "gold": 21,
+    "matched": 19,
+    "correct_level": 16,
+    "predicted": 19
+  },
+  {
+    "method": "chandra2_docling",
+    "document": "colombia",
+    "gold": 23,
+    "matched": 21,
+    "correct_level": 17,
+    "predicted": 24
+  },
+  {
     "method": "paddleocr_vl16_official",
     "document": "targeting",
     "gold": 15,

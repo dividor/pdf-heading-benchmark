@@ -2,7 +2,7 @@
 
 ## Introduction
 
-This study compared 36 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four [World Food Program (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). Results cover 77 reference headings on 32 selected pages.
+This study compared 37 configurations of local tools, models and hosted APIs for parsing PDF text and heading structure in four [World Food Program (WFP) evaluation reports](https://www.wfp.org/publications?f%5B0%5D=publication_type%3A2146). Results cover 77 reference headings on 32 selected pages.
 
 ### Headings help us find the passages that matter
 
@@ -14,10 +14,10 @@ This study compared 36 configurations of local tools, models and hosted APIs for
 
 ## Results at a glance
 
-**33 local configurations + 3 completed APIs · 4 World Food Program (WFP) reports · 32 audited pages · 77 reference headings**
+**34 local configurations + 3 completed APIs · 4 World Food Program (WFP) reports · 32 audited pages · 77 reference headings**
 
 - **Highest score:** Qwen3.6-27B with visual memory gets **64/77** heading-level pairs right; **52 min 2 sec** for 32 pages. It receives extra PDF text, tags and document context.
-- **Image-only alternative:** Chandra OCR 2 gets **53/77** right in **14 min 46 sec**. OvisOCR3 gets **36/77** right in **6 min 58 sec**.
+- **Image-only alternative:** Chandra OCR 2 gets **53/77** right in **14 min 46 sec**. Run through Docling’s pipeline, the same model gets **59/77** in **34 min 31 sec**. OvisOCR3 gets **36/77** right in **6 min 58 sec**.
 - **Trained Extra Trees:** small trained CPU classifiers get **34/77** right with two extra headings. Fast, but the missing headings make this configuration unsuitable when coverage matters.
 
 - **Hosted APIs:** Google scores **73.5%** in **3 min 56 sec**; Mistral OCR 3 scores **71.6%** in **32.4 sec**; Azure scores **47.3%** in **50.9 sec**. Mistral gets **50/77** heading-level pairs right, with one extra heading. Published-rate charges for 32 pages: Google/Azure **$0.32** each; Mistral **$0.064**.
@@ -28,6 +28,7 @@ See [methods and scoring](#panel-methods) for more details on metrics
 
 | Configuration | Time for 32 pages | Primary score: joint F0.5 | Joint precision | Correct level (%) | Method / code | Status | Headings recovered | Extra Headings | Incorrect level (%) | Native prose retention | Time per page | API USD / 500 pages |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Chandra OCR 2 — Docling pipeline, MLX](https://huggingface.co/datalab-to/chandra-ocr-2) | **34 min 31 sec**<br>Measured | **79.1%** | 79.7% (59/74) | 76.6% | [Chandra OCR 2 runs through Docling’s image-model pipeline with Docling’s chandra_ocr2 preset; Docling’s heading levels are scored unchanged.](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_docling.py) | completed | 92.2% (71/77) | 3 | 15.6% | 99.3% | **1 min 5 sec** | Local; not priced |
 | [Qwen3.6-27B / MLX 4-bit / sampled visual memory](https://huggingface.co/Qwen/Qwen3.6-27B) | **52 min 2 sec**<br>Measured | **77.5%** | 76.2% (64/84) | 83.1% | [Ask Qwen3.6-27B to identify headings using the current page’s image and text, possible headings from the whole document, author-supplied tags and selected earlier page images.](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_qwen_visual_memory.py) | completed | 98.7% (76/77) | 8 | 15.6% | — | **1 min 38 sec** | Local; not priced |
 | [Google Gemini Layout Parser (API)](https://docs.cloud.google.com/document-ai/docs/layout-parse-chunk) | **3 min 56 sec**<br>Measured | **73.5%** | 73.7% (56/76) | 72.7% | [Google Gemini Layout Parser: four eight-page PDFs; native heading levels, mapped to original pages.](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_api_benchmark.py) | completed | 97.4% (75/77) | 1 | 24.7% | 99.0% | **7.4 sec** | $5.00<br>Published rate |
 | [Chandra OCR 2 / MLX](https://huggingface.co/datalab-to/chandra-ocr-2) | **14 min 46 sec**<br>Measured | **72.6%** | 73.6% (53/72) | 68.8% | [Chandra OCR 2 reads page images using its authors’ layout-reading prompt and image preparation.](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_batch.py) | completed | 90.9% (70/77) | 2 | 22.1% | 98.7% | **27.7 sec**<br>Latest sequential run | Local; not priced |
@@ -220,7 +221,7 @@ The four benchmark reports were not used to fit Trained Extra Trees, but their e
 
 ### Sampling pages may not suit whole-document models
 
-We scored eight pages per report, not complete documents, to keep run times manageable across 36 configurations. But sampling pages is a poor fit for models that read a whole document in one go. Those models may need the wider context of the complete document to find headings and set their levels.
+We scored eight pages per report, not complete documents, to keep run times manageable across 37 configurations. But sampling pages is a poor fit for models that read a whole document in one go. Those models may need the wider context of the complete document to find headings and set their levels.
 
 ### Tuning was limited
 
@@ -481,6 +482,10 @@ GPU and swap measurements are system-wide; they include other applications and m
 | run_granite_docling.py / granite_docling_v2 | midterm | 18/18 | 33.3% | 66.7% | 0 | 100.0% |
 | run_granite_docling.py / granite_docling_v2 | indonesia | 17/21 | 23.8% | 57.1% | 0 | 100.0% |
 | run_granite_docling.py / granite_docling_v2 | colombia | 20/23 | 30.4% | 56.5% | 2 | 90.9% |
+| run_chandra_docling.py / chandra2_docling | targeting | 13/15 | 73.3% | 13.3% | 0 | 100.0% |
+| run_chandra_docling.py / chandra2_docling | midterm | 18/18 | 83.3% | 16.7% | 0 | 100.0% |
+| run_chandra_docling.py / chandra2_docling | indonesia | 19/21 | 76.2% | 14.3% | 0 | 100.0% |
+| run_chandra_docling.py / chandra2_docling | colombia | 21/23 | 73.9% | 17.4% | 3 | 87.5% |
 | run_official_paddle.py / paddleocr_vl16_official | targeting | 13/15 | 26.7% | 60.0% | 1 | 92.9% |
 | run_official_paddle.py / paddleocr_vl16_official | midterm | 18/18 | 27.8% | 72.2% | 1 | 94.7% |
 | run_official_paddle.py / paddleocr_vl16_official | indonesia | 17/21 | 23.8% | 57.1% | 1 | 94.4% |
@@ -503,6 +508,192 @@ GPU and swap measurements are system-wide; they include other applications and m
 | run_docling_ocr.py / docling_ocr | colombia | 20/23 | 39.1% | 47.8% | 2 | 90.9% |
 
 ## Configuration details
+
+
+### Chandra OCR 2 — Docling pipeline, MLX
+
+Chandra OCR 2 runs inside Docling’s image-model pipeline with Docling’s chandra_ocr2 preset. Docling’s own heading levels are scored unchanged.
+
+- **Give Docling each report’s audit pages:** Save the eight audit pages of a report as one small PDF and convert it with Docling 2.156.0. Docling renders each page at 144 DPI. Supply pixels only: no native PDF text, tags, reference headings or earlier-page memory.
+- **Read each page with Chandra OCR 2:** Docling sends its own copy of Chandra’s layout prompt with one page image at a time. The model runs through MLX on Metal and returns HTML blocks with h1 to h5 heading tags.
+- **Keep Docling’s heading levels:** Docling turns the HTML into one document per report and keeps the heading depth the model wrote. It would move every heading up one level if a report’s pages had no top-level heading; that did not happen in this run. Score Docling’s levels, where 1 is the top level.
+
+<details><summary>Settings, training and sources</summary>
+
+| Setting | Value |
+| --- | --- |
+| Model | datalab-to/chandra-ocr-2; revision af93b47dba1b47b6640c86ccf487ed2260ab9a09 |
+| Model size / weights | 5.3B parameters; original weights, not the 8-bit Mac copy that Docling’s preset selects |
+| Pipeline | Docling 2.156.0 VlmPipeline; preset chandra_ocr2; docling-core 2.109.0 |
+| Runtime | MLX 0.32.5; mlx-vlm 0.8.2; Transformers 5.25.1; Apple M4 Pro, 48 GB unified memory |
+| Input | 32 fixed physical PDF pages, eight per report in one PDF; Docling render at scale 2.0 (144 DPI); pixels only |
+| Decoding | temperature=0; no seed set; maximum 12,384 output tokens per page |
+| Concurrency | One model and one page at a time |
+| Limits | No page timeout; no page reached the token limit |
+| Timing | A page’s recognition time plus an equal share of the rest of its report’s conversion; model loading recorded separately |
+| Prompt | Docling’s CHANDRA_OCR_LAYOUT_PROMPT; full text recorded in the run protocol |
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_docling.py) · [Official model and model card](https://huggingface.co/datalab-to/chandra-ocr-2) · [Docling](https://github.com/docling-project/docling) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/field-candidates/chandra2_docling.json)
+
+</details>
+
+<details><summary>All predictions versus reference</summary>
+
+
+**Predicted headings versus reference (all scored pages)**
+
+59 correct · 12 wrong/absent level · 6 missed · 3 extra
+
+Frozen assistant references; not independently human-verified. Same scorer as the table; one-to-one same-page title similarity ≥90%, exact H level. Physical PDF pages.
+
+
+**[Strategic evaluation of WFP’s Approaches to Targeting and Prioritization for Food and Nutrition Assistance](https://api.godocs.wfp.org/api/documents/WFP-0000171594/download/)**
+
+11 correct · 2 wrong/absent level · 2 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 11 | H4 — Appropriateness | H2 — Appropriateness | Wrong or absent level |
+| 11 | H3 — Conclusion 2: WFP has a clear understanding of the strengths and weaknesses of various targeting and prioritization approaches and increasingly takes into account vulnerabilities in the way it targets and prioritizes. Selected approaches were found to be largely appropriate for their specific contexts but evidence related to the costs of various approaches is inconclusive. In addition, WFP’s targeting and prioritization practices were found to be insufficiently agile and cooperative. | — | Missed heading |
+| 24 | H1 — 1 Introduction | H1 — 1 Introduction | Correct heading + level |
+| 24 | H2 — 1.1 Evaluation features | H2 — 1.1 Evaluation features | Correct heading + level |
+| 33 | H1 — 2 Evaluation findings | H1 — 2 Evaluation findings | Correct heading + level |
+| 33 | H2 — 2.1 How relevant and appropriate are WFP’s approaches to targeting and prioritization? | H2 — 2.1 How relevant and appropriate are WFP&#x27;s approaches to targeting and prioritization? | Correct heading + level |
+| 33 | H3 — 2.1.1 WFP’s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | H3 — 2.1.1 WFP&#x27;s normative framework and support structures for targeting and prioritization provide a broad and relevant operational foundation | Correct heading + level |
+| 33 | H4 — 2.1.1.1 WFP’s normative framework on targeting and prioritization has clarified key aspects of the process | H4 — 2.1.1.1 WFP&#x27;s normative framework on targeting and prioritization has clarified key aspects of the process | Correct heading + level |
+| 67 | H4 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | H3 — 2.2.1.4 Good practices in reducing targeting errors are unevenly applied | Wrong or absent level |
+| 96 | H1 — 3 Conclusions and recommendations | H1 — 3 Conclusions and recommendations | Correct heading + level |
+| 96 | H2 — 3.1 Conclusions | H2 — 3.1 Conclusions | Correct heading + level |
+| 96 | H3 — Conclusion 1: WFP’s normative framework and support structures for targeting and prioritization have evolved considerably over the past years and largely serve their purpose well, although country offices are asking for clearer strategic guidance in an era of unprecedented budget cuts. | — | Missed heading |
+| 109 | H2 — Objectives and users of the evaluation | H2 — Objectives and users of the evaluation | Correct heading + level |
+| 109 | H2 — Evaluation questions | H2 — Evaluation questions | Correct heading + level |
+| 109 | H2 — Methodology and ethical considerations | H2 — Methodology and ethical considerations | Correct heading + level |
+
+**[Mid-Term Evaluation of WFP’s Strategic Plan 2022–2025](https://docs.wfp.org/api/documents/WFP-0000162023/download/)**
+
+15 correct · 3 wrong/absent level · 0 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 8 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 8 | H2 — INTRODUCTION | H2 — INTRODUCTION | Correct heading + level |
+| 8 | H3 — What was evaluated? | H3 — What was evaluated? | Correct heading + level |
+| 8 | H3 — Why was the evaluation conducted and in which context? | H3 — Why was the evaluation conducted and in which context? | Correct heading + level |
+| 10 | H2 — FINDINGS | H2 — FINDINGS | Correct heading + level |
+| 10 | H3 — Relevance and strategic focus of the design of the strategic plan | H3 — Relevance and strategic focus of the design of the strategic plan | Correct heading + level |
+| 26 | H1 — 1. Introduction | H1 — 1. Introduction | Correct heading + level |
+| 26 | H2 — 1.1 EVALUATION FEATURES | H2 — 1.1 EVALUATION FEATURES | Correct heading + level |
+| 27 | H2 — 1.2 CONTEXT | H2 — 1.2 CONTEXT | Correct heading + level |
+| 27 | H3 — Global economic, climate, conflict and inequality trends | H3 — Global economic, climate, conflict and inequality trends | Correct heading + level |
+| 36 | H1 — 2. Evaluation findings | H2 — 2. Evaluation findings | Wrong or absent level |
+| 36 | H2 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | H3 — 2.1 STRENGTH AND RELEVANCE OF STRATEGIC PLAN DESIGN | Wrong or absent level |
+| 36 | H3 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | H4 — 2.1.1 Did the SP in its design clearly articulate its intended changes? | Wrong or absent level |
+| 61 | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | H3 — 2.2.3 How does the ambition of the SP compare to the evolving reality of funding? | Correct heading + level |
+| 87 | H1 — 3. Conclusions and recommendations | H1 — 3. Conclusions and recommendations | Correct heading + level |
+| 87 | H2 — 2.3 3.1 CONCLUSIONS | H2 — 2.3 3.1 CONCLUSIONS | Correct heading + level |
+| 98 | H1 — Annex III. Methodology | H1 — Annex III. Methodology | Correct heading + level |
+| 98 | H2 — Overall approach | H2 — Overall approach | Correct heading + level |
+
+**[Evaluation of Indonesia WFP country strategic plan 2021–2025 — Volume I](https://docs.wfp.org/api/documents/WFP-0000168942/download/)**
+
+16 correct · 3 wrong/absent level · 2 missed · 0 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Executive summary | H1 — Executive summary | Correct heading + level |
+| 7 | H2 — Introduction | H2 — Introduction | Correct heading + level |
+| 7 | H3 — Evaluation features | H3 — Evaluation features | Correct heading + level |
+| 7 | H3 — Context | H3 — Context | Correct heading + level |
+| 11 | H2 — Evaluation key insights and conclusions | H2 — Evaluation key insights and conclusions | Correct heading + level |
+| 11 | H3 — Insight 1. CSP architecture | H3 — Insight 1. CSP architecture | Correct heading + level |
+| 11 | H3 — Insight 2. Country capacity strengthening | H3 — Insight 2. Country capacity strengthening | Correct heading + level |
+| 20 | H1 — Introduction | H1 — Introduction | Correct heading + level |
+| 20 | H2 — 1.1. Evaluation features | H2 — 1.1. Evaluation features | Correct heading + level |
+| 20 | H2 — 1.2. Context | H2 — 1.2. Context | Correct heading + level |
+| 20 | H3 — Geography, Demography, and Government | H3 — Geography, Demography, and Government | Correct heading + level |
+| 20 | H3 — National policies and Sustainable Development Goals (SDG) | H3 — National policies and Sustainable Development Goals (SDG) | Correct heading + level |
+| 33 | H1 — Evaluation findings | H1 — Evaluation findings | Correct heading + level |
+| 33 | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | H2 — 2.1. EQ1: To what extent and in what ways is the CSP evidence-based and strategically focused to address the institutional capacity needs on food security, nutrition, and emergency preparedness of the Government of Indonesia? | Correct heading + level |
+| 33 | H3 — EQ 1.1 To what extent was the design of the CSP informed by credible evidence (including by the evaluation of the previous CSP as relevant) and strategically and realistically targeted to address the food security, nutrition, and emergency preparedness institutional capacity needs of the Government? | — | Missed heading |
+| 33 | H3 — EQ 1.2 To what extent and in what ways was the CSP designed to support the UN cooperation framework and the SDGs? | — | Missed heading |
+| 42 | H4 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | H3 — EQ2.1a: CSP Output Achievements and Contributions to Outcomes | Wrong or absent level |
+| 48 | H5 — SO1: Evidence and Data | H3 — SO1: Evidence and Data | Wrong or absent level |
+| 56 | H3 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | H2 — EQ 2.3 To what extent are the enhanced food security, nutrition and emergency preparedness country capacities envisaged by the CSP likely to be sustainable, in particular from a financial, social, and institutional perspective? | Wrong or absent level |
+| 68 | H1 — Conclusions and recommendations | H1 — Conclusions and recommendations | Correct heading + level |
+| 68 | H2 — 3.1. Conclusions | H2 — 3.1. Conclusions | Correct heading + level |
+
+**[Evaluación del Plan estratégico para Colombia 2021–2024](https://docs.wfp.org/api/documents/WFP-0000157262/download/)**
+
+17 correct · 4 wrong/absent level · 2 missed · 3 extra
+
+| Page | Reference heading and level | Predicted heading and level | Result |
+| --- | --- | --- | --- |
+| 7 | H1 — Resumen ejecutivo | H1 — Resumen ejecutivo | Correct heading + level |
+| 7 | H2 — Introducción | H2 — Introducción | Correct heading + level |
+| 7 | H3 — Características de la evaluación | H3 — Características de la evaluación | Correct heading + level |
+| 7 | H3 — Contexto | H3 — Contexto | Correct heading + level |
+| 13 | H2 — Hallazgos derivados de la evaluación | H2 — Hallazgos derivados de la evaluación | Correct heading + level |
+| 13 | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | H3 — ¿En qué medida el plan estratégico para el país se basa en datos empíricos y está orientado estratégicamente para atender las necesidades de los más vulnerables? | Correct heading + level |
+| 13 | H4 — Pertinencia con respecto a las necesidades | H4 — Pertinencia con respecto a las necesidades | Correct heading + level |
+| 13 | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | H3 — ¿Cuáles son el alcance y la calidad de la contribución del PMA a los efectos estratégicos del plan estratégico para Colombia? | Correct heading + level |
+| 28 | H1 — 1. Introducción | H1 — 1. Introducción | Correct heading + level |
+| 28 | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | H2 — 1.1. CARACTERÍSTICAS DE LA EVALUACIÓN | Correct heading + level |
+| 28 | H2 — 1.2. CONTEXTO | H2 — 1.2. CONTEXTO | Correct heading + level |
+| 28 | H3 — Contexto general | H3 — Contexto general | Correct heading + level |
+| 42 | H1 — 2. Resultados de la evaluación | H2 — 2. Resultados de la evaluación | Wrong or absent level |
+| 42 | H2 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | H3 — 2.1. PE 1: ¿EN QUÉ MEDIDA EL PEP ESTÁ BASADO EN EVIDENCIA Y ORIENTADO ESTRATÉGICAMENTE A SATISFACER LAS NECESIDADES DE LOS MÁS VULNERABLES? | Wrong or absent level |
+| 42 | H3 — PE 1.1: ¿En qué medida el PEP se basó en los datos empíricos existentes sobre los desafíos relacionados con el hambre y los problemas de seguridad alimentaria y nutrición imperantes en el país, para asegurar así la pertinencia de su diseño a nivel territorial, tomando en cuenta la interculturalidad? | — | Missed heading |
+| 42 | — | H4 — Resumen | Extra prediction |
+| 56 | H4 — Dimensión 2: Entorno político | H2 — Dimensión 2: Entorno político | Wrong or absent level |
+| 56 | H5 — Productos | H3 — Productos | Wrong or absent level |
+| 56 | H5 — Resultados | — | Missed heading |
+| 56 | — | H3 —  | Extra prediction |
+| 72 | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | H2 — 2.3. PE 3: ¿EN QUÉ MEDIDA EL PMA HA UTILIZADO SUS RECURSOS DE MANERA EFICIENTE PARA CONTRIBUIR A LOS PRODUCTOS Y EFECTOS ESTRATÉGICOS DEL PEP? | Correct heading + level |
+| 72 | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | H3 — PE 3.1 ¿En qué medida se entregaron los productos en el plazo previsto? | Correct heading + level |
+| 72 | H4 — Productos y logros | H4 — Productos y logros | Correct heading + level |
+| 72 | — | H4 — Resumen | Extra prediction |
+| 93 | H1 — 3. Conclusiones y recomendaciones | H1 — 3. Conclusiones y recomendaciones | Correct heading + level |
+| 93 | H2 — 3.1. CONCLUSIONES | H2 — 3.1. CONCLUSIONES | Correct heading + level |
+
+
+</details>
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run chandra2_docling
+# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).
+export RUNS="/absolute/path/to/field-trials/timestamp"
+uv run python scripts/field_candidates_report.py --runs "$RUNS" --data "$PDF_BENCHMARK_DATA" --candidate chandra2_docling
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_docling.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_docling.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/field_candidates_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/benchmark_field_candidate.py)
+
+</details>
 
 
 ### Qwen3.6-27B / MLX 4-bit / sampled visual memory

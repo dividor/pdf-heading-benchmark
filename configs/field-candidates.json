@@ -17,6 +17,10 @@
       "repo": "ibm-granite/granite-docling-v2-2b",
       "revision": "1a542535d21bf6cc423f9b0fa96e94641b65217a"
     },
+    "chandra2_docling": {
+      "repo": "datalab-to/chandra-ocr-2",
+      "revision": "af93b47dba1b47b6640c86ccf487ed2260ab9a09"
+    },
     "layout": {
       "repo": "PaddlePaddle/PP-DocLayoutV3_safetensors",
       "revision": "e4f489dc536556fc1be02b973ba06756e0d4a2ac"
@@ -26,7 +30,8 @@
     "minicpm_ocr10",
     "xiaomi_ocr0",
     "paddleocr_vl16",
-    "granite_docling_v2"
+    "granite_docling_v2",
+    "chandra2_docling"
   ],
   "protocol": "32 fixed audit pages, native output levels, no PDF tags or text inputs, no hierarchy repairs. Recognition on MLX Metal; region layout on CPU. One candidate at a time. Greedy decoding. No selection using benchmark labels."
 }

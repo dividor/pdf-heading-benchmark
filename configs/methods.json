@@ -610,6 +610,21 @@
       }
     ]
   },
+  "chandra2_docling": {
+    "description": "Chandra OCR 2 runs through Docling’s image-model pipeline with Docling’s chandra_ocr2 preset; Docling’s heading levels are scored unchanged.",
+    "code": "scripts/runners/run_chandra_docling.py",
+    "code_url": "https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_docling.py",
+    "steps": [
+      {
+        "script": "scripts/runners/benchmark_field_candidate.py",
+        "environment": "chandra-docling",
+        "args": [
+          "chandra2_docling"
+        ],
+        "per_document": false
+      }
+    ]
+  },
   "paddleocr_vl16_official": {
     "description": "PaddleOCR 3.7.0 runs its complete v1.6 pipeline: native PaddleX layout on CPU, PaddleOCR-VL-1.6 on Metal, then Paddle’s own Markdown assembly.",
     "code": "scripts/runners/run_official_paddle.py",

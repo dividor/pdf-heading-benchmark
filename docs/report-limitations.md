@@ -12,7 +12,7 @@ The four benchmark reports were not used to fit Trained Extra Trees, but their e
 
 ### Sampling pages may not suit whole-document models
 
-We scored eight pages per report, not complete documents, to keep run times manageable across 36 configurations. But sampling pages is a poor fit for models that read a whole document in one go. Those models may need the wider context of the complete document to find headings and set their levels.
+We scored eight pages per report, not complete documents, to keep run times manageable across 37 configurations. But sampling pages is a poor fit for models that read a whole document in one go. Those models may need the wider context of the complete document to find headings and set their levels.
 
 ### Tuning was limited
 

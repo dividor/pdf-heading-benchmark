@@ -4,6 +4,104 @@
 The HTML report opens these diagrams in a modal.
 
 
+## chandra2-docling
+
+**Chandra OCR 2 — Docling pipeline, MLX**
+
+Chandra OCR 2 runs inside Docling’s image-model pipeline with Docling’s chandra_ocr2 preset. Docling’s own heading levels are scored unchanged.
+
+
+**Inference:** Give Docling each report’s audit pages → Read each page with Chandra OCR 2 → Keep Docling’s heading levels
+
+- **Give Docling each report’s audit pages:** Save the eight audit pages of a report as one small PDF and convert it with Docling 2.156.0. Docling renders each page at 144 DPI. Supply pixels only: no native PDF text, tags, reference headings or earlier-page memory.
+- **Read each page with Chandra OCR 2:** Docling sends its own copy of Chandra’s layout prompt with one page image at a time. The model runs through MLX on Metal and returns HTML blocks with h1 to h5 heading tags.
+- **Keep Docling’s heading levels:** Docling turns the HTML into one document per report and keeps the heading depth the model wrote. It would move every heading up one level if a report’s pages had no top-level heading; that did not happen in this run. Score Docling’s levels, where 1 is the top level.
+
+
+
+**Models and terms explained**
+
+- [Chandra OCR 2](https://huggingface.co/datalab-to/chandra-ocr-2): A document image-reading model that produces structured text; its HTML heading tags carry heading depth.
+- [Docling](https://github.com/docling-project/docling): IBM’s open-source document conversion toolkit. Its image-model pipeline sends page images to a chosen model and assembles the answers into one document.
+- [MLX](https://github.com/ml-explore/mlx): Apple’s machine-learning framework; recognition uses Metal GPU kernels.
+
+**Parameters used in this run**
+
+| Parameter | Recorded value |
+| --- | --- |
+| Model | datalab-to/chandra-ocr-2; revision af93b47dba1b47b6640c86ccf487ed2260ab9a09 |
+| Model size / weights | 5.3B parameters; original weights, not the 8-bit Mac copy that Docling’s preset selects |
+| Pipeline | Docling 2.156.0 VlmPipeline; preset chandra_ocr2; docling-core 2.109.0 |
+| Runtime | MLX 0.32.5; mlx-vlm 0.8.2; Transformers 5.25.1; Apple M4 Pro, 48 GB unified memory |
+| Input | 32 fixed physical PDF pages, eight per report in one PDF; Docling render at scale 2.0 (144 DPI); pixels only |
+| Decoding | temperature=0; no seed set; maximum 12,384 output tokens per page |
+| Concurrency | One model and one page at a time |
+| Limits | No page timeout; no page reached the token limit |
+| Timing | A page’s recognition time plus an equal share of the rest of its report’s conversion; model loading recorded separately |
+| Prompt | Docling’s CHANDRA_OCR_LAYOUT_PROMPT; full text recorded in the run protocol |
+
+**What was trained, and by whom**
+
+We use the published Chandra OCR 2 weights at the pinned revision. We do not train, fine-tune or select checkpoints on these four WFP reports. Datalab trained the model; Docling’s maintainers wrote the preset, prompt copy and HTML conversion. Our contribution here is the evaluation runner.
+
+
+**How this differs from the other Chandra row**
+
+Both rows use the same weights. This row uses Docling’s rendering at 144 DPI, Docling’s copy of the prompt, one page per request and mlx-vlm 0.8.2. The other row uses at least 192 DPI with the authors’ image preparation, four pages per batch and mlx-vlm 0.8.0.
+
+This run has 59 of 77 headings at the right level; the other row has 53. Heading by heading, 52 are right in both, 7 only here and 1 only there. The 7 sit on two pages. On one, the model wrote h1 to h4 for four nested headings here and h2 to h5 in the other run. We have not measured which of the differences above causes this.
+
+Docling’s Markdown export writes every section heading one level deeper, to keep the top level for a document title. We score Docling’s heading levels, not that export.
+
+
+**What this row establishes**
+
+The model found 71 of the 77 reference headings and added 3 extra. Two complete runs on the same day gave identical headings.
+
+Only the 32 audited page images were processed, and Docling’s check for a missing top level saw eight pages per report, not whole documents. Native prose retention measures overlapping five-word sequences from PDF paragraphs of at least 50 words; it does not measure table accuracy or reading order.
+
+This is Docling’s preset with the original weights swapped in, on eight pages per report. Docling as shipped uses an 8-bit copy of the model on a Mac, which we did not run.
+
+
+<details><summary>Run this configuration</summary>
+
+Run from the repository root: the pdf-heading-benchmark folder containing pyproject.toml, configs/ and scripts/. Replace the example checkout path below with yours. Keep PDFs, model weights and full outputs in the external data folder.
+
+```bash
+cd /absolute/path/to/pdf-heading-benchmark
+uv sync --locked
+export PDF_BENCHMARK_DATA="$PWD/../pdf-heading-benchmark-data"
+uv run pdf-headings download
+```
+
+**Before running:** Requires macOS on Apple Silicon. Install the repository first. Run one model at a time. Use a new external data folder for a fresh experiment; existing page outputs may be reused.
+
+```bash
+uv run pdf-headings run chandra2_docling
+# Set RUNS to the timestamp folder printed by the driver (parent of the candidate folder).
+export RUNS="/absolute/path/to/field-trials/timestamp"
+uv run python scripts/field_candidates_report.py --runs "$RUNS" --data "$PDF_BENCHMARK_DATA" --candidate chandra2_docling
+uv run pdf-headings report
+```
+
+**Output folder:** $PDF_BENCHMARK_DATA/field-trials/<timestamp>/<candidate>/ contains responses, Markdown and predictions. Importing updates compact evidence and the report.
+
+- [Install the repository](https://github.com/dividor/pdf-heading-benchmark/blob/main/README.md#recalculate-the-published-scores)
+- [Setup for this configuration](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md#reproduce)
+- [Driver](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/cli.py)
+- [Download and verify PDFs](https://github.com/dividor/pdf-heading-benchmark/blob/main/src/pdf_heading_benchmark/corpus.py)
+- [Read PDF and call the model](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_docling.py)
+- [Read model output](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_docling.py)
+- [Score predictions](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/field_candidates_report.py)
+- [Validation status](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/validation.md)
+- [Driver arguments and execution order](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/methods.json)
+- [Execution step: benchmark_field_candidate.py](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/benchmark_field_candidate.py)
+
+</details>
+
+[Benchmark code](https://github.com/dividor/pdf-heading-benchmark/blob/main/scripts/runners/run_chandra_docling.py) · [Official model and model card](https://huggingface.co/datalab-to/chandra-ocr-2) · [Docling](https://github.com/docling-project/docling) · [Download pins](https://github.com/dividor/pdf-heading-benchmark/blob/main/configs/field-candidates.json) · [Protocol and reproduction commands](https://github.com/dividor/pdf-heading-benchmark/blob/main/docs/field-candidates.md) · [Measured predictions and page telemetry](https://github.com/dividor/pdf-heading-benchmark/blob/main/outputs/field-candidates/chandra2_docling.json)
+
+
 ## qwen36-visual-memory
 
 **Qwen3.6-27B / MLX 4-bit / sampled visual memory**
@@ -2101,7 +2199,7 @@ The model found 68 of the 77 reference headings and added only 2 extra, but it m
 
 Broad OCR benchmark quality does not establish correct heading depth. This row scores the headings the model actually emits, without document-specific corrections. Native prose retention measures overlapping five-word sequences from PDF paragraphs of at least 50 words; it does not measure table accuracy or reading order.
 
-This is one page at a time through MLX with the default prompt. It is not IBM’s Docling pipeline, which had no released preset for this model when we ran it.
+This is one page at a time through MLX with the default prompt. It is not IBM’s Docling pipeline. Docling 2.156.0 ships a preset for this model with the same prompt, resolution and token limit, but we did not run through it.
 
 
 <details><summary>Run this configuration</summary>

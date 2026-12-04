@@ -16,6 +16,7 @@ VARIANTS = {
     "xiaomi_ocr0": "Xiaomi-OCR-0 — MLX whole page",
     "paddleocr_vl16": "PaddleOCR-VL-1.6 — MLX + CPU layout",
     "granite_docling_v2": "Granite Docling V2 2B — MLX whole page",
+    "chandra2_docling": "Chandra OCR 2 — Docling pipeline, MLX",
 }
 
 

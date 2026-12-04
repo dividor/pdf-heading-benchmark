@@ -22,9 +22,11 @@ Run one candidate at a time on an Apple M4 Pro with 48 GB unified memory. Recogn
 
 **PaddleOCR-VL-1.6:** use the same pinned layout detector and MiniCPM SDK assembly, replacing region recognition with Paddle's original BF16 model through MLX. Use Paddle task prompts: `OCR:`, `Table Recognition:`, `Formula Recognition:`, `Chart Recognition:` and `Seal Recognition:`. This is an explicitly documented portable adaptation, **not** the full official PaddleOCR CUDA pipeline. Its hierarchy logic comes from the assembly component.
 
-**Granite Docling V2 2B** (added December 3, 2026): run the model card's default whole-page `<doclang>` prompt with original BF16 weights through MLX. Render pages at 144 DPI, as the card recommends, not 200 DPI. The model writes DocLang, IBM's markup for page elements. docling-core converts DocLang to Markdown, so a heading the model marks as level 2 becomes a level-2 Markdown heading. It has its own [runner](../scripts/runners/run_granite_docling.py) and [environment](../configs/environments/granite-docling.txt), because the model needs mlx-vlm 0.8.1. It uses a 16,384-token page limit and no speculative decoding. This is **not** IBM's Docling pipeline, which had no released preset for this model when we ran it.
+**Granite Docling V2 2B** (added December 3, 2026): run the model card's default whole-page `<doclang>` prompt with original BF16 weights through MLX. Render pages at 144 DPI, as the card recommends, not 200 DPI. The model writes DocLang, IBM's markup for page elements. docling-core converts DocLang to Markdown, so a heading the model marks as level 2 becomes a level-2 Markdown heading. It has its own [runner](../scripts/runners/run_granite_docling.py) and [environment](../configs/environments/granite-docling.txt), because the model needs mlx-vlm 0.8.1. It uses a 16,384-token page limit and no speculative decoding. This is **not** IBM's Docling pipeline. Docling 2.156.0 ships a preset for this model with the same prompt, resolution and token limit, but we did not run through it.
 
-All trials use temperature 0, seed 42 and thinking disabled. Xiaomi has a 16,384-token page limit; regional trials use SDK class budgets (titles 512, text 4096, tables 8192, display formulas 2048, charts 4096, seals 256). A soft 600-second timeout is checked between streamed chunks for each recognition request. Timeouts and token caps are retained in the evidence. No weights are fine-tuned. A cover page outside the audit set is used only to verify runtime compatibility.
+**Chandra OCR 2 through Docling** (added December 3, 2026): run the model inside Docling 2.156.0's image-model pipeline with Docling's `chandra_ocr2` preset. Docling renders each page at 144 DPI, sends its own copy of Chandra's layout prompt one page at a time, and turns the model's HTML into a Docling document. The preset allows 12,384 output tokens per page, uses temperature 0 and sets no seed or page timeout. We replace the preset's 8-bit Mac weights with the original weights at the revision the existing Chandra row uses, so the two rows differ in the pipeline and not in the weights. Each report's eight audit pages go in as one small PDF. Docling moves every heading up one level when a document has no top-level heading; here that check sees only those eight pages. We score Docling's own heading levels, where 1 is the top level. Docling's Markdown export writes every section heading one level deeper to keep the top level for a document title, and we do not score that export. It has its own [runner](../scripts/runners/run_chandra_docling.py) and [environment](../configs/environments/chandra-docling.txt). A page's time is its recognition time plus an equal share of the rest of its report's conversion time.
+
+All other trials use temperature 0, seed 42 and thinking disabled. Xiaomi has a 16,384-token page limit; regional trials use SDK class budgets (titles 512, text 4096, tables 8192, display formulas 2048, charts 4096, seals 256). A soft 600-second timeout is checked between streamed chunks for each recognition request. Timeouts and token caps are retained in the evidence. No weights are fine-tuned. A cover page outside the audit set is used only to verify runtime compatibility.
 
 The Markdown parser reads actual heading tokens, including setext headings. It does not turn bold paragraphs or code comments into headings. Native prose retention is the fraction of five-word sequences recovered from native PDF paragraphs of at least 50 words, pooled across pages; it does not measure tables or reading order.
 
@@ -40,7 +42,7 @@ Download the WFP corpus with `PDF_BENCHMARK_DATA=/path/to/data uv run pdf-headin
 python scripts/runners/prepare_field_candidates.py --cache /path/to/hf-cache --records /path/to/trial
 ```
 
-The [model manifest](../configs/field-candidates.json) pins all four repositories to exact revisions. Then run each candidate in sequence, using a fresh output directory:
+The [model manifest](../configs/field-candidates.json) pins every repository to an exact revision. Then run each candidate in sequence, using a fresh output directory:
 
 ```bash
 python scripts/runners/run_field_candidate.py minicpm_ocr10 \
@@ -55,6 +57,14 @@ Granite Docling V2 uses its own runner and environment, with the same arguments:
 python scripts/runners/run_granite_docling.py granite_docling_v2 \
   --input-data /path/to/data --downloads /path/to/trial \
   --output /path/to/trial/granite_docling_v2
+```
+
+Chandra OCR 2 through Docling also has its own runner and environment:
+
+```bash
+python scripts/runners/run_chandra_docling.py chandra2_docling \
+  --input-data /path/to/data --downloads /path/to/trial \
+  --output /path/to/trial/chandra2_docling
 ```
 
 The external data folder contains `corpus/targeting.pdf`, `midterm.pdf`, `indonesia.pdf` and `colombia.pdf`. `--smoke` processes only the targeting report cover and cannot be imported as a score. Complete runs save raw page text and region responses, predictions, timing, exact model revisions, source/PDF checksums and runtime versions. Large files stay outside Git.

@@ -8,13 +8,17 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-RUNNERS = {"granite_docling_v2": "scripts/runners/run_granite_docling.py"}
+RUNNERS = {
+    "granite_docling_v2": "scripts/runners/run_granite_docling.py",
+    "chandra2_docling": "scripts/runners/run_chandra_docling.py",
+}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "candidate", choices=["minicpm_ocr10", "xiaomi_ocr0", "paddleocr_vl16", "granite_docling_v2"]
+        "candidate",
+        choices=["minicpm_ocr10", "xiaomi_ocr0", "paddleocr_vl16", "granite_docling_v2", "chandra2_docling"],
     )
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--output", type=Path)

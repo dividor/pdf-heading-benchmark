@@ -30,6 +30,19 @@
       "run": "20261203T183446Z",
       "status": "completed",
       "pages": 32
+    },
+    {
+      "candidate": "chandra2_docling",
+      "run": "20261204T024938Z",
+      "status": "superseded",
+      "pages": 32,
+      "cause": "Complete run, not imported. The runner saved each page's text with Docling's one-page export, which leaves out lists and footnotes. The runner was corrected and the run repeated. Both runs gave identical headings."
+    },
+    {
+      "candidate": "chandra2_docling",
+      "run": "20261204T032754Z",
+      "status": "completed",
+      "pages": 32
     }
   ],
   "smoke_tests": "Each candidate is checked on targeting physical page 1, outside the audit set, before its main run. Smoke outputs are excluded."

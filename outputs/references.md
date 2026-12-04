@@ -1,6 +1,6 @@
 # References for every tested configuration
 
-Model cards, papers, upstream projects and provider documentation for the 36 configurations in the results table, in alphabetical order. Links to this repository's own code, settings and saved predictions are in the [method records](report/method-records.md).
+Model cards, papers, upstream projects and provider documentation for the 37 configurations in the results table, in alphabetical order. Links to this repository's own code, settings and saved predictions are in the [method records](report/method-records.md).
 
 ## Azure Document Intelligence Layout (API)
 
@@ -10,6 +10,11 @@ Model cards, papers, upstream projects and provider documentation for the 36 con
 
 - [Model / Hugging Face](https://huggingface.co/datalab-to/chandra-ocr-2)
 - [Project / GitHub](https://github.com/datalab-to/chandra)
+
+## Chandra OCR 2 — Docling pipeline, MLX
+
+- [Official model and model card](https://huggingface.co/datalab-to/chandra-ocr-2)
+- [Docling](https://github.com/docling-project/docling)
 
 ## Docling 2.151.1 default
 
